@@ -1244,6 +1244,9 @@ def film_info(title, ids):
     return info
 
 
+LEFT_THEATERS_BELOW = 300   # theaters on the latest weekend chart
+
+
 def availability(info, today, is_doc):
     us = info.get("us", {})
     limited, wide, digital = us.get("Theatrical (limited)"), us.get("Theatrical"), us.get("Digital")
@@ -1262,6 +1265,13 @@ def availability(info, today, is_doc):
     upcoming = [d for d in dates if d > t]
     at_home = bool(off.get("sub") or off.get("rent"))
     stale = at_home and weeks is not None and weeks > 10  # old showtime listings linger on JustWatch
+    # Already at home, out 5+ weeks and down to a few hundred theaters (or off The Numbers' weekend chart): it has
+    # left theaters for most people, even if JustWatch still lists a showtime somewhere.
+    th = (info.get("weekend") or [None])[0]
+    if at_home and weeks is not None and weeks >= 5 and info.get("weekend_known") and (th is None or th < LEFT_THEATERS_BELOW):
+        stale = True
+    if info.get("left_theaters"):   # people.json left_theaters: set by hand
+        stale = True
     if wide and wide <= t:
         weeks = (today - date.fromisoformat(wide)).days // 7 + 1  # count weeks from the wide release
     if off.get("cinema") and (first is None or first <= t) and not stale:
@@ -1280,7 +1290,7 @@ def availability(info, today, is_doc):
         bucket = "undated"
     home = digital if digital and digital > t else None
     return {"bucket": bucket, "limited": limited, "wide": wide, "digital": digital, "first": first,
-            "weeks": weeks, "next_theatrical": min(upcoming) if upcoming else None,
+            "weeks": weeks, "theaters_now": th if bucket == "theaters" else None, "next_theatrical": min(upcoming) if upcoming else None,
             "premiere": info.get("premiere"), "home_soon": home,
             "home_where": next((u["where"] for u in info.get("upcoming") or [] if u.get("type") == "DIGITAL" and u.get("date") == home), None),
             "doc": is_doc}
@@ -1619,6 +1629,12 @@ def build(raw, outdir, skip_films=False, reuse=None, public=False):
         print("movie spoiler sitemap failed:", e, file=sys.stderr)
     print(f"movie spoiler: {len(spoiler)} summaries", file=sys.stderr)
     sched = {} if skip_films else numbers_schedule()
+    try:   # how wide each film is playing this weekend (The Numbers), to tell when a film has really left theaters
+        weekend = {} if skip_films else weekend_theaters(today)
+    except Exception as e:
+        weekend = {}
+        print("weekend theaters failed:", e, file=sys.stderr)
+    left_theaters = {norm(t) for t in cfg.get("left_theaters", []) if not t.startswith("_")}
     print(f"the numbers: {len(sched)} titles on the US release calendar", file=sys.stderr)
     films, unmatched = {}, []
     for key, film in titles.items():
@@ -1642,6 +1658,9 @@ def build(raw, outdir, skip_films=False, reuse=None, public=False):
                         info["us"] = us_dates_from_numbers(sched[norm(t)])
                         break
             is_doc = key in docs or "doc" in (info.get("genres") or [])
+            info["weekend"] = next((weekend[norm(t)] for t in (display_titles.get(key, film), film) if norm(t) in weekend), None)
+            info["weekend_known"] = bool(weekend)
+            info["left_theaters"] = key in left_theaters or norm(film) in left_theaters
             f.update({"tmdb": info.get("tmdb"), "jw": info.get("jw"), "genres": info.get("genres"),
                       "offers": info.get("offers"), "avail": availability(info, today, is_doc),
                       "poster": info.get("poster_data"), "details": info.get("details") or {},

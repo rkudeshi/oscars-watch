@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["builder/template.html", "builder/public.py", ".github/workflows/daily.yml"]
+    paths: ["builder/template.html", "builder/public.py", "builder/build.py", "builder/people.json", ".github/workflows/daily.yml"]
 
 permissions:
   contents: write
