@@ -649,7 +649,10 @@ tr.more td{text-align:center;padding:4px}
 .years{display:inline-flex;align-items:center;gap:2px;margin-right:6px;padding-right:8px;border-right:1px solid var(--line)}
 .years a.sec{padding-left:9px;padding-right:9px}
 .secyear[aria-current="page"] .dd-btn{color:var(--fg)}
-header.hero{display:flex;flex-direction:column;gap:10px;padding:22px 22px 18px;border-radius:16px;background:radial-gradient(120% 140% at 100% 0%,var(--gold-soft) 0%,transparent 55%),var(--surface);border:1px solid var(--line)}
+header.hero{display:flex;flex-direction:column;gap:10px;padding:0}
+body{background:radial-gradient(70% 340px at 88% -60px,var(--gold-soft) 0%,transparent 75%) no-repeat,var(--bg)}
+#rank-note{flex:none;margin:0}
+.tagline{margin:-2px 0 0;font-size:14px;color:var(--muted);max-width:68ch}
 .hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 header.hero h1{font-size:clamp(30px,6.4vw,52px);letter-spacing:-.02em}
 header.hero .lede{font-size:16px;color:var(--muted);max-width:60ch}
@@ -657,12 +660,12 @@ header.hero .lede{font-size:16px;color:var(--muted);max-width:60ch}
 .hero-meta .kd-mini a{display:inline-block;text-decoration:none;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px}
 .hero-meta .kd-mini a:hover{border-color:var(--gold)}
 #updated{font-size:12.5px}
-header.hero .progress{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 0 0;margin-top:4px;gap:6px 12px;align-items:center}
+header.hero .progress{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:0;gap:6px 12px;align-items:center}
 header.hero .progress .who-l{flex-basis:auto}
 header.hero .progress .yourlist{flex-basis:100%;margin:0 0 2px}
 header.hero .progress .count{font-size:20px}
 header.hero .progress .bar{flex:1 1 140px;height:8px}
-@media (max-width:640px){header.hero{padding:16px 16px 14px;border-radius:12px}.brand{font-size:17px}.topbar .sec{padding:12px 7px 13px;font-size:14px}}
+@media (max-width:640px){.tagline{font-size:13.5px}.brand{font-size:17px}.topbar .sec{padding:12px 7px 13px;font-size:14px}}
 /* odds sections (round 5) */
 .ocat{scroll-margin-top:150px;display:flex;flex-direction:column;gap:6px}
 .ocat-h{margin:6px 0 0;font-family:var(--f-display);font-size:18px;font-weight:700;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
@@ -748,11 +751,9 @@ header.hero .progress .bar{flex:1 1 140px;height:8px}
       <a class="sec" href="#about" data-top="about">About</a>
     </nav>
   </div>
+  <p class="tagline" id="h-lede">Every film with a real shot at an Oscar nomination: where to watch it, how good its chances are, and how the odds are moving.</p>
   <header class="hero">
-    <div class="hero-top"><div class="eyebrow" id="h-eyebrow">99th Academy Awards · nominations Jan 2027</div></div>
-    <h1 id="h-title">Oscars Death Race 2027</h1>
-    <p class="lede"><span id="h-lede">The films with a real shot at a nomination, using Gold Derby's combined odds.</span></p>
-    <div class="hero-meta"><p class="kd-mini" id="kd-mini" hidden></p><span id="updated"></span></div>
+    <div hidden><span id="h-eyebrow"></span><h1 id="h-title"></h1><p class="kd-mini" id="kd-mini"></p><span id="updated"></span></div>
     <section class="progress" id="progress" aria-label="Your progress">
       <label class="sel yourlist" id="floor-l" title="Which films count: by their chance of a nomination, or as many as each category nominates. On the Odds page this is where the dashed line goes.">Your list <select class="ctl" id="floor" aria-label="Which films are on your list">
         <option value="75">Locks only · 75%+</option><option value="50">Likely and up · 50%+</option><option value="25">Contenders and up · 25%+</option><option value="10">Long shots and up · 10%+</option><option value="slots">Category limit · top 5 (10 in Picture)</option>
@@ -799,7 +800,7 @@ header.hero .progress .bar{flex:1 1 140px;height:8px}
     <div id="rank-posters" class="board" hidden></div>
     <div class="tbl" id="rank-table">
       <table id="master">
-        <thead><tr><th class="n">#</th><th>Film</th><th class="c" title="Chance of a nomination in the category it's listed under">Nominated</th><th class="c" title="How many categories it's on your list in">Categories</th><th class="hide-sm">Where</th></tr></thead>
+        <thead><tr><th class="n">#</th><th>Film</th><th class="c" title="Chance of a nomination in the category it's listed under">Nominated</th><th class="c hide-sm" title="How many categories it's on your list in">Categories</th><th class="c" title="Nominations it can expect: its nomination chances in every category added up (past years: nominations it got)">Noms</th><th class="hide-sm">Where</th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
@@ -838,7 +839,7 @@ header.hero .progress .bar{flex:1 1 140px;height:8px}
     <div><b>Ranks</b> everywhere are by nomination chance, with win chance breaking ties. An entry under your list's line (25% by default) drops out of the Watch, Nominees and Films pages and your progress; the Odds page still shows it, below a dashed line, down to 10%. A film stays if it clears the line in at least one category.</div>
     <div><b>Your list</b> (above your progress) sets which films count, by tier: <b>Locks</b> (75%+), <b>Likely</b> (50%+), <b>Contenders</b> (25%+), <b>Long shots</b> (10%+), or <b>Category limit</b>, which keeps only as many films as a category nominates (10 for Best Picture, 5 elsewhere). A <b>Lock</b> tag means at least a 75% chance of a nomination somewhere (Song and Documentary don't count). On the Odds page, "Show under 10%" under a category goes down to 2%.</div>
     <div><b>Past years</b> (2026, 2025) use the same pages. Your list starts on the <b>Actual nominees</b>; Nominated is Gold Derby's chance of a nomination the day before nominations, and Win is its final chance of winning. Until January 2026 Gold Derby's nomination pages showed chances of <i>winning</i>, so the 2025 season, and 2026 before Jan 13, appear under Win odds on the Moves page.</div>
-    <div><b>Films</b> lists every contender once, under its highest category (Best Picture first), with the most likely nominee first. Posters or a table.</div>
+    <div><b>Films</b> lists every film once, under its first category (Best Picture first) or by chance tier. Within each group, the film with the most nominations expected comes first: its nomination chances in every category added up, so a 90% chance in two categories counts as 1.8.</div>
     <div><b>Odds</b> shows each category as a table. <b>Nominated</b> is the chance of a nomination and <b>Win</b> the chance of winning; a ▲ or ▼ under the nomination chance marks a move of 5+ points over the past month. Entries below your list's line show under a dashed line, down to 10%; "Show under 10%" goes down to 2%. <b>Nominees</b> shows the same entries as posters (performers' photos for the four acting categories), with how many you've seen in each. <b>Odds moves</b> compares the daily snapshots: since a month ago unless you pick another option or two dates of your own. It lists moves of 10+ points in nomination chance, grouped by category; a tag marks a move into or out of a nominee spot (top 10 in Best Picture, top 5 elsewhere). <b>Month by month</b> does the same for each calendar month.</div>
     <div><b>Past years</b> (the year menu at the top) show the actual nominees above the line, sorted by Gold Derby's final odds to win, with 🏆 on the winner. Nominated is Gold Derby's nomination chance the day before nominations. "Show long shots" adds the films that missed out.</div>
     <div><b>Aspect ratio</b> and <b>language</b> on each film's page come from Wikidata, which fills in over time; foreign-language films get a tag.</div>
@@ -945,6 +946,8 @@ function compute(){
       if (r.winner) { f.wins++; won = won || c.label; } if (r.nominated) { f.noms++; nom = nom || c.label; } else if (!miss || r.pts > miss[1]) miss = [c.label, r.pts]; }));
     const S = l => SHORT[l]||l;
     f.pastLine = won ? `🏆 ${S(won)}${f.wins>1?` +${f.wins-1}`:""} · ${f.noms} nom${f.noms===1?"":"s"}` : nom ? `${f.noms} nom${f.noms===1?"":"s"} · ${S(nom)}` : miss ? `Missed ${S(miss[0])} · ${pct(miss[1])}` : ""; });
+  // expected nominations: the sum of its nomination chances in every category (The Odyssey, in 17 categories, leads)
+  DATA.categories.forEach(c => c.rows.forEach(r => { const f = films[r.key]; if (f) f.exp = (f.exp||0) + (r.pts >= 1 ? r.pts : 0) / 100; }));
   // why watch it: the first category (Picture first, in the usual order) where it sits inside the nominee spots
   // (top 10 in Picture, top 5 elsewhere); if none, its best chance anywhere
   DATA.categories.forEach(c => [...c.rows].sort(byNom).forEach((r,i) => { const f = films[r.key];
@@ -1149,16 +1152,22 @@ function renderRank(){
   const posters = ui.rmode==="posters";
   $("#rank-table").hidden = posters; $("#rank-posters").hidden = !posters;
   const groups = [];
+  // within a group: films from the earlier categories first (Best Picture's films lead, documentaries stay together),
+  // then the most nominations expected (past years: the most wins, then nominations)
+  const strength = f => IS_PAST ? (f.wins||0)*100 + (f.noms||0) : (f.exp||0);
+  const order = (a,b) => a.best[0]-b.best[0] || strength(b)-strength(a);
   if (ui.rgroup==="tier"){
     // by tier: a film's best nomination chance anywhere (past years: the day before nominations)
     const best = f => f.maxNom || (f.top ? f.top[2] : 0);
     const T = [...TIERS, [0, IS_PAST ? "Under 10% (nominated anyway)" : "Under 10%"]];
     T.forEach(([min, name], i) => { const fs = list.filter(f => best(f) >= min && (i===0 || best(f) < T[i-1][0])).sort((a,b) => best(b)-best(a));
-      if (fs.length) groups.push({label: i < TIERS.length ? `${name} · ${min}%+` : name, films: fs}); });
-  } else list.forEach(f => { const g = groups[groups.length-1]; if (g && g.label===f.highest) g.films.push(f); else groups.push({label:f.highest, films:[f]}); });
+      if (fs.length) groups.push({label: i < TIERS.length ? `${name} · ${min}%+` : name, films: fs.sort(order)}); });
+  } else { list.forEach(f => { const g = groups[groups.length-1]; if (g && g.label===f.highest) g.films.push(f); else groups.push({label:f.highest, films:[f]}); });
+    groups.forEach(g => g.films.sort(order)); }
+  const expTxt = f => (f.exp||0) >= 10 ? Math.round(f.exp) : (f.exp||0).toFixed(1);
   const catsTxt = f => `${f.count} categor${f.count===1?"y":"ies"}`;
   if (posters){
-    const tile = f => boardTile(f, `${pct(f.best[3])} to be nominated · ${catsTxt(f)}`);
+    const tile = f => boardTile(f, IS_PAST ? `${pct(f.best[3])} to be nominated · ${catsTxt(f)}` : `${expTxt(f)} noms expected · ${catsTxt(f)}`);
     $("#rank-posters").innerHTML = groups.map(g => { const sn = g.films.filter(f => statusOf(f.key).startsWith("Watched")).length;
       return `<section class="bcat"><div class="bcat-h"><h2>${esc(g.label)}</h2>${seenBar(sn, g.films.length)}</div><div class="bgrid">${g.films.map(tile).join("")}</div></section>`; }).join("") || `<p class="empty">No films match.</p>`;
     return;
@@ -1166,13 +1175,13 @@ function renderRank(){
   let html = "";
   for (const g of groups){
     const sn = g.films.filter(f => statusOf(f.key).startsWith("Watched")).length;
-    html += `<tr class="group"><td colspan="5"><span class="gl">${esc(g.label)}</span>${seenBar(sn, g.films.length)}</td></tr>`;
+    html += `<tr class="group"><td colspan="6"><span class="gl">${esc(g.label)}</span>${seenBar(sn, g.films.length)}</td></tr>`;
     g.films.forEach((f,i) => {
       const w = statusOf(f.key).startsWith("Watched");
-      html += `<tr class="${w?"seen":""}"><td class="n">${i+1}</td><td class="film"><div class="fx">${poster(f,"sm")}<div><button class="film-link" data-open="${esc(f.key)}">${esc(f.film)}</button>${w?` <span class="tag seen">✓ Seen</span>`:""}${!w && isUpcoming(f.key)?` <span class="tag upc">Upcoming</span>`:""}${f.lock?` <span class="tag lock" title="${esc(f.locks.join(", "))}">Lock</span>`:""}<span class="cats">${esc(f.cats.join(" · "))}</span></div></div></td><td class="c">${pct(ui.rgroup==="tier" ? (f.maxNom || f.top[2]) : f.best[3])}</td><td class="c">${f.count}</td><td class="hide-sm">${IS_PAST ? esc(homeSub(f)) : tagFor({...f.av, bucket:f.bucket})}</td></tr>`;
+      html += `<tr class="${w?"seen":""}"><td class="n">${i+1}</td><td class="film"><div class="fx">${poster(f,"sm")}<div><button class="film-link" data-open="${esc(f.key)}">${esc(f.film)}</button>${w?` <span class="tag seen">✓ Seen</span>`:""}${!w && isUpcoming(f.key)?` <span class="tag upc">Upcoming</span>`:""}${f.lock?` <span class="tag lock" title="${esc(f.locks.join(", "))}">Lock</span>`:""}<span class="cats">${esc(f.cats.join(" · "))}</span></div></div></td><td class="c">${pct(ui.rgroup==="tier" ? (f.maxNom || f.top[2]) : f.best[3])}</td><td class="c hide-sm">${f.count}</td><td class="c">${IS_PAST ? (f.noms||0) + (f.wins ? ` <small>🏆${f.wins}</small>` : "") : expTxt(f)}</td><td class="hide-sm">${IS_PAST ? esc(homeSub(f)) : tagFor({...f.av, bucket:f.bucket})}</td></tr>`;
     });
   }
-  $("#master tbody").innerHTML = html || `<tr><td colspan="5" class="empty">No films match.</td></tr>`;
+  $("#master tbody").innerHTML = html || `<tr><td colspan="6" class="empty">No films match.</td></tr>`;
 }
 
 // Nominee board: each category's likely nominees (its nominee slots by nomination chance) as posters,
@@ -1951,7 +1960,7 @@ function render(){
     $("#h-eyebrow").textContent = `${past.ordinal} Academy Awards · films of ${past.films_year}`;
     $("#h-title").textContent = `The ${past.year} Oscars`;
     const bp = (past.categories.find(c => c.label==="Best Picture")||{rows:[]}).rows.find(r => r.winner);
-    $("#h-lede").textContent = `Every nominee and winner${bp ? ` (Best Picture: ${bp.title})` : ""}, the films that just missed, and how Gold Derby's odds moved all season.`;
+    $("#h-lede").textContent = `The ${past.year} Oscars (${past.ordinal}): every nominee and winner${bp ? `, with Best Picture going to ${bp.title}` : ""}, the films that just missed, and how the odds moved all season.`;
   }
   if (top==="dates") { renderKeyDates(true); enhanceSelects(); return; }
   if (top==="about") { enhanceSelects(); return; }
@@ -1962,7 +1971,7 @@ function render(){
   $("#wfilter").hidden = !["watch","rank"].includes(ui.view);
   document.querySelectorAll("[data-f]").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === (ui.view==="rank" ? (ui.rfilter||"all") : ui.filter)));
   press("data-rgroup","rgroup"); $("[data-rgroup='tier']").hidden = PRE_WIN;
-  $("#rank-note").textContent = ui.rgroup==="tier" ? (IS_PAST ? "Each film once, by its best chance of a nomination the day before nominations." : "Each film once, by its best chance of a nomination anywhere.") : (IS_PAST ? "Each film once, under its first category (Best Picture first)." : "Each film once, under its best category, most likely nominee first.");
+  $("#rank-note").textContent = ui.rgroup==="tier" ? (IS_PAST ? "Each film once, by its best chance of a nomination the day before nominations. Best Picture films first, then the most wins and nominations." : "Each film once, by its best chance of a nomination anywhere. Best Picture films first, then the most nominations expected.") : (IS_PAST ? "Each film once, under its first category (Best Picture first), most wins and nominations first." : "Each film once, under its first category (Best Picture first), most nominations expected first: its chances in every category added up.");
   ui.hidePlanned = false;
 
   $("#floor").value = String(FL());
