@@ -1017,6 +1017,32 @@ PAST_YEARS = {2026: {"ordinal": "98th", "gd": "oscars-2026", "wiki": "98th Acade
                      "gd_noms": "oscars-nominations-2026", "noms": "2026-01-22"},
               2025: {"ordinal": "97th", "gd": "oscars-2025-predictions", "wiki": "97th Academy Awards", "films_year": 2024,
                      "gd_noms": "oscars-nominations-2025-predictions", "noms": "2025-01-23"}}
+# Older ceremonies. gd = final win odds, gd_noms = nomination odds, noms = nominations day
+for _y, _o, _gd, _gn, _nd in ((2024, "96th", "oscars-winners-2024-predictions", "oscars-nominations-2024-predictions", "2024-01-23"),
+                              (2023, "95th", "oscars-winners-2023-predictions", "oscars-nominations-2023-predictions", "2023-01-24"),
+                              (2022, "94th", "oscars-winners-2022-predictions", "oscars-nominations-2022-predictions", "2022-02-08"),
+                              (2021, "93rd", "oscars-2021-predictions", "oscars-nominations-2021-predictions", "2021-03-15"),
+                              (2020, "92nd", "oscars-2020", "oscars-nominations-2020", "2020-01-13"),
+                              (2019, "91st", "oscars-2019", "oscars-nominations-2019", "2019-01-22"),
+                              (2018, "90th", "oscars-2018", "oscars-nominations-2018", "2018-01-23"),
+                              (2017, "89th", "oscars-2017", "oscars-nominations-2017", "2017-01-24"),
+                              # Gold Derby named these two by film year
+                              (2016, "88th", "oscars-2015", "oscars-2015-nominations", "2016-01-14"),
+                              (2015, "87th", "oscars-2014", "oscars-2014-nominations", "2015-01-15")):
+    PAST_YEARS[_y] = {"ordinal": _o, "gd": _gd, "wiki": f"{_o} Academy Awards", "films_year": _y - 1, "gd_noms": _gn, "noms": _nd}
+
+
+def gd_label(year, label):
+    """Gold Derby's old pages carry today's category names: through 2020 "Best Casting" is Sound Mixing and
+    "Best Sound" is Sound Editing (checked against each year's nominees), and the 2015 and 2016 pages have the
+    two screenplay names swapped."""
+    if year <= 2020:
+        label = {"Best Casting": "Best Sound Mixing", "Best Sound": "Best Sound Editing"}.get(label, label)
+    if year in (2015, 2016):
+        label = {"Best Adapted Screenplay": "Best Original Screenplay", "Best Original Screenplay": "Best Adapted Screenplay"}.get(label, label)
+    return label
+
+
 GD_GRAPH = "https://www.goldderby.com/wp-json/gameplay/v1/google-graph-widget/{league}/{cat}/combined/{days}/1/40/line"
 PAST_PERSON = ("Best Director", "Best Actress", "Best Actor", "Best Supporting Actress", "Best Supporting Actor")
 
@@ -1028,6 +1054,10 @@ WIKI_CAT = {"Best Director": "Best Directing", "Best Actor": "Best Actor in a Le
             "Best Documentary Feature": "Best Documentary Feature Film", "Best Documentary Short": "Best Documentary Short Film",
             "Best Live Action Short": "Best Live Action Short Film", "Best Animated Short": "Best Animated Short Film",
             "Best Score": "Best Music (Original Score)", "Best Song": "Best Music (Original Song)"}
+WIKI_ALT = {"Best International Film": ["Best Foreign Language Film"], "Best Documentary Feature": ["Best Documentary Feature", "Best Documentary (Feature)"],
+            "Best Documentary Short": ["Best Documentary Short Subject", "Best Documentary (Short Subject)"],
+            "Best Live Action Short": ["Best Live Action Short Film", "Best Short Film (Live Action)"], "Best Animated Short": ["Best Animated Short Film", "Best Short Film (Animated)"],
+            "Best Animated Feature": ["Best Animated Feature"], "Best Makeup and Hairstyling": ["Best Makeup and Hairstyling"]}
 
 
 def _gd_categories(url):
@@ -1109,7 +1139,7 @@ def past_nom_odds(year, p, path):
     for seg in page.split('data-component="predictions-award-item"')[1:]:
         lab, cat = re.search(r"<h3[^>]*>(.*?)</h3>", seg, re.S), re.search(r'data-category="(\d+)"', seg)
         if lab and cat:
-            ids[_txt(lab.group(1))] = cat.group(1)
+            ids[gd_label(year, _txt(lab.group(1)))] = cat.group(1)
     days = (date.today() - date.fromisoformat(cfg["noms"])).days + 120
     eve = None
     new_films = {}
@@ -1153,7 +1183,7 @@ def past_nom_odds(year, p, path):
     return p
 
 
-def _gd_graph_cats(slug):
+def _gd_graph_cats(slug, year=9999):
     """(league id, {category label: graph category id}) for a Gold Derby combined-odds page."""
     page = fetch(f"https://www.goldderby.com/odds/combined-odds/{slug}/").decode("utf-8", "replace")
     league = re.search(r'data-league-post-id="(\d+)"', page).group(1)
@@ -1161,23 +1191,62 @@ def _gd_graph_cats(slug):
     for seg in page.split('data-component="predictions-award-item"')[1:]:
         lab, cat = re.search(r"<h3[^>]*>(.*?)</h3>", seg, re.S), re.search(r'data-category="(\d+)"', seg)
         if lab and cat:
-            ids[_txt(lab.group(1))] = cat.group(1)
+            ids[gd_label(year, _txt(lab.group(1)))] = cat.group(1)
     return league, ids
 
 
 # Winners Wikipedia's list didn't match by name (curly quotes, song vs. film titles)
-PAST_WINNERS = {2025: {"Best Adapted Screenplay": "Conclave", "Best Live Action Short": "I’m Not a Robot", "Best Song": "El Mal"}}
+# (older years: Wikipedia's articles name the short categories "Best Short Film (Animated)" etc., and spell names differently)
+PAST_WINNERS = {2025: {"Best Adapted Screenplay": "Conclave", "Best Live Action Short": "I’m Not a Robot", "Best Song": "El Mal"},
+                2024: {"Best Adapted Screenplay": "American Fiction", "Best Animated Short": "War Is Over! Inspired by the Music of John & Yoko",
+                       "Best Live Action Short": "The Wonderful Story of Henry Sugar"},
+                2023: {"Best Animated Short": "The Boy, the Mole, the Fox and the Horse", "Best Live Action Short": "An Irish Goodbye"},
+                2022: {"Best Animated Short": "The Windshield Wiper", "Best Live Action Short": "The Long Goodbye"},
+                2021: {"Best Animated Short": "If Anything Happens I Love You", "Best Live Action Short": "Two Distant Strangers"},
+                2020: {"Best Sound Editing": "Ford v Ferrari", "Best Sound Mixing": "1917", "Best Animated Short": "Hair Love", "Best Live Action Short": "The Neighbors' Window"},
+                2019: {"Best Sound Editing": "Bohemian Rhapsody", "Best Sound Mixing": "Bohemian Rhapsody", "Best Animated Short": "Bao", "Best Live Action Short": "Skin"},
+                2018: {"Best Sound Editing": "Dunkirk", "Best Sound Mixing": "Dunkirk", "Best Animated Short": "Dear Basketball", "Best Live Action Short": "The Silent Child"},
+                2017: {"Best Sound Editing": "Arrival", "Best Sound Mixing": "Hacksaw Ridge", "Best Song": "City of Stars", "Best Animated Short": "Piper", "Best Live Action Short": "Sing"},
+                2016: {"Best Sound Editing": "Mad Max: Fury Road", "Best Sound Mixing": "Mad Max: Fury Road", "Best Director": "Alejandro Gonzalez Inarritu", "Best Animated Short": "Bear Story", "Best Live Action Short": "Stutterer"},
+                2015: {"Best Sound Editing": "American Sniper", "Best Sound Mixing": "Whiplash", "Best Director": "Alejandro Gonzalez Inarritu", "Best Animated Short": "Feast",
+                       "Best Live Action Short": "The Phone Call"}}
+
+
+def _wiki_line(lab, winners):
+    wks = {norm(x) for x in [WIKI_CAT.get(lab, lab), lab] + WIKI_ALT.get(lab, [])}
+    return next((v for k, v in winners.items() if norm(k) in wks), None)
+
+
+def _winner_fallback(lab, wl, rows):
+    """When no nominee matched Wikipedia's winner by name (accents, "Alejandro G. Iñárritu", short-film spellings):
+    a person's film named after the dash, else the closest title."""
+    if not wl or any(r.get("winner") for r in rows):
+        return
+    import difflib
+    head, _, tail = wl.partition(" – ")
+    if lab in PAST_PERSON:
+        hit = [r for r in rows if r.get("sub") and norm(r["sub"]) and norm(r["sub"]) in norm(tail)]
+        if len(hit) == 1:
+            hit[0]["winner"] = True
+            return
+    name = lambda r: r["sub"] if lab == "Best Song" and r.get("sub") else r["title"]
+    best = max(rows, key=lambda r: difflib.SequenceMatcher(None, norm(name(r)), norm(head)).ratio(), default=None)
+    if best and difflib.SequenceMatcher(None, norm(name(best)), norm(head)).ratio() >= 0.6:
+        best["winner"] = True
 
 
 def fix_winners(year, p):
     # pre_win: the "nom" numbers are really win chances (Gold Derby's nomination odds before Jan 2026; see past_history)
     big = [c for c in p["categories"] if c["label"] in ("Best Picture", "Best Director", "Best Actress", "Best Actor")]
-    p["pre_win"] = bool(big) and all(sum(r.get("nom") or 0 for r in c["rows"] + c.get("others", [])) < (10 if c["label"] == "Best Picture" else 5) * 50 for c in big)
+    p["pre_win"] = bool(big) and all(sum(r.get("nom") or 0 for r in c["rows"] + c.get("others", [])) < (len(c["rows"]) if c["label"] == "Best Picture" else 5) * 50 for c in big)
     for lab, name in PAST_WINNERS.get(year, {}).items():
         for c in p["categories"]:
             if c["label"] == lab:
+                import difflib
+                sim = lambda r: max(difflib.SequenceMatcher(None, norm(name), norm(t or "")).ratio() for t in (r["title"], r.get("sub")))
+                best = max(c["rows"], key=sim)
                 for r in c["rows"]:
-                    r["winner"] = norm(name) in (norm(r["title"]), norm(r.get("sub") or ""))
+                    r["winner"] = r is best and sim(r) >= 0.6
     return p
 
 
@@ -1193,7 +1262,7 @@ def past_history(year, p, path):
     films = {norm(v.get("film") or k): k for k, v in p["films"].items()}
     series = {}   # (label, hkey) -> {day: [nom, win]}
     for slug, slot in ((cfg["gd_noms"], 0), (cfg["gd"], 1)):
-        league, ids = _gd_graph_cats(slug)
+        league, ids = _gd_graph_cats(slug, year)
         for c in p["categories"]:
             lab = c["label"]
             if lab not in ids:
@@ -1213,7 +1282,7 @@ def past_history(year, p, path):
                     t = m.group(1) if (m and lab == "Best Song") else nm
                     key = films.get(norm(t)) or films.get(norm(nm))
                     cols.append(key if key and any(r["key"] == key for r in rows) else None)
-            slots = 10 if lab == "Best Picture" else 5
+            slots = len(c["rows"]) if lab == "Best Picture" else 5
             for row in json.loads(g["odds_json"]):
                 d = "%04d-%02d-%02d" % tuple(map(int, re.findall(r"\d+", row[0])[:3]))
                 if d < start or (slot == 0 and d >= cfg["noms"]) or (slot == 1 and d < cfg["noms"]):
@@ -1249,16 +1318,17 @@ def past_oscars(year, path, cache):
     the winner, plus poster/details for each nominated film. Saved to past_<year>.json once complete (it never changes)."""
     if os.path.exists(path):
         old = load_json(path)
-        if old.get("complete"):
+        if old.get("complete") or old.get("hist"):
             return old
     cfg = PAST_YEARS[year]
     cats = _gd_categories(f"https://www.goldderby.com/odds/combined-odds/{cfg['gd']}/")
+    for c in cats:
+        c["label"] = gd_label(year, c["label"])
     winners = _wiki_winners(cfg["wiki"])
     films = {}
     for c in cats:
         lab = c["label"]
-        wk = WIKI_CAT.get(lab, lab)
-        wl = next((v for k, v in winners.items() if norm(k) == norm(wk)), None)
+        wl = _wiki_line(lab, winners)
         head = " " + norm(wl.split(" – ")[0]) + " " if wl else ""
         for r in c["rows"]:
             film = r["sub"] if r["sub"] and lab not in ("Best Picture", "Best International Film", "Best Animated Feature", "Best Documentary Feature",
@@ -1269,6 +1339,7 @@ def past_oscars(year, path, cache):
             r["key"] = norm(film)
             r["winner"] = bool(head) and (" " + norm(r["sub"] if lab == "Best Song" and r.get("sub") else r["title"]) + " ") in head
             films.setdefault(r["key"], {"film": film})
+        _winner_fallback(lab, wl, c["rows"])
     films = _past_films(films, cfg, cache)
     n_win = sum(1 for c in cats if any(r["winner"] for r in c["rows"]))
     out = {"year": year, "ordinal": cfg["ordinal"], "films_year": cfg["films_year"], "categories": cats, "films": films,
@@ -1601,13 +1672,23 @@ def image_data_uri(url, width=240, aspect=None):
     return "data:image/jpeg;base64," + base64.b64encode(b).decode()
 
 
+PHOTO_BUDGET = float(os.environ.get("PHOTO_BUDGET", 480))   # seconds per run
+
+
 def person_photos(names, path):
     """Headshots for the acting categories, from each performer's English Wikipedia page image (Wikimedia
     Commons). Cached in photos.json by name ("" = looked up, nothing usable) so the daily refresh only looks
     up new names. Wikimedia rate-limits hard, so requests are paced and retried."""
     cache = load_json(path, {})
     todo = [n for n in names if n not in cache]
-    for n in todo:
+    t0 = time.time()
+    for i, n in enumerate(todo):
+        # Wikimedia is slow when rate-limiting: save as we go and stop after a time budget (the rest come next run)
+        if i and i % 20 == 0:
+            save_json(cache, path, indent=0, sort_keys=True)
+        if time.time() - t0 > PHOTO_BUDGET:
+            print(f"photos: time budget used, {len(todo) - i} left for the next run", file=sys.stderr)
+            break
         src, errored = None, False
         for title in (n, n + " (actor)", n + " (actress)"):
             url = "https://en.wikipedia.org/api/rest_v1/page/summary/" + urllib.parse.quote(title.replace(" ", "_"))
@@ -2003,7 +2084,7 @@ def build(raw, outdir, skip_films=False, reuse=None, public=False):
                 print("poster override failed:", title, e, file=sys.stderr)
     performers = sorted({p.strip() for c in out_cats if c["label"] in ACTING for r in c["rows"] if r.get("person")
                          for p in [r["person"]]} | {r["title"].strip() for py in past.values() for c in py["categories"] if c["label"] in ACTING
-                                                    for r in c["rows"] + c.get("others", [])})
+                                                    for r in c["rows"]})   # past years: the nominees
     photos = {} if skip_films else person_photos(performers, os.path.join(HERE, "photos.json"))
     data = {"updated": raw["fetched_at"], "built": datetime.now(timezone.utc).isoformat(), "today": today.isoformat(),
             "source": raw.get("source"), "default_cutoff": DEFAULT_CUTOFF, "keep_docs": keep_docs, "photos": photos, "new": new, "boxoffice_wk": (chart or {}).get("wk"), "past": past, "diary": diary, "dfilms": dfilms, "xposters": xposters, "theater_names": {**lb_theaters, **{k: v for k, v in cfg.get("letterboxd_theaters", {}).items() if not k.startswith("_")}}, "win_weights": weights, "categories": out_cats, "films": films}

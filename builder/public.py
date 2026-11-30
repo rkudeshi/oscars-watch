@@ -32,8 +32,23 @@ def main():
     pub["films"] = {k: {kk: vv for kk, vv in f.items() if kk not in FILM_DROP} for k, f in data["films"].items()}
     pub["public"] = True
     os.makedirs(a.dst, exist_ok=True)
-    for old in glob.glob(os.path.join(a.dst, "img.sheet*.jpg")):
+    for old in glob.glob(os.path.join(a.dst, "img.sheet*.jpg")) + glob.glob(os.path.join(a.dst, "past-*")):
         os.remove(old)
+    # Past years load when opened: each goes to past-<year>.json (with its own image sheets and its performers'
+    # photos), and the page keeps only what the By year page needs. Keeps index.html small with ten-plus years.
+    acting = ("Best Actress", "Best Actor", "Best Supporting Actress", "Best Supporting Actor")
+    photos = pub.get("photos") or {}
+    live_names = {r.get("person") for c in pub.get("categories", []) for r in c.get("rows", [])}
+    for y, p in list((pub.get("past") or {}).items()):
+        name = f"past-{y}.json"
+        names = {r["title"] for c in p["categories"] if c["label"] in acting for r in c["rows"]}
+        full = dict(p, photos={n: photos[n] for n in names if photos.get(n)})
+        full = externalize(full, a.dst, f"past-{y}", quality=80, subsampling=2)
+        open(os.path.join(a.dst, name), "w").write(json.dumps(full, separators=(",", ":")))
+        pub["past"][y] = {"year": p["year"], "ordinal": p["ordinal"], "films_year": p.get("films_year"), "lazy": name,
+                          "categories": [{"label": c["label"], "rows": [{"key": r["key"]} for r in c["rows"]]} for c in p["categories"]],
+                          "films": {k: {"film": f.get("film")} for k, f in p["films"].items()}}
+    pub["photos"] = {n: u for n, u in photos.items() if n in live_names}
     pub = externalize(pub, a.dst, "img", quality=80, subsampling=2)
     blob = json.dumps(pub, separators=(",", ":")).replace("</", "<\\/")
     h = h[:i] + blob + h[j:]
@@ -45,7 +60,7 @@ def main():
     if leftovers:
         raise SystemExit(f"public.py: private keys still in DATA: {leftovers}")
     print(f"public site: {len(pub['films'])} films, {len(glob.glob(os.path.join(a.dst, 'img.sheet*.jpg')))} image sheets, "
-          f"index.html {os.path.getsize(os.path.join(a.dst, 'index.html'))//1024} KB", file=sys.stderr)
+          f"index.html {os.path.getsize(os.path.join(a.dst, 'index.html'))//1024} KB, {len(pub.get('past') or {})} past years in past-<year>.json", file=sys.stderr)
 
 
 if __name__ == "__main__":
