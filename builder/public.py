@@ -11,12 +11,21 @@ import argparse, glob, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from imgsheets import internalize, externalize
+from imgsheets import internalize, externalize, _img, _uri
 
 DOMAIN = "oscars.raviudeshi.com"
 KEEP = ["updated", "built", "today", "source", "default_cutoff", "keep_docs", "photos", "past", "win_weights",
         "categories", "films", "hist"]
 FILM_DROP = {"letterboxd", "plot_spoiler", "spoiler"}   # no The Movie Spoiler on the public site
+
+def _thumb(uri, w=120):
+    """A small poster for the Streaming page (it lists hundreds)."""
+    if not uri or not uri.startswith("data:image"):
+        return None
+    im = _img(uri)
+    im.thumbnail((w, w * 3 // 2))
+    return _uri(im, 80)
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -32,23 +41,39 @@ def main():
     pub["films"] = {k: {kk: vv for kk, vv in f.items() if kk not in FILM_DROP} for k, f in data["films"].items()}
     pub["public"] = True
     os.makedirs(a.dst, exist_ok=True)
-    for old in glob.glob(os.path.join(a.dst, "img.sheet*.jpg")) + glob.glob(os.path.join(a.dst, "past-*")):
+    for old in glob.glob(os.path.join(a.dst, "img.sheet*.jpg")) + glob.glob(os.path.join(a.dst, "past-*")) + glob.glob(os.path.join(a.dst, "stream*")):
         os.remove(old)
     # Past years load when opened: each goes to past-<year>.json (with its own image sheets and its performers'
     # photos), and the page keeps only what the By year page needs. Keeps index.html small with ten-plus years.
     acting = ("Best Actress", "Best Actor", "Best Supporting Actress", "Best Supporting Actor")
     photos = pub.get("photos") or {}
     live_names = {r.get("person") for c in pub.get("categories", []) for r in c.get("rows", [])}
+    stream = []   # every nominated film streaming now, all past years (the Streaming page loads stream.json)
     for y, p in list((pub.get("past") or {}).items()):
+        noms, wins = {}, {}
+        for c in p["categories"]:
+            for r in c["rows"]:
+                noms[r["key"]] = noms.get(r["key"], 0) + 1
+                if r.get("winner"):
+                    wins.setdefault(r["key"], []).append(c["label"])
+        for k, f in p["films"].items():
+            sub = (f.get("offers") or {}).get("sub") or []
+            if k in noms and sub:
+                stream.append({"key": k, "film": f.get("film"), "year": int(y), "sub": sub, "noms": noms[k],
+                               "wins": wins.get(k, []), "poster": _thumb(f.get("poster")), "rt": (f.get("details") or {}).get("rt")})
         name = f"past-{y}.json"
         names = {r["title"] for c in p["categories"] if c["label"] in acting for r in c["rows"]}
         full = dict(p, photos={n: photos[n] for n in names if photos.get(n)})
         full = externalize(full, a.dst, f"past-{y}", quality=80, subsampling=2)
         open(os.path.join(a.dst, name), "w").write(json.dumps(full, separators=(",", ":")))
         pub["past"][y] = {"year": p["year"], "ordinal": p["ordinal"], "films_year": p.get("films_year"), "lazy": name,
-                          "categories": [{"label": c["label"], "rows": [{"key": r["key"]} for r in c["rows"]]} for c in p["categories"]],
+                          "categories": [{"label": c["label"], "rows": [dict({"key": r["key"]}, **({"winner": 1} if r.get("winner") else {}),
+                                                                           **({"pct": r.get("pct")} if c["label"] == "Best Picture" else {})) for r in c["rows"]]}
+                                         for c in p["categories"]],
                           "films": {k: {"film": f.get("film")} for k, f in p["films"].items()}}
     pub["photos"] = {n: u for n, u in photos.items() if n in live_names}
+    st = externalize({"films": [x for x in stream if x]}, a.dst, "stream", quality=80, subsampling=2)
+    open(os.path.join(a.dst, "stream.json"), "w").write(json.dumps(st, separators=(",", ":")))
     pub = externalize(pub, a.dst, "img", quality=80, subsampling=2)
     blob = json.dumps(pub, separators=(",", ":")).replace("</", "<\\/")
     h = h[:i] + blob + h[j:]

@@ -178,6 +178,8 @@ tr.cutline td{border-top:2px dashed var(--gold)}
 .bcat-h .mini{flex:0 0 90px;width:90px;height:6px;border-radius:3px;background:var(--idle-soft);overflow:hidden}
 .bcat-h .mini i{display:block;height:100%;background:var(--gold)}
 .bcat.done .bcat-h h2::after{content:" ✓";color:var(--ok)}
+#byyear td.bpw{font-weight:600}#byyear .sm-only{display:none}@media (max-width:640px){#byyear .sm-only{display:block;color:var(--muted)}#years a:nth-child(n+3):not([aria-current]){display:none}}#byyear td.also{color:var(--muted)}#byyear td{vertical-align:top}
+.st-head{display:flex;flex-wrap:wrap;gap:8px 12px;margin:4px 0 12px}#st-jump{margin:0 0 10px}#st-jump .jl{color:var(--muted);font-size:13px;margin-right:6px}#st-jump .chip{margin:0 6px 6px 0}.bcat-h h2 small{color:var(--muted);font-weight:500;font-size:13px}
 .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px 10px}
 .bgrid.extra{grid-template-columns:repeat(auto-fill,minmax(72px,1fr));opacity:.9}
 .bt{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-width:0}
@@ -659,6 +661,7 @@ header.hero{display:flex;flex-direction:column;gap:12px;padding:16px 18px;border
 @keyframes glow{0%{box-shadow:0 0 0 0 var(--gold)}60%{box-shadow:0 0 0 6px transparent}100%{box-shadow:none}}
 #floor-l.glow .dd-btn,#floor-l.glow select{animation:glow 1s ease-out 2}
 body.yloading .wrap>*:not(.topbar):not(.tagline){opacity:.45;pointer-events:none;transition:opacity .2s}
+.ylx{font:inherit;font-size:15px;line-height:1;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:8px;padding:6px 8px;cursor:pointer}.ylx:hover,.ylx[aria-expanded="true"]{color:var(--fg);border-color:var(--gold)}
 header.hero .progress .intro{flex-basis:100%;margin:4px 0 6px;overflow:hidden}
 header.hero .intro{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:12px 14px;box-shadow:0 6px 20px rgba(0,0,0,.08);will-change:transform}
 #rank-note{flex:none;margin:0}
@@ -761,6 +764,7 @@ header.hero .progress .bar{flex:1 1 140px;height:8px}
     <nav class="sections" aria-label="Sections">
       <span class="years" id="years" role="group" aria-label="Oscars year"></span>
       <a class="sec" href="#byyear" data-top="byyear">By year</a>
+      <a class="sec" href="#streaming" data-top="streaming"><span class="lg">Streaming</span><span class="sm">Stream</span></a>
       <a class="sec" href="#dates" data-top="dates"><span class="lg">Key dates</span><span class="sm">Dates</span></a>
       <a class="sec" href="#about" data-top="about">About</a>
     </nav>
@@ -769,9 +773,9 @@ header.hero .progress .bar{flex:1 1 140px;height:8px}
   <header class="hero">
     <div hidden><span id="h-eyebrow"></span><h1 id="h-title"></h1><p class="kd-mini" id="kd-mini"></p><span id="updated"></span></div>
     <section class="progress" id="progress" aria-label="Your progress">
-      <span class="ylrow"><label class="sel yourlist" id="floor-l" title="Which films count: by their chance of a nomination, or as many as each category nominates. On the Odds page this is where the dashed line goes.">Your list <select class="ctl" id="floor" data-panel="1" aria-label="Which films are on your list">
+      <span class="ylrow"><label class="sel yourlist" id="floor-l" title="Which films count: by their chance of a nomination, or as many as each category nominates. On the Odds page this is where the dashed line goes.">Your list <select class="ctl" id="floor" aria-label="Which films are on your list">
         <option value="75">Locks only · 75%+</option><option value="50">Likely and up · 50%+</option><option value="25">Contenders and up · 25%+</option><option value="10">Long shots and up · 10%+</option><option value="slots">Category limit · top 5 (10 in Picture)</option>
-      </select></label></span>
+      </select></label><button class="ylx" id="ylx" type="button" aria-label="Show the choices, with how many films each means" title="Show the choices">⤢</button></span>
       <div class="intro" id="intro" hidden></div>
       <span class="who-l">Your progress</span>
       <span class="count" id="wcount">0 / 0</span>
@@ -843,8 +847,16 @@ header.hero .progress .bar{flex:1 1 140px;height:8px}
       <p class="kd-src">Oscar dates from the Academy's calendar (Apr 7, 2026); precursor dates from each group's announcements. Times are Pacific. Dates can change.</p>
     </div>
   </section>
+  <section id="v-streaming" class="view" hidden>
+    <div class="st-head"><div class="tabs" role="group" aria-label="Which films" id="st-filter">
+      <button class="tab" data-stf="all" aria-pressed="true">All years</button><button class="tab" data-stf="cur" aria-pressed="false">This year's race</button><button class="tab" data-stf="won" aria-pressed="false">Winners</button>
+    </div><div class="tabs" role="group" aria-label="Watched filter"><button class="tab" data-sts="all" aria-pressed="true">All</button><button class="tab" data-sts="todo" aria-pressed="false">Not watched</button></div></div>
+    <div class="jump" id="st-jump"></div>
+    <div id="st-list"><p class="empty">Loading…</p></div>
+    <p class="kd-src">Subscription streaming in the US right now, from JustWatch, updated daily. Every film nominated since 2015, plus this year's contenders (10%+ chance of a nomination anywhere). A film can show under more than one service.</p>
+  </section>
   <section id="v-byyear" class="view" hidden>
-    <div class="kd"><div class="kd-top"><h2>Nominated films by year</h2></div><div class="tbl"><table id="byyear"></table></div><p class="kd-src" id="byyear-note"></p></div>
+    <div class="kd"><div class="kd-top"><h2>The Oscars by year</h2></div><div class="tbl"><table id="byyear"></table></div><p class="kd-src" id="byyear-note"></p></div>
   </section>
   <section id="v-about" class="view" hidden>
     <div class="note about">
@@ -1100,7 +1112,7 @@ const FLOOR_BOX = {"75":["Just the locks","75%+ chance"], "50":["The likely nomi
 let YL_OPEN = false;
 const ylOpen = () => YL_OPEN || (!IS_PAST && !ui.introHidden);
 function renderIntro(){
-  const el = $("#intro"), open = ylOpen(), btn = $("#floor-l .dd-btn");
+  const el = $("#intro"), open = ylOpen(), btn = $("#ylx");
   el.hidden = !open; if (btn) btn.setAttribute("aria-expanded", String(open));
   if (!open) return;
   // how many films each choice means
@@ -1114,18 +1126,18 @@ function renderIntro(){
 }
 // fold the boxes into the menu button (or unfold them from it)
 function foldIntro(close, then){
-  const box = $("#intro"), to = $("#floor-l .dd-btn") || $("#floor-l");
+  const box = $("#intro"), to = $("#ylx");
   if (!box.animate || matchMedia("(prefers-reduced-motion: reduce)").matches || box.hidden) return then();
   const a = box.getBoundingClientRect(), z = to.getBoundingClientRect(), h = a.height;
   box.style.transformOrigin = `${z.left + z.width/2 - a.left}px ${z.top + z.height/2 - a.top}px`;
   // squeeze sideways first, then pull in: like being sucked into the button
   const k = [{transform:"none", opacity:1, borderRadius:"12px", filter:"blur(0)"},
-             {transform:"scale(.55,.8)", opacity:.9, borderRadius:"28px", offset:.45},
+             {transform:"scale(.55,.8)", opacity:.9, borderRadius:"28px", offset:.4},
              {transform:"scale(.04,.03)", opacity:0, borderRadius:"50%", filter:"blur(2px)"}];
-  const run = box.animate(close ? k : [...k].reverse(), {duration: 760, easing: close ? "cubic-bezier(.6,0,.4,1)" : "cubic-bezier(.2,.7,.3,1)"});
+  const run = box.animate(close ? k : [...k].reverse(), {duration: close ? 380 : 420, easing: close ? "cubic-bezier(.6,0,.4,1)" : "cubic-bezier(.2,.7,.3,1)"});
   if (!close) { box.animate([{height:"0px", marginTop:"0px", marginBottom:"0px"}, {height:h+"px"}], {duration: 320, easing:"ease-out"}); return then(); }
   run.onfinish = () => { box.style.visibility = "hidden";
-    box.animate([{height:h+"px"}, {height:"0px", marginTop:"0px", marginBottom:"0px"}], {duration: 260, easing:"ease-in"}).onfinish = () => { box.style.visibility = ""; then(); }; };
+    box.animate([{height:h+"px"}, {height:"0px", marginTop:"0px", marginBottom:"0px"}], {duration: 150, easing:"ease-in"}).onfinish = () => { box.style.visibility = ""; then(); }; };
 }
 function glowList(){ const to = $("#floor-l"); to.classList.remove("glow"); void to.offsetWidth; to.classList.add("glow"); }
 function toggleYL(){
@@ -1867,8 +1879,8 @@ function enhanceSelects(root){
       if (r.bottom > Math.min(window.innerHeight, box.bottom) - 8 && btn.getBoundingClientRect().top - r.height > 8) list.classList.add("up");
       (list.querySelector('[aria-selected="true"]') || list.firstChild).focus();
     };
-    btn.addEventListener("click", e => { e.stopPropagation(); if (sel.dataset.panel) return toggleYL(); list.hidden ? open() : close(); });
-    btn.addEventListener("keydown", e => { if (["ArrowDown","ArrowUp"].includes(e.key) && !sel.dataset.panel){ e.preventDefault(); open(); } });
+    btn.addEventListener("click", e => { e.stopPropagation(); list.hidden ? open() : close(); });
+    btn.addEventListener("keydown", e => { if (["ArrowDown","ArrowUp"].includes(e.key)){ e.preventDefault(); open(); } });
     list.addEventListener("click", e => { e.stopPropagation(); const li = e.target.closest("li"); if (li) choose(li.dataset.v); });
     list.addEventListener("keydown", e => {
       const items = [...list.children], i = items.indexOf(document.activeElement);
@@ -2026,19 +2038,65 @@ function openPast(key){
 }
 
 const HEAD = ["99th Academy Awards · March 14, 2027", "The 2027 Oscars Death Race", "Every film with a real shot at an Oscar nomination: where to watch it, how good its chances are, and how the odds are moving."];
-const TOPS = ["dates","about","byyear"];
+const TOPS = ["dates","about","byyear","streaming"];
 // How many films each ceremony nominated: features, documentaries and shorts counted once each (a film in several categories counts once)
 const SHORTS = ["Best Animated Short","Best Documentary Short","Best Live Action Short"];
+// Streaming: every nominee since 2015 (stream.json, loaded when the page opens) plus this year's contenders, by service
+let STREAM = null, STREAM_LOADING = false;
+function renderStreaming(){
+  if (!STREAM) { if (!STREAM_LOADING) { STREAM_LOADING = true;
+      fetch("stream.json").then(r => r.json()).then(d => { const refs = stripImgs(d, {}); STREAM = d.films; render(); loadSheets(refs, () => { if (ui.view==="streaming") render(); }); })
+        .catch(() => { STREAM_LOADING = false; $("#st-list").innerHTML = `<p class="empty">Couldn't load the list.</p>`; }); }
+    return; }
+  const stf = ui.stf || "all", sts = ui.sts || "all";
+  document.querySelectorAll("[data-stf]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.stf===stf)));
+  document.querySelectorAll("[data-sts]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.sts===sts)));
+  // this year's contenders: 10%+ for a nomination anywhere
+  const cur = {}; LIVE.categories.forEach(c => c.rows.forEach(r => { if (r.pts >= LONG_MIN && (!cur[r.key] || r.pts > cur[r.key].pts)) cur[r.key] = {pts:r.pts, label:c.label}; }));
+  const live = Object.entries(cur).map(([k, b]) => { const f = LIVE.films[k] || {}; return {key:k, film:f.film||k, year:+CUR_YEAR, sub:(f.offers||{}).sub||[], poster:f.poster, best:b, live:true}; }).filter(x => x.sub.length);
+  let all = [...live, ...STREAM];
+  if (stf==="cur") all = live; else if (stf==="won") all = STREAM.filter(x => x.wins.length);
+  if (sts==="todo") all = all.filter(x => !statusOf(x.key).startsWith("Watched"));
+  // one name per service (free and cheaper tiers folded in), the big subscriptions first, then free and library
+  // services; a service with only a film or two goes under "Other services"
+  const ONE = v => v.replace(/^Paramount Plus.*$/,"Paramount+").replace(/^Amazon Prime Video.*$/,"Prime Video").replace(/^Tubi TV$/,"Tubi").replace(/^Apple TV\+?$/,"Apple TV");
+  const svcs = x => { const a = [...new Set(x.sub.map(v => ONE(SVC_NAME(SVC_SHORT(v)))))].filter(v => !BUNDLE.test(v)), m = a.filter(v => MAJOR.test(v) || v==="Prime Video"); return m.length ? m : a.slice(0,1); };
+  const by = {}; all.forEach(x => svcs(x).forEach(v => (by[v] ||= []).push(x)));
+  Object.keys(by).forEach(v => { if (by[v].length < 3) { (by["Other services"] ||= []).push(...by[v].map(x => ({...x, via:v}))); delete by[v]; } });
+  const PRI = ["Netflix","HBO Max","Disney+","Hulu","Prime Video","Apple TV","Peacock","Paramount+","MUBI","Criterion Channel","Tubi","Pluto TV","Kanopy","Hoopla"];
+  const pri = v => v==="Other services" ? 999 : PRI.includes(v) ? PRI.indexOf(v) : 100;
+  const order = Object.keys(by).sort((a,b) => pri(a)-pri(b) || by[b].length - by[a].length || a.localeCompare(b));
+  const rank = x => x.live ? 1e6 + x.best.pts : x.year*1000 + x.wins.length*50 + x.noms;
+  const line = x => (x.via ? esc(x.via) + " · " : "") + line0(x);
+  const line0 = x => x.live ? `${x.year} race · ${pct(x.best.pts)} ${esc(SHORT[x.best.label]||x.best.label)}`
+    : (x.wins.includes("Best Picture") ? `${x.year} · 🏆 Best Picture` : x.wins.length ? `${x.year} · 🏆 ${esc(SHORT[x.wins[0]]||x.wins[0])}${x.wins.length>1?` +${x.wins.length-1}`:""}` : `${x.year} · ${x.noms} nom${x.noms===1?"":"s"}`);
+  const tile = x => { const seen = statusOf(x.key).startsWith("Watched");
+    const pic = x.poster ? `<img class="poster" src="${x.poster}" alt="" loading="lazy">` : `<span class="poster" aria-hidden="true">${esc(String(x.film).replace(/^(The|A|An) /,"").split(/\s+/).slice(0,2).map(w=>w[0]||"").join(""))}</span>`;
+    const attrs = x.live ? `data-open="${esc(x.key)}"` : `data-goyear="${x.year}"`;
+    return `<div class="tw"><button class="bt${seen?" seen":""}" ${attrs} aria-label="${esc(x.film)}, ${x.year}"><span class="wrap-p">${pic}${seen?'<span class="seen-badge">✓ Seen</span>':""}</span><span class="tt">${esc(x.film)}</span><span class="ts">${line(x)}</span></button></div>`; };
+  $("#st-jump").innerHTML = order.length > 3 ? `<span class="jl">Jump to</span>` + order.map(v => `<button class="chip" data-stjump="${esc(v)}">${esc(v)}</button>`).join("") : "";
+  $("#st-list").innerHTML = order.map(v => { const fs = by[v].sort((a,b) => rank(b)-rank(a)), sn = fs.filter(x => statusOf(x.key).startsWith("Watched")).length;
+    return `<section class="bcat" data-svc="${esc(v)}"><div class="bcat-h"><h2>${esc(v)} <small>${fs.length}</small></h2>${seenBar(sn, fs.length)}</div><div class="bgrid">${fs.map(tile).join("")}</div></section>`; }).join("") || `<p class="empty">Nothing matches.</p>`;
+}
+document.addEventListener("click", e => { const t = e.target.closest && e.target.closest("[data-stf],[data-sts],[data-stjump],[data-goyear]"); if (!t) return;
+  if (t.dataset.stf) { ui.stf = t.dataset.stf; save(); render(); }
+  else if (t.dataset.sts) { ui.sts = t.dataset.sts; save(); render(); }
+  else if (t.dataset.stjump) { const d = [...document.querySelectorAll("#st-list [data-svc]")].find(x => x.dataset.svc===t.dataset.stjump); if (d) d.scrollIntoView({behavior:"smooth", block:"start"}); }
+  else if (t.dataset.goyear) { ui.oyear = t.dataset.goyear===CUR_YEAR ? null : t.dataset.goyear; ui.view = "rank"; save(); render(); window.scrollTo(0, 0); } });
 function renderByYear(){
-  const rows = Object.keys(PAST).sort((a,b) => b-a).map(y => { const p = PAST[y], cats = {};
-    const nn = {}; p.categories.forEach(c => c.rows.forEach(r => { (cats[r.key] ||= new Set()).add(c.label); nn[r.key] = (nn[r.key]||0) + 1; }));
-    const keys = Object.keys(cats), kind = k => [...cats[k]].every(l => SHORTS.includes(l)) ? "short" : cats[k].has("Best Documentary Feature") ? "doc" : "feature";
-    const n = t => keys.filter(k => kind(k)===t).length, seen = keys.filter(k => statusOf(k).startsWith("Watched")).length;
-    const noms = p.categories.reduce((a,c) => a + c.rows.length, 0), bp = (p.categories.find(c => c.label==="Best Picture")||{rows:[]}).rows.length;
-    const top = keys.map(k => [k, nn[k]]).sort((a,b) => b[1]-a[1])[0];
-    return `<tr><td><a href="#${y}/watch" class="film-link">${y}</a> <small>${esc(p.ordinal)}</small></td><td class="c"><b>${n("feature")}</b></td><td class="c">${n("doc")}</td><td class="c">${n("short")}</td><td class="c">${keys.length}</td><td class="c hide-sm">${noms}</td><td class="c hide-sm">${bp}</td><td class="hide-sm">${top ? esc((p.films[top[0]]||{}).film||top[0]) + ` (${top[1]})` : ""}</td><td class="c">${seen} / ${keys.length}</td></tr>`; });
-  $("#byyear").innerHTML = `<thead><tr><th>Oscars</th><th class="c" title="Feature films, including animated and international, not documentaries"><span class="lg">Feature films</span><span class="sm">Features</span></th><th class="c"><span class="lg">Documentaries</span><span class="sm">Docs</span></th><th class="c">Shorts</th><th class="c"><span class="lg">All films</span><span class="sm">All</span></th><th class="c hide-sm">Nominations</th><th class="c hide-sm">Best Picture</th><th class="hide-sm">Most nominations</th><th class="c"><span class="lg">You've seen</span><span class="sm">Seen</span></th></tr></thead><tbody><tr class="out"><td><a href="#watch" class="film-link">${CUR_YEAR}</a></td><td colspan="8" style="color:var(--muted)">Nominations come out ${esc((KEY_DATES.find(k => /^Nominations announced/.test(k.t))||{}).d ? dfmt(KEY_DATES.find(k => /^Nominations announced/.test(k.t)).d) : "in January")}</td></tr>${rows.join("")}</tbody>`;
-  $("#byyear-note").textContent = "Each film counts once, however many categories it's in. Documentaries are films nominated for Best Documentary Feature; shorts are the 15 films in the three short categories. Feature films include animated and international films.";
+  const nm = (p, k) => esc((p.films[k]||{}).film || k);
+  const rows = Object.keys(PAST).sort((a,b) => b-a).map(y => { const p = PAST[y], nn = {};
+    p.categories.forEach(c => c.rows.forEach(r => { nn[r.key] = (nn[r.key]||0) + 1; }));
+    const keys = Object.keys(nn), seen = keys.filter(k => statusOf(k).startsWith("Watched")).length;
+    const bp = (p.categories.find(c => c.label==="Best Picture")||{rows:[]}).rows;
+    const won = bp.find(r => r.winner);
+    // the other films that had a real shot at Best Picture: its next two by Gold Derby's final odds (10%+), else the next one
+    const rest = bp.filter(r => !r.winner).sort((a,b) => (b.pct||0)-(a.pct||0)), also = rest.filter(r => (r.pct||0) >= 10).slice(0, 2);
+    const most = Object.entries(nn).sort((a,b) => b[1]-a[1]), tie = most.filter(m => m[1]===most[0][1]);
+    return `<tr><td><a href="#${y}/films" class="film-link">${y}</a> <small class="hide-sm">${esc(p.ordinal)}</small><small class="sm-only">${keys.length} films${seen ? `, ${seen} seen` : ""}</small></td><td class="c hide-sm">${keys.length}</td><td class="bpw">${won ? "🏆 " + nm(p, won.key) : ""}</td><td class="also">${(also.length ? also : rest.slice(0,1)).map(r => nm(p, r.key)).join(", ")}</td><td class="hide-sm">${tie.map(m => nm(p, m[0])).join(", ")} <small>(${most[0][1]})</small></td><td class="c hide-sm">${seen} / ${keys.length}</td></tr>`; });
+  const nd = (KEY_DATES.find(k => /^Nominations announced/.test(k.t))||{}).d;
+  $("#byyear").innerHTML = `<thead><tr><th>Oscars</th><th class="c hide-sm" title="Every film nominated for anything, counted once">Films</th><th>Best Picture</th><th title="The other Best Picture nominees with the best final odds (Gold Derby, 10%+)">Also in the race</th><th class="hide-sm">Most nominations</th><th class="c hide-sm">You've seen</th></tr></thead><tbody><tr class="out"><td><a href="#watch" class="film-link">${CUR_YEAR}</a></td><td colspan="5" style="color:var(--muted)">Nominations out ${esc(nd ? dfmt(nd) : "in January")}</td></tr>${rows.join("")}</tbody>`;
+  $("#byyear-note").textContent = "Films counts every nominated film once, however many categories it's in. Also in the race: the other Best Picture nominees with the best odds the day before the ceremony, from Gold Derby.";
 }   // site pages outside the Oscars year pages
 function render(){
   const top = TOPS.includes(ui.view) ? ui.view : "oscars";
@@ -2058,7 +2116,7 @@ function render(){
   if ([...$("#floor").options].map(o => o.value).join() !== fo.map(o => o[0]).join()) $("#floor").innerHTML = fo.map(([v,l]) => `<option value="${v}">${l}</option>`).join("");
   $("#floor-l").hidden = false; $("#updated").hidden = !!past || top==="about"; $("#progress").hidden = top!=="oscars"; document.querySelector("header.hero").hidden = top!=="oscars"; $("#intro").hidden = true; $("#kd-mini").hidden = true; renderKeyDates(false);
   $("#oscar-controls").hidden = top!=="oscars";
-  $("#v-past").hidden = true; $("#v-about").hidden = top!=="about"; $("#v-dates").hidden = top!=="dates"; $("#v-byyear").hidden = top!=="byyear";
+  $("#v-past").hidden = true; $("#v-about").hidden = top!=="about"; $("#v-dates").hidden = top!=="dates"; $("#v-byyear").hidden = top!=="byyear"; $("#v-streaming").hidden = top!=="streaming";
   ["rank","cats","board","moves"].forEach(v => $("#v-"+v).hidden = top!=="oscars" || v!==ui.view); $("#v-watch-wrap").hidden = top!=="oscars" || ui.view!=="watch";
   const want = top==="oscars" && past ? past.year + "/" + HASH_OF[ui.view] : HASH_OF[ui.view];
   if (location.hash.slice(1) !== want) history.replaceState(null, "", "#" + want);
@@ -2071,6 +2129,7 @@ function render(){
   if (top==="dates") { renderKeyDates(true); enhanceSelects(); return; }
   if (top==="about") { enhanceSelects(); return; }
   if (top==="byyear") { renderByYear(); enhanceSelects(); return; }
+  if (top==="streaming") { $("#h-lede").textContent = "Oscar films you can stream right now, by service: every nominee since 2015 and this year's contenders."; renderStreaming(); return; }
   document.querySelectorAll(".tab[data-view]").forEach(t => t.setAttribute("aria-selected", t.dataset.view===ui.view));
   const press = (sel, key) => document.querySelectorAll(`[${sel}]`).forEach(b => b.setAttribute("aria-pressed", b.getAttribute(sel)===ui[key]));
   document.querySelectorAll("[data-showodds]").forEach(t => t.setAttribute("aria-pressed", String(!ui.hideOdds))); press("data-opt","optimize"); press("data-f","filter"); press("data-omode","omode"); press("data-rmode","rmode");
@@ -2089,7 +2148,7 @@ function render(){
 }
 
 // Each page has its own link: #watch, #odds, #films, #moves, #dates, #about, and #2026 for a past year
-const HASH_OF = {watch:"watch", cats:"odds", board:"nominees", rank:"films", moves:"moves", dates:"dates", about:"about", byyear:"byyear"}, VIEW_OF = {watch:"watch", odds:"cats", nominees:"board", categories:"board", films:"rank", ranked:"rank", moves:"moves", dates:"dates", about:"about", byyear:"byyear"};
+const HASH_OF = {watch:"watch", cats:"odds", board:"nominees", rank:"films", moves:"moves", dates:"dates", about:"about", byyear:"byyear", streaming:"streaming"}, VIEW_OF = {streaming:"streaming", watch:"watch", odds:"cats", nominees:"board", categories:"board", films:"rank", ranked:"rank", moves:"moves", dates:"dates", about:"about", byyear:"byyear"};
 const fromHash = () => { const [a, b] = location.hash.slice(1).split("/"), v = VIEW_OF[a];
   if (PAST[a]) { ui.oyear = a; ui.view = VIEW_OF[b] && !TOPS.includes(VIEW_OF[b]) ? VIEW_OF[b] : TOPS.includes(ui.view) ? ui.lastOsc || "watch" : ui.view; return true; }
   if (v) { ui.view = v; if (!TOPS.includes(v)) ui.oyear = null; } return !!v; };
@@ -2123,7 +2182,7 @@ document.addEventListener("click", e => { const t = e.target.closest && e.target
     if (IS_PAST) ui.pfloor = v; else ui.floor = v;
     document.querySelectorAll("[data-introfloor]").forEach(b => b.setAttribute("aria-pressed", String(b===t)));
     foldIntro(true, () => { YL_OPEN = false; ui.introHidden = 1; save(); compute(); render(); glowList(); }); return; }
-  if (e.target.closest && e.target.closest("#intro-x")) toggleYL(); });
+  if (e.target.closest && (e.target.closest("#intro-x") || e.target.closest("#ylx"))) toggleYL(); });
 document.addEventListener("click", e => {
   const pm = e.target.closest && e.target.closest("[data-pmode]"); if (pm) { ui.pmode = pm.dataset.pmode; save(); render(); return; }
   const pf = e.target.closest && e.target.closest("[data-past]"); if (pf) openPast(pf.dataset.past);
@@ -2159,7 +2218,7 @@ document.addEventListener("toggle", e => { const d = e.target; if (!d.matches ||
   ui.catsOpen = [...document.querySelectorAll("#cats details")].filter(x => x.open).map(x => x.dataset.cat); save(); }, true);
 $("#longshots").addEventListener("click", () => { ui.longshots = !ui.longshots; save(); keepPlace(render); });
 $("#floor").addEventListener("change", e => { const v = ["slots","nominees"].includes(e.target.value) ? e.target.value : +e.target.value;
-  if (IS_PAST) ui.pfloor = v; else ui.floor = v; save(); compute(); keepPlace(render); });
+  if (IS_PAST) ui.pfloor = v; else ui.floor = v; ui.introHidden = 1; YL_OPEN = false; save(); compute(); keepPlace(render); });
 document.addEventListener("change", e => { if (e.target.id==="since"){ const [b0,e0] = moveRange(); ui.since = e.target.value; if (ui.since==="custom" && !ui.mvFrom){ ui.mvFrom = HIST.dates[b0]; ui.mvTo = HIST.dates[e0]; } save(); render(); } });
 function persist(){
   Object.keys(statuses).forEach(k => { if (statuses[k]==="Not watched") delete statuses[k]; });
