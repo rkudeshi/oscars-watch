@@ -655,6 +655,7 @@ header.hero .lede{font-size:16px;color:var(--muted);max-width:60ch}
 #updated{font-size:12.5px}
 header.hero .progress{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 0 0;margin-top:4px;gap:6px 12px;align-items:center}
 header.hero .progress .who-l{flex-basis:auto}
+header.hero .progress .yourlist{flex-basis:100%;margin:0 0 2px}
 header.hero .progress .count{font-size:20px}
 header.hero .progress .bar{flex:1 1 140px;height:8px}
 @media (max-width:640px){header.hero{padding:16px 16px 14px;border-radius:12px}.brand{font-size:17px}.topbar .sec{padding:12px 7px 13px;font-size:14px}}
@@ -704,18 +705,17 @@ header.hero .progress .bar{flex:1 1 140px;height:8px}
 .cleg li .delta{text-align:right;font-weight:700}
 .cleg li .film-link{text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mlist{list-style:none;margin:6px 0 0;padding:0;font-size:13px}
-.mlist li{display:grid;grid-template-columns:12px minmax(0,1fr) auto 3.4em 2.4em;gap:6px;align-items:baseline;padding:3px 2px;border-radius:5px;color:var(--muted);cursor:default}
+.mlist li{display:grid;grid-template-columns:12px minmax(0,1fr) 6.6em 3.6em 2.4em;gap:6px;align-items:baseline;padding:3px 2px;border-radius:5px;color:var(--muted);cursor:default}
 .mlist li .film-link{color:var(--muted);font-weight:500;text-align:left}
-.mlist li.bigmv,.mlist li.bigmv .film-link{color:var(--fg);font-weight:600}
 .mlist li:hover,.mlist li.on{background:var(--band)}
 .mlist .sw{width:10px;height:3px;border-radius:2px;align-self:center}
 .mlist .sw.g{background:var(--idle);opacity:.5}
 .mlist .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mlist .nm small{font-weight:400;color:var(--muted)}
-.mlist .ft{font-family:var(--f-mono);font-size:12px;white-space:nowrap}
-.mlist .dl{text-align:right}
+.mlist .ft{font-family:var(--f-mono);font-size:12px;white-space:nowrap;display:grid;grid-template-columns:1fr auto 1fr;gap:4px}.mlist .ft>span:first-child{text-align:right}.mlist .ft .ar{color:var(--muted)}
+.mlist .dl{text-align:left;font-family:var(--f-mono);font-size:12px;white-space:nowrap}.mlist .delta i{font-style:normal;display:inline-block;width:1.2em}
 .mlist .delta.small{color:var(--muted);font-weight:400}
-.mlist .delta.up,.mlist .delta.down{font-weight:700}
+.mlist .delta.up,.mlist .delta.down{font-weight:500}
 .mlist .rk{font-family:var(--f-mono);font-size:11.5px;text-align:right}
 .cchart .ln.big{stroke-width:1.6;opacity:.75}
 .mcard.focus .cchart .ln:not(.hot){opacity:.18}
@@ -745,13 +745,13 @@ header.hero .progress .bar{flex:1 1 140px;height:8px}
     <p class="lede"><span id="h-lede">The films with a real shot at a nomination, using Gold Derby's combined odds.</span></p>
     <div class="hero-meta"><p class="kd-mini" id="kd-mini"></p><span id="updated"></span></div>
     <section class="progress" id="progress" aria-label="Your progress">
+      <label class="sel yourlist" id="floor-l" title="Which films count: by their chance of a nomination, or as many as each category nominates. On the Odds page this is where the dashed line goes.">Your list <select class="ctl" id="floor" aria-label="Which films are on your list">
+        <option value="75">Locks only · 75%+</option><option value="50">Likely and up · 50%+</option><option value="25">Contenders and up · 25%+</option><option value="10">Long shots and up · 10%+</option><option value="slots">Category limit · top 5 (10 in Picture)</option>
+      </select></label>
       <span class="who-l">Your progress</span>
       <span class="count" id="wcount">0 / 0</span>
       <div class="bar" role="progressbar" aria-label="Films watched" aria-valuemin="0" aria-valuemax="100" id="wbar"><i></i></div>
       <small id="wnote">Set a film's status to track what you've seen.</small>
-      <label class="sel yourlist" id="floor-l" title="Which films count: by their chance of a nomination, or as many as each category nominates. On the Odds page this is where the dashed line goes.">Your list <select class="ctl" id="floor" aria-label="Which films are on your list">
-        <option value="75">Locks only · 75%+</option><option value="50">Likely and up · 50%+</option><option value="25">Contenders and up · 25%+</option><option value="10">Long shots and up · 10%+</option><option value="slots">Top 5 in each category (10 in Picture)</option>
-      </select></label>
     </section>
   </header>
 
@@ -778,7 +778,7 @@ header.hero .progress .bar{flex:1 1 140px;height:8px}
 
   <section id="v-watch-wrap" class="view" style="display:flex;flex-direction:column;gap:14px">
     <div class="intro" id="intro"></div>
-    <div class="modebar"><div class="tabs" role="group" aria-label="Plan for"><button class="tab" data-opt="theater" aria-pressed="true"><span class="lg">Watching in theaters</span><span class="sm">Theaters</span></button><button class="tab" data-opt="home" aria-pressed="false"><span class="lg">Watching at home</span><span class="sm">Home</span></button></div><span class="spacer"></span><div class="tabs" role="group" aria-label="Layout"><button class="tab" data-mode="cards" aria-pressed="false">Details</button><button class="tab" data-mode="posters" aria-pressed="true">Posters</button></div></div>
+    <div class="modebar"><div class="tabs" role="group" aria-label="Plan for"><button class="tab" data-opt="theater" aria-pressed="true"><span class="lg">Watching in theaters</span><span class="sm">Theaters</span></button><button class="tab" data-opt="home" aria-pressed="false"><span class="lg">Watching at home</span><span class="sm">Home</span></button></div><span class="spacer"></span><div class="tabs" role="group" aria-label="Show odds"><button class="tab" data-showodds aria-pressed="true" title="Each film's best reason to watch: its category and rank among the nominee spots">Show odds</button></div></div>
     <div id="v-watch" style="display:flex;flex-direction:column;gap:26px"></div>
   </section>
   <dialog id="detail" aria-labelledby="d-title"><div class="d-wrap" id="d-content"></div></dialog>
@@ -789,7 +789,7 @@ header.hero .progress .bar{flex:1 1 140px;height:8px}
     <div id="rank-posters" class="board" hidden></div>
     <div class="tbl" id="rank-table">
       <table id="master">
-        <thead><tr><th class="n">#</th><th>Film</th><th class="c" title="Chance of a nomination in the category it's listed under">Nominated</th><th class="n" title="How many categories it's a contender in"><span class="lg">Categories</span><span class="sm">Cats</span></th><th class="hide-sm">Where</th></tr></thead>
+        <thead><tr><th class="n">#</th><th>Film</th><th class="c" title="Chance of a nomination in the category it's listed under">Nominated</th><th class="c" title="How many categories it's on your list in">Categories</th><th class="hide-sm">Where</th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
@@ -924,6 +924,10 @@ function compute(){
     if (!f.best || ci < f.best[0] || (ci===f.best[0] && r._rank < f.best[1])) f.best = [ci, r._rank, c.label, r.pts];
     if (!f.top || r.pts > f.top[2]) f.top = [c.label, r._rank, r.pts];   // its best chance anywhere (Documentary and Song count here)
   }));
+  // why watch it: the first category (Picture first, in the usual order) where it sits inside the nominee spots
+  // (top 10 in Picture, top 5 elsewhere); if none, its best chance anywhere
+  DATA.categories.forEach(c => [...c.rows].sort(byNom).forEach((r,i) => { const f = films[r.key];
+    if (f && !f.why && i < NOM_SLOTS(c.label) && r.pts >= 1) f.why = [c.label, i+1, r.pts]; }));
   master = Object.values(films).sort((a,b)=> a.best[0]-b.best[0] || b.best[3]-a.best[3] || a.best[1]-b.best[1] || b.winSum-a.winSum);
   master.forEach((f,i)=>{ f.sort=i+1; f.highest=f.best[2]; f.film=f.info.film; f.av=f.info.avail||{bucket:"undated"};
     f.doc = (!!f.av.doc || f.cats.includes("Documentary")) && !KEEP_DOCS.includes(f.key);
@@ -981,6 +985,8 @@ function statusSelect(f){
   return `<select class="status" data-key="${esc(f.key)}" data-v="${esc(st==="Not watched" ? no : st)}" aria-label="Status for ${esc(f.film)}">${opts}</select>`;
 }
 
+// in theaters: when it opened wide (or "wide <date>" if only in limited release so far)
+const openedTxt = av => av.wide && av.wide <= DATA.today ? `Opened wide ${dfmt(av.wide)}` : av.wide ? `Limited now · wide ${dfmt(av.wide)}` : av.limited ? `Opened ${dfmt(av.limited)} (limited)` : "Now playing";
 const BUCKETS = [
   ["theaters","In theaters now","Longest-running first, so these are the ones to catch soonest."],
   ["soon","Coming to theaters","Sorted by US wide release date (or limited date when no wide date is set). Limited means a few cities first."],
@@ -990,7 +996,6 @@ const BUCKETS = [
 ];
 function whenLine(av){
   const bits = [];
-  if (av.bucket==="theaters" && av.weeks) bits.push(`<b>Week ${av.weeks}</b> in theaters`);
   if (av.limited && av.wide && av.limited!==av.wide) bits.push(`limited ${dfmt(av.limited)}, wide ${dfmt(av.wide)}`);
   else if (av.wide) bits.push(`${av.wide > DATA.today ? "opens" : "opened"} ${dfmt(av.wide)}`);
   else if (av.limited) bits.push(`limited ${dfmt(av.limited)}`);
@@ -1002,7 +1007,7 @@ function whenLine(av){
 }
 function tagFor(av){
   const b = av.bucket==="rent" ? "between" : av.bucket;
-  const t = {theaters: (av.weeks?`In theaters · wk ${av.weeks}`:"In theaters") + (av.wide && av.wide > DATA.today ? ` · wide ${dfmt(av.wide)}` : ""), soon: av.next_theatrical?`Opens ${dfmt(av.next_theatrical)}`:"Coming soon", between:"Out of theaters", streaming:"Streaming", undated:"No US date", showcase:"BP showcase"}[b];
+  const t = {theaters: "In theaters" + (av.wide && av.wide > DATA.today ? ` · wide ${dfmt(av.wide)}` : ""), soon: av.next_theatrical?`Opens ${dfmt(av.next_theatrical)}`:"Coming soon", between:"Out of theaters", streaming:"Streaming", undated:"No US date", showcase:"BP showcase"}[b];
   return `<span class="tag ${b}">${esc(t)}</span>`;
 }
 const subs = f => [...new Set((f.info.offers?.sub||[]).map(x => x.replace(/ (Standard with Ads|with Ads|Premium Plus|Premium|Basic with Ads)$/,"")))];
@@ -1075,22 +1080,21 @@ function homeSub(f){
   const o = f.info.offers || {};
   if (o.rent && o.rent.length) return "Rent or buy";
   if (f.av.home_soon) return homeWhen(f.av).replace(/^./, c => c.toUpperCase());
-  if (f.av.bucket==="theaters") return f.av.weeks?`Theaters, week ${f.av.weeks}`:"In theaters";
+  if (f.av.bucket==="theaters") return "In theaters · " + openedTxt(f.av).replace(/^./, c => c.toLowerCase());
   return f.av.wide ? `Opens ${dfmt(f.av.wide)}` : f.av.limited ? `Opens ${dfmt(f.av.limited)}` : "No date yet";
 }
-// a film's best shot, e.g. "Makeup #5 · 58%"
-const topLine = f => f.top ? `${SHORT[f.top[0]]||f.top[0]} #${f.top[1]} · ${pct(f.top[2])}` : "";
+// why to watch a film, e.g. "Picture #4 · 69%" (see f.why)
+const topLine = f => { const t = f.why || f.top; return t ? `${SHORT[t[0]]||t[0]} #${t[1]} · ${pct(t[2])}` : ""; };
 function renderBuckets(BK, groups, home){
   let html = "";
-  if (ui.mode==="posters"){
+  {
     for (const [k,label] of BK){
       const list = groups[k]; if (!list.length) continue;
-      const hint = BK.find(b => b[0]===k)[2];
-      html += `<div class="bucket"><h2>${label}<span>${list.length} film${list.length===1?"":"s"}</span></h2>${hint?`<p class="hint">${hint}</p>`:""}<div class="grid">` + list.map(f => {
+      html += `<div class="bucket"><h2>${label}<span>${list.length} film${list.length===1?"":"s"}</span></h2><div class="grid">` + list.map(f => {
         const st = statusOf(f.key), seen = st.startsWith("Watched");
-        const sub = home ? homeSub(f) : k==="theaters" ? (f.av.weeks?`Week ${f.av.weeks}`:"Now playing") : k==="soon" ? (f.av.wide && f.av.wide > DATA.today ? `Wide ${dfmt(f.av.wide)}` : f.av.limited && f.av.limited > DATA.today ? `Limited ${dfmt(f.av.limited)}` : "Soon") : k==="streaming" ? (subs(f)[0]||"Streaming") : "";
+        const sub = home ? homeSub(f) : k==="theaters" ? openedTxt(f.av) : k==="soon" ? (f.av.wide && f.av.wide > DATA.today ? `Wide ${dfmt(f.av.wide)}` : f.av.limited && f.av.limited > DATA.today ? `Limited ${dfmt(f.av.limited)}` : "Soon") : k==="streaming" ? (subs(f)[0]||"Streaming") : "";
         const det = false ? [whenLine(f.av), home ? "" : esc(whereLine(f))].filter(Boolean).map(x => `<span class="ts det">${x}</span>`).join("") : "";
-        return `<div class="tw"><button class="tile${seen?" seen":""}" data-open="${esc(f.key)}" aria-label="${esc(f.film)}${seen?", seen":""}, details"><span class="wrap-p">${poster(f)}${seen?'<span class="seen-badge">✓ Seen</span>':UPC(f.key)}</span>${f.lock?'<span class="lock-badge" title="'+esc(f.locks.join(", "))+'">Lock</span>':""}<span class="tt">${esc(f.film)}</span>${sub?`<span class="ts">${esc(sub)}</span>`:""}<span class="ts chance">${esc(topLine(f))}</span>${det}</button></div>`;
+        return `<div class="tw"><button class="tile${seen?" seen":""}" data-open="${esc(f.key)}" aria-label="${esc(f.film)}${seen?", seen":""}, details"><span class="wrap-p">${poster(f)}${seen?'<span class="seen-badge">✓ Seen</span>':UPC(f.key)}</span>${f.lock?'<span class="lock-badge" title="'+esc(f.locks.join(", "))+'">Lock</span>':""}<span class="tt">${esc(f.film)}</span>${sub?`<span class="ts">${esc(sub)}</span>`:""}${ui.hideOdds ? "" : `<span class="ts chance">${esc(topLine(f))}</span>`}${det}</button></div>`;
       }).join("") + `</div></div>`;
     }
     $("#v-watch").innerHTML = html || `<p class="empty">No films match.</p>`;
@@ -1132,7 +1136,7 @@ function renderRank(){
     html += `<tr class="group"><td colspan="5">${esc(g.label)}</td></tr>`;
     g.films.forEach((f,i) => {
       const w = statusOf(f.key).startsWith("Watched");
-      html += `<tr class="${w?"seen":""}"><td class="n">${i+1}</td><td class="film"><div class="fx">${poster(f,"sm")}<div><button class="film-link" data-open="${esc(f.key)}">${esc(f.film)}</button>${w?` <span class="tag seen">✓ Seen</span>`:""}${!w && isUpcoming(f.key)?` <span class="tag upc">Upcoming</span>`:""}${f.lock?` <span class="tag lock" title="${esc(f.locks.join(", "))}">Lock</span>`:""}<span class="cats">${esc(f.cats.join(" · "))}</span></div></div></td><td class="c">${pct(f.best[3])}</td><td class="n">${f.count}</td><td class="hide-sm">${tagFor({...f.av, bucket:f.bucket})}</td></tr>`;
+      html += `<tr class="${w?"seen":""}"><td class="n">${i+1}</td><td class="film"><div class="fx">${poster(f,"sm")}<div><button class="film-link" data-open="${esc(f.key)}">${esc(f.film)}</button>${w?` <span class="tag seen">✓ Seen</span>`:""}${!w && isUpcoming(f.key)?` <span class="tag upc">Upcoming</span>`:""}${f.lock?` <span class="tag lock" title="${esc(f.locks.join(", "))}">Lock</span>`:""}<span class="cats">${esc(f.cats.join(" · "))}</span></div></div></td><td class="c">${pct(f.best[3])}</td><td class="c">${f.count}</td><td class="hide-sm">${tagFor({...f.av, bucket:f.bucket})}</td></tr>`;
     });
   }
   $("#master tbody").innerHTML = html || `<tr><td colspan="5" class="empty">No films match.</td></tr>`;
@@ -1169,6 +1173,8 @@ function renderOddsPosters(){
 
 // Odds history: one snapshot per day, saved by the daily refresh.
 const HIST = DATA.hist || {dates:[], s:{}};
+// history lines are per person where there is one (two performers from one film are separate lines)
+const HK = r => r.person ? r.key + "|" + r.person : r.key;
 const histOf = (label, key) => ((HIST.s[label]||{})[key]) || [];
 // The compare range for moves: [from index, to index] into HIST.dates. Presets end today; "custom" uses two picked days.
 const idxOn = iso => { let i = -1; HIST.dates.forEach((d,j) => { if (d <= iso) i = j; }); return i; };   // last snapshot on or before a day
@@ -1220,6 +1226,7 @@ function deltaOf(label, key, b, e){
 }
 const deltaTxt = x => !x ? "" : x.isNew ? '<span class="delta up">new</span>' : Math.abs(x.d) < 1 ? '<span class="delta" style="color:var(--muted)">–</span>' : `<span class="delta ${x.d>0?"up":"down"}">${x.d>0?"▲ +":"▼ "}${Math.round(x.d)}</span>`;
 const rankTxt = x => x && x.r ? `<span class="rk ${x.r>0?"up":"down"}" title="${x.r>0?"Up":"Down"} ${Math.abs(x.r)} since ${esc(dfmt(HIST.dates[baseIdx()]))}">${x.r>0?"▲":"▼"}${Math.abs(x.r)}</span>` : "";
+const DELTA_MIN = 5;   // the Moves lists show a change only for 5+ point swings (unless "All changes" is picked)
 const MOVE_MIN = 10;   // only moves of 10+ points count as news on the Moves page
 const TREND_MIN = 5;   // the Odds table shows a change number only for 5+ points
 // the snapshot about 30 days back (the Odds table's trend always covers the past month)
@@ -1229,17 +1236,13 @@ const monthIdx = () => { const n = HIST.dates.length; if (n < 2) return -1; cons
 function movesBetween(b, e){
   const big = [], into = [], outof = [];
   DATA.categories.forEach(c => {
-    const slots = NOM_SLOTS(c.label), n = {};
-    c.rows.forEach(r => n[r.key] = (n[r.key]||0) + 1);
-    c.rows.forEach((r, i) => {
-      // two performers from one film share a history line (it holds the last one listed), so only that row gets moves,
-      // and neither gets a contention call (its rank would be the film's, not the performer's)
-      if (n[r.key] > 1 && c.rows.findLastIndex(q => q.key===r.key) !== i) return;
-      const x = deltaOf(c.label, r.key, b, e); if (!x) return;
+    const slots = NOM_SLOTS(c.label);
+    c.rows.forEach(r => {
+      const x = deltaOf(c.label, HK(r), b, e); if (!x) return;
       const m = {c:c.label, r, x};
       if (!x.isNew && Math.abs(x.d) >= MOVE_MIN) big.push(m);
       const was = x.r0 != null && x.r0 <= slots, now = x.r1 != null && x.r1 <= slots;
-      if (n[r.key] > 1 || x.isNew) return;   // new to Gold Derby (or a category added later) isn't a move
+      if (x.isNew) return;   // new to Gold Derby (or a category added later) isn't a move
       if (!was && now) { m.into = true; into.push(m); } else if (was && !now) { m.outof = true; outof.push(m); }
     });
   });
@@ -1251,7 +1254,7 @@ const mvName = m => esc((DATA.films[m.r.key]||{}).film||m.r.key);
 function mvRow(m){
   const line = m.c==="Best Picture" ? "top 10" : "top 5";
   const cross = m.into ? `<span class="xtag in">into ${line}</span>` : m.outof ? `<span class="xtag out">out of ${line}</span>` : "";
-  const who = m.r.person ? esc(m.r.person) + " · " : m.r.song ? `“${esc(m.r.song)}” · ` : "";
+  const who = m.r.person && ACTING.includes(m.c) ? esc(m.r.person) + " · " : m.r.song ? `“${esc(m.r.song)}” · ` : "";
   return `<div class="mv2"><div class="l1"><button class="film-link" data-open="${esc(m.r.key)}">${mvName(m)}</button>${deltaTxt(m.x)}</div><div class="l2">${who}${pct(m.x.from)} → ${pct(m.x.to)}${m.x.r1 ? ` · now #${m.x.r1}` : ""}${cross}</div></div>`;
 }
 // moves grouped by category (in the usual category order), risers first
@@ -1294,10 +1297,15 @@ const SERIES = ["--s1","--s2","--s3","--s4","--s5"];
 function catChart(c, b, e, ms){
   const D = HIST.dates, n = D.length, s = HIST.s[c.label] || {};
   if (n < 2) return "";
-  const names = {}, who = {}; c.rows.forEach(r => { names[r.key] = r.person || (DATA.films[r.key]||{}).film || r.key; if (r.person) who[r.key] = (DATA.films[r.key]||{}).film || ""; else if (r.song) who[r.key] = "“" + r.song + "”"; });
+  // acting: the performer, then the film; song: the song, then the film; everything else (Director too): just the film
+  const film = k => (DATA.films[k.split("|")[0]]||{}).film || k.split("|")[0];
+  const names = {}, who = {}; c.rows.forEach(r => { const k = HK(r);
+    if (r.person && ACTING.includes(c.label)) { names[k] = r.person; who[k] = film(k); }
+    else if (r.song) { names[k] = "“" + r.song + "”"; who[k] = film(k); }
+    else names[k] = film(k); });
   const at = (k, i) => s[k] && s[k][i] ? s[k][i][0] : null;
   const keys = Object.keys(s).filter(k => (at(k,e)||0) >= 10 || (at(k,b)||0) >= 10).sort((x,y) => (at(y,e)||0) - (at(x,e)||0) || (at(y,b)||0) - (at(x,b)||0));
-  const bigK = new Set(ms.map(m => m.r.key)), mvOf = k => ms.find(m => m.r.key===k);
+  const bigK = new Set(ms.map(m => HK(m.r))), mvOf = k => ms.find(m => HK(m.r)===k);
   const lead = keys.filter(k => at(k,e) != null).slice(0, 5);
   const col = k => lead.includes(k) ? `var(${SERIES[lead.indexOf(k)]})` : bigK.has(k) ? "var(--fg)" : "";
   const W = innerWidth < 640 ? 360 : 640, H = innerWidth < 640 ? 210 : 190, L = 30, R = 8, T = 8, B = 20, x = i => L + i/(n-1)*(W-L-R), y = v => T + (100-v)/100*(H-T-B);
@@ -1308,14 +1316,14 @@ function catChart(c, b, e, ms){
   const band = b >= 0 ? `<rect class="band" x="${x(b)}" y="${T}" width="${Math.max(1, x(e)-x(b))}" height="${H-T-B}"/>` : "";
   const order = [...keys.filter(k => !col(k)), ...keys.filter(k => col(k) && !lead.includes(k)), ...lead.slice().reverse()];
   const svg = `<svg class="cchart" data-w="${W}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.label)}: nomination chance over time" data-cat="${esc(c.label)}">${band}${grid}${xl}
-    ${order.map(k => `<path class="ln${col(k) ? (lead.includes(k) ? "" : " big") : " rest"}" data-k="${esc(k)}"${col(k)?` style="stroke:${col(k)}"`:""} d="${path(k)}"><title>${esc(names[k]||(DATA.films[k]||{}).film||k)}: ${pct(at(k,e))}</title></path>`).join("")}
+    ${order.map(k => `<path class="ln${col(k) ? (lead.includes(k) ? "" : " big") : " rest"}" data-k="${esc(k)}"${col(k)?` style="stroke:${col(k)}"`:""} d="${path(k)}"><title>${esc(names[k]||film(k))}: ${pct(at(k,e))}</title></path>`).join("")}
     ${lead.map(k => `<circle class="end" cx="${x(e)}" cy="${y(at(k,e))}" r="3.5" style="fill:${col(k)}"/>`).join("")}
     <line class="xh" x1="0" x2="0" y1="${T}" y2="${H-B}" hidden/></svg>`;
   const rows = keys.map(k => { const a0 = at(k,b), a1 = at(k,e), d = a0 != null && a1 != null ? a1 - a0 : null, big = bigK.has(k), m = mvOf(k), rk = a1 != null ? rankAt(c.label, k, e) : null;
     const line = c.label==="Best Picture" ? "top 10" : "top 5";
     const cross = m && m.into ? `<span class="xtag in">into ${line}</span>` : m && m.outof ? `<span class="xtag out">out of ${line}</span>` : "";
-    const nm = names[k] || (DATA.films[k]||{}).film || k;
-    return `<li class="${big?"bigmv":""}" data-k="${esc(k)}"><i class="sw${col(k)?"":" g"}"${col(k)?` style="background:${col(k)}"`:""}></i><span class="nm"><button class="film-link" data-open="${esc(k)}">${esc(nm)}</button>${who[k]?`<small> · ${esc(who[k])}</small>`:""}${cross}</span><span class="ft">${a0==null ? "new" : pct(a0)} → ${a1==null ? "gone" : pct(a1)}</span><span class="dl">${d==null || Math.abs(d) < 1 ? "" : `<span class="delta ${Math.abs(d) >= MOVE_MIN ? (d>0?"up":"down") : "small"}">${d>0?"▲ +":"▼ "}${Math.round(d)}</span>`}</span><span class="rk">${rk ? "#"+rk : ""}</span></li>`; }).join("");
+    const nm = names[k] || film(k), showD = d != null && Math.round(Math.abs(d)) >= (ui.mvDeltas==="all" ? 1 : DELTA_MIN);
+    return `<li data-k="${esc(k)}"><i class="sw${col(k)?"":" g"}"${col(k)?` style="background:${col(k)}"`:""}></i><span class="nm"><button class="film-link" data-open="${esc(k.split("|")[0])}">${esc(nm)}</button>${who[k]?`<small> · ${esc(who[k])}</small>`:""}${cross}</span><span class="ft"><span>${a0==null ? "new" : pct(a0)}</span><span class="ar">→</span><span>${a1==null ? "gone" : pct(a1)}</span></span><span class="dl">${showD ? `<span class="delta ${d>0?"up":"down"}"><i>${d>0?"▲":"▼"}</i>${d>0?"+":"−"}${Math.round(Math.abs(d))}</span>` : ""}</span><span class="rk">${rk ? "#"+rk : ""}</span></li>`; }).join("");
   return `<div class="cwrap" data-cat="${esc(c.label)}">${svg}<div class="ctip" hidden></div></div><ol class="mlist">${rows}</ol>`;
 }
 // point at (or tap) a film in the list to pick out its line
@@ -1332,7 +1340,7 @@ function chartHover(ev){
   const i = Math.max(0, Math.min(n-1, Math.round((px - L) / (W-L-R) * (n-1))));
   const xh = svg.querySelector(".xh"), X = L + i/(n-1)*(W-L-R); xh.setAttribute("x1", X); xh.setAttribute("x2", X); xh.hidden = false;
   const keys = Object.keys(s).filter(k => s[k].some(v => v && v[0] >= 10)).sort((a,b) => (s[b][n-1]||[0])[0] - (s[a][n-1]||[0])[0]).slice(0,5);
-  const nm = k => { const r = c.rows.find(r => r.key===k); return r && r.person ? r.person : (DATA.films[k]||{}).film || k; };
+  const nm = k => { const r = c.rows.find(r => HK(r)===k); return r && r.person && ACTING.includes(c.label) ? r.person : r && r.song ? "“"+r.song+"”" : (DATA.films[k.split("|")[0]]||{}).film || k; };
   const tip = svg.parentNode.querySelector(".ctip");
   tip.innerHTML = `<b>${esc(dfmt(D[i]))}</b>` + keys.map((k,j) => `<span><i style="background:var(${SERIES[j]})"></i>${esc(nm(k))} <b>${pct((s[k][i]||[0])[0])}</b></span>`).join("");
   tip.hidden = false; tip.style.left = Math.min(Math.max(0, ev.clientX - r.left + 10), r.width - 190) + "px";
@@ -1342,7 +1350,8 @@ document.addEventListener("pointerout", e => { const svg = e.target.closest && e
 function renderMovers(){
   const n = HIST.dates.length, [b, e] = moveRange();
   const opts = [["prev","Previous day"],["week","A week ago"],["month","A month ago"],["2month","Two months ago"],["start","Start of tracking"],["custom","Pick dates"]];
-  const sinceSel = `<label class="sel">Compare <select class="ctl" id="since" aria-label="Compare with">${opts.map(([v,l]) => `<option value="${v}">${l}</option>`).join("")}</select></label>`;
+  const sinceSel = `<label class="sel">Compare <select class="ctl" id="since" aria-label="Compare with">${opts.map(([v,l]) => `<option value="${v}">${l}</option>`).join("")}</select></label>`
+    + `<div class="tabs" role="group" aria-label="Changes to show"><button class="tab" data-mvd="big" aria-pressed="${ui.mvDeltas!=="all"}">Changes of ${DELTA_MIN}+</button><button class="tab" data-mvd="all" aria-pressed="${ui.mvDeltas==="all"}">All changes</button></div>`;
   if (b < 0){ $("#movers").innerHTML = `<div class="movers-h"><h2>Odds moves</h2><small>Odds are saved once a day. Changes show up here from the second day of tracking (started ${esc(dfmt(HIST.dates[0]||DATA.today))}).</small></div>`; return; }
   const lo = HIST.dates[0], hi = HIST.dates[n-1];
   const picker = ui.since==="custom" ? `<span class="mv-dates"><label>From <input type="date" id="mv-from" min="${lo}" max="${hi}" value="${esc(HIST.dates[b])}"></label><label>To <input type="date" id="mv-to" min="${lo}" max="${hi}" value="${esc(HIST.dates[e])}"></label></span>` : "";
@@ -1357,7 +1366,7 @@ function renderMovers(){
   const cards = DATA.categories.map(c => { const ms = byCat[c.label] || [], up = ms.filter(m => m.x.d > 0).sort((a,b) => b.x.d-a.x.d), dn = ms.filter(m => m.x.d < 0).sort((a,b) => a.x.d-b.x.d);
     return `<section class="mcard" data-cat="${esc(c.label)}"><h3>${esc(c.label)}<span>${ms.length ? [up.length?`${up.length} up`:"", dn.length?`${dn.length} down`:""].filter(Boolean).join(", ") + ` ${MOVE_MIN}+ points` : "no big moves"}</span></h3>${catChart(c, b, e, ms)}</section>`; }).join("");
   $("#movers").innerHTML = `<div class="movers-h"><h2>Odds moves</h2><span class="spacer"></span>${sinceSel}${picker}</div>
-    <small class="mv-sub">${span} (the shaded band on each chart). Each chart shows every film's chance of a nomination over the whole season: colored lines are the films in the nominee spots now, dark lines are other big movers. Below it, every film from then to now; moves of ${MOVE_MIN}+ points stand out. Point at a film to find its line.</small>
+    <small class="mv-sub">${span} (the shaded band on each chart). Each chart shows every film's chance of a nomination over the whole season: colored lines are the films in the nominee spots now, dark lines are other big movers. Below it, every film from then to now, with the change shown for swings of ${DELTA_MIN}+ points. Point at a film to find its line.</small>
     <div class="mv-sec"><nav class="catjump" aria-label="Jump to a category">${jumpLinks()}</nav><div class="mcards">${cards}</div></div>
     <div class="mv-sec"><h2 class="mv-h">Month by month</h2>${months}</div>`;
   $("#since").value = ui.since || "month";
@@ -1385,7 +1394,7 @@ function renderCats(){
       const who = r.person ? `<span class="cats">${esc(r.person)}</span>` : r.song ? `<span class="cats">“${esc(r.song)}”</span>` : "";
       const seen = st.startsWith("Watched") ? ` <span class="tag theaters" title="${esc(st)}">✓</span>` : "";
       const cls = out ? (j===n ? "out cutline" : "out") : "";
-      html += `<tr class="${cls}"><td class="n">${j+1}</td><td class="film"><div class="fx">${poster({key:r.key, info:DATA.films[r.key]||{}, film:name(r.key)},"xs")}<div><button class="film-link" data-open="${esc(r.key)}">${esc(name(r.key))}</button>${seen}${who}</div></div></td><td class="c nomc">${pct(r.pts)}${monthMove(c.label, r.key)}</td><td class="c">${pct(r.win)}</td></tr>`;
+      html += `<tr class="${cls}"><td class="n">${j+1}</td><td class="film"><div class="fx">${poster({key:r.key, info:DATA.films[r.key]||{}, film:name(r.key)},"xs")}<div><button class="film-link" data-open="${esc(r.key)}">${esc(name(r.key))}</button>${seen}${who}</div></div></td><td class="c nomc">${pct(r.pts)}${monthMove(c.label, HK(r))}</td><td class="c">${pct(r.win)}</td></tr>`;
     });
     const all = (ui.catsAll||[]).includes(c.label), hidden = rows.filter(r => r.pts >= 2 && r.pts < LONG_MIN).length;
     const more = all ? `<button class="lnk" data-catall="${esc(c.label)}">Hide under 10% ↑</button>` : hidden ? `<button class="lnk" data-catall="${esc(c.label)}" title="Entries with a 2–9% chance of a nomination">Show under 10% (${hidden} more) ↓</button>` : "";
@@ -1402,7 +1411,7 @@ function oscarTable(key){
   const rows = entries.map(({c,r}) => {
     const out = !r._in;
     const sub = r.person ? `<span class="cats">${esc(r.person)}</span>` : r.song ? `<span class="cats">“${esc(r.song)}”</span>` : "";
-    return `<tr class="${out?"out":""}"><td class="film" style="font-weight:500">${esc(SHORT[c]||c)}${sub}</td><td class="n">${out?"–":"#"+r._rank}</td><td class="c nomc">${pct(r.pts)}${monthMove(c, r.key)}</td><td class="c">${pct(r.win)}</td></tr>`;
+    return `<tr class="${out?"out":""}"><td class="film" style="font-weight:500">${esc(SHORT[c]||c)}${sub}</td><td class="n">${out?"–":"#"+r._rank}</td><td class="c nomc">${pct(r.pts)}${monthMove(c, HK(r))}</td><td class="c">${pct(r.win)}</td></tr>`;
   }).join("");
   return `<div class="tbl"><table><thead><tr><th>Category</th><th class="n">Rank</th><th class="c">Nominated</th><th class="c">Win</th></tr></thead><tbody>${rows||'<tr><td colspan="4" class="empty">No category entries.</td></tr>'}</tbody></table></div>`;
 }
@@ -1540,7 +1549,7 @@ function openDetail(key){
   ].join("");
   const afterBtn = "";
   // Where to see it: one block, theaters then home
-  const nowTxt = {showcase:"Out of theaters. Save it for the Best Picture showcase.", theaters: av.weeks?`In theaters, week ${av.weeks}`:"In theaters", soon:"Not in theaters yet", between:"Out of theaters, not streaming yet", streaming:"Streaming now", undated:"No US release date yet"}[f.bucket] || "";
+  const nowTxt = {showcase:"Out of theaters. Save it for the Best Picture showcase.", theaters: "In theaters", soon:"Not in theaters yet", between:"Out of theaters, not streaming yet", streaming:"Streaming now", undated:"No US release date yet"}[f.bucket] || "";
   let theat = "";
   if (av.wide) theat = `${av.wide > DATA.today ? "Opens wide" : "Opened wide"} ${dfmt(av.wide)}` + (av.limited && av.limited < av.wide ? `<small>Limited release ${dfmt(av.limited)}</small>` : "");
   else if (av.limited) theat = `Limited release ${dfmt(av.limited)}<small>No wide date announced</small>`;
@@ -1743,7 +1752,7 @@ function renderPast(p){
     const by = (a,b) => (winCount[b.key]||0)-(winCount[a.key]||0) || nomCount[b.key]-nomCount[a.key] || a.film.localeCompare(b.film);
     const tile = (x, sub) => { const sn = statusOf(x.key).startsWith("Watched");
       return `<div class="tw"><button class="tile${sn?" seen":""}" data-past="${esc(x.key)}"><span class="wrap-p">${poster(x)}${sn?'<span class="seen-badge">✓ Seen</span>':""}</span><span class="tt">${esc(x.film)}</span><span class="ts">${esc(sub)}</span><span class="ts chance">${nomCount[x.key]} nomination${nomCount[x.key]===1?"":"s"}${winCount[x.key]?` · ${winCount[x.key]} win${winCount[x.key]===1?"":"s"} 🏆`:""}</span></button></div>`; };
-    const sec = (label, hint, list, sub) => list.length ? `<div class="bucket"><h2>${label}<span>${list.length} film${list.length===1?"":"s"}</span></h2><p class="hint">${hint}</p><div class="grid">${list.sort(by).map(x => tile(x, sub(x))).join("")}</div></div>` : "";
+    const sec = (label, hint, list, sub) => list.length ? `<div class="bucket"><h2>${label}<span>${list.length} film${list.length===1?"":"s"}</span></h2><div class="grid">${list.sort(by).map(x => tile(x, sub(x))).join("")}</div></div>` : "";
     $("#past-body").innerHTML = `<div style="display:flex;flex-direction:column;gap:26px">${sec("Streaming now", "On a subscription service (or free with ads), US.", g.stream, x => mainSvcs(x).join(" + "))}${sec("Rent or buy", "Not on a subscription service right now.", g.rent, x => "Rent or buy")}${sec("Not available at home", "Not streaming or for rent in the US right now.", g.none, x => "Not at home yet")}</div>`;
     return;
   }
@@ -1842,7 +1851,7 @@ function render(){
   if (top==="about") { enhanceSelects(); return; }
   document.querySelectorAll(".tab[data-view]").forEach(t => t.setAttribute("aria-selected", t.dataset.view===ui.view));
   const press = (sel, key) => document.querySelectorAll(`[${sel}]`).forEach(b => b.setAttribute("aria-pressed", b.getAttribute(sel)===ui[key]));
-  press("data-mode","mode"); press("data-opt","optimize"); press("data-f","filter"); press("data-omode","omode"); press("data-rmode","rmode");
+  document.querySelectorAll("[data-showodds]").forEach(t => t.setAttribute("aria-pressed", String(!ui.hideOdds))); press("data-opt","optimize"); press("data-f","filter"); press("data-omode","omode"); press("data-rmode","rmode");
   $("#longshots").setAttribute("aria-pressed", !!ui.longshots); $("#longshots").hidden = true;
   $("#wfilter").hidden = ui.view!=="watch";
   $("#hideseen").hidden = ui.view!=="rank"; $("#hideseen").setAttribute("aria-pressed", !!ui.hideSeen);
@@ -1890,7 +1899,8 @@ document.addEventListener("click", e => {
   const pm = e.target.closest && e.target.closest("[data-pmode]"); if (pm) { ui.pmode = pm.dataset.pmode; save(); render(); return; }
   const pf = e.target.closest && e.target.closest("[data-past]"); if (pf) openPast(pf.dataset.past);
 });
-document.querySelectorAll("[data-mode]").forEach(t => t.addEventListener("click", () => { ui.mode = t.dataset.mode; save(); render(); }));
+document.addEventListener("click", e => { const t = e.target.closest && e.target.closest("[data-mvd]"); if (t) { ui.mvDeltas = t.dataset.mvd; save(); render(); } });
+document.querySelectorAll("[data-showodds]").forEach(t => t.addEventListener("click", () => { ui.hideOdds = !ui.hideOdds; save(); render(); }));
 document.querySelectorAll("[data-opt]").forEach(t => t.addEventListener("click", () => { ui.optimize = t.dataset.opt; save(); render(); }));
 $("#hideseen").addEventListener("click", () => { ui.hideSeen = !ui.hideSeen; save(); render(); });
 [["data-omode","omode"],["data-rmode","rmode"]].forEach(([a,k]) => document.querySelectorAll(`[${a}]`).forEach(t => t.addEventListener("click", () => { ui[k] = t.getAttribute(a); save(); render(); })));

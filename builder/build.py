@@ -1605,20 +1605,85 @@ def after_the_movie(films, cache, today, display_titles):
           f"{have} with post-credits notes", file=sys.stderr)
 
 
+def hist_key(r):
+    """History key of an odds row: the film key, plus the person when there is one, so two performers
+    from one film (or a director and an actor) keep separate lines."""
+    return f"{r['key']}|{r['person']}" if r.get("person") else r["key"]
+
+
+def repair_person_history(hist, data):
+    """History before v2 kept one line per film, so two performers from one film overwrote each other.
+    Rebuild the person categories' nomination chances from Gold Derby's daily graph ("Person (Film)" columns).
+    Win chance is kept only where the old line was unambiguous."""
+    page = fetch(GD_PAGE).decode("utf-8", "replace")
+    league = re.search(r'data-league-post-id="(\d+)"', page).group(1)
+    ids = {}
+    for seg in page.split('data-component="predictions-award-item"')[1:]:
+        lab, cat = re.search(r"<h3[^>]*>(.*?)</h3>", seg, re.S), re.search(r'data-category="(\d+)"', seg)
+        if lab and cat:
+            ids[_txt(lab.group(1))] = cat.group(1)
+    days_back = (date.today() - date.fromisoformat(min(hist["snapshots"]))).days + 3
+    for c in data["categories"]:
+        lab = c["label"]
+        if not any(r.get("person") for r in c["rows"]) or lab not in ids:
+            continue
+        g = fetch(GD_GRAPH.format(league=league, cat=ids[lab], days=days_back), as_json=True)["graph_data"]
+        names, rows = g["latest_nominees"], json.loads(g["odds_json"])
+        by_person = {norm(r["person"]): r for r in c["rows"] if r.get("person")}
+        films = {norm(v.get("film") or k): k for k, v in data["films"].items()}
+        cols = []
+        for nm in names:
+            m = re.match(r"(.*?)\s*\((.*)\)\s*$", nm)
+            person, film = (m.group(1), m.group(2)) if m else (nm, "")
+            r = by_person.get(norm(person))
+            key = r["key"] if r else films.get(norm(film))
+            cols.append(f"{key}|{r['person'] if r else person.strip()}" if key else None)
+        daily, started = {}, set()
+        for row in rows:   # oldest first; a 0 before an entry's first real value means it wasn't listed yet
+            d = "%04d-%02d-%02d" % tuple(map(int, re.findall(r"\d+", row[0])[:3]))
+            daily[d] = {}
+            for k, v in zip(cols, row[1:]):
+                if k and v is not None and (v or k in started):
+                    started.add(k)
+                    daily[d][k] = v
+        for day, snap in hist["snapshots"].items():
+            old = snap.get(lab, {})
+            if day not in daily:
+                continue
+            cnt = {}
+            for k in daily[day]:
+                cnt[k.split("|")[0]] = cnt.get(k.split("|")[0], 0) + 1
+            fixed = {k: v for k, v in old.items() if "|" in k}
+            for k, v in daily[day].items():
+                if k in fixed:
+                    continue
+                fk = k.split("|")[0]
+                win = old[fk][1] if fk in old and cnt.get(fk) == 1 else 0
+                fixed[k] = [round(v, 1), win]
+            snap[lab] = fixed
+        print(f"history: rebuilt {lab} per person from the Gold Derby graph", file=sys.stderr)
+    hist["v"] = 2
+
+
 def update_history(data, path):
     """Keep one snapshot of every category's nomination/win chances per day (Pacific date of the Gold Derby
     fetch; a later fetch the same day replaces it) in history.json, and return the slice the page needs:
-    {"dates": [...], "s": {category: {film key: [[nom, win] or None per date]}}}."""
-    hist = json.load(open(path)) if os.path.exists(path) else {"v": 1, "snapshots": {}}
+    {"dates": [...], "s": {category: {history key: [[nom, win] or None per date]}}} (see hist_key)."""
+    hist = json.load(open(path)) if os.path.exists(path) else {"v": 2, "snapshots": {}}
+    if hist.get("v", 1) < 2 and hist["snapshots"]:
+        try:
+            repair_person_history(hist, data)
+        except Exception as e:
+            print(f"history: person repair failed ({e}); will retry next run", file=sys.stderr)
     fetched = datetime.fromisoformat(data["updated"]).astimezone(timezone(timedelta(hours=-8)))
     day = fetched.date().isoformat()
-    hist["snapshots"][day] = {c["label"]: {r["key"]: [round(r["pts"], 1), round(r.get("win") or 0, 1)] for r in c["rows"]}
+    hist["snapshots"][day] = {c["label"]: {hist_key(r): [round(r["pts"], 1), round(r.get("win") or 0, 1)] for r in c["rows"]}
                               for c in data["categories"]}
     json.dump(hist, open(path, "w"), separators=(",", ":"), sort_keys=True)
     dates = sorted(hist["snapshots"])
     out = {}
     for c in data["categories"]:
-        out[c["label"]] = {r["key"]: [hist["snapshots"][d].get(c["label"], {}).get(r["key"]) for d in dates] for r in c["rows"]}
+        out[c["label"]] = {hist_key(r): [hist["snapshots"][d].get(c["label"], {}).get(hist_key(r)) for d in dates] for r in c["rows"]}
     print(f"history: {len(dates)} daily snapshots ({dates[0]} to {dates[-1]})", file=sys.stderr)
     return {"dates": dates, "s": out}
 
