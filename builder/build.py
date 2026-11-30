@@ -1014,7 +1014,9 @@ def attach_diary_films(diary, films_path, posters_path, poster_from=2024, extra_
 
 # ---------------------------------------------------------------- past Oscars
 PAST_YEARS = {2026: {"ordinal": "98th", "gd": "oscars-2026", "wiki": "98th Academy Awards", "films_year": 2025,
-                     "gd_noms": "oscars-nominations-2026", "noms": "2026-01-22"}}
+                     "gd_noms": "oscars-nominations-2026", "noms": "2026-01-22"},
+              2025: {"ordinal": "97th", "gd": "oscars-2025-predictions", "wiki": "97th Academy Awards", "films_year": 2024,
+                     "gd_noms": "oscars-nominations-2025-predictions", "noms": "2025-01-23"}}
 GD_GRAPH = "https://www.goldderby.com/wp-json/gameplay/v1/google-graph-widget/{league}/{cat}/combined/{days}/1/40/line"
 PAST_PERSON = ("Best Director", "Best Actress", "Best Actor", "Best Supporting Actress", "Best Supporting Actor")
 
@@ -1151,6 +1153,97 @@ def past_nom_odds(year, p, path):
     return p
 
 
+def _gd_graph_cats(slug):
+    """(league id, {category label: graph category id}) for a Gold Derby combined-odds page."""
+    page = fetch(f"https://www.goldderby.com/odds/combined-odds/{slug}/").decode("utf-8", "replace")
+    league = re.search(r'data-league-post-id="(\d+)"', page).group(1)
+    ids = {}
+    for seg in page.split('data-component="predictions-award-item"')[1:]:
+        lab, cat = re.search(r"<h3[^>]*>(.*?)</h3>", seg, re.S), re.search(r'data-category="(\d+)"', seg)
+        if lab and cat:
+            ids[_txt(lab.group(1))] = cat.group(1)
+    return league, ids
+
+
+# Winners Wikipedia's list didn't match by name (curly quotes, song vs. film titles)
+PAST_WINNERS = {2025: {"Best Adapted Screenplay": "Conclave", "Best Live Action Short": "I’m Not a Robot", "Best Song": "El Mal"}}
+
+
+def fix_winners(year, p):
+    # pre_win: the "nom" numbers are really win chances (Gold Derby's nomination odds before Jan 2026; see past_history)
+    big = [c for c in p["categories"] if c["label"] in ("Best Picture", "Best Director", "Best Actress", "Best Actor")]
+    p["pre_win"] = bool(big) and all(sum(r.get("nom") or 0 for r in c["rows"] + c.get("others", [])) < (10 if c["label"] == "Best Picture" else 5) * 50 for c in big)
+    for lab, name in PAST_WINNERS.get(year, {}).items():
+        for c in p["categories"]:
+            if c["label"] == lab:
+                for r in c["rows"]:
+                    r["winner"] = norm(name) in (norm(r["title"]), norm(r.get("sub") or ""))
+    return p
+
+
+def past_history(year, p, path):
+    """A past season's daily odds, like the live year's history: nomination chances from Sep 1 to the day before
+    nominations, then win chances (nominees only) to the ceremony. Whole numbers, entries that reached 2%+ only.
+    p["hist"] = {"dates": [...], "s": {category: {history key: [[nom, win] or None per date]}}}. Saved once."""
+    cfg = PAST_YEARS[year]
+    if p.get("hist") or not cfg.get("gd_noms") or not p.get("pre"):
+        return p
+    start = date(cfg["films_year"], 9, 1).isoformat()
+    days = (date.today() - date.fromisoformat(start)).days + 2
+    films = {norm(v.get("film") or k): k for k, v in p["films"].items()}
+    series = {}   # (label, hkey) -> {day: [nom, win]}
+    for slug, slot in ((cfg["gd_noms"], 0), (cfg["gd"], 1)):
+        league, ids = _gd_graph_cats(slug)
+        for c in p["categories"]:
+            lab = c["label"]
+            if lab not in ids:
+                continue
+            person = lab in PAST_PERSON
+            rows = c["rows"] + c.get("others", [])
+            by = {(norm(r["title"]), r["key"]): r for r in rows} if person else {}
+            g = fetch(GD_GRAPH.format(league=league, cat=ids[lab], days=days), as_json=True)["graph_data"]
+            cols = []
+            for nm in g["latest_nominees"]:
+                m = re.match(r"(.*?)\s*\((.*)\)\s*$", nm)
+                if person and m:
+                    key = films.get(norm(m.group(2)))
+                    r = by.get((norm(m.group(1)), key))
+                    cols.append(f"{key}|{r['title']}" if r else None)
+                else:
+                    t = m.group(1) if (m and lab == "Best Song") else nm
+                    key = films.get(norm(t)) or films.get(norm(nm))
+                    cols.append(key if key and any(r["key"] == key for r in rows) else None)
+            slots = 10 if lab == "Best Picture" else 5
+            for row in json.loads(g["odds_json"]):
+                d = "%04d-%02d-%02d" % tuple(map(int, re.findall(r"\d+", row[0])[:3]))
+                if d < start or (slot == 0 and d >= cfg["noms"]) or (slot == 1 and d < cfg["noms"]):
+                    continue
+                # Until Jan 2026 Gold Derby's nomination pages showed each entry's chance to WIN (a category's numbers
+                # add up to about 100, not 5 x 100), so those days go in the win column
+                at = slot
+                if slot == 0 and sum(v or 0 for v in row[1:]) < slots * 50:
+                    at = 1
+                for k, v in zip(cols, row[1:]):
+                    if k and v is not None:
+                        series.setdefault((lab, k), {}).setdefault(d, [None, None])[at] = round(v)
+    dates = sorted({d for s in series.values() for d in s})
+    out = {}
+    for (lab, k), s in series.items():
+        if max(max(v[0] or 0, v[1] or 0) for v in s.values()) < 2:
+            continue
+        line = [s.get(d) for d in dates]
+        # leading zeros mean "not listed yet"
+        i = 0
+        while i < len(line) and (line[i] is None or (not line[i][0] and not line[i][1])):
+            line[i] = None
+            i += 1
+        out.setdefault(lab, {})[k] = line
+    p["hist"] = {"dates": dates, "s": out}
+    save_json(p, path)
+    print(f"past oscars {year}: odds history {dates[0]} to {dates[-1]} ({len(dates)} days)", file=sys.stderr)
+    return p
+
+
 def past_oscars(year, path, cache):
     """A past ceremony for the Oscars year switcher: every category's nominees with Gold Derby's final win odds and
     the winner, plus poster/details for each nominated film. Saved to past_<year>.json once complete (it never changes)."""
@@ -1174,7 +1267,7 @@ def past_oscars(year, path, cache):
                 film = r["title"]
             r["film"] = film
             r["key"] = norm(film)
-            r["winner"] = bool(head) and (" " + norm(r["title"]) + " ") in head
+            r["winner"] = bool(head) and (" " + norm(r["sub"] if lab == "Best Song" and r.get("sub") else r["title"]) + " ") in head
             films.setdefault(r["key"], {"film": film})
     films = _past_films(films, cfg, cache)
     n_win = sum(1 for c in cats if any(r["winner"] for r in c["rows"]))
@@ -1629,14 +1722,16 @@ def repair_person_history(hist, data):
             continue
         g = fetch(GD_GRAPH.format(league=league, cat=ids[lab], days=days_back), as_json=True)["graph_data"]
         names, rows = g["latest_nominees"], json.loads(g["odds_json"])
-        by_person = {norm(r["person"]): r for r in c["rows"] if r.get("person")}
+        # match on person AND film: one actor can be listed for several films ("Andrew Scott (Pressure)")
+        rows_by = {(norm(r["person"]), r["key"]): r for r in c["rows"] if r.get("person")}
         films = {norm(v.get("film") or k): k for k, v in data["films"].items()}
+        films.update({norm(r["key"]): r["key"] for r in c["rows"]})
         cols = []
         for nm in names:
             m = re.match(r"(.*?)\s*\((.*)\)\s*$", nm)
             person, film = (m.group(1), m.group(2)) if m else (nm, "")
-            r = by_person.get(norm(person))
-            key = r["key"] if r else films.get(norm(film))
+            key = films.get(norm(film))
+            r = rows_by.get((norm(person), key))
             cols.append(f"{key}|{r['person'] if r else person.strip()}" if key else None)
         daily, started = {}, set()
         for row in rows:   # oldest first; a 0 before an entry's first real value means it wasn't listed yet
@@ -1658,7 +1753,7 @@ def repair_person_history(hist, data):
                 if k in fixed:
                     continue
                 fk = k.split("|")[0]
-                win = old[fk][1] if fk in old and cnt.get(fk) == 1 else 0
+                win = old[fk][1] if fk in old and cnt.get(fk) == 1 else None
                 fixed[k] = [round(v, 1), win]
             snap[lab] = fixed
         print(f"history: rebuilt {lab} per person from the Gold Derby graph", file=sys.stderr)
@@ -1878,6 +1973,8 @@ def build(raw, outdir, skip_films=False, reuse=None, public=False):
                 path = os.path.join(HERE, f"past_{y}.json")
                 try:
                     p = past_nom_odds(y, p, path)
+                    p = past_history(y, p, path)
+                    p = fix_winners(y, p)
                 except Exception as e:
                     print("past nomination odds failed:", y, e, file=sys.stderr)
                 past[str(y)] = p
