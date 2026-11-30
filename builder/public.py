@@ -50,7 +50,12 @@ def main():
     live_names = {r.get("person") for c in pub.get("categories", []) for r in c.get("rows", [])}
     stream = []   # every nominated film streaming now, all past years (the Streaming page loads stream.json)
     for y, p in list((pub.get("past") or {}).items()):
-        noms, wins = {}, {}
+        noms, wins, kinds = {}, {}, {}
+        for c in p["categories"]:
+            for r in c["rows"]:
+                kinds.setdefault(r["key"], set()).add(c["label"])
+        # short: only in the short categories; doc: up for Best Documentary Feature; everything else a feature
+        kinds = {k: "short" if all("Short" in l for l in ls) else "doc" if "Best Documentary Feature" in ls else "feature" for k, ls in kinds.items()}
         for c in p["categories"]:
             for r in c["rows"]:
                 noms[r["key"]] = noms.get(r["key"], 0) + 1
@@ -59,7 +64,7 @@ def main():
         for k, f in p["films"].items():
             sub = (f.get("offers") or {}).get("sub") or []
             if k in noms and sub:
-                stream.append({"key": k, "film": f.get("film"), "year": int(y), "sub": sub, "noms": noms[k],
+                stream.append({"key": k, "film": f.get("film"), "year": int(y), "sub": sub, "noms": noms[k], "kind": kinds.get(k, "feature"),
                                "wins": wins.get(k, []), "poster": _thumb(f.get("poster")), "rt": (f.get("details") or {}).get("rt")})
         name = f"past-{y}.json"
         names = {r["title"] for c in p["categories"] if c["label"] in acting for r in c["rows"]}

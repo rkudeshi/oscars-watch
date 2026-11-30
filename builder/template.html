@@ -178,7 +178,8 @@ tr.cutline td{border-top:2px dashed var(--gold)}
 .bcat-h .mini{flex:0 0 90px;width:90px;height:6px;border-radius:3px;background:var(--idle-soft);overflow:hidden}
 .bcat-h .mini i{display:block;height:100%;background:var(--gold)}
 .bcat.done .bcat-h h2::after{content:" ✓";color:var(--ok)}
-#byyear td.bpw{font-weight:600}#byyear .sm-only{display:none}@media (max-width:640px){#byyear .sm-only{display:block;color:var(--muted)}#years a:nth-child(n+3):not([aria-current]){display:none}}#byyear td.also{color:var(--muted)}#byyear td{vertical-align:top}
+.bpd,#byyear details.bpd{border:0;padding:0;margin:0;background:none;box-shadow:none;border-radius:0}#byyear .bpd summary{cursor:pointer;list-style:none;display:block;padding:0;font-size:inherit}.bpd summary::-webkit-details-marker{display:none}.bpd summary small{color:var(--muted);white-space:nowrap}.bpd summary small::after{content:" ▾"}.bpd[open] summary small::after{content:" ▴"}.bpd ol{margin:6px 0 2px;padding-left:20px;color:var(--muted);font-size:13px}.bpd ol small{opacity:.8}#byyear .sm-only{display:none}@media (max-width:640px){#byyear .sm-only{display:block;color:var(--muted)}#years a:nth-child(n+3):not([aria-current]){display:none}}#byyear td.also{color:var(--muted)}#byyear td{vertical-align:top}
+.st-grp{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:22px 0 4px;font-weight:600}.st-more{margin:10px 0 0;font:inherit;font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:6px 14px;cursor:pointer}
 .st-head{display:flex;flex-wrap:wrap;gap:8px 12px;margin:4px 0 12px}#st-jump{margin:0 0 10px}#st-jump .jl{color:var(--muted);font-size:13px;margin-right:6px}#st-jump .chip{margin:0 6px 6px 0}.bcat-h h2 small{color:var(--muted);font-weight:500;font-size:13px}
 .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px 10px}
 .bgrid.extra{grid-template-columns:repeat(auto-fill,minmax(72px,1fr));opacity:.9}
@@ -850,10 +851,10 @@ header.hero .progress .bar{flex:1 1 140px;height:8px}
   <section id="v-streaming" class="view" hidden>
     <div class="st-head"><div class="tabs" role="group" aria-label="Which films" id="st-filter">
       <button class="tab" data-stf="all" aria-pressed="true">All years</button><button class="tab" data-stf="cur" aria-pressed="false">This year's race</button><button class="tab" data-stf="won" aria-pressed="false">Winners</button>
-    </div><div class="tabs" role="group" aria-label="Watched filter"><button class="tab" data-sts="all" aria-pressed="true">All</button><button class="tab" data-sts="todo" aria-pressed="false">Not watched</button></div></div>
+    </div><div class="tabs" role="group" aria-label="Kind of film"><button class="tab" data-stk="all" aria-pressed="true">All</button><button class="tab" data-stk="feature" aria-pressed="false">Features</button><button class="tab" data-stk="doc" aria-pressed="false">Docs</button><button class="tab" data-stk="short" aria-pressed="false">Shorts</button></div><div class="tabs" role="group" aria-label="Watched filter"><button class="tab" data-sts="all" aria-pressed="true">All</button><button class="tab" data-sts="todo" aria-pressed="false">Not watched</button></div></div>
     <div class="jump" id="st-jump"></div>
     <div id="st-list"><p class="empty">Loading…</p></div>
-    <p class="kd-src">Subscription streaming in the US right now, from JustWatch, updated daily. Every film nominated since 2015, plus this year's contenders (10%+ chance of a nomination anywhere). A film can show under more than one service.</p>
+    <p class="kd-src">Streaming in the US right now on the main paid services and the free ones, from JustWatch, updated daily. Every film nominated since 2015, plus this year's contenders (10%+ chance of a nomination anywhere). A film can show under more than one service.</p>
   </section>
   <section id="v-byyear" class="view" hidden>
     <div class="kd"><div class="kd-top"><h2>The Oscars by year</h2></div><div class="tbl"><table id="byyear"></table></div><p class="kd-src" id="byyear-note"></p></div>
@@ -2048,37 +2049,43 @@ function renderStreaming(){
       fetch("stream.json").then(r => r.json()).then(d => { const refs = stripImgs(d, {}); STREAM = d.films; render(); loadSheets(refs, () => { if (ui.view==="streaming") render(); }); })
         .catch(() => { STREAM_LOADING = false; $("#st-list").innerHTML = `<p class="empty">Couldn't load the list.</p>`; }); }
     return; }
-  const stf = ui.stf || "all", sts = ui.sts || "all";
+  const stf = ui.stf || "all", sts = ui.sts || "all", stk = ui.stk || "all";
   document.querySelectorAll("[data-stf]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.stf===stf)));
   document.querySelectorAll("[data-sts]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.sts===sts)));
+  document.querySelectorAll("[data-stk]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.stk===stk)));
   // this year's contenders: 10%+ for a nomination anywhere
-  const cur = {}; LIVE.categories.forEach(c => c.rows.forEach(r => { if (r.pts >= LONG_MIN && (!cur[r.key] || r.pts > cur[r.key].pts)) cur[r.key] = {pts:r.pts, label:c.label}; }));
-  const live = Object.entries(cur).map(([k, b]) => { const f = LIVE.films[k] || {}; return {key:k, film:f.film||k, year:+CUR_YEAR, sub:(f.offers||{}).sub||[], poster:f.poster, best:b, live:true}; }).filter(x => x.sub.length);
+  const cur = {}, labs = {}; LIVE.categories.forEach(c => c.rows.forEach(r => { if (r.pts < LONG_MIN) return; (labs[r.key] ||= new Set()).add(c.label);
+    if (!cur[r.key] || r.pts > cur[r.key].pts) cur[r.key] = {pts:r.pts, label:c.label}; }));
+  const kindOf = k => { const ls = [...labs[k]]; return ls.every(l => /Short/.test(l)) ? "short" : ls.includes("Best Documentary Feature") || (LIVE.films[k]||{}).avail?.doc ? "doc" : "feature"; };
+  const live = Object.entries(cur).map(([k, b]) => { const f = LIVE.films[k] || {}; return {key:k, film:f.film||k, year:+CUR_YEAR, sub:(f.offers||{}).sub||[], poster:f.poster, best:b, live:true, kind:kindOf(k)}; }).filter(x => x.sub.length);
   let all = [...live, ...STREAM];
   if (stf==="cur") all = live; else if (stf==="won") all = STREAM.filter(x => x.wins.length);
+  if (stk!=="all") all = all.filter(x => (x.kind||"feature")===stk);
   if (sts==="todo") all = all.filter(x => !statusOf(x.key).startsWith("Watched"));
-  // one name per service (free and cheaper tiers folded in), the big subscriptions first, then free and library
-  // services; a service with only a film or two goes under "Other services"
-  const ONE = v => v.replace(/^Paramount Plus.*$/,"Paramount+").replace(/^Amazon Prime Video.*$/,"Prime Video").replace(/^Tubi TV$/,"Tubi").replace(/^Apple TV\+?$/,"Apple TV");
-  const svcs = x => { const a = [...new Set(x.sub.map(v => ONE(SVC_NAME(SVC_SHORT(v)))))].filter(v => !BUNDLE.test(v)), m = a.filter(v => MAJOR.test(v) || v==="Prime Video"); return m.length ? m : a.slice(0,1); };
+  // only the big paid services and the free ones (Ravi's list); films on anything else are left out
+  const PAID = ["Netflix","HBO Max","Disney+","Hulu","Prime Video","Apple TV","Peacock","Paramount+"], FREE = ["Pluto TV","Kanopy","Hoopla","YouTube"];
+  const ONE = v => v.replace(/^Paramount Plus.*$/,"Paramount+").replace(/^Amazon Prime Video.*$/,"Prime Video").replace(/^Apple TV\+?$/,"Apple TV").replace(/^YouTube Free$/,"YouTube").replace(/^Disney Plus$/,"Disney+");
+  const svcs = x => [...new Set(x.sub.map(v => ONE(SVC_NAME(SVC_SHORT(v)))))].filter(v => PAID.includes(v) || FREE.includes(v));
   const by = {}; all.forEach(x => svcs(x).forEach(v => (by[v] ||= []).push(x)));
-  Object.keys(by).forEach(v => { if (by[v].length < 3) { (by["Other services"] ||= []).push(...by[v].map(x => ({...x, via:v}))); delete by[v]; } });
-  const PRI = ["Netflix","HBO Max","Disney+","Hulu","Prime Video","Apple TV","Peacock","Paramount+","MUBI","Criterion Channel","Tubi","Pluto TV","Kanopy","Hoopla"];
-  const pri = v => v==="Other services" ? 999 : PRI.includes(v) ? PRI.indexOf(v) : 100;
-  const order = Object.keys(by).sort((a,b) => pri(a)-pri(b) || by[b].length - by[a].length || a.localeCompare(b));
+  const order = [...PAID, ...FREE].filter(v => by[v]);
   const rank = x => x.live ? 1e6 + x.best.pts : x.year*1000 + x.wins.length*50 + x.noms;
-  const line = x => (x.via ? esc(x.via) + " · " : "") + line0(x);
-  const line0 = x => x.live ? `${x.year} race · ${pct(x.best.pts)} ${esc(SHORT[x.best.label]||x.best.label)}`
+  const line = x => x.live ? `${x.year} race · ${pct(x.best.pts)} ${esc(SHORT[x.best.label]||x.best.label)}`
     : (x.wins.includes("Best Picture") ? `${x.year} · 🏆 Best Picture` : x.wins.length ? `${x.year} · 🏆 ${esc(SHORT[x.wins[0]]||x.wins[0])}${x.wins.length>1?` +${x.wins.length-1}`:""}` : `${x.year} · ${x.noms} nom${x.noms===1?"":"s"}`);
   const tile = x => { const seen = statusOf(x.key).startsWith("Watched");
     const pic = x.poster ? `<img class="poster" src="${x.poster}" alt="" loading="lazy">` : `<span class="poster" aria-hidden="true">${esc(String(x.film).replace(/^(The|A|An) /,"").split(/\s+/).slice(0,2).map(w=>w[0]||"").join(""))}</span>`;
     const attrs = x.live ? `data-open="${esc(x.key)}"` : `data-goyear="${x.year}"`;
     return `<div class="tw"><button class="bt${seen?" seen":""}" ${attrs} aria-label="${esc(x.film)}, ${x.year}"><span class="wrap-p">${pic}${seen?'<span class="seen-badge">✓ Seen</span>':""}</span><span class="tt">${esc(x.film)}</span><span class="ts">${line(x)}</span></button></div>`; };
   $("#st-jump").innerHTML = order.length > 3 ? `<span class="jl">Jump to</span>` + order.map(v => `<button class="chip" data-stjump="${esc(v)}">${esc(v)}</button>`).join("") : "";
-  $("#st-list").innerHTML = order.map(v => { const fs = by[v].sort((a,b) => rank(b)-rank(a)), sn = fs.filter(x => statusOf(x.key).startsWith("Watched")).length;
-    return `<section class="bcat" data-svc="${esc(v)}"><div class="bcat-h"><h2>${esc(v)} <small>${fs.length}</small></h2>${seenBar(sn, fs.length)}</div><div class="bgrid">${fs.map(tile).join("")}</div></section>`; }).join("") || `<p class="empty">Nothing matches.</p>`;
+  // six per service, the rest behind "Show all"
+  const sec = v => { const fs = by[v].sort((a,b) => rank(b)-rank(a)), sn = fs.filter(x => statusOf(x.key).startsWith("Watched")).length, open = ST_OPEN.has(v), N = innerWidth > 900 ? 10 : 6;
+    return `<section class="bcat" data-svc="${esc(v)}"><div class="bcat-h"><h2>${esc(v)} <small>${fs.length}</small></h2>${seenBar(sn, fs.length)}</div><div class="bgrid">${(open ? fs : fs.slice(0, N)).map(tile).join("")}</div>${fs.length > N ? `<button class="more st-more" data-stmore="${esc(v)}">${open ? "Show fewer ↑" : `Show all ${fs.length} ↓`}</button>` : ""}</section>`; };
+  const grp = (name, list) => { const vs = order.filter(v => list.includes(v)); return vs.length ? `<h3 class="st-grp">${name}</h3>` + vs.map(sec).join("") : ""; };
+  $("#st-list").innerHTML = (grp("Paid services", PAID) + grp("Free services", FREE)) || `<p class="empty">Nothing matches.</p>`;
 }
-document.addEventListener("click", e => { const t = e.target.closest && e.target.closest("[data-stf],[data-sts],[data-stjump],[data-goyear]"); if (!t) return;
+const ST_OPEN = new Set();
+document.addEventListener("click", e => { const t = e.target.closest && e.target.closest("[data-stf],[data-sts],[data-stk],[data-stmore],[data-stjump],[data-goyear]"); if (!t) return;
+  if (t.dataset.stk) { ui.stk = t.dataset.stk; save(); render(); return; }
+  if (t.dataset.stmore) { const v = t.dataset.stmore; if (ST_OPEN.has(v)) ST_OPEN.delete(v); else ST_OPEN.add(v); keepPlace(render); return; }
   if (t.dataset.stf) { ui.stf = t.dataset.stf; save(); render(); }
   else if (t.dataset.sts) { ui.sts = t.dataset.sts; save(); render(); }
   else if (t.dataset.stjump) { const d = [...document.querySelectorAll("#st-list [data-svc]")].find(x => x.dataset.svc===t.dataset.stjump); if (d) d.scrollIntoView({behavior:"smooth", block:"start"}); }
@@ -2086,17 +2093,16 @@ document.addEventListener("click", e => { const t = e.target.closest && e.target
 function renderByYear(){
   const nm = (p, k) => esc((p.films[k]||{}).film || k);
   const rows = Object.keys(PAST).sort((a,b) => b-a).map(y => { const p = PAST[y], nn = {};
-    p.categories.forEach(c => c.rows.forEach(r => { nn[r.key] = (nn[r.key]||0) + 1; }));
+    p.categories.forEach(c => c.rows.forEach(r => { nn[r.key] = 1; }));
     const keys = Object.keys(nn), seen = keys.filter(k => statusOf(k).startsWith("Watched")).length;
     const bp = (p.categories.find(c => c.label==="Best Picture")||{rows:[]}).rows;
-    const won = bp.find(r => r.winner);
-    // the other films that had a real shot at Best Picture: its next two by Gold Derby's final odds (10%+), else the next one
-    const rest = bp.filter(r => !r.winner).sort((a,b) => (b.pct||0)-(a.pct||0)), also = rest.filter(r => (r.pct||0) >= 10).slice(0, 2);
-    const most = Object.entries(nn).sort((a,b) => b[1]-a[1]), tie = most.filter(m => m[1]===most[0][1]);
-    return `<tr><td><a href="#${y}/films" class="film-link">${y}</a> <small class="hide-sm">${esc(p.ordinal)}</small><small class="sm-only">${keys.length} films${seen ? `, ${seen} seen` : ""}</small></td><td class="c hide-sm">${keys.length}</td><td class="bpw">${won ? "🏆 " + nm(p, won.key) : ""}</td><td class="also">${(also.length ? also : rest.slice(0,1)).map(r => nm(p, r.key)).join(", ")}</td><td class="hide-sm">${tie.map(m => nm(p, m[0])).join(", ")} <small>(${most[0][1]})</small></td><td class="c hide-sm">${seen} / ${keys.length}</td></tr>`; });
+    const won = bp.find(r => r.winner), rest = bp.filter(r => !r.winner).sort((a,b) => (b.pct||0)-(a.pct||0));
+    // the winner, with the other nominees one click away (by Gold Derby's final odds)
+    const bpCell = won ? `<details class="bpd"><summary><b>🏆 ${nm(p, won.key)}</b> <small>+${rest.length} nominees</small></summary><ol>${rest.map(r => `<li>${nm(p, r.key)}${r.pct >= 1 ? ` <small>${pct(r.pct)}</small>` : ""}</li>`).join("")}</ol></details>` : "";
+    return `<tr><td><a href="#${y}/films" class="film-link">${y}</a> <small class="hide-sm">${esc(p.ordinal)}</small>${seen ? `<small class="sm-only">${seen} seen</small>` : ""}</td><td class="c">${keys.length}</td><td>${bpCell}</td><td class="c hide-sm">${seen} / ${keys.length}</td></tr>`; });
   const nd = (KEY_DATES.find(k => /^Nominations announced/.test(k.t))||{}).d;
-  $("#byyear").innerHTML = `<thead><tr><th>Oscars</th><th class="c hide-sm" title="Every film nominated for anything, counted once">Films</th><th>Best Picture</th><th title="The other Best Picture nominees with the best final odds (Gold Derby, 10%+)">Also in the race</th><th class="hide-sm">Most nominations</th><th class="c hide-sm">You've seen</th></tr></thead><tbody><tr class="out"><td><a href="#watch" class="film-link">${CUR_YEAR}</a></td><td colspan="5" style="color:var(--muted)">Nominations out ${esc(nd ? dfmt(nd) : "in January")}</td></tr>${rows.join("")}</tbody>`;
-  $("#byyear-note").textContent = "Films counts every nominated film once, however many categories it's in. Also in the race: the other Best Picture nominees with the best odds the day before the ceremony, from Gold Derby.";
+  $("#byyear").innerHTML = `<thead><tr><th>Oscars</th><th class="c" title="Every film nominated for anything, counted once">Films</th><th>Best Picture</th><th class="c hide-sm">You've seen</th></tr></thead><tbody><tr class="out"><td><a href="#watch" class="film-link">${CUR_YEAR}</a></td><td colspan="3" style="color:var(--muted)">Nominations out ${esc(nd ? dfmt(nd) : "in January")}</td></tr>${rows.join("")}</tbody>`;
+  $("#byyear-note").textContent = "Films counts every nominated film once, however many categories it's in. Tap a Best Picture winner to see the other nominees, with their chances the day before the ceremony (Gold Derby).";
 }   // site pages outside the Oscars year pages
 function render(){
   const top = TOPS.includes(ui.view) ? ui.view : "oscars";
