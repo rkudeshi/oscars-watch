@@ -16,7 +16,7 @@ from imgsheets import internalize, externalize
 DOMAIN = "oscars.raviudeshi.com"
 KEEP = ["updated", "built", "today", "source", "default_cutoff", "keep_docs", "photos", "past", "win_weights",
         "categories", "films", "hist"]
-FILM_DROP = {"letterboxd"}
+FILM_DROP = {"letterboxd", "plot_spoiler", "spoiler"}   # no The Movie Spoiler on the public site
 
 def main():
     ap = argparse.ArgumentParser()
