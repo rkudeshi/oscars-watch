@@ -27,5 +27,8 @@
  },
  "reddit_threads": {
   "_note": "Canonical title -> r/movies official discussion thread URL, so the after-the-movie page opens that thread (in Narwhal) instead of a search."
- }
+ },
+ "left_theaters": [
+  "_ Films that have left theaters even though JustWatch still lists showtimes. The build also drops a film from theaters on its own once it's on rent/streaming, out 5+ weeks and under 300 theaters on The Numbers' weekend chart."
+ ]
 }
