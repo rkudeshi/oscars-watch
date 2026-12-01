@@ -239,7 +239,7 @@ def main():
         out.append({k: v for k, v in {
             "id": f["id"], "oscar": f["oscar"], "title": c.get("title") or f["title"], "year": c.get("originalReleaseYear"),
             "kind": kind, "race": f.get("race"), "noms": f.get("noms"), "wins": f.get("wins") or None,
-            "poster": img(c.get("posterUrl"), "s332"), "backdrop": img(bd, "s1440"),
+            "poster": img(c.get("posterUrl"), "s592"), "backdrop": img(bd, "s1920"),
             "desc": c.get("shortDescription"), "runtime": c.get("runtime"), "rating": c.get("ageCertification"),
             "rt": rt.get("c", sc.get("tomatoMeter")), "fresh": (rt.get("cf") if "c" in rt else sc.get("certifiedFresh")) or None, "rtt": rt.get("t"),
             "genres": [GENRE.get(g["shortName"], g["shortName"]) for g in (c.get("genres") or [])][:3],

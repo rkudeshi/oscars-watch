@@ -87,6 +87,8 @@ a { color: inherit; text-decoration: none; }
 .badge { position: absolute; left: 0; bottom: calc(var(--s) * .8); max-width: 92%; font-size: calc(var(--s) * .78); font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
   padding: calc(var(--s) * .25) calc(var(--s) * .55); border-radius: 0 3px 3px 0; background: var(--gold); color: #1a1405; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .badge.race { background: rgba(11,10,13,.82); color: var(--gold); }
+.badge.noms { background: rgba(11,10,13,.82); color: var(--fg); }
+.badge.up { bottom: calc(var(--s) * 2.3); }
 .empty { padding: calc(var(--s) * 3) calc(var(--s) * 4); color: var(--muted); font-size: calc(var(--s) * 1.5); }
 
 /* ---------- detail page ---------- */
@@ -277,8 +279,10 @@ function oscarLine(f) {
 function badge(f) {
   if (f.race && S.group === "year") return "";
   if (f.race) return `<span class="badge race">${D.year} race</span>`;
-  const w = f.wins || []; if (!w.length) return "";
-  return `<span class="badge">${w.includes("Best Picture") ? "Best Picture" : w.length > 1 ? w.length + " Oscars" : "Winner"}</span>`;
+  const w = f.wins || [], n = (f.noms || []).length, noms = `${n} nom${n === 1 ? "" : "s"}`;
+  if (w.includes("Best Picture")) return `<span class="badge noms up">${noms}</span><span class="badge">Best Picture</span>`;
+  if (w.length) return `<span class="badge">${w.length} win${w.length === 1 ? "" : "s"} · ${noms}</span>`;
+  return n ? `<span class="badge noms">${noms}</span>` : "";
 }
 const svcsOf = f => Object.keys(f.offers).filter(s => S.on.includes(s));
 const rank = f => f.race ? 1e6 + f.race[0].nom * 10 + Math.max(...f.race.map(r => r.win)) :
@@ -354,7 +358,7 @@ function filmHead(f, short) {
 }
 
 // ---------- nav ----------
-const NAV = [["service", "By service"], ["year", "By Oscar year"], ["services", "Services"]];
+const NAV = [["service", "By service"], ["year", "By Oscar year"], ["services", "Services"], ["refresh", "↻ Refresh"]];
 function renderNav() {
   const n = S.rows.reduce((a, r) => a + r.films.length, 0);
   $("nav").innerHTML = `<div class="brand">${STATUE}<span>Oscars <b>Watch</b></span></div>` +
@@ -378,7 +382,7 @@ function openDetail(f) {
     ${on.length ? "" : `<div class="note">Not on any of your services. Turn one on under Services.</div>`}
     <div class="desc" style="-webkit-line-clamp:5">${esc(f.desc || "")}</div>${aw}
     <div class="credits">${f.director ? `<b>Directed by</b> ${esc(f.director.join(", "))}<br>` : ""}${f.cast ? `<b>Starring</b> ${esc(f.cast.join(", "))}` : ""}</div></div>`;
-  paint($("dposter"), f.poster);
+  paint($("dposter"), String(f.poster || "").replace("/s592/", "/s718/"));
   d.classList.remove("open"); void d.offsetWidth; d.classList.add("open");
   S.zone = "detail"; focusAct();
 }
@@ -433,11 +437,17 @@ function move(dx, dy) {
 }
 function select() {
   if (S.zone === "rows") { const f = current(); if (f) openDetail(f); }
-  else if (S.zone === "nav") { const k = NAV[S.nav][0]; if (k === "services") openServices(); else if (k !== S.group) { S.group = k; store.set("group", k); S.row = 0; S.col = {}; heroId = null; buildRows(); } }
+  else if (S.zone === "nav") { const k = NAV[S.nav][0]; if (k === "services") openServices(); else if (k === "refresh") refresh(); else if (k !== S.group) { S.group = k; store.set("group", k); S.row = 0; S.col = {}; heroId = null; buildRows(); } }
   else if (S.zone === "detail") { const a = document.querySelectorAll("#dwrap .act")[S.dfocus]; if (a && S.detail) { if (!launch(S.detail, a.dataset.svc)) a.click(); } }
   else if (S.zone === "svc") { if (S.svcFocus === D.services.length) closeServices(); else toggleSvc(S.svcFocus); }
 }
 // back: returns true when the page handled it (the TV app closes itself otherwise)
+// Refresh: loads the newest page and films (the TV app also clears its cache)
+function refresh() {
+  toast("Refreshing…");
+  if (APP && APP.reload) { APP.reload(); return; }
+  const u = new URL(location.href); u.searchParams.set("r", Date.now()); location.replace(u.toString());
+}
 window.tvBack = function () {
   if (S.zone === "svc") { closeServices(); return true; }
   if (S.zone === "detail") { closeDetail(); return true; }

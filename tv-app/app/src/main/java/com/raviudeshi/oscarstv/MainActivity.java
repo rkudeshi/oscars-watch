@@ -43,7 +43,7 @@ public class MainActivity extends Activity {
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(false);
-        s.setCacheMode(WebSettings.LOAD_DEFAULT);
+        s.setCacheMode(WebSettings.LOAD_DEFAULT);   // the films (tv.json) are always fetched fresh; Refresh clears the rest
         web.addJavascriptInterface(new Bridge(), "OscarsTV");
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -207,5 +207,15 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public boolean isApp() { return true; }
+
+        /** The Refresh button: drop the cached page and load the newest one from the site. */
+        @JavascriptInterface
+        public void reload() {
+            runOnUiThread(() -> {
+                pageReady = false;
+                web.clearCache(true);
+                web.loadUrl(SITE + "?r=" + System.currentTimeMillis());
+            });
+        }
     }
 }
