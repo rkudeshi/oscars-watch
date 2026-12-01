@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oscars Watch TV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Manrope:wght@400;500;700&display=swap">
+<style>
+/* Layout: a ten-foot screen. Hero for the focused film on top, poster rows below that slide under it. Single dark look. */
+:root {
+  --bg: #0b0a0d;          /* theater dark, a touch of plum */
+  --panel: #17151b;
+  --fg: #f4f1ea;
+  --muted: #a59fae;
+  --gold: #e6b94c;        /* statuette gold, used only for Oscar facts and focus */
+  --gold-deep: #8a6a1f;
+  --ring: #ffffff;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body: "Manrope", "Segoe UI", Roboto, system-ui, sans-serif;
+  --s: min(1vw, 1.78vh);  /* one unit; the whole screen scales from it */
+  --tile-w: calc(var(--s) * 11.2);
+  --tile-gap: calc(var(--s) * 1.1);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; background: var(--bg); color: var(--fg); overflow: hidden; }
+body { font-family: var(--body); font-size: calc(var(--s) * 1.25); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+
+#app { position: relative; width: 100%; height: 100%; overflow: hidden; }
+
+/* ---------- hero ---------- */
+.hero { position: absolute; inset: 0 0 auto 0; height: 60%; overflow: hidden; }
+.bd { position: absolute; top: 0; right: 0; width: 72%; height: 100%; background-size: cover; background-position: center 25%;
+  opacity: 0; transition: opacity .5s var(--ease), transform 6s linear; transform: scale(1.04); }
+.bd.on { opacity: 1; transform: scale(1); }
+.hero::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, var(--bg) 26%, rgba(11,10,13,.85) 40%, rgba(11,10,13,0) 70%),
+              linear-gradient(0deg, var(--bg) 0%, rgba(11,10,13,0) 40%); }
+.hero-text { position: absolute; z-index: 2; left: calc(var(--s) * 4); top: calc(var(--s) * 7.5); width: 44%; }
+.hero-text.swap { animation: rise .45s var(--ease); }
+@keyframes rise { from { opacity: 0; transform: translateY(calc(var(--s) * .8)); } to { opacity: 1; transform: none; } }
+.eyebrow { font-size: calc(var(--s) * 1.05); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); font-weight: 700;
+  display: flex; align-items: center; gap: calc(var(--s) * .6); }
+.eyebrow svg { width: calc(var(--s) * 1.2); height: calc(var(--s) * 1.8); flex: none; }
+.h-title { font-family: var(--display); font-weight: 800; font-size: calc(var(--s) * 4.1); line-height: 1; margin: calc(var(--s) * .7) 0;
+  letter-spacing: -.01em; text-wrap: balance; text-shadow: 0 2px 20px rgba(0,0,0,.6); }
+.meta { display: flex; flex-wrap: wrap; gap: calc(var(--s) * 1.1); color: var(--muted); font-weight: 500; align-items: center; }
+.meta .rt { color: var(--fg); }
+.meta .tag { border: 1px solid var(--muted); padding: 0 calc(var(--s) * .4); border-radius: 3px; font-size: .85em; }
+.desc { margin-top: calc(var(--s) * 1); line-height: 1.45; color: #d9d4dd; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.on-svc { margin-top: calc(var(--s) * 1.1); display: flex; gap: calc(var(--s) * .6); flex-wrap: wrap; }
+.chip { font-size: calc(var(--s) * 1); font-weight: 700; padding: calc(var(--s) * .25) calc(var(--s) * .8); border-radius: 99px; background: rgba(255,255,255,.1); }
+.chip.off { opacity: .45; }
+
+/* ---------- top nav ---------- */
+.nav { position: absolute; z-index: 5; top: calc(var(--s) * 2.4); left: calc(var(--s) * 4); right: calc(var(--s) * 4);
+  display: flex; align-items: center; gap: calc(var(--s) * 2.6); }
+.brand { font-family: var(--display); font-weight: 800; font-size: calc(var(--s) * 1.7); letter-spacing: .02em; display: flex; align-items: center; gap: calc(var(--s) * .5); margin-right: calc(var(--s) * 1); }
+.brand svg { width: calc(var(--s) * 1.4); height: calc(var(--s) * 2.2); }
+.brand b { color: var(--gold); }
+.nav-item { font-weight: 700; color: var(--muted); padding: calc(var(--s) * .35) calc(var(--s) * 1); border-radius: 99px; transition: all .2s var(--ease); }
+.nav-item.cur { color: var(--fg); }
+.nav-item.focus { background: var(--fg); color: var(--bg); transform: scale(1.08); }
+.nav .count { margin-left: auto; color: var(--muted); font-size: calc(var(--s) * 1); }
+
+/* ---------- rows ---------- */
+.rows { position: absolute; left: 0; right: 0; top: 55%; bottom: 0; overflow: hidden; }
+.rows-inner { transition: transform .38s var(--ease); will-change: transform; }
+.row { padding: 0 0 calc(var(--s) * 2.2) calc(var(--s) * 4); transition: opacity .3s var(--ease); }
+.row.dim { opacity: .55; }
+.row-h { font-family: var(--display); font-weight: 600; font-size: calc(var(--s) * 1.6); margin-bottom: calc(var(--s) * .9); display: flex; align-items: baseline; gap: calc(var(--s) * .8); }
+.row-h small { font-family: var(--body); font-weight: 500; color: var(--muted); font-size: calc(var(--s) * 1.05); }
+.track { display: flex; gap: var(--tile-gap); transition: transform .38s var(--ease); will-change: transform; padding: calc(var(--s) * .8) 0; }
+.tile { position: relative; flex: none; width: var(--tile-w); aspect-ratio: 2 / 3; border-radius: calc(var(--s) * .5); background: var(--panel) center / cover no-repeat;
+  transition: transform .28s var(--ease), box-shadow .28s var(--ease), opacity .3s var(--ease); transform-origin: center; box-shadow: 0 0 0 0 transparent; }
+.tile .fallback { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: calc(var(--s) * .8);
+  font-family: var(--display); font-weight: 600; color: var(--muted); }
+.tile.has-img .fallback { display: none; }
+.tile.gone { opacity: 0; }
+.tile.focus { transform: scale(1.16); z-index: 3; box-shadow: 0 0 0 calc(var(--s) * .22) var(--ring), 0 calc(var(--s) * 1.2) calc(var(--s) * 3) rgba(0,0,0,.7); }
+.row:not(.cur) .tile.focus { transform: none; box-shadow: none; }
+.badge { position: absolute; left: 0; bottom: calc(var(--s) * .8); max-width: 92%; font-size: calc(var(--s) * .78); font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+  padding: calc(var(--s) * .25) calc(var(--s) * .55); border-radius: 0 3px 3px 0; background: var(--gold); color: #1a1405; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.badge.race { background: rgba(11,10,13,.82); color: var(--gold); }
+.empty { padding: calc(var(--s) * 3) calc(var(--s) * 4); color: var(--muted); font-size: calc(var(--s) * 1.5); }
+
+/* ---------- detail page ---------- */
+.detail { position: absolute; inset: 0; z-index: 20; background: var(--bg); visibility: hidden; opacity: 0; transition: opacity .35s var(--ease), visibility 0s .35s; }
+.detail.open { visibility: visible; opacity: 1; transition: opacity .35s var(--ease); }
+.detail .dbd { position: absolute; inset: 0 0 0 30%; background-size: cover; background-position: center 20%; transform: scale(1.12); transition: transform 1.4s var(--ease); }
+.detail.open .dbd { transform: scale(1); }
+.detail::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, var(--bg) 30%, rgba(11,10,13,.75) 52%, rgba(11,10,13,.15) 80%), linear-gradient(0deg, var(--bg), rgba(11,10,13,0) 45%); }
+.dwrap { position: absolute; z-index: 2; left: calc(var(--s) * 4); top: calc(var(--s) * 4); bottom: calc(var(--s) * 3); width: 54%; display: flex; gap: calc(var(--s) * 2.4);
+  transform: translateX(calc(var(--s) * -3)); opacity: 0; transition: transform .5s var(--ease) .08s, opacity .5s var(--ease) .08s; }
+.detail.open .dwrap { transform: none; opacity: 1; }
+.dposter { flex: none; align-self: flex-start; width: calc(var(--s) * 15); aspect-ratio: 2 / 3; border-radius: calc(var(--s) * .6); background: var(--panel) center / cover; box-shadow: 0 calc(var(--s) * 1.5) calc(var(--s) * 4) rgba(0,0,0,.6); }
+.dmain { min-width: 0; display: flex; flex-direction: column; gap: calc(var(--s) * 1); }
+.dmain .h-title { font-size: calc(var(--s) * 3.6); margin: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: calc(var(--s) * 1); margin: calc(var(--s) * .6) 0; }
+.act { display: inline-flex; align-items: center; gap: calc(var(--s) * .6); font-weight: 700; font-size: calc(var(--s) * 1.25); padding: calc(var(--s) * .75) calc(var(--s) * 1.6);
+  border-radius: calc(var(--s) * .45); background: rgba(255,255,255,.14); transition: transform .2s var(--ease), background .2s; }
+.act svg { width: calc(var(--s) * 1.1); height: calc(var(--s) * 1.1); }
+.act.focus { background: var(--fg); color: var(--bg); transform: scale(1.07); }
+.act.dimmed { opacity: .5; }
+.note { color: var(--muted); font-size: calc(var(--s) * 1); }
+.awards { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--s) * .35) calc(var(--s) * 2); font-size: calc(var(--s) * 1.08); }
+.awards div { display: flex; align-items: center; gap: calc(var(--s) * .5); min-width: 0; }
+.awards .won { color: var(--gold); font-weight: 700; }
+.awards svg { width: calc(var(--s) * .8); height: calc(var(--s) * 1.2); flex: none; }
+.bar { flex: none; width: calc(var(--s) * 4); height: calc(var(--s) * .45); border-radius: 9px; background: rgba(255,255,255,.15); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--gold); }
+.pct { flex: none; width: calc(var(--s) * 3); text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+.sec-h { font-size: calc(var(--s) * .95); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-top: calc(var(--s) * .5); }
+.credits { color: #d9d4dd; line-height: 1.5; }
+.credits b { color: var(--muted); font-weight: 500; }
+
+/* ---------- services ---------- */
+.svc-page { position: absolute; inset: 0; z-index: 30; background: rgba(11,10,13,.97); display: grid; place-items: center; visibility: hidden; opacity: 0; transition: opacity .3s var(--ease), visibility 0s .3s; }
+.svc-page.open { visibility: visible; opacity: 1; transition: opacity .3s var(--ease); }
+.svc-box { width: min(92%, calc(var(--s) * 80)); transform: scale(.96); transition: transform .35s var(--ease); }
+.svc-page.open .svc-box { transform: none; }
+.svc-box h2 { font-family: var(--display); font-size: calc(var(--s) * 3); margin: 0 0 calc(var(--s) * .4); }
+.svc-box p { color: var(--muted); margin: 0 0 calc(var(--s) * 2); }
+.svc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(var(--s) * 1.2); }
+.svc { position: relative; padding: calc(var(--s) * 1.6) calc(var(--s) * 1.4); border-radius: calc(var(--s) * .7); background: var(--panel); text-align: left; transition: transform .22s var(--ease), box-shadow .22s var(--ease), opacity .2s; }
+.svc .n { font-family: var(--display); font-weight: 600; font-size: calc(var(--s) * 1.7); display: block; }
+.svc .c { color: var(--muted); font-size: calc(var(--s) * 1); }
+.svc .sw { position: absolute; right: calc(var(--s) * 1.2); top: calc(var(--s) * 1.4); width: calc(var(--s) * 3.2); height: calc(var(--s) * 1.8); border-radius: 99px; background: #3a3640; transition: background .2s; }
+.svc .sw::after { content: ""; position: absolute; top: 12%; left: 8%; width: calc(var(--s) * 1.4); height: calc(var(--s) * 1.4); border-radius: 50%; background: #fff; transition: transform .25s var(--ease); }
+.svc.on .sw { background: var(--gold); }
+.svc.on .sw::after { transform: translateX(calc(var(--s) * 1.4)); }
+.svc:not(.on) { opacity: .6; }
+.svc.focus { transform: scale(1.06); box-shadow: 0 0 0 calc(var(--s) * .22) var(--ring); opacity: 1; }
+.done { margin-top: calc(var(--s) * 2); font-weight: 700; padding: calc(var(--s) * .8) calc(var(--s) * 2.4); border-radius: calc(var(--s) * .45); background: rgba(255,255,255,.14); transition: transform .2s var(--ease); }
+.done.focus { background: var(--fg); color: var(--bg); transform: scale(1.07); }
+
+.hint { position: absolute; right: calc(var(--s) * 2); bottom: calc(var(--s) * 1.2); z-index: 40; color: var(--muted); font-size: calc(var(--s) * .95); background: rgba(23,21,27,.9); padding: calc(var(--s) * .5) calc(var(--s) * 1); border-radius: 6px; }
+.toast { position: absolute; left: 50%; bottom: calc(var(--s) * 3); z-index: 50; transform: translate(-50%, calc(var(--s) * 2)); opacity: 0; transition: all .3s var(--ease);
+  background: var(--fg); color: var(--bg); font-weight: 700; padding: calc(var(--s) * .8) calc(var(--s) * 1.6); border-radius: 8px; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+.loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: calc(var(--s) * 1.6); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="hero" id="hero">
+    <div class="bd" id="bd0"></div><div class="bd" id="bd1"></div>
+    <div class="hero-text" id="htext"></div>
+  </div>
+  <nav class="nav" id="nav"></nav>
+  <div class="rows" id="rows"><div class="rows-inner" id="rowsIn"></div></div>
+  <section class="detail" id="detail" aria-modal="true"><div class="dbd" id="dbd"></div><div class="dwrap" id="dwrap"></div></section>
+  <section class="svc-page" id="svcPage"><div class="svc-box" id="svcBox"></div></section>
+  <div class="loading" id="loading">Loading the films…</div>
+  <div class="toast" id="toast"></div>
+  <div class="hint" id="hint" hidden>Arrow keys to move · Enter to open · Esc to go back</div>
+</div>
+<script>
+"use strict";
+// Statuette mark (drawn here, used for wins and the brand)
+const STATUE = `<svg viewBox="0 0 12 18" aria-hidden="true"><path fill="currentColor" d="M6 0a1.6 1.6 0 1 1 0 3.2A1.6 1.6 0 0 1 6 0Zm-1.6 3.6h3.2l.5 3.2-.9.5.3 6.2H4.5l.3-6.2-.9-.5.5-3.2ZM3.6 14.2h4.8l.6 1.4H3l.6-1.4ZM2.2 16h7.6v2H2.2v-2Z"/></svg>`;
+const PLAY = `<svg viewBox="0 0 10 10" aria-hidden="true"><path fill="currentColor" d="M1.5 .6 9.2 5l-7.7 4.4z"/></svg>`;
+const APP = window.OscarsTV || null;           // set by the Android TV app
+const DEFAULT_ON = ["Netflix", "HBO Max", "Disney+", "Hulu", "Prime Video"];
+const SHORT = {"Best Picture":"Picture","Best Director":"Director","Best Actress":"Actress","Best Actor":"Actor","Best Supporting Actress":"Supporting Actress","Best Supporting Actor":"Supporting Actor","Best Adapted Screenplay":"Adapted Screenplay","Best Original Screenplay":"Original Screenplay","Best Cinematography":"Cinematography","Best Costume Design":"Costume Design","Best Film Editing":"Film Editing","Best Makeup and Hairstyling":"Makeup & Hairstyling","Best Production Design":"Production Design","Best Score":"Score","Best Song":"Song","Best Sound":"Sound","Best Visual Effects":"Visual Effects","Best Animated Feature":"Animated Feature","Best Documentary Feature":"Documentary","Best International Film":"International Film","Best Animated Short":"Animated Short","Best Documentary Short":"Documentary Short","Best Live Action Short":"Live Action Short","Best Casting":"Casting","Best Stunt Design":"Stunt Design"};
+const ORD = y => { const n = y - 1928, s = ["th","st","nd","rd"], v = n % 100; return n + (s[(v-20)%10] || s[v] || s[0]); };
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $ = id => document.getElementById(id);
+const store = { get(k, d) { try { const v = localStorage.getItem("otv-" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+                set(k, v) { try { localStorage.setItem("otv-" + k, JSON.stringify(v)); } catch (e) {} } };
+
+let D = null, BY_ID = {};
+const S = { group: store.get("group", "service"), on: store.get("services", DEFAULT_ON), zone: "rows", nav: 0, row: 0, col: {}, rows: [],
+            detail: null, dfocus: 0, svcFocus: 0 };
+
+// ---------- images: plain URLs, or "sprite:file|x|y|w|h|W|H" for the offline preview ----------
+function paint(el, src) {
+  if (!src) return;
+  if (src.startsWith("sprite:")) {   // cover the box with one cell of the sheet
+    const [file, x, y, sw, sh, W, H] = src.slice(7).split("|").map((v, i) => i ? +v : v);
+    const bw = el.offsetWidth || 100, bh = el.offsetHeight || 150, k = Math.max(bw / sw, bh / sh);
+    el.style.backgroundImage = `url("${file}")`; el.style.backgroundSize = `${W*k}px ${H*k}px`;
+    el.style.backgroundPosition = `${-x*k + (bw - sw*k) / 2}px ${-y*k + (bh - sh*k) / 2}px`;
+  } else { el.style.backgroundImage = `url("${src}")`; el.style.backgroundSize = "cover"; el.style.backgroundPosition = ""; }
+  el.classList.add("has-img");
+}
+
+// ---------- what each film says in one line ----------
+function oscarLine(f) {
+  if (f.race) { const b = f.race[0]; return `${D.year} race · ${b.nom}% to be nominated for ${SHORT[b.cat] || b.cat}`; }
+  const w = f.wins || [];
+  if (w.includes("Best Picture")) return `${ORD(f.oscar)} Oscars · Won Best Picture`;
+  if (w.length) return `${ORD(f.oscar)} Oscars · Won ${w.length > 1 ? w.length + " Oscars" : SHORT[w[0]] || w[0]}`;
+  const n = (f.noms || []).length; return `${ORD(f.oscar)} Oscars · ${n} nomination${n === 1 ? "" : "s"}`;
+}
+function badge(f) {
+  if (f.race && S.group === "year") return "";
+  if (f.race) return `<span class="badge race">${D.year} race</span>`;
+  const w = f.wins || []; if (!w.length) return "";
+  return `<span class="badge">${w.includes("Best Picture") ? "Best Picture" : w.length > 1 ? w.length + " Oscars" : "Winner"}</span>`;
+}
+const svcsOf = f => Object.keys(f.offers).filter(s => S.on.includes(s));
+const rank = f => f.race ? 1e6 + f.race[0].nom * 10 + Math.max(...f.race.map(r => r.win)) :
+  ((f.wins || []).includes("Best Picture") ? 5e5 : 0) + (f.wins || []).length * 2e3 + (f.noms || []).length * 100 + (f.oscar - 2000);
+const byRank = (a, b) => rank(b) - rank(a);
+const runtime = m => m ? `${Math.floor(m/60) ? Math.floor(m/60) + "h " : ""}${m % 60}m` : "";
+
+// ---------- rows ----------
+function buildRows() {
+  const films = D.films.filter(f => svcsOf(f).length);
+  const rows = [];
+  if (S.group === "service") {
+    const race = films.filter(f => f.race).sort(byRank);
+    if (race.length) rows.push({ title: `The ${D.year} race`, sub: "Contenders streaming now", films: race });
+    const bp = films.filter(f => (f.wins || []).includes("Best Picture")).sort((a, b) => b.oscar - a.oscar);
+    if (bp.length) rows.push({ title: "Best Picture winners", sub: `${bp.length} on your services`, films: bp });
+    for (const s of D.services) if (S.on.includes(s)) {
+      const fs = films.filter(f => f.offers[s]).sort(byRank);
+      if (fs.length) rows.push({ title: s, sub: `${fs.length} films`, films: fs });
+    }
+  } else {
+    const years = [...new Set(films.map(f => f.oscar))].sort((a, b) => b - a);
+    for (const y of years) {
+      const fs = films.filter(f => f.oscar === y).sort(byRank);
+      rows.push({ title: y === D.year ? `${y} · this year's race` : `${y} Oscars`, sub: y === D.year ? "Contenders streaming now" : `${ORD(y)} Academy Awards · ${fs.length} films`, films: fs });
+    }
+  }
+  S.rows = rows;
+  S.row = Math.min(S.row, Math.max(0, rows.length - 1));
+  $("rowsIn").innerHTML = rows.map((r, i) => `<div class="row" data-r="${i}"><div class="row-h">${esc(r.title)} <small>${esc(r.sub)}</small></div><div class="track">${
+    r.films.map((f, j) => `<button class="tile" data-r="${i}" data-c="${j}" aria-label="${esc(f.title)}"><span class="fallback">${esc(f.title)}</span>${badge(f)}</button>`).join("")}</div></div>`).join("")
+    || `<div class="empty">Nothing here. Turn on a service under Services.</div>`;
+  renderNav(); place(true);
+}
+function tileW() { const t = document.querySelector(".tile"); return t ? t.getBoundingClientRect().width / (t.classList.contains("focus") ? 1.16 : 1) : 100; }
+function gapW() { return parseFloat(getComputedStyle(document.documentElement).fontSize) && (Math.min(innerWidth / 100, innerHeight * 1.78 / 100) * 1.1); }
+function loadImgs() {
+  for (let i = Math.max(0, S.row - 1); i <= Math.min(S.rows.length - 1, S.row + 2); i++) {
+    const c = S.col[i] || 0, tiles = document.querySelectorAll(`.tile[data-r="${i}"]`);
+    for (let j = Math.max(0, c - 2); j < Math.min(tiles.length, c + 12); j++) if (!tiles[j].dataset.p) { tiles[j].dataset.p = 1; paint(tiles[j], S.rows[i].films[j].poster); }
+  }
+}
+function place(instant) {
+  const rowsEls = document.querySelectorAll(".row");
+  rowsEls.forEach((el, i) => {
+    el.classList.toggle("cur", i === S.row && S.zone === "rows"); el.classList.toggle("dim", i < S.row);
+    const c = S.col[i] || 0, tr = el.querySelector(".track");
+    tr.style.transform = `translateX(${-c * (tileW() + gapW())}px)`;
+    el.querySelectorAll(".tile").forEach((t, j) => { t.classList.remove("focus"); t.classList.toggle("gone", j < c); });
+    const t = el.querySelector(`.tile[data-c="${c}"]`); if (t) t.classList.add("focus");
+  });
+  const cur = rowsEls[S.row]; if (cur) $("rowsIn").style.transform = `translateY(${-cur.offsetTop}px)`;
+  loadImgs(); hero();
+}
+let heroT = 0, heroId = null, bdFlip = 0;
+function current() { const r = S.rows[S.row]; return r ? r.films[S.col[S.row] || 0] : null; }
+function hero() {
+  clearTimeout(heroT);
+  heroT = setTimeout(() => {
+    const f = current(); if (!f || f.id === heroId) return; heroId = f.id;
+    const a = $("bd" + bdFlip), b = $("bd" + (1 - bdFlip)); bdFlip = 1 - bdFlip;
+    b.classList.remove("on"); b.style.backgroundImage = ""; paint(b, f.backdrop || f.poster);
+    requestAnimationFrame(() => { b.classList.add("on"); a.classList.remove("on"); });
+    const ht = $("htext"); ht.classList.remove("swap"); void ht.offsetWidth; ht.classList.add("swap");
+    ht.innerHTML = filmHead(f, true);
+  }, 140);
+}
+function filmHead(f, short) {
+  const meta = [f.year, runtime(f.runtime), f.rating ? `<span class="tag">${esc(f.rating)}</span>` : "", f.rt != null ? `<span class="rt">${f.fresh ? "Certified fresh" : "Rotten Tomatoes"} ${f.rt}%</span>` : "", (f.genres || []).join(" · ")].filter(Boolean);
+  const svc = Object.keys(f.offers).map(s => `<span class="chip${S.on.includes(s) ? "" : " off"}">${esc(s)}</span>`).join("");
+  return `<div class="eyebrow">${STATUE}${esc(oscarLine(f))}</div><div class="h-title">${esc(f.title)}</div><div class="meta">${meta.map(m => `<span>${m}</span>`).join("")}</div>
+    ${short ? `<div class="desc">${esc(f.desc || "")}</div><div class="on-svc">${svc}</div>` : ""}`;
+}
+
+// ---------- nav ----------
+const NAV = [["service", "By service"], ["year", "By Oscar year"], ["services", "Services"]];
+function renderNav() {
+  const n = S.rows.reduce((a, r) => a + r.films.length, 0);
+  $("nav").innerHTML = `<div class="brand">${STATUE}<span>Oscars <b>Watch</b></span></div>` +
+    NAV.map(([k, l], i) => `<button class="nav-item${k === S.group ? " cur" : ""}${S.zone === "nav" && S.nav === i ? " focus" : ""}" data-nav="${i}">${l}</button>`).join("") +
+    `<span class="count">${new Set(D.films.filter(f => svcsOf(f).length).map(f => f.title)).size} films on ${S.on.length} services</span>`;
+}
+
+// ---------- detail ----------
+function openDetail(f) {
+  S.detail = f; S.dfocus = 0;
+  const d = $("detail"), on = svcsOf(f), off = Object.keys(f.offers).filter(s => !on.includes(s));
+  $("dbd").style.backgroundImage = ""; paint($("dbd"), f.backdrop || f.poster);
+  const acts = [...on.map(s => `<a class="act" href="${esc(f.offers[s].web || "#")}" target="_blank" rel="noopener" data-svc="${esc(s)}">${PLAY}Open in ${esc(s)}</a>`),
+                ...off.map(s => `<a class="act dimmed" href="${esc(f.offers[s].web || "#")}" target="_blank" rel="noopener" data-svc="${esc(s)}">${esc(s)} (turned off)</a>`)];
+  let aw = "";
+  if (f.race) aw = `<div class="sec-h">Chance of a nomination · Gold Derby</div><div class="awards">${f.race.slice(0, 8).map(r =>
+      `<div><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(SHORT[r.cat] || r.cat)}</span><span class="bar"><i style="width:${r.nom}%"></i></span><span class="pct">${r.nom}%</span></div>`).join("")}</div>`;
+  else { const w = f.wins || [], rest = (f.noms || []).filter(c => !w.includes(c));
+    aw = `<div class="sec-h">${ORD(f.oscar)} Academy Awards · ${f.oscar}</div><div class="awards">${[...w.map(c => `<div class="won">${STATUE}Won ${esc(c)}</div>`), ...rest.map(c => `<div>Nominated · ${esc(c.replace(/^Best /, ""))}</div>`)].join("")}</div>`; }
+  $("dwrap").innerHTML = `<div class="dposter" id="dposter"></div><div class="dmain">${filmHead(f, false)}<div class="acts">${acts.join("")}</div>
+    ${on.length ? "" : `<div class="note">Not on any of your services. Turn one on under Services.</div>`}
+    <div class="desc" style="-webkit-line-clamp:5">${esc(f.desc || "")}</div>${aw}
+    <div class="credits">${f.director ? `<b>Directed by</b> ${esc(f.director.join(", "))}<br>` : ""}${f.cast ? `<b>Starring</b> ${esc(f.cast.join(", "))}` : ""}</div></div>`;
+  paint($("dposter"), f.poster);
+  d.classList.remove("open"); void d.offsetWidth; d.classList.add("open");
+  S.zone = "detail"; focusAct();
+}
+function focusAct() { document.querySelectorAll("#dwrap .act").forEach((a, i) => a.classList.toggle("focus", i === S.dfocus)); }
+function closeDetail() { $("detail").classList.remove("open"); S.detail = null; S.zone = "rows"; place(); }
+function launch(f, s) {
+  const o = f.offers[s]; if (!o) return;
+  if (APP && APP.open) { const ok = APP.open(s, o.tv || "", o.web || ""); if (!ok) toast(`Couldn't open ${s}. Is the app installed?`); return true; }
+  return false;   // browser: the link opens the service's web page
+}
+let toastT = 0;
+function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("on"), 2600); }
+
+// ---------- services ----------
+function openServices() {
+  S.zone = "svc"; S.svcFocus = 0; renderServices();
+  const p = $("svcPage"); p.classList.add("open");
+}
+function renderServices() {
+  const cnt = s => D.films.filter(f => f.offers[s]).length;
+  $("svcBox").innerHTML = `<h2>Your services</h2><p>Turn on the services you pay for. Rows and buttons only show these.</p><div class="svc-grid">${
+    D.services.map((s, i) => `<button class="svc${S.on.includes(s) ? " on" : ""}${S.svcFocus === i ? " focus" : ""}" data-svc-i="${i}"><span class="n">${esc(s)}</span><span class="c">${cnt(s)} Oscar films</span><span class="sw"></span></button>`).join("")
+  }</div><button class="done${S.svcFocus === D.services.length ? " focus" : ""}" data-done="1">Done</button>`;
+}
+function toggleSvc(i) {
+  const s = D.services[i]; S.on = S.on.includes(s) ? S.on.filter(x => x !== s) : D.services.filter(x => x === s || S.on.includes(x));
+  store.set("services", S.on); tellApp(); renderServices();
+}
+function tellApp() { try { if (APP && APP.setServices) APP.setServices(JSON.stringify(S.on)); } catch (e) {} }
+function closeServices() { $("svcPage").classList.remove("open"); S.zone = "nav"; S.nav = 2; S.col = {}; S.row = 0; heroId = null; buildRows(); }
+
+// ---------- remote / keyboard ----------
+function move(dx, dy) {
+  if (S.zone === "svc") {
+    const n = D.services.length, cols = 4; let i = S.svcFocus;
+    if (i === n) { if (dy < 0) i = n - cols; }
+    else { if (dx) i = Math.max(0, Math.min(n - 1, i + dx)); if (dy > 0) i = i + cols >= n ? n : i + cols; if (dy < 0 && i - cols >= 0) i -= cols; }
+    S.svcFocus = i; renderServices(); return;
+  }
+  if (S.zone === "detail") { const n = document.querySelectorAll("#dwrap .act").length; if (dx) S.dfocus = Math.max(0, Math.min(n - 1, S.dfocus + dx)); focusAct(); return; }
+  if (S.zone === "nav") {
+    if (dx) S.nav = Math.max(0, Math.min(NAV.length - 1, S.nav + dx));
+    if (dy > 0 && S.rows.length) { S.zone = "rows"; renderNav(); place(); return; }
+    renderNav(); return;
+  }
+  if (dy) {
+    if (dy < 0 && S.row === 0) { S.zone = "nav"; S.nav = NAV.findIndex(n => n[0] === S.group); renderNav(); place(); return; }
+    S.row = Math.max(0, Math.min(S.rows.length - 1, S.row + dy));
+  }
+  if (dx) { const r = S.rows[S.row]; if (r) S.col[S.row] = Math.max(0, Math.min(r.films.length - 1, (S.col[S.row] || 0) + dx)); }
+  place();
+}
+function select() {
+  if (S.zone === "rows") { const f = current(); if (f) openDetail(f); }
+  else if (S.zone === "nav") { const k = NAV[S.nav][0]; if (k === "services") openServices(); else if (k !== S.group) { S.group = k; store.set("group", k); S.row = 0; S.col = {}; heroId = null; buildRows(); } }
+  else if (S.zone === "detail") { const a = document.querySelectorAll("#dwrap .act")[S.dfocus]; if (a && S.detail) { if (!launch(S.detail, a.dataset.svc)) a.click(); } }
+  else if (S.zone === "svc") { if (S.svcFocus === D.services.length) closeServices(); else toggleSvc(S.svcFocus); }
+}
+// back: returns true when the page handled it (the TV app closes itself otherwise)
+window.tvBack = function () {
+  if (S.zone === "svc") { closeServices(); return true; }
+  if (S.zone === "detail") { closeDetail(); return true; }
+  if (S.zone === "rows" && (S.row > 0 || (S.col[S.row] || 0) > 0)) { if ((S.col[S.row] || 0) > 0) S.col[S.row] = 0; else S.row = 0; place(); return true; }
+  return false;
+};
+// opened from a home screen poster: the app calls this with the film's id
+window.tvOpenFilm = function (id) { const f = BY_ID[id]; if (!f || !D) return false; if (S.zone === "svc") closeServices(); openDetail(f); return true; };
+
+// the TV app sends remote buttons here (Up, Down, Left, Right, Select)
+window.tvKey = function (k) {
+  const map = { Left: [-1, 0], Right: [1, 0], Up: [0, -1], Down: [0, 1] };
+  if (map[k]) move(...map[k]); else if (k === "Select") select();
+};
+let lastKey = 0;
+document.addEventListener("keydown", e => {
+  const k = e.key, now = performance.now();
+  const map = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+  if (map[k]) { e.preventDefault(); if (e.repeat && now - lastKey < 70) return; lastKey = now; move(...map[k]); }
+  else if (k === "Enter" || k === " ") { e.preventDefault(); select(); }
+  else if (k === "Escape" || k === "Backspace" || k === "GoBack" || k === "BrowserBack") { e.preventDefault(); tvBack(); }
+});
+// mouse and touch (the browser preview)
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-r],[data-nav],[data-svc-i],[data-done],.act"); if (!t) return;
+  if (t.classList.contains("act")) { const i = [...document.querySelectorAll("#dwrap .act")].indexOf(t); S.dfocus = i; focusAct(); if (launch(S.detail, t.dataset.svc)) e.preventDefault(); return; }
+  e.preventDefault();
+  if (t.dataset.nav != null) { S.zone = "nav"; S.nav = +t.dataset.nav; select(); return; }
+  if (t.dataset.svcI != null) { S.svcFocus = +t.dataset.svcI; toggleSvc(S.svcFocus); return; }
+  if (t.dataset.done) { closeServices(); return; }
+  if (t.dataset.c != null) { const r = +t.dataset.r, c = +t.dataset.c; const same = S.zone === "rows" && S.row === r && (S.col[r] || 0) === c;
+    S.zone = "rows"; S.row = r; S.col[r] = c; place(); if (same || !matchMedia("(hover: hover)").matches) openDetail(current()); else openDetail(current()); }
+});
+$("detail").addEventListener("click", e => { if (e.target === $("detail") || e.target.id === "dbd") closeDetail(); });
+document.addEventListener("wheel", e => { if (S.zone !== "rows") return; e.preventDefault(); const now = performance.now(); if (now - lastKey < 160) return; lastKey = now;
+  if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) move(Math.sign(e.deltaX), 0); else move(0, Math.sign(e.deltaY)); }, { passive: false });
+addEventListener("resize", () => { document.querySelectorAll(".tile").forEach(t => { delete t.dataset.p; t.style.backgroundImage = ""; }); place(); });
+
+// ---------- start ----------
+fetch("tv.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
+  D = d; D.films.forEach(f => BY_ID[f.id] = f);
+  S.on = S.on.filter(s => D.services.includes(s));
+  $("loading").remove(); if (!APP) $("hint").hidden = false;
+  buildRows(); tellApp();
+  const want = new URLSearchParams(location.search).get("film"); if (want) tvOpenFilm(want);
+  if (APP && APP.ready) APP.ready();
+}).catch(() => { $("loading").textContent = "Couldn't load the films. Check the internet connection and try again."; });
+</script>
+</body>
+</html>
