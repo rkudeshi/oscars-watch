@@ -6,7 +6,7 @@ eight paid services, with posters, backdrops and each service's Android TV deep 
 Usage: python3 tv.py --site ../site      (reads site/index.html from public.py, writes site/tv/tv.json)
 Keeps JustWatch ids for past films in tv_cache.json next to this file, so daily runs only look up new films.
 """
-import argparse, glob, json, os, re, sys, time, urllib.request
+import argparse, datetime, glob, json, os, re, sys, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -57,12 +57,13 @@ def find_jw(title, tmdb, year):
     q = "query S($q:String!){popularTitles(country:US,first:8,filter:{searchQuery:$q,objectTypes:[MOVIE]}){edges{node{id content(country:US,language:\"en\"){title originalReleaseYear externalIds{tmdbId}}}}}}"
     d = post(q, {"q": title})
     nodes = [e["node"] for e in (((d.get("data") or {}).get("popularTitles") or {}).get("edges") or [])]
+    # only films from the right year (some past films carry another film's TMDB id, e.g. a 2024 "Carol")
+    nodes = [n for n in nodes if abs((n["content"].get("originalReleaseYear") or 0) - year) <= 1]
     for n in nodes:
         if tmdb and str((n["content"].get("externalIds") or {}).get("tmdbId") or "") == str(tmdb):
             return n["id"]
     for n in nodes:
-        c = n["content"]
-        if norm(c.get("title")) == norm(title) and abs((c.get("originalReleaseYear") or 0) - year) <= 1:
+        if norm(n["content"].get("title")) == norm(title):
             return n["id"]
     return None
 
@@ -80,6 +81,81 @@ def nodes(ids):
         for r in ex.map(one, chunks):
             out.update(r)
     return out
+
+
+def rt_ids(tmdbs):
+    """{tmdb id: Rotten Tomatoes path like "m/anora"} from Wikidata."""
+    out, ids = {}, sorted({str(t) for t in tmdbs if t})
+    for i in range(0, len(ids), 150):
+        q = "SELECT ?t ?rt WHERE { VALUES ?t {" + " ".join(f'"{t}"' for t in ids[i:i + 150]) + "} ?i wdt:P4947 ?t; wdt:P1258 ?rt }"
+        try:
+            req = urllib.request.Request("https://query.wikidata.org/sparql?" + urllib.parse.urlencode({"query": q}),
+                                         headers={"accept": "application/sparql-results+json", "user-agent": "oscars-watch/1.0"})
+            for b in json.load(urllib.request.urlopen(req, timeout=60))["results"]["bindings"]:
+                out.setdefault(b["t"]["value"], b["rt"]["value"])
+        except Exception as e:
+            print("tv: wikidata failed:", e, file=sys.stderr)
+    return out
+
+
+def rt_scores(path, title=None):
+    """Tomatometer for all critics and for top critics from a Rotten Tomatoes page: {"id", "c", "cf", "t"} or None."""
+    try:
+        req = urllib.request.Request("https://www.rottentomatoes.com/" + path, headers={"user-agent": "Mozilla/5.0"})
+        h = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace")
+    except Exception:
+        return None
+    if title:   # a guessed address: make sure it is this film
+        t = re.search(r'<meta property="og:title" content="([^"]*)"', h)
+        if not t or norm(t.group(1)) != norm(title):
+            return None
+    out = {"id": path}
+    for key, k in (("criticsScore", "c"), ("criticsTop", "t")):
+        blk = re.search(r'"' + key + r'":\{([^}]*)\}', h)
+        if blk:
+            sp = re.search(r'"scorePercent":"(\d+)%"', blk.group(1))
+            if sp:
+                out[k] = int(sp.group(1))
+                if k == "c" and '"certified":true' in blk.group(1):
+                    out["cf"] = True
+    return out
+
+
+def add_rt(films, info, cache, today):
+    """Adds rt (all critics), rtt (top critics) and fresh to each film. Re-checks this year's films daily, past films weekly."""
+    need = []
+    for f in films:
+        n = info.get(f.get("jw"))
+        if not n:
+            continue
+        c = cache.get("rt:" + f["jw"]) or {}
+        age = (today - datetime.date.fromisoformat(c["at"])).days if c.get("at") else 999
+        if age >= (1 if f.get("race") else 7):
+            need.append(f)
+    tm = {f["jw"]: str(((info[f["jw"]].get("content") or {}).get("externalIds") or {}).get("tmdbId") or "") for f in need}
+    ids = rt_ids(tm.values())
+
+    def one(f):
+        old = cache.get("rt:" + f["jw"]) or {}
+        path = old.get("id") or ids.get(tm[f["jw"]])
+        if path:
+            return f, rt_scores(path)
+        ct = info[f["jw"]].get("content") or {}
+        slug = re.sub(r"[^a-z0-9]+", "_", (ct.get("title") or f["title"]).lower().replace("&", "and").replace("'", "")).strip("_")
+        for guess in (f"m/{slug}", f"m/{slug}_{ct.get('originalReleaseYear')}"):
+            r = rt_scores(guess, ct.get("title") or f["title"])
+            if r:
+                return f, r
+        return f, None
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        for f, r in ex.map(one, need):
+            if r:
+                cache["rt:" + f["jw"]] = dict(r, at=today.isoformat())
+            elif "rt:" + f["jw"] in cache:
+                cache["rt:" + f["jw"]]["at"] = today.isoformat()
+            else:
+                cache["rt:" + f["jw"]] = {"at": today.isoformat()}
+    print(f"tv: Rotten Tomatoes checked {len(need)} films", file=sys.stderr)
 
 
 def img(path, profile):
@@ -134,9 +210,10 @@ def main():
             for item, jid in zip(todo, ex.map(lambda it: find_jw(it["title"], it["tmdb"], p.get("films_year") or y - 1), todo)):
                 item["jw"] = jid
                 cache[item["id"]] = jid
-    json.dump(cache, open(CACHE, "w"), indent=0, sort_keys=True)
-
     info = nodes({f["jw"] for f in films if f.get("jw")})
+    add_rt([f for f in films if f.get("jw") and info.get(f["jw"]) and any(PKG.get((o.get("package") or {}).get("technicalName")) for o in info[f["jw"]].get("offers") or [])],
+           info, cache, datetime.date.today())
+    json.dump(cache, open(CACHE, "w"), indent=0, sort_keys=True)
     out = []
     for f in films:
         n = info.get(f.get("jw"))
@@ -156,6 +233,7 @@ def main():
         cr = c.get("credits") or []
         bd = (c.get("backdrops") or [{}])[0].get("backdropUrl") if c.get("backdrops") else None
         sc = c.get("scoring") or {}
+        rt = cache.get("rt:" + f["jw"]) or {}
         cats = [r["cat"] for r in f.get("race", [])] or f.get("noms", [])
         kind = "short" if all("Short" in x for x in cats) else "doc" if "Best Documentary Feature" in cats else "feature"
         out.append({k: v for k, v in {
@@ -163,7 +241,7 @@ def main():
             "kind": kind, "race": f.get("race"), "noms": f.get("noms"), "wins": f.get("wins") or None,
             "poster": img(c.get("posterUrl"), "s332"), "backdrop": img(bd, "s1440"),
             "desc": c.get("shortDescription"), "runtime": c.get("runtime"), "rating": c.get("ageCertification"),
-            "rt": sc.get("tomatoMeter"), "fresh": sc.get("certifiedFresh") or None,
+            "rt": rt.get("c", sc.get("tomatoMeter")), "fresh": (rt.get("cf") if "c" in rt else sc.get("certifiedFresh")) or None, "rtt": rt.get("t"),
             "genres": [GENRE.get(g["shortName"], g["shortName"]) for g in (c.get("genres") or [])][:3],
             "director": [x["name"] for x in cr if x.get("role") == "DIRECTOR"][:2],
             "cast": [x["name"] for x in cr if x.get("role") == "ACTOR"][:5],
