@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["builder/template.html", "builder/public.py", "builder/build.py", "builder/people.json", ".github/workflows/daily.yml"]
+    paths: ["builder/template.html", "builder/public.py", "builder/build.py", "builder/people.json", "builder/tv.py", "builder/tv.html", ".github/workflows/daily.yml"]
 
 permissions:
   contents: write
@@ -37,6 +37,14 @@ jobs:
 
       - name: Make the public page
         run: python3 builder/public.py --src out --dst site
+
+      - name: Make the TV app page (oscars.raviudeshi.com/tv/)
+        run: python3 builder/tv.py --site site || echo "TV page not updated"
+
+      - name: Add the TV app download (oscars.raviudeshi.com/tv.apk)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download tv-app -p oscars-watch-tv.apk -O site/tv.apk || echo "no TV app release yet"
 
       - name: Save today's odds and caches
         run: |
