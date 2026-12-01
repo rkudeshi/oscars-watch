@@ -371,6 +371,91 @@
    "title": "Artificial - Official Teaser Trailer - In Theaters Christmas Day"
   }
  },
+ "avatar aang the last airbender": {
+  "after": {
+   "lb": {
+    "at": "2026-12-01",
+    "avg": 3.7,
+    "reviews": [
+     {
+      "likes": 9540,
+      "spoilers": false,
+      "stars": "\u2605\u2605\u2605\u2605",
+      "text": "the entire world: \u2018this should be in theaters!\u2019 paramount: \u2018that's rough, buddy\u2019",
+      "url": "https://letterboxd.com/omnis9_/film/avatar-aang-the-last-airbender/1/",
+      "who": "anto"
+     },
+     {
+      "likes": 6106,
+      "spoilers": false,
+      "stars": "\u2605\u2605\u2605\u00bd",
+      "text": "A proof that unmatched world building and amazing characters will always carry a story, no matter how predictable it gets. This was like a reunion with old friends after 18 years, only to find out they\u2019ve grown up just as much as we have. It's beautiful.",
+      "url": "https://letterboxd.com/itsdonaldglover/film/avatar-aang-the-last-airbender/",
+      "who": "Taha"
+     },
+     {
+      "likes": 6090,
+      "spoilers": false,
+      "stars": "\u2605\u2605\u2605",
+      "text": "Legit made me ask \"Was Sokka ever funny in the original show\"",
+      "url": "https://letterboxd.com/schaffrillas/film/avatar-aang-the-last-airbender/",
+      "who": "James (Schaffrillas)"
+     },
+     {
+      "likes": 5557,
+      "spoilers": false,
+      "stars": "\u2605\u2605\u00bd",
+      "text": "Characters: aged-up Writing: dumbed-down",
+      "url": "https://letterboxd.com/flatescargots/film/avatar-aang-the-last-airbender/",
+      "who": "Jessica Wessica"
+     },
+     {
+      "likes": 5532,
+      "spoilers": false,
+      "stars": "\u2605\u2605\u2605\u2605\u2605",
+      "text": "so the real plot of this movie is just wondering why the whole gaang is insanely hot",
+      "url": "https://letterboxd.com/swjerr/film/avatar-aang-the-last-airbender/",
+      "who": "jer \u2618\ufe0f"
+     },
+     {
+      "likes": 5219,
+      "spoilers": false,
+      "stars": "",
+      "text": "\"There is no leaks in Ba Sing Se\"",
+      "url": "https://letterboxd.com/mrchort/film/avatar-aang-the-last-airbender/",
+      "who": "Johnny Geek"
+     }
+    ],
+    "slug": "avatar-aang-the-last-airbender",
+    "sp": 1
+   },
+   "stinger": {
+    "at": "2026-12-01",
+    "none": true
+   }
+  },
+  "jw": "tm1282106",
+  "tech": {
+   "ar": [
+    "2.35:1"
+   ],
+   "lang": [
+    "English"
+   ]
+  },
+  "title": "Avatar Aang: The Last Airbender",
+  "tmdb": "980431",
+  "wiki": "Avatar Aang: The Last Airbender",
+  "wiki_plot": {
+   "at": "2026-12-01",
+   "none": true,
+   "title": "Avatar Aang: The Last Airbender"
+  },
+  "yt": {
+   "id": "jgnUWvOEjw0",
+   "title": "AVATAR AANG: The last Airbender Official Trailer (2026)"
+  }
+ },
  "avedon": {
   "after": {
    "lb": {
@@ -565,6 +650,12 @@
  },
  "behemoth": {
   "jw": "tm2893631",
+  "spoiler_text": {
+   "at": "2026-12-01",
+   "coming": true,
+   "text": "Follows a musician from a family of musicians who returns to Los Angeles. A love letter to the music of the movies and the people who make it.",
+   "url": "https://themoviespoiler.com/movies/behemoth/"
+  },
   "tech": {
    "ar": [],
    "lang": [
@@ -666,6 +757,28 @@
   "yt": {
    "id": "9INUY8uKRyU",
    "title": "Being Heumann \u2014 Official Teaser | Apple TV"
+  }
+ },
+ "ben imana": {
+  "jw": "tm2877237",
+  "tech": {
+   "ar": [],
+   "lang": [
+    "Kinyarwanda"
+   ]
+  },
+  "title": "Ben'Imana",
+  "tmdb": "1405200",
+  "wiki": "Ben'Imana",
+  "wiki_plot": {
+   "at": "2026-12-01",
+   "section": "Premise",
+   "text": "Set in Rwanda in 2012, the film follows V\u00e9n\u00e9randa, a survivor of the 1994 genocide against the Tutsi, who is involved in community-led justice and reconciliation. As she faces mounting pressures in her work, a personal crisis within her family forces her to confront the limits of her beliefs.",
+   "title": "Ben'Imana"
+  },
+  "yt": {
+   "id": "jBMkG_O5jM0",
+   "title": "BEN IMANA OFFICIAL TRAILER 2026"
   }
  },
  "blue heron": {
@@ -2001,7 +2114,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-11-26",
+    "at": "2026-12-01",
     "none": true
    }
   },
@@ -2240,7 +2353,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-11-26",
+    "at": "2026-12-01",
     "none": true
    }
   },
@@ -3336,7 +3449,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-11-26",
+    "at": "2026-12-01",
     "none": true
    }
   },
@@ -3543,7 +3656,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-11-26",
+    "at": "2026-12-01",
     "none": true
    }
   },
@@ -3741,7 +3854,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-11-26",
+    "at": "2026-12-01",
     "none": true
    }
   },
@@ -4511,7 +4624,7 @@
   "tmdb": "1108427",
   "wiki": "Moana (2026 film)",
   "wiki_plot": {
-   "at": "2026-11-22",
+   "at": "2026-12-01",
    "section": "Plot",
    "text": "Long ago, on the Polynesian island of Motunui, the inhabitants worship the goddess of nature, Te Fiti: a living island who brought life to the ocean using a pounamu stone as her heart and the source of her power. Maui, the shape-shifting demigod of the wind and sea and master of wayfinding, stole Te Fiti's heart and gave humanity the power of creation. Te Fiti disintegrated, and Maui was attacked by Te K\u0101, a volcanic demon. Maui lost both the heart and his magic fish hook to the depths of the sea before he disappeared.\n\nA thousand years later, the ocean chooses Moana, the daughter of Motunui's chief Tui, to return the heart to Te Fiti. Tui and Sina, Moana's parents, try to keep her away from the ocean to prepare her to become the island's chief. Sixteen years later, blight strikes the island, killing vegetation and shrinking the fish catch. Moana suggests going beyond the island's reef with her pet pig, Pua, to catch more fish and explore the oceans, but Tui forbids it.\n\nMoana tries to conquer the reef but is overpowered by the tides and shipwrecked. Moana's grandmother, Tala, shows her a secret cavern of ships and reveals that Motunui's people were voyagers until Maui stole Te Fiti's heart; the ocean was no longer safe. Tala explains that Te K\u0101's darkness is destroying the island, but it can be cured if Moana finds Maui and has him restore Te Fiti's heart. Having been given the heart by the ocean, Tala gives it to Moana. Tala later becomes gravely ill and tells Moana to find Maui.\n\nMoana sets sail on a camakau from the cavern along with her dimwitted pet rooster, Heihei, who stowed away on it. They are caught in a typhoon and shipwrecked on an island, where she finds Maui stranded. She demands Maui return the heart, but he refuses and traps her in a cave before leaving on her boat. She escapes and confronts Maui, who reluctantly lets her on the camakau. They are attacked by Kakamora, coconut pirates who seek the heart, but Moana and Maui escape.\n\nMoana doesn't see Maui as a hero since he stole the heart and cursed the world, and convinces him to redeem himself by returning the heart. However, Maui first needs to retrieve his fishhook from Tamatoa, a giant coconut crab, in Lalotai, the Realm of Monsters. While Moana distracts Tamatoa, Maui retrieves his hook, only to find he can no longer control his shape-shifting. He is overpowered by Tamatoa, but Moana manages to help them escape. Maui reveals his first tattoo was earned when his human parents abandoned him as an infant, and the gods granted him his powers out of pity. After reassurance from Moana, Maui teaches her the art of wayfinding, regaining control of his powers, and the two grow closer.\n\nThey arrive at Te Fiti's island, only to be attacked by Te K\u0101. Moana refuses to turn back, and the confrontation badly damages Maui's hook. Unwilling to lose his hook again, Maui abandons Moana, who loses hope and tearfully asks the ocean to find someone else to restore the heart. The ocean obliges and takes the heart, but Tala's spirit appears, inspiring Moana to find her true calling. Moana retrieves the heart and sails back to confront Te K\u0101. Maui returns, having had a change of heart, and buys Moana time to reach Te Fiti by fighting Te K\u0101, thereby destroying his hook. Upon being unable to find Te Fiti, Moana realizes Te K\u0101 is Te Fiti, but corrupted without her heart. The ocean clears a path for Moana, allowing her to return the heart to Te Fiti, who heals the ocean and the islands from blight. Maui apologizes to Te Fiti, who fixes his hook and Moana's boat before falling into a deep sleep and becoming an island.\n\nMoana bids farewell to Maui and Te Fiti, then returns home and reunites with her parents. After placing a shell on top of the stack of stones placed by all previous chiefs, Moana takes up her role as chieftess and wayfinder, leading her people as they resume voyaging, accompanied by Maui.",
    "title": "Moana (2026 film)"
@@ -5078,7 +5191,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-11-26",
+    "at": "2026-12-01",
     "none": true
    }
   },
@@ -5516,7 +5629,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-11-26",
+    "at": "2026-12-01",
     "none": true
    }
   },
@@ -5870,7 +5983,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-11-26",
+    "at": "2026-12-01",
     "none": true
    }
   },
@@ -5995,6 +6108,90 @@
    "title": "Project Hail Mary - Official Trailer"
   }
  },
+ "queen at sea": {
+  "after": {
+   "lb": {
+    "at": "2026-12-01",
+    "avg": 3.8,
+    "reviews": [
+     {
+      "likes": 242,
+      "spoilers": false,
+      "stars": "\u2605\u2605\u2605\u2605\u00bd",
+      "text": "\"I can't talk right now... I'm out of words... but to say just one thing... this is why cinema exists and needs to exist, right?!\" - my companionship\nLance Hammer's 18yrs hiatus to develope this grand motherlover here is all but a bad sign that Malick takes his trillion years to finalize his Jesus epic, isn't it?\neverything fucks here, not only our beloved but permanently horny grandparents: Calder-Marshall's demente\u2026",
+      "url": "https://letterboxd.com/shookone/film/queen-at-sea/",
+      "who": "shookone"
+     },
+     {
+      "likes": 116,
+      "spoilers": false,
+      "stars": "\u2605\u2605\u2605\u00bd",
+      "text": "Super sad movie. Reminded me of \u201cThe Father\u201d and \u201cAmour\u201d, so you know it\u2019s good but it\u2019s not an easy watch.\nI noticed the filmmaker juxtaposed the elderly with the teenage generation and I\u2019m not sure it totally worked; kinda felt like two separate movies.\nBut the acting was flawless. Not a false note. Especially Tom Courtenay, who really ought to be up for Best Supporting at the Oscars but he might be edged out by mo\u2026",
+      "url": "https://letterboxd.com/paulwhauser/film/queen-at-sea/",
+      "who": "PaulWHauser"
+     },
+     {
+      "likes": 208,
+      "spoilers": false,
+      "stars": "\u2605\u2605\u2605\u2605",
+      "text": "i felt miserable throughout the entire thing",
+      "url": "https://letterboxd.com/vcxlux/film/queen-at-sea/",
+      "who": "lea"
+     },
+     {
+      "likes": 76,
+      "spoilers": false,
+      "stars": "\u2605\u2605\u2605\u2605\u00bd",
+      "text": "\u0644\u0648\u0644\u0627 \u0627\u0646\u064a \u0634\u0648\u0641\u062a \u0627\u0644\u0641\u064a\u0644\u0645 \u0641\u064a \u0623\u062d\u062f \u062a\u0648\u064a\u062a\u0627\u062a \u0639\u0628\u062f\u0627\u0644\u0644\u0647 \u0644\u0627 \u0643\u0646\u062a \u0647\u0633\u0645\u0639 \u0639\u0646\u0647 \u0648 \u0644\u0627 \u0643\u0646\u062a \u0647\u0642\u0631\u0628\u0644\u0647 \u060c \u0644\u0643\u0646 \u0627\u0644\u062d\u0642\u064a\u0642\u0629 \u0647\u0648 \u0648\u0627\u062d\u062f \u0645\u0646 \u0623\u0641\u0636\u0644 \u0623\u0641\u0644\u0627\u0645 \u0627\u0644\u0633\u0646\u0629 \u0648\u0623\u0646\u0635\u062d \u0627\u0644\u062c\u0645\u064a\u0639 \u0628\u0645\u0634\u0627\u0647\u062f\u062a\u0647\n\u0646\u0648\u0639\u064a\u0629 \u0623\u0641\u0644\u0627\u0645 \u0643\u0646\u062a \u0645\u0641\u062a\u0642\u062f\u0647\u0627 \u060c \u0623\u0641\u0644\u0627\u0645 \u062a\u0630\u0643\u0631\u0646\u0627 \u0628\u0627\u0644\u0648\u062c\u0648\u062f \u0648 \u062d\u062a\u0645\u064a\u0629 \u0627\u0644\u0645\u0648\u062a \u0648\u0635\u0639\u0648\u0628\u0627\u062a \u0627\u0644\u062d\u064a\u0627\u0629 \u060c \u0648 \u062a\u062c\u0639\u0644\u0646\u0627 \u0646\u0633\u062a\u0648\u0639\u0628 \u0645\u062f\u0649 \u0647\u0634\u0627\u0634\u0629 \u0627\u0644\u0639\u0642\u0644 \u0627\u0644\u0628\u0634\u0631\u064a \u060c \u0648\u062e\u0644\u064a\u0646\u064a \u0623\u0633\u062a\u062d\u0636\u0631 \u0625\u062d\u062f\u0649 \u0627\u0644\u062c\u0645\u0644 \u0644 \u062f \u0645\u0635\u0637\u0641\u064a \u0645\u062d\u0645\u0648\u062f \u0648 \u0647\u064a \" \u0646\u0642\u0627\u0648\u0645 \u0645\u0627 \u0646\u062d\u0628 \u0648\u0646\u062a\u062d\u0645\u0644 \u0645\u0627 \u0646\u0643\u0631\u0647 \"\n\u0647\u0644 \u0641\u0634\u0644 \u0645\u0627\u0631\u062a\u0646 \u0643 \u0632\u0648\u062c \u0641\u064a \u0645\u0642\u0627\u0648\u0645\u0629 \u0645\u0627 \u064a\u062d\u0628 \u061f \u2014 \u0627\u0644\u0639\u0644\u0627\u0642\u0629 \u0627\u0644\u062c\u0646\u0633\u064a\u0629 \u0645\u0639 \u0632\u0648\u062c\u062a\u0647 \u2014 \u0647\u0644 \u0641\u0634\u0644\u062a \u0644\u064a\u0632\u0644\u064a \u0641\u064a \u2026",
+      "url": "https://letterboxd.com/ashrof10/film/queen-at-sea/",
+      "who": "Mohamed Ashraf"
+     },
+     {
+      "likes": 68,
+      "spoilers": false,
+      "stars": "\u2605\u2605\u2605\u2605\u00bd",
+      "text": "A masterpiece in every sense of the word this is cinema. this is art.",
+      "url": "https://letterboxd.com/mohamed_venom/film/queen-at-sea/",
+      "who": "V\u018e\u0304NOM"
+     },
+     {
+      "likes": 62,
+      "spoilers": false,
+      "stars": "\u2605\u2605\u2605\u2605",
+      "text": "\u062a\u0646\u0648\u064a\u0647 \u0642\u0628\u0644 \u0645\u0627 \u0646\u0628\u062f\u0623 \u0627\u0644\u0645\u0631\u0627\u062c\u0639\u0629 \u0627\u0644\u0641\u064a\u0644\u0645 \u0641\u064a \u062a\u0644\u062a \u0627\u0648 \u0627\u0631\u0628\u0639 \u0645\u0634\u0627\u0647\u062f \u0639\u0631\u064a \u0648 \u062c\u0646\u0633 \u0635\u0631\u064a\u062d\u0647 \u0641 \u062e\u0644\u064a \u0628\u0627\u0644\u0643\u0645 \u0645\u0646 \u0627\u0644\u0646\u0642\u0637\u0647 \u062f\u064a \u0628\u0635\u0631\u0627\u062d\u0647 \u0623\u0646\u0627 \u0643\u0646\u062a \u0645\u062a\u062d\u0645\u0633 \u0644\u0644\u0641\u064a\u0644\u0645 \u062f\u0647 \u062c\u062f\u0627 \u0628\u0633\u0628\u0628 \u0623\u0646\u0647 \u0641\u0627\u0632 \u0628\u0627\u0644\u062f\u0628 \u0627\u0644\u0641\u0636\u064a \u0641\u064a \u0645\u0647\u0631\u062c\u0627\u0646 \u0628\u0631\u0644\u064a\u0646 \u062f\u0647 \u063a\u064a\u0631 \u0645\u062e\u0631\u062c\u0647 \u0627\u0644\u0639\u0638\u064a\u0645 \u0637\u0628\u0639\u0627\u064b \u0644\u0627\u0646\u0633 \u0647\u0627\u0645\u0631 \u0627\u064a\u062c\u0627\u0628\u064a\u0627\u062a \u0627\u0644\u0641\u064a\u0644\u0645 \u0647\u064a \u0627\u0644\u0627\u062e\u0631\u0627\u062c \u0628\u0635\u0631\u0627\u062d\u0647 \u064a\u0627 \u062c\u0645\u0627\u0639\u0647 \u0627\u0644\u0645\u062e\u0631\u062c \u0644\u0627\u0646\u0633 \u0647\u0627\u0645\u0631 \u0645\u0634 \u0637\u0628\u064a\u0639\u064a \u0633\u0648\u0627\u0621 \u0645\u0646 \u062d\u064a\u062b \u0627\u0644\u0633\u0631\u062f \u0627\u0648 \u0627\u0644\u0628\u0646\u0627\u0621 \u0627\u0644\u062f\u0631\u0627\u0645\u064a \u0627\u0648 \u0627\u0644\u0628\u0646\u0627\u0621 \u0627\u0644\u0639\u0627\u0637\u0641\u064a \u0627\u0648 \u0628\u0646\u0627\u0621 \u0627\u0644\u0639\u0644\u0627\u0642\u0627\u062a \u0628\u064a\u0646 \u0627\u0644\u0634\u062e\u0635\u064a\u0627\u062a \u0627\u0648 \u062a\u0637\u0648\u0631 \u0627\u0644\u0634\u062e\u0635\u064a\u0627\u062a \u0627\u0648 \u062a\u0637\u0648\u0631 \u0627\u0644\u0639\u0644\u0627\u0642\u0627\u062a \u0628\u064a\u0646 \u0627\u0644\u0634\u062e\u0635\u064a\u0627\u062a \u0627\u0648 \u0627\u062e\u062a\u064a\u0627\u0631\u0647 \u0641\u2026",
+      "url": "https://letterboxd.com/hazemamam/film/queen-at-sea/",
+      "who": "Hazem Amam 17"
+     }
+    ],
+    "slug": "queen-at-sea",
+    "sp": 1
+   },
+   "stinger": {
+    "at": "2026-12-01",
+    "none": true
+   }
+  },
+  "jw": "tm1955515",
+  "tech": {
+   "ar": [],
+   "lang": [
+    "English"
+   ]
+  },
+  "title": "Queen at Sea",
+  "tmdb": "1021848",
+  "wiki": "Queen at Sea",
+  "wiki_plot": {
+   "at": "2026-12-01",
+   "section": "Plot",
+   "text": "Amanda walks in on her step-father Martin having sex with her mother Leslie, which shocks her. Leslie has advanced dementia, and Martin has previously been told by Leslie's doctor that, due to her mental incapacity, she can no longer consent to sex. Amanda, intending to teach her step-father a lesson, calls the police on him. The police end up arresting Martin for sexual assault.\n\nAmanda, who lives in Newcastle and is a tenured professor at a university there, moves in to her parents' house to look after her mother while Martin is investigated. Meanwhile, her teenage daughter Sara, strikes up a relationship with a local boy, James.\n\nMartin insists on staying in his own house, despite his bail conditions. When she realises her mother is restless when Martin is not in bed with her, Amanda reluctantly lets Martin stay in Leslie's room - under the condition he not engage in sex with her. Martin protests, noting it is often Leslie who initiates sexual contact, but relents after an argument with Amanda.\n\nA court-appointed assessor visits to investigate Leslie's living conditions, and is taken aback when she sees Martin present in the house. Amanda saves him by saying she invited him for the visit.\n\nUltimately, Leslie is moved into a care home, devastating Martin, but the care home staff send Amanda updates showing Leslie having a nice time. A few days later, Amanda is called by the care home saying she went into another resident's room for some time, and was found leaving the room half naked. When Martin and Amanda come to the home to see Leslie, she is found holding the hands of the man whose room she went into. A distraught Martin agrees that Leslie does not understand consent and won't have sex with her any further. They take Leslie back to Martin's place. Meanwhile, Sara's relationship with James is getting serious, and Amanda buys her condoms.\n\nAmanda and Martin hire a home nurse to care for Leslie, giving Martin a break. Martin and Amanda repair their relationship, but Martin is clearly tired and sad at how far Leslie has deteriorated.\n\nAmanda and Martin agree to have dinner one evening, and he opts to take a walk prior while the home nurse looks after Leslie. Martin returns to find the home nurse attempting to wash Leslie, who has soiled herself. Leslie is shouting and is scared of the nurse. Martin tells the nurse she can go home and he would help Leslie for the rest of the afternoon. Martin manages to calm Leslie down enough to get in the shower-bath, but when he attempts to wash her backside she startles, and hits him away, causing him to slip over the edge of the bath and onto the tile. Leslie realises something is wrong when Martin is motionless on the ground, blood pooling from his head.\n\nAmanda returns to Martin's apartment for dinner and finds her mother naked at the top of the stairs, with the shower still running. The camera cuts away before Amanda finds Martin. Meanwhile, Sara leaves James' house after having sex for the first time.",
+   "title": "Queen at Sea"
+  },
+  "yt": {
+   "id": "UVyH8QYENxI",
+   "title": "Queen at Sea | Official Trailer"
+  }
+ },
  "ray gunn": {
   "jw": "tm1527310",
   "tech": {
@@ -6018,7 +6215,21 @@
  },
  "rehearsals for a revolution": {
   "jw": "tm2903949",
+  "tech": {
+   "ar": [],
+   "lang": [
+    "Persian"
+   ]
+  },
   "title": "Rehearsals for a Revolution",
+  "tmdb": "1666864",
+  "wiki": "Rehearsals for a Revolution",
+  "wiki_plot": {
+   "at": "2026-12-01",
+   "section": "Premise",
+   "text": "Through five portraits of family members and mentors, and five different forms of resistance, actress and filmmaker Pegah Ahangarani traces the intimate story of her life and, at the same time, of her country. Drawing on personal archives, home movies, recordings of street protests, newspaper reports, and oral testimonies, she reconstructs more than four decades of Iran's history.\n\nFrom the early days of the Revolution to the war that began in 2026, Ahangarani reassembles a memory that is both personal and collective to shape the portrait of a country marked by political repression and the persistent hope.",
+   "title": "Rehearsals for a Revolution"
+  },
   "yt": {
    "id": "oWofWD4gdbE",
    "title": "REHEARSALS FOR A REVOLUTION | Directed by Pegah Ahangarani | Official US Trailer (2027)"
@@ -7350,7 +7561,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-11-26",
+    "at": "2026-12-01",
     "none": true
    }
   },
@@ -7443,7 +7654,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-11-26",
+    "at": "2026-12-01",
     "none": true
    }
   },
@@ -7649,7 +7860,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-11-26",
+    "at": "2026-12-01",
     "none": true
    }
   },
@@ -7741,7 +7952,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-11-26",
+    "at": "2026-12-01",
     "none": true
    }
   },
