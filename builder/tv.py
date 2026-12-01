@@ -35,7 +35,8 @@ GENRE = {"act": "Action", "ani": "Animation", "cmy": "Comedy", "crm": "Crime", "
          "rma": "Romance", "scf": "Sci-Fi", "spt": "Sport", "war": "War", "wsn": "Western", "rly": "Reality", "eur": "European"}
 
 
-def post(query, variables=None, tries=3):
+def post(query, variables=None, tries=6):
+    """JustWatch GraphQL. The daily build has just made hundreds of calls, so a 429 (too many requests) waits and retries."""
     body = json.dumps({"query": query, "variables": variables or {}}).encode()
     for t in range(tries):
         try:
@@ -44,7 +45,8 @@ def post(query, variables=None, tries=3):
         except Exception as e:
             if t == tries - 1:
                 print("tv: justwatch failed:", e, file=sys.stderr)
-            time.sleep(2 * (t + 1))
+                break
+            time.sleep((15 if "429" in str(e) else 2) * (t + 1))
     return {}
 
 
@@ -77,7 +79,7 @@ def nodes(ids):
         q = "{" + " ".join(f'n{i}:node(id:"{j}"){{... on Movie{{{FIELDS}}}}}' for i, j in enumerate(chunk)) + "}"
         d = (post(q).get("data") or {})
         return {chunk[i]: d.get(f"n{i}") for i in range(len(chunk)) if d.get(f"n{i}")}
-    with ThreadPoolExecutor(max_workers=4) as ex:
+    with ThreadPoolExecutor(max_workers=2) as ex:
         for r in ex.map(one, chunks):
             out.update(r)
     return out
@@ -158,6 +160,34 @@ def add_rt(films, info, cache, today):
     print(f"tv: Rotten Tomatoes checked {len(need)} films", file=sys.stderr)
 
 
+PHOTO_YEARS = (2027, 2026)   # cast photos: a first try on the two newest Oscar years
+
+
+def cast_photos(tmdbs):
+    """{tmdb id: {actor name: photo URL}} from Wikidata (cast members with a Commons picture)."""
+    out, ids = {}, sorted({str(t) for t in tmdbs if t})
+    for i in range(0, len(ids), 60):
+        q = ("SELECT ?t ?name ?img WHERE { VALUES ?t {" + " ".join(f'"{t}"' for t in ids[i:i + 60]) +
+             '} ?f wdt:P4947 ?t; wdt:P161 ?a. ?a wdt:P18 ?img; rdfs:label ?name. FILTER(lang(?name)="en") }')
+        try:
+            req = urllib.request.Request("https://query.wikidata.org/sparql?" + urllib.parse.urlencode({"query": q}),
+                                         headers={"accept": "application/sparql-results+json", "user-agent": "oscars-watch/1.0"})
+            for b in json.load(urllib.request.urlopen(req, timeout=90))["results"]["bindings"]:
+                url = b["img"]["value"].replace("http://", "https://") + "?width=240"
+                out.setdefault(b["t"]["value"], {}).setdefault(norm(b["name"]["value"]), url)
+        except Exception as e:
+            print("tv: cast photos failed:", e, file=sys.stderr)
+    return out
+
+
+def cast_list(credits, photos):
+    """Top-billed actors: names only, or {n: name, c: character, p: photo} when photos are on for this film."""
+    actors = [x for x in credits if x.get("role") == "ACTOR"]
+    if photos is None:
+        return [x["name"] for x in actors[:5]]
+    return [{k: v for k, v in {"n": x["name"], "c": x.get("characterName"), "p": photos.get(norm(x["name"]))}.items() if v} for x in actors[:8]]
+
+
 def img(path, profile):
     return ("https://images.justwatch.com" + path.replace("{profile}", profile).replace("{format}", "jpg")) if path else None
 
@@ -214,6 +244,8 @@ def main():
     add_rt([f for f in films if f.get("jw") and info.get(f["jw"]) and any(PKG.get((o.get("package") or {}).get("technicalName")) for o in info[f["jw"]].get("offers") or [])],
            info, cache, datetime.date.today())
     json.dump(cache, open(CACHE, "w"), indent=0, sort_keys=True)
+    pics = cast_photos(str(((info[f["jw"]].get("content") or {}).get("externalIds") or {}).get("tmdbId") or "")
+                       for f in films if f["oscar"] in PHOTO_YEARS and info.get(f.get("jw")))
     out = []
     for f in films:
         n = info.get(f.get("jw"))
@@ -244,11 +276,19 @@ def main():
             "rt": rt.get("c", sc.get("tomatoMeter")), "fresh": (rt.get("cf") if "c" in rt else sc.get("certifiedFresh")) or None, "rtt": rt.get("t"),
             "genres": [GENRE.get(g["shortName"], g["shortName"]) for g in (c.get("genres") or [])][:3],
             "director": [x["name"] for x in cr if x.get("role") == "DIRECTOR"][:2],
-            "cast": [x["name"] for x in cr if x.get("role") == "ACTOR"][:5],
+            "cast": cast_list(cr, pics.get(str((c.get("externalIds") or {}).get("tmdbId") or ""), {}) if f["oscar"] in PHOTO_YEARS else None),
             "offers": offers,
         }.items() if v not in (None, [], {})})
     os.makedirs(os.path.join(a.site, "tv"), exist_ok=True)
     doc = {"updated": data.get("updated"), "year": cur_year, "services": [s for s, _ in SERVICES], "films": out}
+    # a bad JustWatch day must never empty the TV app: keep the last good list when today's is much shorter
+    last_path = os.path.join(HERE, "tv_last.json")
+    last = json.load(open(last_path)) if os.path.exists(last_path) else None
+    if last and len(out) < 0.8 * len(last.get("films", [])):
+        print(f"tv: only {len(out)} films today (last good run had {len(last['films'])}); keeping the last good list", file=sys.stderr)
+        doc = last
+    else:
+        json.dump(doc, open(last_path, "w"), separators=(",", ":"))
     json.dump(doc, open(os.path.join(a.site, "tv", "tv.json"), "w"), separators=(",", ":"))
     tpl = os.path.join(HERE, "tv.html")
     if os.path.exists(tpl):

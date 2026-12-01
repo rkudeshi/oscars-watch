@@ -22,6 +22,7 @@
   --tile-w: calc(var(--s) * 11.2);
   --tile-gap: calc(var(--s) * 1.1);
   --ease: cubic-bezier(.2, .8, .2, 1);
+  --spring: cubic-bezier(.3, 1.25, .5, 1);   /* a little overshoot, like a TV focus */
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -63,27 +64,56 @@ a { color: inherit; text-decoration: none; }
 .brand { font-family: var(--display); font-weight: 800; font-size: calc(var(--s) * 1.7); letter-spacing: .02em; display: flex; align-items: center; gap: calc(var(--s) * .5); margin-right: calc(var(--s) * 1); }
 .brand svg { width: calc(var(--s) * 1.4); height: calc(var(--s) * 2.2); }
 .brand b { color: var(--gold); }
-.nav-item { font-weight: 700; color: var(--muted); padding: calc(var(--s) * .35) calc(var(--s) * 1); border-radius: 99px; transition: all .2s var(--ease); }
+.nav-item { font-weight: 700; color: var(--muted); padding: calc(var(--s) * .35) calc(var(--s) * 1); border-radius: 99px; transition: color .2s var(--ease); }
 .nav-item.cur { color: var(--fg); }
-.nav-item.focus { background: var(--fg); color: var(--bg); transform: scale(1.08); }
+.nav-item.focus { color: var(--bg); }
 .nav .count { margin-left: auto; color: var(--muted); font-size: calc(var(--s) * 1); }
 
 /* ---------- rows ---------- */
 .rows { position: absolute; left: 0; right: 0; top: 55%; bottom: 0; overflow: hidden; }
-.rows-inner { transition: transform .38s var(--ease); will-change: transform; }
+.rows-inner { transition: transform .45s cubic-bezier(.25, .9, .25, 1); will-change: transform; }
 .row { padding: 0 0 calc(var(--s) * 2.2) calc(var(--s) * 4); transition: opacity .3s var(--ease); }
 .row.dim { opacity: .55; }
 .row-h { font-family: var(--display); font-weight: 600; font-size: calc(var(--s) * 1.6); margin-bottom: calc(var(--s) * .9); display: flex; align-items: baseline; gap: calc(var(--s) * .8); }
 .row-h small { font-family: var(--body); font-weight: 500; color: var(--muted); font-size: calc(var(--s) * 1.05); }
-.track { display: flex; gap: var(--tile-gap); transition: transform .38s var(--ease); will-change: transform; padding: calc(var(--s) * .8) 0; }
+.track { display: flex; gap: var(--tile-gap); transition: transform .42s cubic-bezier(.25, .9, .25, 1); will-change: transform; padding: calc(var(--s) * .8) 0; }
 .tile { position: relative; flex: none; width: var(--tile-w); aspect-ratio: 2 / 3; border-radius: calc(var(--s) * .5); background: var(--panel) center / cover no-repeat;
-  transition: transform .28s var(--ease), box-shadow .28s var(--ease), opacity .3s var(--ease); transform-origin: center; box-shadow: 0 0 0 0 transparent; }
+  transition: transform .34s var(--spring); transform-origin: center; backface-visibility: hidden; }
+/* the focus ring and lift are a layer that fades, which is cheaper than animating a shadow */
+.tile::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .22s var(--ease);
+  box-shadow: 0 0 0 calc(var(--s) * .22) var(--ring), 0 calc(var(--s) * 1.4) calc(var(--s) * 3.2) rgba(0,0,0,.75); }
+.tile.focus::after { opacity: 1; }
 .tile .fallback { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: calc(var(--s) * .8);
   font-family: var(--display); font-weight: 600; color: var(--muted); }
 .tile.has-img .fallback { display: none; }
-.tile.gone { opacity: 0; }
-.tile.focus { transform: scale(1.16); z-index: 3; box-shadow: 0 0 0 calc(var(--s) * .22) var(--ring), 0 calc(var(--s) * 1.2) calc(var(--s) * 3) rgba(0,0,0,.7); }
-.row:not(.cur) .tile.focus { transform: none; box-shadow: none; }
+.tile.focus { transform: scale(1.16); z-index: 3; }
+.row:not(.cur) .tile.focus { transform: none; }
+.row:not(.cur) .tile.focus::after { opacity: 0; }
+/* TV: posters that scroll off the left slide under the edge */
+body:not(.ptr) .row { clip-path: inset(-12vh -10vw -12vh calc(var(--s) * 4 - var(--tile-w) * .09)); }
+body:not(.ptr) { cursor: none; }
+body { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+/* rows come in one after another when the screen opens or the grouping changes */
+.rows-inner.enter .row { animation: rowIn .7s var(--ease) both; animation-delay: calc(var(--i, 0) * 60ms + 80ms); }
+@keyframes rowIn { from { opacity: 0; transform: translate3d(calc(var(--s) * 3), calc(var(--s) * 1.5), 0); } }
+.rows-inner.leave { opacity: 0; transform: translate3d(0, calc(var(--s) * 1.5), 0) !important; transition: opacity .16s ease-in, transform .16s ease-in; }
+.hero-text { transition: opacity .14s ease-in; }
+.hero-text.out { opacity: 0; }
+.fly { position: fixed; z-index: 25; border-radius: calc(var(--s) * .5); transform-origin: 0 0; pointer-events: none; background: var(--panel) center / cover no-repeat;
+  box-shadow: 0 calc(var(--s) * 1.5) calc(var(--s) * 4) rgba(0,0,0,.6); will-change: transform; }
+.nav-pill { position: absolute; z-index: 0; left: 0; top: 0; border-radius: 99px; background: var(--fg); opacity: 0; pointer-events: none;
+  transition: transform .32s var(--spring), width .32s var(--spring), opacity .2s var(--ease); }
+.nav-item { position: relative; z-index: 1; }
+.dside { flex: none; width: calc(var(--s) * 15); display: flex; flex-direction: column; gap: calc(var(--s) * 1); }
+.dside .sec-h { margin-top: calc(var(--s) * 1.2); }
+.cast { display: flex; flex-direction: column; gap: calc(var(--s) * .9); }
+.person { display: flex; align-items: center; gap: calc(var(--s) * .9); font-size: calc(var(--s) * 1); line-height: 1.25; min-width: 0; opacity: 0; transform: translateY(calc(var(--s) * .8)); }
+.detail.open .person { animation: rowIn .55s var(--ease) both; animation-delay: calc(var(--i) * 45ms + 300ms); opacity: 1; transform: none; }
+.face { flex: none; width: calc(var(--s) * 4.4); height: calc(var(--s) * 4.4); margin: 0; border-radius: 50%; background: var(--panel) center 18% / cover no-repeat;
+  box-shadow: 0 0 0 calc(var(--s) * .12) rgba(255,255,255,.14); display: grid; place-items: center; font-family: var(--display); font-weight: 600; color: var(--muted); font-size: calc(var(--s) * 1.4); }
+.face.has-img { color: transparent; }
+.person b { display: block; font-weight: 700; }
+.person span { color: var(--muted); }
 .badge { position: absolute; left: 0; bottom: calc(var(--s) * .8); max-width: 92%; font-size: calc(var(--s) * .78); font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
   padding: calc(var(--s) * .25) calc(var(--s) * .55); border-radius: 0 3px 3px 0; background: var(--gold); color: #1a1405; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .badge.race { background: rgba(11,10,13,.82); color: var(--gold); }
@@ -98,8 +128,9 @@ a { color: inherit; text-decoration: none; }
 .detail.open .dbd { transform: scale(1); }
 .detail::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, var(--bg) 30%, rgba(11,10,13,.75) 52%, rgba(11,10,13,.15) 80%), linear-gradient(0deg, var(--bg), rgba(11,10,13,0) 45%); }
 .dwrap { position: absolute; z-index: 2; left: calc(var(--s) * 4); top: calc(var(--s) * 4); bottom: calc(var(--s) * 3); width: 54%; display: flex; gap: calc(var(--s) * 2.4);
-  transform: translateX(calc(var(--s) * -3)); opacity: 0; transition: transform .5s var(--ease) .08s, opacity .5s var(--ease) .08s; }
-.detail.open .dwrap { transform: none; opacity: 1; }
+ }
+.dmain { transform: translate3d(calc(var(--s) * 3), 0, 0); opacity: 0; transition: transform .6s var(--ease) .12s, opacity .45s var(--ease) .12s; }
+.detail.open .dmain { transform: none; opacity: 1; }
 .dposter { flex: none; align-self: flex-start; width: calc(var(--s) * 15); aspect-ratio: 2 / 3; border-radius: calc(var(--s) * .6); background: var(--panel) center / cover; box-shadow: 0 calc(var(--s) * 1.5) calc(var(--s) * 4) rgba(0,0,0,.6); }
 .dmain { min-width: 0; display: flex; flex-direction: column; gap: calc(var(--s) * 1); }
 .dmain .h-title { font-size: calc(var(--s) * 3.6); margin: 0; }
@@ -138,7 +169,9 @@ a { color: inherit; text-decoration: none; }
 .svc.on .sw::after { transform: translateX(calc(var(--s) * 1.4)); }
 .svc:not(.on) { opacity: .6; }
 .svc.focus { transform: scale(1.06); box-shadow: 0 0 0 calc(var(--s) * .22) var(--ring); opacity: 1; }
-.done { margin-top: calc(var(--s) * 2); font-weight: 700; padding: calc(var(--s) * .8) calc(var(--s) * 2.4); border-radius: calc(var(--s) * .45); background: rgba(255,255,255,.14); transition: transform .2s var(--ease); }
+.svc-acts { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--s) * 1.2); margin-top: calc(var(--s) * 2); }
+.svc-acts .note { flex-basis: 100%; }
+.done { font-weight: 700; padding: calc(var(--s) * .8) calc(var(--s) * 2.4); border-radius: calc(var(--s) * .45); background: rgba(255,255,255,.14); transition: transform .2s var(--ease); }
 .done.focus { background: var(--fg); color: var(--bg); transform: scale(1.07); }
 
 .hint { position: absolute; right: calc(var(--s) * 2); bottom: calc(var(--s) * 1.2); z-index: 40; color: var(--muted); font-size: calc(var(--s) * .95); background: rgba(23,21,27,.9); padding: calc(var(--s) * .5) calc(var(--s) * 1); border-radius: 6px; }
@@ -215,6 +248,8 @@ body.ptr .svc-page { overflow-y: auto; padding-block: calc(var(--s) * 4); }
   body.ptr .dwrap { top: auto; }
   body.ptr .dback { left: calc(var(--s) * 2); }
   .dposter { width: calc(var(--s) * 13); }
+  .dside { display: contents; }
+  .dposter { order: 0; } .dmain { order: 1; } .dside .sec-h, .dside .cast { order: 2; }
   .awards { grid-template-columns: 1fr; }
   .act { font-size: calc(var(--s) * 1.45); }
   .svc-grid { grid-template-columns: 1fr 1fr; }
@@ -312,29 +347,43 @@ function buildRows() {
   }
   S.rows = rows;
   S.row = Math.min(S.row, Math.max(0, rows.length - 1));
-  $("rowsIn").innerHTML = rows.map((r, i) => `<div class="row" data-r="${i}"><div class="row-h">${esc(r.title)} <small>${esc(r.sub)}</small></div><button class="rarr l" data-rarr="-1" aria-label="Scroll left">‹</button><button class="rarr r" data-rarr="1" aria-label="Scroll right">›</button><div class="track">${
+  $("rowsIn").innerHTML = rows.map((r, i) => `<div class="row" data-r="${i}" style="--i:${Math.min(i, 6)}"><div class="row-h">${esc(r.title)} <small>${esc(r.sub)}</small></div><button class="rarr l" data-rarr="-1" aria-label="Scroll left">‹</button><button class="rarr r" data-rarr="1" aria-label="Scroll right">›</button><div class="track">${
     r.films.map((f, j) => `<button class="tile" data-r="${i}" data-c="${j}" aria-label="${esc(f.title)}"><span class="fallback">${esc(f.title)}</span>${badge(f)}</button>`).join("")}</div></div>`).join("")
-    || `<div class="empty">Nothing here. Turn on a service under Services.</div>`;
+    || `<div class="empty">${D.films.length ? "Nothing here. Turn on a service under Settings." : "The film list didn't load today. Try Refresh under Settings in a little while."}</div>`;
+  M = null; applied = {}; focusEl = null;
+  const ri = $("rowsIn"); ri.classList.remove("leave", "enter"); void ri.offsetWidth; ri.classList.add("enter");
+  clearTimeout(enterT); enterT = setTimeout(() => ri.classList.remove("enter"), 1400);
+  if (ptrIO) document.querySelectorAll(".tile").forEach(t => ptrIO.observe(t));
   renderNav(); place(true);
 }
-function tileW() { const t = document.querySelector(".tile"); return t ? t.getBoundingClientRect().width / (t.classList.contains("focus") ? 1.16 : 1) : 100; }
-function gapW() { return parseFloat(getComputedStyle(document.documentElement).fontSize) && (Math.min(innerWidth / 100, innerHeight * 1.78 / 100) * 1.1); }
+let enterT = 0;
+// switching grouping: the rows slip away, then the new ones come in
+function regroup(k) { S.group = k; store.set("group", k); S.row = 0; S.col = {}; heroId = null; $("rowsIn").classList.add("leave"); setTimeout(buildRows, 170); }
+// sizes are read once (reading layout on every button press makes a TV stutter)
+let M = null, applied = {}, focusEl = null;
+function metrics() {
+  if (M) return M;
+  const t = document.querySelector(".tile"), rows = $("rowsIn").children;
+  M = { w: t ? t.offsetWidth : 100, g: t ? parseFloat(getComputedStyle(t.parentElement).columnGap) || 0 : 0,
+        top: [...rows].map(r => r.offsetTop) };
+  return M;
+}
 function loadImgs() {
   for (let i = Math.max(0, S.row - 1); i <= Math.min(S.rows.length - 1, S.row + 2); i++) {
-    const c = S.col[i] || 0, tiles = document.querySelectorAll(`.tile[data-r="${i}"]`);
-    for (let j = Math.max(0, c - 2); j < Math.min(tiles.length, c + 12); j++) if (!tiles[j].dataset.p) { tiles[j].dataset.p = 1; paint(tiles[j], S.rows[i].films[j].poster); }
+    const c = S.col[i] || 0, tr = $("rowsIn").children[i]?.querySelector(".track"); if (!tr) continue;
+    for (let j = Math.max(0, c - 2); j < Math.min(tr.children.length, c + 12); j++) { const t = tr.children[j]; if (!t.dataset.p) { t.dataset.p = 1; paint(t, S.rows[i].films[j].poster); } }
   }
 }
-function place(instant) {
-  const rowsEls = document.querySelectorAll(".row");
-  rowsEls.forEach((el, i) => {
-    el.classList.toggle("cur", i === S.row && S.zone === "rows"); el.classList.toggle("dim", i < S.row);
-    const c = S.col[i] || 0, tr = el.querySelector(".track");
-    tr.style.transform = `translateX(${-c * (tileW() + gapW())}px)`;
-    el.querySelectorAll(".tile").forEach((t, j) => { t.classList.remove("focus"); t.classList.toggle("gone", j < c); });
-    const t = el.querySelector(`.tile[data-c="${c}"]`); if (t) t.classList.add("focus");
-  });
-  const cur = rowsEls[S.row]; if (cur) $("rowsIn").style.transform = `translateY(${-cur.offsetTop}px)`;
+function place(all) {
+  const rows = $("rowsIn").children, m = metrics();
+  if (!S.rows.length) { hero(); return; }
+  const slide = i => { const c = S.col[i] || 0; if (applied[i] === c) return; applied[i] = c;
+    const tr = rows[i] && rows[i].querySelector(".track"); if (tr) tr.style.transform = `translate3d(${-c * (m.w + m.g)}px,0,0)`; };
+  if (all) for (let i = 0; i < rows.length; i++) slide(i); else slide(S.row);
+  for (let i = 0; i < rows.length; i++) { rows[i].classList.toggle("cur", i === S.row && S.zone === "rows"); rows[i].classList.toggle("dim", i < S.row); }
+  const tr = rows[S.row] && rows[S.row].querySelector(".track"), t = tr ? tr.children[S.col[S.row] || 0] : null;
+  if (focusEl !== t) { if (focusEl) focusEl.classList.remove("focus"); if (t) t.classList.add("focus"); focusEl = t; }
+  $("rowsIn").style.transform = `translate3d(0,${-(m.top[S.row] || 0)}px,0)`;
   loadImgs(); hero();
 }
 let heroT = 0, heroId = null, bdFlip = 0;
@@ -342,13 +391,19 @@ function current() { const r = S.rows[S.row]; return r ? r.films[S.col[S.row] ||
 function hero() {
   clearTimeout(heroT);
   heroT = setTimeout(() => {
-    const f = current(); if (!f || f.id === heroId) return; heroId = f.id;
-    const a = $("bd" + bdFlip), b = $("bd" + (1 - bdFlip)); bdFlip = 1 - bdFlip;
-    b.classList.remove("on"); b.style.backgroundImage = ""; paint(b, f.backdrop || f.poster);
-    requestAnimationFrame(() => { b.classList.add("on"); a.classList.remove("on"); });
-    const ht = $("htext"); ht.classList.remove("swap"); void ht.offsetWidth; ht.classList.add("swap");
-    ht.innerHTML = filmHead(f, true);
-  }, 140);
+    const f = current(); if (!f || f.id === heroId) return; heroId = f.id; const want = f.id;
+    const src = f.backdrop || f.poster, ht = $("htext");
+    ht.classList.add("out");
+    const show = () => {
+      if (heroId !== want) return;
+      const a = $("bd" + bdFlip), b = $("bd" + (1 - bdFlip)); bdFlip = 1 - bdFlip;
+      b.classList.remove("on"); b.style.backgroundImage = ""; paint(b, src);
+      requestAnimationFrame(() => { b.classList.add("on"); a.classList.remove("on"); });
+      ht.innerHTML = filmHead(f, true); ht.classList.remove("out", "swap"); void ht.offsetWidth; ht.classList.add("swap");
+    };
+    if (src && !src.startsWith("sprite:")) { const im = new Image(); let done = false; const go = () => { if (!done) { done = true; show(); } };
+      im.onload = im.onerror = go; setTimeout(go, 900); im.src = src; } else setTimeout(show, 120);
+  }, 110);
 }
 function filmHead(f, short) {
   const meta = [f.year, runtime(f.runtime), f.rating ? `<span class="tag">${esc(f.rating)}</span>` : "", f.rt != null ? `<span class="rt">${f.fresh ? "Certified Fresh" : "Tomatometer"} ${f.rt}%${f.rtt != null ? ` <span class="rtt">· Top critics ${f.rtt}%</span>` : ""}</span>` : "", (f.genres || []).join(" · ")].filter(Boolean);
@@ -358,17 +413,25 @@ function filmHead(f, short) {
 }
 
 // ---------- nav ----------
-const NAV = [["service", "By service"], ["year", "By Oscar year"], ["services", "Services"], ["refresh", "↻ Refresh"]];
+const NAV = [["service", "By service"], ["year", "By Oscar year"], ["services", "Settings"]];
 function renderNav() {
-  const n = S.rows.reduce((a, r) => a + r.films.length, 0);
-  $("nav").innerHTML = `<div class="brand">${STATUE}<span>Oscars <b>Watch</b></span></div>` +
-    NAV.map(([k, l], i) => `<button class="nav-item${k === S.group ? " cur" : ""}${S.zone === "nav" && S.nav === i ? " focus" : ""}" data-nav="${i}">${l}</button>`).join("") +
+  $("nav").innerHTML = `<span class="nav-pill" id="pill"></span><div class="brand">${STATUE}<span>Oscars <b>Watch</b></span></div>` +
+    NAV.map(([k, l], i) => `<button class="nav-item${k === S.group ? " cur" : ""}" data-nav="${i}">${l}</button>`).join("") +
     `<span class="count">${new Set(D.films.filter(f => svcsOf(f).length).map(f => f.title)).size} films on ${S.on.length} services</span>`;
+  navFocus();
+}
+function navFocus() {
+  const items = document.querySelectorAll(".nav-item"), pill = $("pill"); if (!pill) return;
+  items.forEach((b, i) => b.classList.toggle("focus", S.zone === "nav" && i === S.nav));
+  const b = items[S.nav];
+  if (S.zone === "nav" && b) { pill.style.width = b.offsetWidth + "px"; pill.style.height = b.offsetHeight + "px";
+    pill.style.transform = `translate3d(${b.offsetLeft}px,${b.offsetTop}px,0)`; pill.style.opacity = 1; }
+  else pill.style.opacity = 0;
 }
 
 // ---------- detail ----------
-function openDetail(f) {
-  S.detail = f; S.dfocus = 0;
+function openDetail(f, from) {
+  S.detail = f; S.dfocus = 0; from = from === undefined ? focusEl : from;
   const d = $("detail"), on = svcsOf(f), off = Object.keys(f.offers).filter(s => !on.includes(s));
   $("dbd").style.backgroundImage = ""; paint($("dbd"), f.backdrop || f.poster);
   const acts = [...on.map(s => `<a class="act" href="${esc(f.offers[s].web || "#")}" target="_blank" rel="noopener" data-svc="${esc(s)}">${PLAY}Open in ${esc(s)}</a>`),
@@ -377,17 +440,52 @@ function openDetail(f) {
   if (f.race) aw = `<div class="sec-h">Chance of a nomination · Gold Derby</div><div class="awards">${f.race.slice(0, 8).map(r =>
       `<div><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(SHORT[r.cat] || r.cat)}</span><span class="bar"><i style="width:${r.nom}%"></i></span><span class="pct">${r.nom}%</span></div>`).join("")}</div>`;
   else { const w = f.wins || [], rest = (f.noms || []).filter(c => !w.includes(c));
-    aw = `<div class="sec-h">${ORD(f.oscar)} Academy Awards · ${f.oscar}</div><div class="awards">${[...w.map(c => `<div class="won">${STATUE}Won ${esc(c)}</div>`), ...rest.map(c => `<div>Nominated · ${esc(c.replace(/^Best /, ""))}</div>`)].join("")}</div>`; }
-  $("dwrap").innerHTML = `<div class="dposter" id="dposter"></div><div class="dmain">${filmHead(f, false)}<div class="acts">${acts.join("")}</div>
+    const room = Math.max(2, 8 - w.length), more = rest.length - room;   // long lists end in "+N more" so the page fits a TV
+    aw = `<div class="sec-h">${ORD(f.oscar)} Academy Awards · ${f.oscar} · ${(f.noms || []).length} nominations</div><div class="awards">${[...w.map(c => `<div class="won">${STATUE}Won ${esc(c)}</div>`),
+      ...rest.slice(0, more > 0 ? room - 1 : room).map(c => `<div>Nominated · ${esc(c.replace(/^Best /, ""))}</div>`), ...(more > 0 ? [`<div class="note">+${more + 1} more nominations</div>`] : [])].join("")}</div>`; }
+  const side = castSide(f);
+  $("dwrap").innerHTML = `<div class="dside"><div class="dposter" id="dposter"></div>${side}</div><div class="dmain">${filmHead(f, false)}<div class="acts">${acts.join("")}</div>
     ${on.length ? "" : `<div class="note">Not on any of your services. Turn one on under Services.</div>`}
-    <div class="desc" style="-webkit-line-clamp:5">${esc(f.desc || "")}</div>${aw}
-    <div class="credits">${f.director ? `<b>Directed by</b> ${esc(f.director.join(", "))}<br>` : ""}${f.cast ? `<b>Starring</b> ${esc(f.cast.join(", "))}` : ""}</div></div>`;
-  paint($("dposter"), String(f.poster || "").replace("/s592/", "/s718/"));
+    <div class="desc" style="-webkit-line-clamp:4">${esc(f.desc || "")}</div>${aw}
+    ${castBlock(f)}</div>`;
+  const dp = $("dposter"); paint(dp, String(f.poster || "").replace("/s592/", "/s718/"));
+  d.querySelectorAll(".face[data-p]").forEach(el => paint(el, el.dataset.p));
   d.classList.remove("open"); void d.offsetWidth; d.classList.add("open");
-  S.zone = "detail"; focusAct();
+  S.zone = "detail"; focusAct(); fly(from, dp, false);
+}
+const CALM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+// a copy of the poster glides between the tile and the movie page
+function fly(tile, dp, back) {
+  if (CALM || !tile || !dp || !tile.animate) return;
+  const a = tile.getBoundingClientRect(), b = dp.getBoundingClientRect();
+  if (!a.width || !b.width || a.bottom < 0 || a.top > innerHeight) return;
+  const [from, to] = back ? [b, a] : [a, b];
+  const el = document.createElement("div"); el.className = "fly";
+  el.style.cssText = `left:${from.left}px;top:${from.top}px;width:${from.width}px;height:${from.height}px`;
+  const src = String(S.detail ? S.detail.poster : tile.dataset.src || "");
+  document.body.appendChild(el); paint(el, back ? src.replace("/s592/", "/s718/") : src);
+  dp.style.visibility = "hidden"; if (back) tile.style.visibility = "hidden";
+  const k = to.width / from.width;
+  el.animate([{ transform: "translate3d(0,0,0)" }, { transform: `translate3d(${to.left - from.left}px,${to.top - from.top}px,0) scale(${k})` }],
+    { duration: back ? 420 : 520, easing: "cubic-bezier(.2,.85,.25,1)", fill: "forwards" }).onfinish = () => {
+      dp.style.visibility = ""; tile.style.visibility = ""; el.remove(); };
+}
+// directed by / starring under the description; with photos, the cast sits under the poster instead
+const hasFaces = f => (f.cast || []).some(c => c && c.p);
+function castBlock(f) {
+  const cast = f.cast || [], dir = f.director ? `<b>Directed by</b> ${esc(f.director.join(", "))}` : "";
+  const starring = !hasFaces(f) && cast.length ? `<b>Starring</b> ${esc(cast.slice(0, 5).map(c => c.n || c).join(", "))}` : "";
+  return dir || starring ? `<div class="credits">${dir}${dir && starring ? "<br>" : ""}${starring}</div>` : "";
+}
+function castSide(f) {
+  if (!hasFaces(f)) return "";
+  const ini = n => n.split(/\s+/).map(w => w[0]).slice(0, 2).join("");
+  return `<div class="sec-h">Cast</div><div class="cast">${f.cast.slice(0, 4).map((c, i) =>
+    `<div class="person" style="--i:${i}"><div class="face"${c.p ? ` data-p="${esc(c.p)}"` : ""}>${esc(ini(c.n))}</div><div><b>${esc(c.n)}</b>${c.c ? `<span>${esc(c.c)}</span>` : ""}</div></div>`).join("")}</div>`;
 }
 function focusAct() { document.querySelectorAll("#dwrap .act").forEach((a, i) => a.classList.toggle("focus", i === S.dfocus)); }
-function closeDetail() { $("detail").classList.remove("open"); S.detail = null; S.zone = "rows"; place(); }
+function closeDetail() { const back = S.zone === "detail" && !document.body.classList.contains("ptr") ? focusEl : null; fly(back, $("dposter"), true);
+  $("detail").classList.remove("open"); S.detail = null; S.zone = "rows"; place(); }
 function launch(f, s) {
   const o = f.offers[s]; if (!o) return;
   if (APP && APP.open) { const ok = APP.open(s, o.tv || "", o.web || ""); if (!ok) toast(`Couldn't open ${s}. Is the app installed?`); return true; }
@@ -403,9 +501,10 @@ function openServices() {
 }
 function renderServices() {
   const cnt = s => D.films.filter(f => f.offers[s]).length;
-  $("svcBox").innerHTML = `<h2>Your services</h2><p>Turn on the services you pay for. Rows and buttons only show these.</p><div class="svc-grid">${
+  $("svcBox").innerHTML = `<h2>Settings</h2><p>Turn on the services you pay for. Rows and buttons only show these.</p><div class="svc-grid">${
     D.services.map((s, i) => `<button class="svc${S.on.includes(s) ? " on" : ""}${S.svcFocus === i ? " focus" : ""}" data-svc-i="${i}"><span class="n">${esc(s)}</span><span class="c">${cnt(s)} Oscar films</span><span class="sw"></span></button>`).join("")
-  }</div><button class="done${S.svcFocus === D.services.length ? " focus" : ""}" data-done="1">Done</button>`;
+  }</div><div class="svc-acts"><button class="done${S.svcFocus === D.services.length ? " focus" : ""}" data-done="1">Done</button><button class="done${S.svcFocus === D.services.length + 1 ? " focus" : ""}" data-refresh="1">↻ Refresh</button>
+    <span class="note">Refresh loads the newest films and app design. ${esc(updatedText())}</span></div>`;
 }
 function toggleSvc(i) {
   const s = D.services[i]; S.on = S.on.includes(s) ? S.on.filter(x => x !== s) : D.services.filter(x => x === s || S.on.includes(x));
@@ -418,18 +517,18 @@ function closeServices() { $("svcPage").classList.remove("open"); S.zone = "nav"
 function move(dx, dy) {
   if (S.zone === "svc") {
     const n = D.services.length, cols = 4; let i = S.svcFocus;
-    if (i === n) { if (dy < 0) i = n - cols; }
+    if (i >= n) { if (dy < 0) i = n - cols; if (dx) i = Math.max(n, Math.min(n + 1, i + dx)); }
     else { if (dx) i = Math.max(0, Math.min(n - 1, i + dx)); if (dy > 0) i = i + cols >= n ? n : i + cols; if (dy < 0 && i - cols >= 0) i -= cols; }
     S.svcFocus = i; renderServices(); return;
   }
   if (S.zone === "detail") { const n = document.querySelectorAll("#dwrap .act").length; if (dx) S.dfocus = Math.max(0, Math.min(n - 1, S.dfocus + dx)); focusAct(); return; }
   if (S.zone === "nav") {
     if (dx) S.nav = Math.max(0, Math.min(NAV.length - 1, S.nav + dx));
-    if (dy > 0 && S.rows.length) { S.zone = "rows"; renderNav(); place(); return; }
-    renderNav(); return;
+    if (dy > 0 && S.rows.length) { S.zone = "rows"; navFocus(); place(); return; }
+    navFocus(); return;
   }
   if (dy) {
-    if (dy < 0 && S.row === 0) { S.zone = "nav"; S.nav = NAV.findIndex(n => n[0] === S.group); renderNav(); place(); return; }
+    if (dy < 0 && S.row === 0) { S.zone = "nav"; S.nav = NAV.findIndex(n => n[0] === S.group); navFocus(); place(); return; }
     S.row = Math.max(0, Math.min(S.rows.length - 1, S.row + dy));
   }
   if (dx) { const r = S.rows[S.row]; if (r) S.col[S.row] = Math.max(0, Math.min(r.films.length - 1, (S.col[S.row] || 0) + dx)); }
@@ -437,12 +536,16 @@ function move(dx, dy) {
 }
 function select() {
   if (S.zone === "rows") { const f = current(); if (f) openDetail(f); }
-  else if (S.zone === "nav") { const k = NAV[S.nav][0]; if (k === "services") openServices(); else if (k === "refresh") refresh(); else if (k !== S.group) { S.group = k; store.set("group", k); S.row = 0; S.col = {}; heroId = null; buildRows(); } }
+  else if (S.zone === "nav") { const k = NAV[S.nav][0]; if (k === "services") openServices(); else if (k !== S.group) regroup(k); }
   else if (S.zone === "detail") { const a = document.querySelectorAll("#dwrap .act")[S.dfocus]; if (a && S.detail) { if (!launch(S.detail, a.dataset.svc)) a.click(); } }
-  else if (S.zone === "svc") { if (S.svcFocus === D.services.length) closeServices(); else toggleSvc(S.svcFocus); }
+  else if (S.zone === "svc") { if (S.svcFocus === D.services.length) closeServices(); else if (S.svcFocus > D.services.length) refresh(); else toggleSvc(S.svcFocus); }
 }
 // back: returns true when the page handled it (the TV app closes itself otherwise)
 // Refresh: loads the newest page and films (the TV app also clears its cache)
+function updatedText() {
+  const d = new Date(D && D.updated || 0); if (isNaN(d)) return "";
+  return "Films last updated " + d.toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" }) + ".";
+}
 function refresh() {
   toast("Refreshing…");
   if (APP && APP.reload) { APP.reload(); return; }
@@ -455,7 +558,7 @@ window.tvBack = function () {
   return false;
 };
 // opened from a home screen poster: the app calls this with the film's id
-window.tvOpenFilm = function (id) { const f = BY_ID[id]; if (!f || !D) return false; if (S.zone === "svc") closeServices(); openDetail(f); return true; };
+window.tvOpenFilm = function (id) { const f = BY_ID[id]; if (!f || !D) return false; if (S.zone === "svc") closeServices(); openDetail(f, null); return true; };
 
 // the TV app sends remote buttons here (Up, Down, Left, Right, Select)
 window.tvKey = function (k) {
@@ -473,17 +576,18 @@ document.addEventListener("keydown", e => {
 });
 // mouse and touch (the browser preview)
 document.addEventListener("click", e => {
-  const t = e.target.closest("[data-rarr],[data-back],[data-more],.tile,[data-nav],[data-svc-i],[data-done],.act"); if (!t) return;
+  const t = e.target.closest("[data-rarr],[data-back],[data-more],.tile,[data-nav],[data-svc-i],[data-done],[data-refresh],.act"); if (!t) return;
+  if (t.dataset.refresh) { refresh(); return; }
   if (t.dataset.rarr) { const tr = t.parentElement.querySelector(".track"); tr.scrollBy({ left: +t.dataset.rarr * tr.clientWidth * .8 }); return; }
   if (t.dataset.back) { tvBack(); return; }
-  if (t.dataset.more) { const f = current(); if (f) openDetail(f); return; }
+  if (t.dataset.more) { const f = current(); if (f) openDetail(f, null); return; }
   if (t.classList.contains("act")) { const i = [...document.querySelectorAll("#dwrap .act")].indexOf(t); S.dfocus = i; focusAct(); if (launch(S.detail, t.dataset.svc)) e.preventDefault(); return; }
   e.preventDefault();
   if (t.dataset.nav != null) { S.zone = "nav"; S.nav = +t.dataset.nav; select(); return; }
   if (t.dataset.svcI != null) { S.svcFocus = +t.dataset.svcI; toggleSvc(S.svcFocus); return; }
   if (t.dataset.done) { closeServices(); return; }
   if (t.dataset.c != null) { const r = +t.dataset.r, c = +t.dataset.c; const same = S.zone === "rows" && S.row === r && (S.col[r] || 0) === c;
-    S.zone = "rows"; S.row = r; S.col[r] = c; place(); openDetail(current()); }
+    S.zone = "rows"; S.row = r; S.col[r] = c; place(); openDetail(current(), t); }
 });
 $("detail").addEventListener("click", e => { if (e.target === $("detail") || e.target.id === "dbd") closeDetail(); });
 // Two ways to use it: remote or arrow keys (TV), or touch and mouse (a page that scrolls). The last one used wins.
@@ -501,7 +605,8 @@ function setPtr(on) {
 addEventListener("pointerdown", e => { if (e.pointerType) setPtr(true); }, true);
 addEventListener("wheel", () => setPtr(true), { passive: true });
 addEventListener("mousemove", e => { if (Math.abs(e.movementX) + Math.abs(e.movementY) > 6) setPtr(true); });
-addEventListener("resize", () => { document.querySelectorAll(".tile").forEach(t => { delete t.dataset.p; t.style.backgroundImage = ""; }); place(); });
+let rsT = 0;
+addEventListener("resize", () => { clearTimeout(rsT); rsT = setTimeout(() => { M = null; applied = {}; document.querySelectorAll(".tile").forEach(t => { delete t.dataset.p; t.style.backgroundImage = ""; }); place(true); navFocus(); }, 150); });
 
 // ---------- start ----------
 fetch("tv.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
