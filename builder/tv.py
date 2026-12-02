@@ -17,23 +17,25 @@ JW_EVERY = 7   # days: streaming links are refreshed weekly (Ravi, 2026-12-01); 
 NOM_MIN = 10   # this year's contenders: 10%+ to be nominated in at least one category
 
 # service -> JustWatch package technical names (direct subscriptions only; Amazon/Roku/Apple "channels" are left out)
-SERVICES = [
+SERVICES = [   # biggest to smallest by US subscribers or viewers (Ravi, 2026-12-02)
     ("Netflix", ["netflix", "netflixbasicwithads"]),
+    ("Prime Video", ["amazonprime", "amazonprimevideowithads"]),
     ("HBO Max", ["max"]),
     ("Disney+", ["disneyplus"]),
     ("Hulu", ["hulu"]),
-    ("Prime Video", ["amazonprime", "amazonprimevideowithads"]),
-    ("Apple TV", ["appletvplus"]),
-    ("Peacock", ["peacocktv", "peacocktvpremium"]),
     ("Paramount+", ["paramountplus", "paramountplusessential", "paramountpluspremium"]),
+    ("Peacock", ["peacocktv", "peacocktvpremium"]),
+    ("Apple TV", ["appletvplus"]),
     # free (Kanopy and Hoopla need a library card)
     ("Kanopy", ["kanopy"]),
     ("Hoopla", ["hoopla"]),
-    ("Tubi", ["tubitv"]),
+    ("YouTube", ["youtubefree"]),   # YouTube's free movies with ads, not rentals
     ("Roku Channel", ["rokuchannel"]),
+    ("Tubi", ["tubitv"]),
+    ("Pluto TV", ["plutotv"]),
     ("Plex", ["plex"]),
 ]
-FREE = ["Kanopy", "Hoopla", "Tubi", "Roku Channel", "Plex"]
+FREE = ["Kanopy", "Hoopla", "YouTube", "Roku Channel", "Tubi", "Pluto TV", "Plex"]
 PKG = {t: name for name, ts in SERVICES for t in ts}
 
 FIELDS = """id content(country:US,language:"en"){title originalReleaseYear posterUrl backdrops{backdropUrl} shortDescription
@@ -375,10 +377,11 @@ def main():
     ids = {f["jw"] for f in films if f.get("jw")}
     if weekly:
         info = nodes(ids)
-        if len(info) >= 0.8 * len(saved.get("nodes") or {}):   # a bad JustWatch day keeps last week's answers
+        if info and len(info) >= 0.8 * len(saved.get("nodes") or {}):   # a bad JustWatch day (or no answer at all) keeps last week's answers
             saved = {"at": today.isoformat(), "nodes": info}
         else:
-            info = dict(saved["nodes"], **info)
+            info = dict(saved.get("nodes") or {}, **info)
+            saved["nodes"] = info
     else:
         info = saved.get("nodes") or {}
         new = ids - set(info)
