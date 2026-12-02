@@ -39,6 +39,15 @@ a { color: inherit; text-decoration: none; }
   opacity: 0; transition: opacity .5s var(--ease), transform 6s linear; transform: scale(1.04); }
 .bd.on { opacity: 1; transform: scale(1); }
 .bd { display: none; }
+body.solo .bd { display: block; }
+.hero, .rows { transition: transform .5s var(--ease); }
+body.solo .rows { transform: translate3d(0, calc(var(--s) * 13), 0); }
+body.solo .row:not(.cur) { opacity: 0; }
+.row { transition: opacity .3s var(--ease); }
+.hero-text .desc { display: none; }
+body.solo .hero-text .desc { display: -webkit-box; -webkit-line-clamp: 3; }
+body.solo .hero { height: 72%; }
+body.solo .hero::after { background: linear-gradient(90deg, var(--bg) 24%, rgba(11,10,13,.85) 40%, rgba(11,10,13,0) 72%), linear-gradient(0deg, var(--bg) 0%, rgba(11,10,13,0) 42%); }
 .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(60% 90% at 18% 0%, rgba(230,185,76,.10), rgba(230,185,76,0) 70%); }
 .hero-text { position: absolute; z-index: 2; left: calc(var(--s) * 4); top: calc(var(--s) * 6.6); width: 62%; }
@@ -446,8 +455,7 @@ function oscarLine(f) {
 }
 function badge(f) {
   const w = f.wins || [], r = rated(f.id);
-  return (w.includes("Best Picture") ? `<span class="mark bp" title="Won Best Picture">${STATUE}</span>` : w.length ? `<span class="mark won" title="Won an Oscar">${STATUE}</span>` : "")
-    + (r ? `<span class="thumbs${r === 2 ? " two" : ""}">${THUMB.repeat(r)}</span>` : "");
+  return (r ? `<span class="thumbs${r === 2 ? " two" : ""}">${THUMB.repeat(r)}</span>` : "");
 }
 const svcsOf = f => Object.keys(f.offers).filter(s => S.on.includes(s));
 const rank = f => f.race ? 1e6 + f.race[0].nom * 10 + Math.max(...f.race.map(r => r.win)) :
@@ -545,6 +553,7 @@ function loadImgs() {
   }
 }
 function place(all) {
+  if (S.zone !== "rows") solo(false);
   const rows = $("rowsIn").children, m = metrics();
   if (!S.rows.length) { hero(); return; }
   // the focused poster walks to the middle of the row, then stays there while the row slides under it (and walks on at the end)
@@ -565,10 +574,18 @@ function hero() {
   clearTimeout(heroT);
   heroT = setTimeout(() => {
     const f = current(); if (!f || f.id === heroId) return; heroId = f.id; const want = f.id;
-    const ht = $("htext");   // no artwork on the browse screen: the posters in the rows are the pictures
+    const ht = $("htext"), src = document.body.classList.contains("solo") ? f.backdrop : null;   // artwork only in the one-row view
     ht.classList.add("out");
-    setTimeout(() => { if (heroId !== want) return;
-      ht.innerHTML = filmHead(f, true); ht.classList.remove("out", "swap"); void ht.offsetWidth; ht.classList.add("swap"); }, 120);
+    const show = () => {
+      if (heroId !== want) return;
+      const a = $("bd" + bdFlip), b = $("bd" + (1 - bdFlip));
+      if (src) { bdFlip = 1 - bdFlip; b.classList.remove("on"); b.style.backgroundImage = ""; paint(b, src);
+        requestAnimationFrame(() => { b.classList.add("on"); a.classList.remove("on"); }); }
+      else { a.classList.remove("on"); b.classList.remove("on"); }
+      ht.innerHTML = filmHead(f, true); ht.classList.remove("out", "swap"); void ht.offsetWidth; ht.classList.add("swap");
+    };
+    if (src && !src.startsWith("sprite:")) { const im = new Image(); let done = false; const go = () => { if (!done) { done = true; show(); } };
+      im.onload = im.onerror = go; setTimeout(go, 900); im.src = src; } else setTimeout(show, 120);
   }, 110);
 }
 // Rotten Tomatoes: the Tomatometer only, with a fresh tomato, a certified-fresh seal or a rotten splat
@@ -583,10 +600,15 @@ function rtHtml(f) {
   const k = f.rt < 60 ? "rotten" : f.fresh ? "cert" : "fresh", name = { rotten: "Rotten", cert: "Certified Fresh", fresh: "Fresh" }[k];
   return `<span class="rt" title="${name} on Rotten Tomatoes">${RT[k]}${f.rt}%</span>`;
 }
+// one-row view: scrolling sideways shows the big picture and the story; up or down brings back all the rows
+function solo(on) {
+  const b = document.body; if (b.classList.contains("ptr") || b.classList.contains("solo") === on) return;
+  b.classList.toggle("solo", on); heroId = null;
+}
 function filmHead(f, short) {
   const meta = [f.year, runtime(f.runtime), f.rating ? `<span class="tag">${esc(f.rating)}</span>` : "", rtHtml(f), (f.genres || []).slice(0, 3).join(" · ")].filter(Boolean);
   return `<div class="eyebrow">${STATUE}${esc(oscarLine(f))}</div><div class="h-title">${esc(f.title)}</div><div class="meta">${meta.map(m => `<span>${m}</span>`).join("")}</div>
-    ${short ? `<div class="hero-acts"><button class="hbtn" data-more="1">${PLAY}More info</button></div>` : ""}`;
+    ${short && f.desc ? `<div class="desc">${esc(f.desc)}</div>` : ""}${short ? `<div class="hero-acts"><button class="hbtn" data-more="1">${PLAY}More info</button></div>` : ""}`;
 }
 
 // ---------- nav ----------
@@ -619,7 +641,7 @@ function openDetail(f, from) {
     const room = Math.max(2, 8 - w.length), more = rest.length - room;   // long lists end in "+N more" so the page fits a TV
     aw = `<div class="sec-h">${ORD(f.oscar)} Academy Awards · ${f.oscar} · ${(f.noms || []).length} nomination${(f.noms || []).length === 1 ? "" : "s"}</div><div class="awards">${[...w.map(c => `<div class="won">${STATUE}Won ${esc(c)}</div>`),
       ...rest.slice(0, more > 0 ? room - 1 : room).map(c => `<div>Nominated · ${esc(c.replace(/^Best /, ""))}</div>`), ...(more > 0 ? [`<div class="note">+${more + 1} more nominations</div>`] : [])].join("")}</div>`; }
-  const side = "", strip = castStrip(f);
+  const side = "", strip = "";   // names only (in the credits), no photos
   d.classList.toggle("cast", !!strip); $("cstrip").innerHTML = strip;
   $("dwrap").innerHTML = `<div class="dside"><div class="dposter" id="dposter"></div>${side}</div><div class="dmain">${filmHead(f, false)}
     ${f.desc ? `<div class="desc logline">${esc(f.desc)}</div>` : ""}${castBlock(f)}
@@ -799,9 +821,10 @@ function move(dx, dy) {
     navFocus(); return;
   }
   if (dy) {
-    if (dy < 0 && S.row === 0) { S.zone = "nav"; S.nav = NAV.findIndex(n => n[0] === S.group); navFocus(); place(); return; }
+    if (dy < 0 && S.row === 0) { solo(false); S.zone = "nav"; S.nav = NAV.findIndex(n => n[0] === S.group); navFocus(); place(); return; }
     S.row = Math.max(0, Math.min(S.rows.length - 1, S.row + dy));
   }
+  if (dy) solo(false); if (dx) solo(true);
   if (dx) { const r = S.rows[S.row]; if (r) S.col[S.row] = Math.max(0, Math.min(r.films.length - 1, (S.col[S.row] || 0) + dx)); }
   place();
 }
