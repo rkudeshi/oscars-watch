@@ -168,8 +168,10 @@ def jw_node(jid):
     return ((jw_post(JW_NODE, {"id": jid}).get("data") or {}).get("node")) or None
 
 
-def match_film(title, cache, overrides, jw_overrides=None):
-    """JustWatch title for a film: {jw, tmdb}. justwatch_ids / tmdb_ids overrides win, then the cache."""
+def match_film(title, cache, overrides, jw_overrides=None, years=YEARS):
+    """JustWatch title for a film: {jw, tmdb}. justwatch_ids / tmdb_ids overrides win, then the cache.
+    A title search only takes a film released in one of `years` (past Oscars pass their own years, so a 2015
+    "Carol" never turns into a 2024 one)."""
     k = norm(title)
     if jw_overrides and k in jw_overrides:
         return {"jw": jw_overrides[k], "tmdb": None}
@@ -185,7 +187,7 @@ def match_film(title, cache, overrides, jw_overrides=None):
                 if tid == want_tmdb:
                     return {"jw": n["id"], "tmdb": tid}
                 continue
-            if (ct.get("originalReleaseYear") or 0) in YEARS and k in (norm(ct.get("title") or ""), norm(ct.get("originalTitle") or "")):
+            if (ct.get("originalReleaseYear") or 0) in years and k in (norm(ct.get("title") or ""), norm(ct.get("originalTitle") or "")):
                 return {"jw": n["id"], "tmdb": tid}
     except Exception as e:
         print("justwatch search failed:", title, e, file=sys.stderr)
@@ -1098,12 +1100,30 @@ def _past_films(films, cfg, cache):
     """{key: {"film": title}} -> poster, details and offers for each (past Oscars films)."""
     def one(item):
         key, f = item
-        ids = match_film(f["film"], cache, {}, None)
+        fy = cfg["films_year"]
+        if f.get("song_only"):   # a song shortlisted without its film named: nothing to look up
+            return key, {"film": f["film"], "tmdb": None, "poster": None, "details": {}, "offers": None}
+        if f.get("tmdb_want"):   # the film Wikidata names: find that exact title
+            ids = {"tmdb": f["tmdb_want"]}
+            try:
+                for q in dict.fromkeys([f["film"]] + f.get("alt", [])):
+                    n = next((x for x in jw_search(q) if str(((x.get("content") or {}).get("externalIds") or {}).get("tmdbId") or "") == f["tmdb_want"]), None)
+                    if n:
+                        ids["jw"] = n["id"]
+                        break
+            except Exception as e:
+                print("past film search failed:", f["film"], e, file=sys.stderr)
+            info = film_info(f["film"], ids) if ids.get("jw") else {"tmdb": f["tmdb_want"]}
+            d = info.get("details") or {}
+            return key, {"film": f["film"], "tmdb": info.get("tmdb"), "poster": poster_data_uri(info.get("poster")),
+                         "details": {k: d.get(k) for k in ("directors", "cast", "runtime", "rating", "logline", "year", "rt", "rt_fresh", "imdb_id")},
+                         "offers": info.get("offers")}
+        ids = match_film(f["film"], cache, {}, None, years=(fy - 1, fy, fy + 1))
         if ids.get("jw") is None or not ids:
             try:
-                fy = cfg["films_year"]
+                # same title, released within a year of the films year (no title match: no film, rather than a wrong one)
                 near = [x for x in jw_search(f["film"]) if fy - 1 <= ((x.get("content") or {}).get("originalReleaseYear") or 0) <= fy + 1]
-                n = next((x for x in near if norm((x.get("content") or {}).get("title") or "") == key), near[0] if near else None)
+                n = next((x for x in near if key in (norm((x.get("content") or {}).get("title") or ""), norm((x.get("content") or {}).get("originalTitle") or ""))), None)
                 if n:
                     ids = {"jw": n["id"]}
             except Exception as e:
@@ -1310,6 +1330,151 @@ def past_history(year, p, path):
     p["hist"] = {"dates": dates, "s": out}
     save_json(p, path)
     print(f"past oscars {year}: odds history {dates[0]} to {dates[-1]} ({len(dates)} days)", file=sys.stderr)
+    return p
+
+
+PAST_MATCH_FIX = 1   # bump to re-check every past year's film matches on the next build
+PAST_REPAIR_LOG = []  # (year, key, film, old tmdb/year, new tmdb/year) for the build log
+
+
+def _wikidata(q):
+    return fetch(WIKIDATA, data=urllib.parse.urlencode({"query": q}).encode(),
+                 headers={"Accept": "application/sparql-results+json", "Content-Type": "application/x-www-form-urlencoded",
+                          "User-Agent": "oscars-death-race-tracker/2.0 (personal list)"}, as_json=True) or {}
+
+
+def wikidata_film_truth(cfg, films):
+    """{film key: (TMDB id, title, strong)} from Wikidata for a past ceremony: first the films Wikidata lists as
+    nominated at (or winning at) that ceremony (strong), then any film with exactly that English title released
+    within a year or two of the films year, when only one such film exists (weak: Wikidata may lack the real
+    film's TMDB id, e.g. 2021's CODA, so it only replaces a match that is clearly wrong). Keys with no single
+    answer are left out."""
+    fy = cfg["films_year"]
+    cer = "<https://en.wikipedia.org/wiki/%s>" % urllib.parse.quote(cfg["wiki"].replace(" ", "_"))
+    noms = {}
+    try:
+        d = _wikidata("SELECT DISTINCT ?tmdb ?l WHERE { %s schema:about ?cer . ?film p:P1411|p:P166 ?st . ?st pq:P805 ?cer . "
+                      "?film wdt:P4947 ?tmdb ; rdfs:label|skos:altLabel ?l . FILTER(lang(?l) = \"en\") }" % cer)
+        for b in d.get("results", {}).get("bindings", []):
+            noms.setdefault(norm(b["l"]["value"]), {})[b["tmdb"]["value"]] = b["l"]["value"]
+    except Exception as e:
+        print("wikidata nominees failed:", cfg["wiki"], e, file=sys.stderr)
+    named = {}
+    titles = sorted({f["film"] for f in films.values() if f.get("film")})
+    for i in range(0, len(titles), 150):
+        vals = " ".join(json.dumps(t) + "@en" for t in titles[i:i + 150])
+        try:
+            d = _wikidata("SELECT ?l ?tmdb (MIN(YEAR(?d)) AS ?y) WHERE { VALUES ?l { %s } ?film rdfs:label|skos:altLabel ?l ; "
+                          "wdt:P4947 ?tmdb . OPTIONAL { ?film wdt:P577 ?d } } GROUP BY ?l ?tmdb" % vals)
+        except Exception as e:
+            print("wikidata titles failed:", e, file=sys.stderr)
+            continue
+        for b in d.get("results", {}).get("bindings", []):
+            y = int(b["y"]["value"]) if b.get("y") else None
+            if y and fy - 2 <= y <= fy + 1:
+                named.setdefault(norm(b["l"]["value"]), {})[b["tmdb"]["value"]] = b["l"]["value"]
+    out = {}
+    for k in films:
+        for strong, src in ((True, noms), (False, named)):
+            c = src.get(k) or {}
+            if len(c) == 1:
+                out[k] = next(iter(c.items())) + (strong,)
+                break
+    return out
+
+
+def _title_fits(k, title):
+    """Gold Derby's short title against a JustWatch title: the same, or the start of it ("Glass Onion")."""
+    t = norm(title or "")
+    squash = lambda x: re.sub(r"[^a-z0-9]", "", x)   # "sanjay s super team" = "sanjays super team", "nightride" = "night ride"
+    return bool(t) and (t == k or t.startswith(k + " ") or k.startswith(t + " ") or squash(t) == squash(k))
+
+
+def repair_past(year, p, path):
+    """Past films were first matched by title alone, so a 2016 "Carol" could come back as a 2024 "Carol" (and Best
+    Song rows through 2021 were keyed by the song, not the film). Re-checks every film once (PAST_MATCH_FIX):
+    the film Wikidata names wins (see wikidata_film_truth); otherwise the current match stays if it is from the
+    right years with a fitting title, else the same title released within a year of the films year, or nothing. Saved back into past_<year>.json."""
+    if p.get("match_fix", 0) >= PAST_MATCH_FIX:
+        return p
+    cfg = PAST_YEARS[year]
+    fy = cfg["films_year"]
+    # Best Song: Gold Derby's old pages put the song in "title" and the film in "sub"; key the row by the film
+    if year <= 2021:
+        renames = {}
+        for c in p["categories"]:
+            if c["label"] != "Best Song":
+                continue
+            for r in c["rows"] + c.get("others", []):
+                if r.get("sub") and r["key"] == norm(r["title"]) and r["key"] != norm(r["sub"]):
+                    old = r["key"]
+                    r["title"], r["sub"] = r["sub"], r["title"]
+                    r["film"], r["key"] = r["title"], norm(r["title"])
+                    renames[old] = r["key"]
+        hs = (p.get("hist") or {}).get("s", {}).get("Best Song")
+        if hs:
+            p["hist"]["s"]["Best Song"] = {renames.get(k, k): v for k, v in hs.items()}
+    refs = {}
+    for c in p["categories"]:
+        for r in c["rows"] + c.get("others", []):
+            refs.setdefault(r["key"], r["film"])
+    films = p["films"]
+    for k in [k for k in films if k not in refs]:
+        PAST_REPAIR_LOG.append((year, k, films[k].get("film"), (films[k].get("tmdb"), (films[k].get("details") or {}).get("year")), "dropped (a song, not a film)"))
+        del films[k]
+    truth = wikidata_film_truth(cfg, {k: {"film": v} for k, v in refs.items()})
+
+    def title_ok(k, f):
+        try:
+            for n in jw_search(f["film"]):
+                ct = n.get("content") or {}
+                if str((ct.get("externalIds") or {}).get("tmdbId") or "") == f.get("tmdb"):
+                    return _title_fits(k, ct.get("title")) or _title_fits(k, ct.get("originalTitle"))
+        except Exception:
+            pass
+        return True   # not in the search results: can't tell, keep it
+
+    redo = {}
+    from concurrent.futures import ThreadPoolExecutor
+    checks = []
+    weak = {}
+    for k, film in refs.items():
+        f = films.get(k)
+        want = truth.get(k)
+        if want and want[2]:
+            if not f or f.get("tmdb") != want[0]:
+                redo[k] = {"film": film, "tmdb_want": want[0], "alt": [want[1]]}
+            continue
+        if want:
+            weak[k] = {"film": film, "tmdb_want": want[0], "alt": [want[1]]}
+        if not f:
+            redo[k] = weak.get(k) or {"film": film}
+        elif f.get("tmdb") and f["tmdb"] != (want or [None])[0]:
+            dy = (f.get("details") or {}).get("year")
+            if dy is None or abs(dy - fy) > 1:
+                redo[k] = weak.get(k) or {"film": film}
+            else:
+                checks.append(k)
+        elif not f.get("tmdb") and want:
+            redo[k] = weak[k]
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        for k, ok in zip(checks, ex.map(lambda k: title_ok(k, films[k]), checks)):
+            if not ok:
+                redo[k] = weak.get(k) or {"film": refs[k]}
+    if redo:
+        new = _past_films(redo, cfg, {})
+        for k, nf in new.items():
+            old = films.get(k) or {}
+            ot, nt = old.get("tmdb"), nf.get("tmdb")
+            oy, ny = (old.get("details") or {}).get("year"), (nf.get("details") or {}).get("year")
+            if ot and oy and abs(oy - fy) <= 1 and ny and abs(ny - fy) > 1 and k not in checks:
+                continue   # JustWatch dates the new one years off and the old one fits: keep the old
+            if ot != nt or not old:
+                PAST_REPAIR_LOG.append((year, k, nf.get("film"), (ot, (old.get("details") or {}).get("year")), (nt, (nf.get("details") or {}).get("year"))))
+                films[k] = nf
+    p["match_fix"] = PAST_MATCH_FIX
+    save_json(p, path)
+    print(f"past oscars {year}: film matches re-checked, {sum(1 for x in PAST_REPAIR_LOG if x[0] == year)} changed", file=sys.stderr)
     return p
 
 
@@ -2056,6 +2221,7 @@ def build(raw, outdir, skip_films=False, reuse=None, public=False):
                     p = past_nom_odds(y, p, path)
                     p = past_history(y, p, path)
                     p = fix_winners(y, p)
+                    p = repair_past(y, p, path)
                 except Exception as e:
                     print("past nomination odds failed:", y, e, file=sys.stderr)
                 past[str(y)] = p
