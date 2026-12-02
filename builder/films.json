@@ -734,7 +734,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-11-27",
+    "at": "2026-12-02",
     "none": true
    }
   },
@@ -1302,7 +1302,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-11-27",
+    "at": "2026-12-02",
     "none": true
    }
   },
@@ -1723,7 +1723,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-11-27",
+    "at": "2026-12-02",
     "none": true
    }
   },
@@ -1815,7 +1815,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-11-27",
+    "at": "2026-12-02",
     "none": true
    }
   },
@@ -1945,7 +1945,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-11-27",
+    "at": "2026-12-02",
     "none": true
    }
   },
@@ -2518,7 +2518,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-11-27",
+    "at": "2026-12-02",
     "none": true
    }
   },
@@ -2641,6 +2641,64 @@
   }
  },
  "fox under a pink moon": {
+  "after": {
+   "lb": {
+    "at": "2026-12-02",
+    "avg": 4.1,
+    "reviews": [
+     {
+      "likes": 48,
+      "spoilers": false,
+      "stars": "\u2605\u2605\u2605\u2605\u00bd",
+      "text": "A FOX UNDER A PINK MOON is a beautiful, yet tragic, documentary about a 16-year-old girl who has been trying for 5 years to escape Iran and join her mother in Austria. It pieces together images, silences, and quiet interactions that gradually build a sense of place and emotional undercurrent. It doesn\u2019t explain what\u2019s going on, it\u2019s just present during moments. The film shows a lot of restraint, allowing the audience\u2026",
+      "url": "https://letterboxd.com/leesahsea/film/a-fox-under-a-pink-moon/",
+      "who": "Leesah Sea"
+     },
+     {
+      "likes": 40,
+      "spoilers": false,
+      "stars": "\u2605\u2605\u2605\u2605\u2605",
+      "text": "The bravest woman you\u2019ll ever encounter.",
+      "url": "https://letterboxd.com/xxingridxx/film/a-fox-under-a-pink-moon/",
+      "who": "ingrid"
+     },
+     {
+      "likes": 24,
+      "spoilers": false,
+      "stars": "",
+      "text": "\"Ordinary people have no place in this world. No plane is waiting for them.\"",
+      "url": "https://letterboxd.com/lexiamoriello/film/a-fox-under-a-pink-moon/",
+      "who": "Lexi Amoriello"
+     },
+     {
+      "likes": 35,
+      "spoilers": false,
+      "stars": "\u2605\u2605\u2605\u2605\u2605",
+      "text": "Such a tragic but beautifully made documentary. Soraya used her art to draw her situation and feelings during her immigration journey while experiencing terrible things at such a young age. What a strong woman she is. I hope that she achieves great things with her unique talent\ud83d\ude4f",
+      "url": "https://letterboxd.com/danafleur1603/film/a-fox-under-a-pink-moon/",
+      "who": "danafleur1603"
+     },
+     {
+      "likes": 31,
+      "spoilers": false,
+      "stars": "\u2605\u2605\u2605\u2605\u2605",
+      "text": "Soraya did everything on her own for so many years and it's her uncle who gets credits for director and producer??????",
+      "url": "https://letterboxd.com/anouski/film/a-fox-under-a-pink-moon/",
+      "who": "anouski"
+     },
+     {
+      "likes": 27,
+      "spoilers": false,
+      "stars": "\u2605\u2605\u2605\u2605\u2605",
+      "text": "Definition of an artist is this woman",
+      "url": "https://letterboxd.com/andaelee/film/a-fox-under-a-pink-moon/",
+      "who": "andaelee"
+     }
+    ],
+    "slug": "a-fox-under-a-pink-moon",
+    "sp": 1
+   }
+  },
   "jw": "tm1905395",
   "tech": {
    "ar": [],
@@ -2814,7 +2872,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-11-27",
+    "at": "2026-12-02",
     "none": true
    }
   },
@@ -3542,7 +3600,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-11-27",
+    "at": "2026-12-02",
     "none": true
    }
   },
@@ -3771,7 +3829,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-11-27",
+    "at": "2026-12-02",
     "none": true
    }
   },
@@ -5718,7 +5776,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-11-27",
+    "at": "2026-12-02",
     "none": true
    }
   },
@@ -5808,7 +5866,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-11-27",
+    "at": "2026-12-02",
     "none": true
    }
   },
@@ -6319,7 +6377,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-11-27",
+    "at": "2026-12-02",
     "none": true
    }
   },
@@ -6959,7 +7017,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-11-27",
+    "at": "2026-12-02",
     "none": true
    }
   },
@@ -7472,7 +7530,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-11-27",
+    "at": "2026-12-02",
     "none": true
    }
   },
