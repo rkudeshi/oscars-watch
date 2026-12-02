@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "17 13 * * *"   # 13:17 UTC = 5:17 AM Pacific, after Gold Derby's overnight update
   workflow_dispatch:
+    inputs:
+      quick:
+        description: "Skip the JustWatch refresh for the TV page (use the saved streaming links)"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ["builder/template.html", "builder/public.py", "builder/build.py", "builder/people.json", "builder/tv.py", "builder/tv.html", ".github/workflows/daily.yml"]
@@ -39,7 +44,7 @@ jobs:
         run: python3 builder/public.py --src out --dst site
 
       - name: Make the TV app page (oscars.raviudeshi.com/tv/)
-        run: python3 builder/tv.py --site site || echo "TV page not updated"
+        run: python3 builder/tv.py --site site ${{ inputs.quick && '--quick' || '' }} || echo "TV page not updated"
 
       - name: Add the TV app download (oscars.raviudeshi.com/tv.apk)
         env:

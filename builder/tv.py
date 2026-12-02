@@ -6,12 +6,14 @@ eight paid services, with posters, backdrops and each service's Android TV deep 
 Usage: python3 tv.py --site ../site      (reads site/index.html from public.py, writes site/tv/tv.json)
 Keeps JustWatch ids for past films in tv_cache.json next to this file, so daily runs only look up new films.
 """
-import argparse, datetime, glob, json, os, re, sys, time, urllib.parse, urllib.request
+import argparse, datetime, glob, gzip, json, os, re, sys, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 JW = "https://apis.justwatch.com/graphql"
 CACHE = os.path.join(HERE, "tv_cache.json")
+NODES = os.path.join(HERE, "tv_nodes.json.gz")   # JustWatch's answers (where each film streams, links, posters)
+JW_EVERY = 7   # days: streaming links are refreshed weekly (Ravi, 2026-12-01); new films are looked up any day
 NOM_MIN = 10   # this year's contenders: 10%+ to be nominated in at least one category
 
 # service -> JustWatch package technical names (direct subscriptions only; Amazon/Roku/Apple "channels" are left out)
@@ -243,6 +245,7 @@ def channels(films, year):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--site", required=True, help="site folder from public.py (reads index.html, writes tv/tv.json)")
+    ap.add_argument("--quick", action="store_true", help="no JustWatch calls: reuse the saved streaming links (used when only the app changed)")
     a = ap.parse_args()
     h = open(os.path.join(a.site, "index.html")).read()
     i = h.index("const DATA = ") + len("const DATA = ")
@@ -250,6 +253,9 @@ def main():
     cur_year = max(int(y) for y in data["past"]) + 1
     cache = json.load(open(CACHE)) if os.path.exists(CACHE) else {}
 
+    today = datetime.date.today()
+    saved = json.load(gzip.open(NODES, "rt")) if os.path.exists(NODES) else {}
+    weekly = (today - datetime.date.fromisoformat(saved.get("at", "2000-01-01"))).days >= JW_EVERY and not (a.quick and saved)
     films = []   # {id, key, oscar, title, jw, noms, wins, best?, tmdb?}
     # this year's race
     best, noms = {}, {}
@@ -284,14 +290,31 @@ def main():
             elif sub:   # only look up films the site already knows stream somewhere
                 todo.append(item)
             films.append(item)
+        if not weekly:
+            todo = [it for it in todo if it["oscar"] >= cur_year - 1 and not (a.quick and saved)]   # other days: only the newest ceremony
         with ThreadPoolExecutor(max_workers=6) as ex:
             for item, jid in zip(todo, ex.map(lambda it: find_jw(it["title"], it["tmdb"], p.get("films_year") or y - 1), todo)):
                 if jid is not False:
                     item["jw"] = jid
                     cache[item["id"]] = jid
-    info = nodes({f["jw"] for f in films if f.get("jw")})
+    ids = {f["jw"] for f in films if f.get("jw")}
+    if weekly:
+        info = nodes(ids)
+        if len(info) >= 0.8 * len(saved.get("nodes") or {}):   # a bad JustWatch day keeps last week's answers
+            saved = {"at": today.isoformat(), "nodes": info}
+        else:
+            info = dict(saved["nodes"], **info)
+    else:
+        info = saved.get("nodes") or {}
+        new = ids - set(info)
+        if new and not a.quick:
+            info.update(nodes(new))
+            saved["nodes"] = info
+    print(f"tv: {'weekly JustWatch refresh' if weekly else 'streaming links from ' + saved.get('at', '?')}, {len(info)} films", file=sys.stderr)
+    with gzip.open(NODES, "wt") as z:
+        json.dump(saved, z, separators=(",", ":"))
     add_rt([f for f in films if f.get("jw") and info.get(f["jw"]) and any(PKG.get((o.get("package") or {}).get("technicalName")) for o in info[f["jw"]].get("offers") or [])],
-           info, cache, datetime.date.today())
+           info, cache, today)
     json.dump(cache, open(CACHE, "w"), indent=0, sort_keys=True)
     pics = cast_photos(str(((info[f["jw"]].get("content") or {}).get("externalIds") or {}).get("tmdbId") or "")
                        for f in films if f["oscar"] in PHOTO_YEARS and info.get(f.get("jw")))
