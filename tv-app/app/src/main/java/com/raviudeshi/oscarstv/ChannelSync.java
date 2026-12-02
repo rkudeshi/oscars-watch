@@ -27,13 +27,15 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.List;
 import java.util.Set;
 
 /**
- * Two rows on the Android TV home screen: this year's race and the Best Picture winners, both only from the
- * services switched on in the app. Selecting a poster opens that movie's page in the app.
+ * Rows on the Android TV home screen, only from the services switched on in the app. The site lists the rows.
+ * Selecting a poster opens that movie's page in the app.
  */
 final class ChannelSync {
     private static final String TAG = "OscarsTV";
@@ -52,28 +54,66 @@ final class ChannelSync {
                 .build());
     }
 
-    /** Rebuilds both rows. Pass the activity on app start, so a new row can ask to be shown. Runs off the main thread. */
+    /**
+     * Rebuilds the rows that tv.json lists under "channels" (this year's contenders, Best Picture winners, Best Picture
+     * nominees, Oscar favorites), so rows can change on the site without a new app. A film shows in its first row only.
+     * Pass the activity on app start, so new rows can ask to be shown. Runs off the main thread.
+     */
     static synchronized void sync(Context c, Activity askFrom) {
         try {
             JSONObject d = new JSONObject(fetch(MainActivity.SITE + "tv.json"));
-            int year = d.getInt("year");
             Set<String> on = services(c);
             JSONArray films = d.getJSONArray("films");
-            List<JSONObject> race = new ArrayList<>(), bp = new ArrayList<>();
-            for (int i = 0; i < films.length(); i++) {
-                JSONObject f = films.getJSONObject(i);
-                if (!onServices(f, on)) continue;
-                if (f.has("race")) race.add(f);
-                JSONArray w = f.optJSONArray("wins");
-                if (w != null && w.toString().contains("\"Best Picture\"")) bp.add(f);
+            Map<String, JSONObject> byId = new HashMap<>();
+            for (int i = 0; i < films.length(); i++) byId.put(films.getJSONObject(i).optString("id"), films.getJSONObject(i));
+            JSONArray rows = d.optJSONArray("channels");
+            if (rows == null) rows = oldRows(d, films);
+            Set<String> shown = new HashSet<>(), keys = new HashSet<>();
+            List<Long> ask = new ArrayList<>();
+            for (int r = 0; r < rows.length(); r++) {
+                JSONObject row = rows.getJSONObject(r);
+                JSONArray ids = row.getJSONArray("films");
+                List<JSONObject> pick = new ArrayList<>();
+                for (int i = 0; i < ids.length() && pick.size() < MAX; i++) {
+                    JSONObject f = byId.get(ids.getString(i));
+                    if (f == null || shown.contains(f.optString("id")) || !onServices(f, on)) continue;
+                    pick.add(f);
+                    shown.add(f.optString("id"));
+                }
+                String key = row.getString("key");
+                keys.add(key);
+                fill(c, ask, key, row.getString("name"), pick);
             }
-            race.sort((a, b) -> Integer.compare(topNom(b), topNom(a)));
-            bp.sort((a, b) -> Integer.compare(b.optInt("oscar"), a.optInt("oscar")));
-            fill(c, askFrom, "race", "The " + year + " Oscar race", race);
-            fill(c, null, "bp", "Best Picture winners", bp);
+            removeOthers(c, keys);
+            if (askFrom != null && !ask.isEmpty()) askFrom.runOnUiThread(() -> MainActivity.askToShow(askFrom, ask));
         } catch (Exception e) {
             Log.w(TAG, "home screen rows not updated", e);
         }
+    }
+
+    /** Rows for a tv.json from before "channels" existed. */
+    private static JSONArray oldRows(JSONObject d, JSONArray films) throws Exception {
+        JSONArray race = new JSONArray(), bp = new JSONArray();
+        for (int i = 0; i < films.length(); i++) {
+            JSONObject f = films.getJSONObject(i);
+            if (f.has("race")) race.put(f.optString("id"));
+            JSONArray w = f.optJSONArray("wins");
+            if (w != null && w.toString().contains("\"Best Picture\"")) bp.put(f.optString("id"));
+        }
+        return new JSONArray()
+                .put(new JSONObject().put("key", "race").put("name", d.optInt("year") + " Oscar contenders").put("films", race))
+                .put(new JSONObject().put("key", "bp").put("name", "Best Picture winners").put("films", bp));
+    }
+
+    /** Drops rows the site no longer lists. */
+    private static void removeOthers(Context c, Set<String> keys) {
+        ContentResolver cr = c.getContentResolver();
+        List<Long> gone = new ArrayList<>();
+        try (Cursor q = cr.query(TvContract.Channels.CONTENT_URI,
+                new String[]{TvContract.Channels._ID, TvContract.Channels.COLUMN_INTERNAL_PROVIDER_ID}, null, null, null)) {
+            while (q != null && q.moveToNext()) if (!keys.contains(q.getString(1))) gone.add(q.getLong(0));
+        }
+        for (long id : gone) cr.delete(TvContract.buildChannelUri(id), null, null);
     }
 
     private static Set<String> services(Context c) {
@@ -97,12 +137,7 @@ final class ChannelSync {
         return false;
     }
 
-    private static int topNom(JSONObject f) {
-        JSONArray r = f.optJSONArray("race");
-        return r == null || r.length() == 0 ? 0 : r.optJSONObject(0).optInt("nom");
-    }
-
-    private static long channel(Context c, Activity askFrom, String key, String name) {
+    private static long channel(Context c, List<Long> ask, String key, String name) {
         ContentResolver cr = c.getContentResolver();
         long id = -1;
         try (Cursor q = cr.query(TvContract.Channels.CONTENT_URI,
@@ -127,19 +162,12 @@ final class ChannelSync {
                 logo.compress(Bitmap.CompressFormat.PNG, 100, out);
             }
         } catch (Exception e) { Log.w(TAG, "channel logo", e); }
-        if (askFrom != null) {   // ask Android TV to show the new row on the home screen
-            final long cid = id;
-            askFrom.runOnUiThread(() -> {
-                try {
-                    askFrom.startActivityForResult(new Intent(TvContract.ACTION_REQUEST_CHANNEL_BROWSABLE).putExtra(TvContract.EXTRA_CHANNEL_ID, cid), 7);
-                } catch (Exception e) { Log.w(TAG, "request browsable", e); }
-            });
-        }
+        ask.add(id);   // a new row asks Android TV to show it on the home screen
         return id;
     }
 
-    private static void fill(Context c, Activity askFrom, String key, String name, List<JSONObject> films) {
-        long ch = channel(c, askFrom, key, name);
+    private static void fill(Context c, List<Long> ask, String key, String name, List<JSONObject> films) {
+        long ch = channel(c, ask, key, name);
         if (ch < 0) return;
         ContentResolver cr = c.getContentResolver();
         cr.delete(TvContract.buildPreviewProgramsUriForChannel(ch), null, null);

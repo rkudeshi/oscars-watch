@@ -73,6 +73,32 @@ public class MainActivity extends Activity {
         new Thread(() -> ChannelSync.sync(getApplicationContext(), this)).start();
     }
 
+    /** New home screen rows ask to be shown one at a time: Android TV shows one question at a time. */
+    private static final java.util.ArrayDeque<Long> asking = new java.util.ArrayDeque<>();
+
+    static void askToShow(Activity a, java.util.List<Long> ids) {
+        boolean idle = asking.isEmpty();
+        asking.addAll(ids);
+        if (idle) askNext(a);
+    }
+
+    private static void askNext(Activity a) {
+        Long id = asking.peek();
+        if (id == null) return;
+        try {
+            a.startActivityForResult(new Intent(android.media.tv.TvContract.ACTION_REQUEST_CHANNEL_BROWSABLE)
+                    .putExtra(android.media.tv.TvContract.EXTRA_CHANNEL_ID, (long) id), 7);
+        } catch (Exception e) {
+            asking.clear();
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int req, int res, Intent data) {
+        super.onActivityResult(req, res, data);
+        if (req == 7) { asking.poll(); askNext(this); }
+    }
+
     private void hideBars() {
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
     }
