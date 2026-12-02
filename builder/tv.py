@@ -17,25 +17,25 @@ JW_EVERY = 7   # days: streaming links are refreshed weekly (Ravi, 2026-12-01); 
 NOM_MIN = 10   # this year's contenders: 10%+ to be nominated in at least one category
 
 # service -> JustWatch package technical names (direct subscriptions only; Amazon/Roku/Apple "channels" are left out)
-SERVICES = [
+SERVICES = [   # biggest to smallest by US subscribers or viewers (Ravi, 2026-12-02)
     ("Netflix", ["netflix", "netflixbasicwithads"]),
+    ("Prime Video", ["amazonprime", "amazonprimevideowithads"]),
     ("HBO Max", ["max"]),
     ("Disney+", ["disneyplus"]),
     ("Hulu", ["hulu"]),
-    ("Prime Video", ["amazonprime", "amazonprimevideowithads"]),
-    ("Apple TV", ["appletvplus"]),
-    ("Peacock", ["peacocktv", "peacocktvpremium"]),
     ("Paramount+", ["paramountplus", "paramountplusessential", "paramountpluspremium"]),
+    ("Peacock", ["peacocktv", "peacocktvpremium"]),
+    ("Apple TV", ["appletvplus"]),
     # free (Kanopy and Hoopla need a library card)
     ("Kanopy", ["kanopy"]),
     ("Hoopla", ["hoopla"]),
-    ("Tubi", ["tubitv"]),
-    ("Roku Channel", ["rokuchannel"]),
-    ("Plex", ["plex"]),
-    ("Pluto TV", ["plutotv"]),
     ("YouTube", ["youtubefree"]),   # YouTube's free movies with ads, not rentals
+    ("Roku Channel", ["rokuchannel"]),
+    ("Tubi", ["tubitv"]),
+    ("Pluto TV", ["plutotv"]),
+    ("Plex", ["plex"]),
 ]
-FREE = ["Kanopy", "Hoopla", "Tubi", "Roku Channel", "Plex", "Pluto TV", "YouTube"]
+FREE = ["Kanopy", "Hoopla", "YouTube", "Roku Channel", "Tubi", "Pluto TV", "Plex"]
 PKG = {t: name for name, ts in SERVICES for t in ts}
 
 FIELDS = """id content(country:US,language:"en"){title originalReleaseYear posterUrl backdrops{backdropUrl} shortDescription

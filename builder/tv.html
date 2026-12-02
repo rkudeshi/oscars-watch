@@ -592,7 +592,10 @@ function renderGrid() {
   $("gridIn").querySelectorAll(".peek span").forEach(el => paint(el, el.dataset.p));
   gridScroll();
 }
-const gridOrder = () => { const free = D.free || []; return [...D.services.filter(s => !free.includes(s)), ...free]; };
+// biggest to smallest by US subscribers or viewers (Ravi, 2026-12-02); library-card services lead the free ones
+const ORDER = ["Netflix", "Prime Video", "HBO Max", "Disney+", "Hulu", "Paramount+", "Peacock", "Apple TV", "Kanopy", "Hoopla", "YouTube", "Roku Channel", "Tubi", "Pluto TV", "Plex"];
+const byOrder = (a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99);
+const gridOrder = () => { const free = D.free || []; return [...D.services.filter(s => !free.includes(s)).sort(byOrder), ...[...free].sort(byOrder)]; };
 function gridScroll() {
   const b = $("gridIn").querySelector(".sbox.focus"); if (!b || document.body.classList.contains("ptr")) return;
   const h = $("grid").clientHeight, y = b.offsetTop + b.offsetHeight / 2;
@@ -990,6 +993,7 @@ addEventListener("resize", () => { clearTimeout(rsT); rsT = setTimeout(() => { M
 // ---------- start ----------
 fetch("tv.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
   D = d; D.films.forEach(f => BY_ID[f.id] = f);
+  D.services.sort(byOrder); if (D.free) D.free.sort(byOrder);
   S.on = S.on.filter(s => D.services.includes(s));
   $("loading").remove();
   buildRows(); tellApp();
