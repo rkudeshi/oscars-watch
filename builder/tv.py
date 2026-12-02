@@ -200,16 +200,21 @@ def youtube_search(title, year):
     return None
 
 
-def embeddable(vid):
-    """Studios can block playing a video inside other pages; YouTube's oEmbed answers 401 for those."""
+def embeddable(vid, need_word=False):
+    """A trailer we can play inside the page. Studios can block embedding (oEmbed answers 401/403); "YouTube Movies"
+    uploads are the paid film itself ("This video requires payment"), and full features or clips aren't trailers.
+    need_word: the video's title must say trailer or teaser (Wikidata's ids are often the paid film)."""
     try:
-        urllib.request.urlopen(urllib.request.Request("https://www.youtube.com/oembed?format=json&url=" + urllib.parse.quote(f"https://www.youtube.com/watch?v={vid}"),
-                                                      headers={"user-agent": "Mozilla/5.0"}), timeout=15)
-        return True
+        r = json.load(urllib.request.urlopen(urllib.request.Request("https://www.youtube.com/oembed?format=json&url=" + urllib.parse.quote(f"https://www.youtube.com/watch?v={vid}"),
+                                                                    headers={"user-agent": "Mozilla/5.0"}), timeout=15))
     except urllib.error.HTTPError as e:
         return e.code not in (401, 403, 404)
     except Exception:
         return True
+    title = (r.get("title") or "").lower()
+    if (r.get("author_name") or "") == "YouTube Movies" or "full feature" in title or "full movie" in title:
+        return False
+    return not need_word or "trailer" in title or "teaser" in title
 
 
 def trailers(films, info, cache, today, budget=500):
@@ -239,7 +244,7 @@ def trailers(films, info, cache, today, budget=500):
 
         def one(f):
             v = wd.get(tmdb(f))
-            if v and embeddable(v):
+            if v and embeddable(v, need_word=True):
                 return f, v
             c = (info[f["jw"]].get("content") or {})
             time.sleep(0.4)
