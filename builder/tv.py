@@ -192,6 +192,44 @@ def img(path, profile):
     return ("https://images.justwatch.com" + path.replace("{profile}", profile).replace("{format}", "jpg")) if path else None
 
 
+
+# ---------- Android TV home screen rows ----------
+# The app builds whatever rows are listed here (in this order), keeps the films on the family's services,
+# shows up to 30 per row and skips a film already shown in an earlier row. Changing rows needs no reinstall.
+ATL = {"Best Picture", "Best Director", "Best Actor", "Best Actress", "Best Supporting Actor", "Best Supporting Actress",
+       "Best Original Screenplay", "Best Adapted Screenplay"}
+
+
+def acclaim(f):
+    n = f.get("noms") or []
+    return 3 * len(ATL & set(n)) + len(n) + 2 * len(f.get("wins") or []) + max(0, (f.get("rt") or 0) - 85) / 2
+
+
+def favorite(f):
+    """Oscar favorites: a past feature that wasn't up for Best Picture but was loved or showered with nominations."""
+    n = f.get("noms") or []
+    if not n or "Best Picture" in n or f.get("kind") == "short":
+        return False
+    atl, rt = len(ATL & set(n)), f.get("rt") or 0
+    if rt and rt < 75:
+        return False
+    return (rt >= 90 and atl >= 1) or len(n) >= 4 or atl >= 2 or (rt >= 95 and len(n) >= 2)
+
+
+def channels(films, year):
+    def top_nom(f):
+        r = f.get("race") or []
+        return r[0].get("nom", 0) if r else 0
+    race = sorted((f for f in films if f.get("race")), key=lambda f: -top_nom(f))
+    won = sorted((f for f in films if "Best Picture" in (f.get("wins") or [])), key=lambda f: -f["oscar"])
+    nom = sorted((f for f in films if "Best Picture" in (f.get("noms") or []) and "Best Picture" not in (f.get("wins") or [])),
+                 key=lambda f: -acclaim(f))
+    fav = sorted((f for f in films if favorite(f)), key=lambda f: -acclaim(f))
+    rows = [("race", f"{year} Oscar contenders", race), ("bp", "Best Picture winners", won),
+            ("bpnom", "Best Picture nominees", nom), ("fav", "Oscar favorites", fav)]
+    return [{"key": k, "name": n, "films": [f["id"] for f in fs]} for k, n, fs in rows]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--site", required=True, help="site folder from public.py (reads index.html, writes tv/tv.json)")
@@ -289,6 +327,7 @@ def main():
         doc = last
     else:
         json.dump(doc, open(last_path, "w"), separators=(",", ":"))
+    doc["channels"] = channels(doc["films"], doc["year"])
     json.dump(doc, open(os.path.join(a.site, "tv", "tv.json"), "w"), separators=(",", ":"))
     tpl = os.path.join(HERE, "tv.html")
     if os.path.exists(tpl):
