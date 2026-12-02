@@ -6,7 +6,7 @@ eight paid services, with posters, backdrops and each service's Android TV deep 
 Usage: python3 tv.py --site ../site      (reads site/index.html from public.py, writes site/tv/tv.json)
 Keeps JustWatch ids for past films in tv_cache.json next to this file, so daily runs only look up new films.
 """
-import argparse, datetime, glob, gzip, json, os, re, sys, time, urllib.parse, urllib.request
+import argparse, datetime, glob, gzip, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -26,7 +26,14 @@ SERVICES = [
     ("Apple TV", ["appletvplus"]),
     ("Peacock", ["peacocktv", "peacocktvpremium"]),
     ("Paramount+", ["paramountplus", "paramountplusessential", "paramountpluspremium"]),
+    # free (Kanopy and Hoopla need a library card)
+    ("Kanopy", ["kanopy"]),
+    ("Hoopla", ["hoopla"]),
+    ("Tubi", ["tubitv"]),
+    ("Roku Channel", ["rokuchannel"]),
+    ("Plex", ["plex"]),
 ]
+FREE = ["Kanopy", "Hoopla", "Tubi", "Roku Channel", "Plex"]
 PKG = {t: name for name, ts in SERVICES for t in ts}
 
 FIELDS = """id content(country:US,language:"en"){title originalReleaseYear posterUrl backdrops{backdropUrl} shortDescription
@@ -175,6 +182,74 @@ def add_rt(films, info, cache, today):
 PHOTO_YEARS = (2027, 2026)   # cast photos: a first try on the two newest Oscar years
 
 
+
+def youtube_search(title, year):
+    """First YouTube result that is a trailer for this title (the trailer plays inside the TV page, never in the YouTube app)."""
+    u = "https://www.youtube.com/results?search_query=" + urllib.parse.quote(f"{title} {year or ''} official trailer")
+    try:
+        h = urllib.request.urlopen(urllib.request.Request(u, headers={"user-agent": "Mozilla/5.0", "accept-language": "en-US"}), timeout=20).read().decode("utf-8", "replace")
+    except Exception:
+        return False
+    want = norm(re.split(r" or \(|: | - ", title)[0])
+    for vid, name in re.findall(r'"videoRenderer":\{"videoId":"([\w-]{11})".*?"title":\{"runs":\[\{"text":"(.*?)"', h)[:5]:
+        n = norm(name.encode().decode("unicode_escape", "ignore") if "\\u" in name else name)
+        if "trailer" in n and want and want in n and embeddable(vid):
+            return vid
+    return None
+
+
+def embeddable(vid):
+    """Studios can block playing a video inside other pages; YouTube's oEmbed answers 401 for those."""
+    try:
+        urllib.request.urlopen(urllib.request.Request("https://www.youtube.com/oembed?format=json&url=" + urllib.parse.quote(f"https://www.youtube.com/watch?v={vid}"),
+                                                      headers={"user-agent": "Mozilla/5.0"}), timeout=15)
+        return True
+    except urllib.error.HTTPError as e:
+        return e.code not in (401, 403, 404)
+    except Exception:
+        return True
+
+
+def trailers(films, info, cache, today, budget=500):
+    """{film id: YouTube id}: Wikidata's trailer when it has one, else a YouTube search. Kept in tv_cache.json; misses retry after 30 days."""
+    def tmdb(f):
+        return str(((info.get(f.get("jw")) or {}).get("content") or {}).get("externalIds", {}).get("tmdbId") or "")
+    todo = []
+    for f in films:
+        c = cache.get("yt:" + f["id"])
+        if not info.get(f.get("jw")):
+            continue
+        if c is None or (c.get("v") is None and (today - datetime.date.fromisoformat(c["at"])).days > 30):
+            todo.append(f)
+    todo = todo[:budget]
+    if todo:
+        ids = sorted({tmdb(f) for f in todo if tmdb(f)})
+        wd = {}
+        for i in range(0, len(ids), 200):
+            q = "SELECT ?t ?yt WHERE { VALUES ?t {%s} ?f wdt:P4947 ?t ; wdt:P1651 ?yt }" % " ".join(f'"{x}"' for x in ids[i:i + 200])
+            try:
+                r = json.load(urllib.request.urlopen(urllib.request.Request("https://query.wikidata.org/sparql?format=json&query=" + urllib.parse.quote(q),
+                                                                            headers={"user-agent": "oscars-watch-tv/1.0"}), timeout=60))
+                for b in r["results"]["bindings"]:
+                    wd.setdefault(b["t"]["value"], b["yt"]["value"])
+            except Exception as e:
+                print("tv: wikidata trailers failed:", e, file=sys.stderr)
+
+        def one(f):
+            v = wd.get(tmdb(f))
+            if v and embeddable(v):
+                return f, v
+            c = (info[f["jw"]].get("content") or {})
+            time.sleep(0.4)
+            return f, youtube_search(c.get("title") or f["title"], c.get("originalReleaseYear"))
+        with ThreadPoolExecutor(max_workers=3) as ex:
+            for f, v in ex.map(one, todo):
+                if v is not False:
+                    cache["yt:" + f["id"]] = {"v": v, "at": today.isoformat()}
+        print(f"tv: trailers looked up for {len(todo)} films", file=sys.stderr)
+    return {f["id"]: (cache.get("yt:" + f["id"]) or {}).get("v") for f in films}
+
+
 def cast_photos(tmdbs):
     """{tmdb id: {actor name: photo URL}} from Wikidata (cast members with a Commons picture)."""
     out, ids = {}, sorted({str(t) for t in tmdbs if t})
@@ -318,6 +393,8 @@ def main():
     json.dump(cache, open(CACHE, "w"), indent=0, sort_keys=True)
     pics = cast_photos(str(((info[f["jw"]].get("content") or {}).get("externalIds") or {}).get("tmdbId") or "")
                        for f in films if f["oscar"] in PHOTO_YEARS and info.get(f.get("jw")))
+    yt = trailers(films, info, cache, today) if not a.quick else {f["id"]: (cache.get("yt:" + f["id"]) or {}).get("v") for f in films}
+    json.dump(cache, open(CACHE, "w"), indent=0, sort_keys=True)
     out = []
     for f in films:
         n = info.get(f.get("jw"))
@@ -349,10 +426,10 @@ def main():
             "genres": [GENRE.get(g["shortName"], g["shortName"]) for g in (c.get("genres") or [])][:3],
             "director": [x["name"] for x in cr if x.get("role") == "DIRECTOR"][:2],
             "cast": cast_list(cr, pics.get(str((c.get("externalIds") or {}).get("tmdbId") or ""), {}) if f["oscar"] in PHOTO_YEARS else None),
-            "offers": offers,
+            "offers": offers, "yt": yt.get(f["id"]),
         }.items() if v not in (None, [], {})})
     os.makedirs(os.path.join(a.site, "tv"), exist_ok=True)
-    doc = {"updated": data.get("updated"), "year": cur_year, "services": [s for s, _ in SERVICES], "films": out}
+    doc = {"updated": data.get("updated"), "year": cur_year, "services": [s for s, _ in SERVICES], "free": FREE, "films": out}
     # a bad JustWatch day must never empty the TV app: keep the last good list when today's is much shorter
     last_path = os.path.join(HERE, "tv_last.json")
     last = json.load(open(last_path)) if os.path.exists(last_path) else None
