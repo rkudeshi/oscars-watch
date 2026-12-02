@@ -99,6 +99,7 @@ body.solo .hero::after { background: linear-gradient(90deg, var(--bg) 24%, rgba(
 .tile.has-img .fallback { display: none; }
 .tile.focus { transform: scale(1.16); z-index: 3; }
 .row:not(.cur) .tile.focus { transform: none; }
+.row.cur .tile { will-change: transform; }   /* the row you're in gets its own GPU layers, so the zoom never repaints */
 .row:not(.cur) .tile.focus::after { opacity: 0; }
 body:not(.ptr) { cursor: none; }
 body { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
@@ -261,7 +262,7 @@ body.gridmode .hero, body.gridmode .rows { visibility: hidden; }
 .svc-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: calc(var(--s) * 1.2) calc(var(--s) * 1.4); margin-top: calc(var(--s) * 1.2); }
 .svc-sub { grid-column: 1 / -1; color: var(--muted); font-size: calc(var(--s) * 1); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-top: calc(var(--s) * .6); }
 .svc { position: relative; display: flex; flex-direction: column; align-items: center; gap: calc(var(--s) * .5); text-align: center; padding: 0; background: none; }
-.svc .logo { position: relative; width: 78%; aspect-ratio: 1; border-radius: 22%; display: grid; place-items: center; box-shadow: 0 calc(var(--s) * .4) calc(var(--s) * 1.4) rgba(0,0,0,.5), inset 0 0 0 calc(var(--s) * .12) rgba(255,255,255,.3); transition: transform .25s var(--spring), filter .25s, opacity .25s, box-shadow .25s; }
+.svc .logo { position: relative; width: 78%; aspect-ratio: 1; border-radius: 22%; display: grid; place-items: center; box-shadow: 0 calc(var(--s) * .4) calc(var(--s) * 1.4) rgba(0,0,0,.5), inset 0 0 0 calc(var(--s) * .12) rgba(255,255,255,.3); transition: transform .25s var(--spring), opacity .25s; }
 .svc .logo svg { width: 60%; height: 60%; }
 .svc .wm { font-family: var(--display); font-weight: 700; color: #fff; font-size: calc(var(--s) * 1.45); letter-spacing: -.02em; line-height: 1; display: flex; flex-direction: column; align-items: center; gap: calc(var(--s) * .35); }
 .svc .wm sup { font-size: .7em; }
@@ -451,7 +452,11 @@ function paint(el, src) {
     const bw = el.offsetWidth || 100, bh = el.offsetHeight || 150, k = Math.max(bw / sw, bh / sh);
     el.style.backgroundImage = `url("${file}")`; el.style.backgroundSize = `${W*k}px ${H*k}px`;
     el.style.backgroundPosition = `${-x*k + (bw - sw*k) / 2}px ${-y*k + (bh - sh*k) / 2}px`;
-  } else { el.style.backgroundImage = `url("${src}")`; el.style.backgroundSize = "cover"; el.style.backgroundPosition = ""; }
+  } else {   // decode off screen first, so a picture never stalls a frame while things are moving
+    el.dataset.want = src;
+    const set = () => { if (el.dataset.want !== src) return; el.style.backgroundImage = `url("${src}")`; el.style.backgroundSize = "cover"; el.style.backgroundPosition = ""; el.classList.add("has-img"); };
+    const im = new Image(); im.src = src; if (im.decode) im.decode().then(set, set); else set(); return;
+  }
   el.classList.add("has-img");
 }
 
