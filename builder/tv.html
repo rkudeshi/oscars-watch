@@ -222,7 +222,7 @@ body.gridmode .hero, body.gridmode .rows { visibility: hidden; }
 .credits b { color: var(--muted); font-weight: 500; }
 
 /* ---------- services ---------- */
-.svc-page { position: absolute; inset: 0; z-index: 30; background: rgba(11,10,13,.97); display: grid; place-items: center; visibility: hidden; opacity: 0; transition: opacity .3s var(--ease), visibility 0s .3s; }
+.svc-page { position: absolute; inset: 0; z-index: 30; background: var(--bg); display: grid; place-items: center; visibility: hidden; opacity: 0; transition: opacity .3s var(--ease), visibility 0s .3s; }
 .svc-page.open { visibility: visible; opacity: 1; transition: opacity .3s var(--ease); }
 .svc-box { width: min(92%, calc(var(--s) * 80)); transform: scale(.96); transition: transform .35s var(--ease); }
 .svc-page.open .svc-box { transform: none; }
