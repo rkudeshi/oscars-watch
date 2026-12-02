@@ -35,8 +35,16 @@ GENRE = {"act": "Action", "ani": "Animation", "cmy": "Comedy", "crm": "Crime", "
          "rma": "Romance", "scf": "Sci-Fi", "spt": "Sport", "war": "War", "wsn": "Western", "rly": "Reality", "eur": "European"}
 
 
-def post(query, variables=None, tries=6):
+JW_BUDGET = 10 * 60   # seconds of JustWatch time per run; after that the run keeps what it has (and the cache fills in tomorrow)
+_jw_start = None
+
+
+def post(query, variables=None, tries=4):
     """JustWatch GraphQL. The daily build has just made hundreds of calls, so a 429 (too many requests) waits and retries."""
+    global _jw_start
+    _jw_start = _jw_start or time.time()
+    if time.time() - _jw_start > JW_BUDGET:
+        return {}
     body = json.dumps({"query": query, "variables": variables or {}}).encode()
     for t in range(tries):
         try:
@@ -46,7 +54,7 @@ def post(query, variables=None, tries=6):
             if t == tries - 1:
                 print("tv: justwatch failed:", e, file=sys.stderr)
                 break
-            time.sleep((15 if "429" in str(e) else 2) * (t + 1))
+            time.sleep((10 if "429" in str(e) else 2) * (t + 1))
     return {}
 
 
@@ -58,6 +66,8 @@ def find_jw(title, tmdb, year):
     """JustWatch id for a past film: the search hit with the same TMDB id, else same title within a year."""
     q = "query S($q:String!){popularTitles(country:US,first:8,filter:{searchQuery:$q,objectTypes:[MOVIE]}){edges{node{id content(country:US,language:\"en\"){title originalReleaseYear externalIds{tmdbId}}}}}}"
     d = post(q, {"q": title})
+    if "data" not in d:
+        return False   # JustWatch didn't answer: try again tomorrow (None means it answered and has no match)
     nodes = [e["node"] for e in (((d.get("data") or {}).get("popularTitles") or {}).get("edges") or [])]
     # only films from the right year (some past films carry another film's TMDB id, e.g. a 2024 "Carol")
     nodes = [n for n in nodes if abs((n["content"].get("originalReleaseYear") or 0) - year) <= 1]
@@ -276,8 +286,9 @@ def main():
             films.append(item)
         with ThreadPoolExecutor(max_workers=6) as ex:
             for item, jid in zip(todo, ex.map(lambda it: find_jw(it["title"], it["tmdb"], p.get("films_year") or y - 1), todo)):
-                item["jw"] = jid
-                cache[item["id"]] = jid
+                if jid is not False:
+                    item["jw"] = jid
+                    cache[item["id"]] = jid
     info = nodes({f["jw"] for f in films if f.get("jw")})
     add_rt([f for f in films if f.get("jw") and info.get(f["jw"]) and any(PKG.get((o.get("package") or {}).get("technicalName")) for o in info[f["jw"]].get("offers") or [])],
            info, cache, datetime.date.today())
