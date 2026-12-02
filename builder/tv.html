@@ -233,7 +233,8 @@ body.gridmode .hero, body.gridmode .rows { visibility: hidden; }
   animation: pop .22s var(--ease); }
 @keyframes pop { from { opacity: 0; transform: translate(-50%, calc(var(--s) * .8)); } }
 .rate-menu .act { white-space: nowrap; background: none; justify-content: flex-start; }
-.rate-menu .act.focus { background: var(--fg); }
+.rate-menu .act.focus { background: var(--fg); transform: none; }
+.rate-menu .ri { display: inline-flex; align-items: center; width: calc(var(--s) * 2.4); flex: none; }
 .act .two { display: inline-flex; }
 .act .two svg + svg { margin-left: calc(var(--s) * -.1); transform: translateY(-18%); }
 .aw { margin-top: calc(var(--s) * .4); display: flex; flex-direction: column; gap: calc(var(--s) * .7); }
@@ -285,6 +286,7 @@ body.gridmode .hero, body.gridmode .rows { visibility: hidden; }
 .svc-acts { display: flex; margin-top: calc(var(--s) * 2.2); }
 .svc-foot { margin-top: calc(var(--s) * 3); padding-top: calc(var(--s) * 2); border-top: 1px solid rgba(255,255,255,.1); display: flex; align-items: center; gap: calc(var(--s) * 1.6); flex-wrap: wrap; }
 .svc-foot .note { color: var(--muted); font-size: calc(var(--s) * 1); }
+.svc-box p.about { margin: calc(var(--s) * 1.6) 0 0; font-size: calc(var(--s) * 1); line-height: 1.5; max-width: calc(var(--s) * 72); }
 .done { font-weight: 700; padding: calc(var(--s) * .8) calc(var(--s) * 2.4); border-radius: calc(var(--s) * .45); background: rgba(255,255,255,.14); transition: transform .2s var(--ease); }
 .done.focus { background: var(--fg); color: var(--bg); transform: scale(1.07); }
 
@@ -791,9 +793,9 @@ function actsHtml(f) {
     ...(f.yt ? [`<button class="act" data-trailer="1">${PLAY}Trailer</button>`] : []),
     `<button class="act${inList ? " sel" : ""}" data-mylist="1">${inList ? "✓ In My list" : "+ My list"}</button>`,
     ...(S.rateOpen ? [`<span class="rate-wrap"><span class="rate-btn">${THUMB}Rate</span><span class="rate-menu">`,
-        `<button class="act${r === 1 ? " sel" : ""}" data-rate="1">${THUMB}Like it</button>`,
-        `<button class="act${r === 2 ? " sel" : ""}" data-rate="2"><span class="two">${THUMB}${THUMB}</span>Love it</button>`,
-        ...(r ? [`<button class="act" data-rate="0">Not rated</button>`] : []), `</span></span>`]
+        `<button class="act${r === 1 ? " sel" : ""}" data-rate="1"><span class="ri">${THUMB}</span>Like it</button>`,
+        `<button class="act${r === 2 ? " sel" : ""}" data-rate="2"><span class="ri two">${THUMB}${THUMB}</span>Love it</button>`,
+        ...(r ? [`<button class="act" data-rate="0"><span class="ri"></span>Not rated</button>`] : []), `</span></span>`]
       : [`<button class="act${r ? " sel" : ""}" data-rate="open" aria-label="Rate this">${r === 2 ? `<span class="two">${THUMB}${THUMB}</span>Loved it` : r === 1 ? `${THUMB}Liked it` : `${THUMB}Rate`}</button>`]),
     ...off.map(s => `<a class="act dimmed" href="${esc(f.offers[s].web || "#")}" target="_blank" rel="noopener" data-svc="${esc(s)}">${esc(s)} (not yours)</a>`)].join("");
 }
@@ -833,7 +835,7 @@ function renderServices() {
   const logo = s => { const ic = ICONS[s]; return ic ? `<span class="logo" style="background:${ic[0]}">${ic[1]}<span class="ck">✓</span></span>` : `<span class="logo" style="background:var(--panel)"><b class="wm">${esc(s)}</b><span class="ck">✓</span></span>`; };
   const btn = (s, i) => `<button class="svc${S.on.includes(s) ? " on" : ""}${S.svcFocus === i ? " focus" : ""}" data-svc-i="${i}" aria-pressed="${S.on.includes(s)}">${logo(s)}<span class="n">${esc(s)}</span><span class="c">${S.on.includes(s) ? cnt(s) + " films" : "Off"}</span></button>`;
   const paidN = n - free.length;
-  $("svcBox").innerHTML = `<h2>Settings</h2><div class="svc-h">Your streaming services</div><p>Pick the ones you have. Home and the movie pages only show these.</p><div class="svc-grid"><div class="svc-sub">Paid</div>${
+  $("svcBox").innerHTML = `<h2>Settings</h2><div class="svc-h">Your streaming services</div><p>Oscars Watch helps you find great Oscar-winning and Oscar-nominated films. It doesn't host or play any movies: choosing one opens it in that service's own app, with your own account. Pick the services you have, and the app only shows films you can watch.</p><div class="svc-grid"><div class="svc-sub">Paid</div>${
     order.slice(0, paidN).map((s, i) => btn(s, i)).join("")}${free.length ? `<div class="svc-sub">Free${free.some(s => /Kanopy|Hoopla/.test(s)) ? " · Kanopy and Hoopla need a library card" : ""}</div>` + order.slice(paidN).map((s, i) => btn(s, paidN + i)).join("") : ""}
   </div><div class="svc-acts"><button class="done${S.svcFocus === n ? " focus" : ""}" data-done="1">Done</button></div>
   <div class="svc-foot"><button class="done${S.svcFocus === n + 1 ? " focus" : ""}" data-refresh="1">↻ Refresh app</button><span class="note">Loads the newest films and app design. ${esc(updatedText())}</span></div>`;
@@ -873,6 +875,11 @@ function move(dx, dy) {
     if (S.dsub === "more") {
       if (dy < 0) { S.dsub = "acts"; d.classList.remove("down"); moreFocus(); focusAct(); return; }
       if (dx) { S.mfocus = Math.max(0, Math.min(S.sim.length - 1, S.mfocus + dx)); moreFocus(); }
+      return;
+    }
+    if (S.rateOpen) {   // the rating menu is a short vertical list: up and down move in it, left or right closes it
+      const items = [...document.querySelectorAll("#dwrap .rate-menu .act")], all = [...document.querySelectorAll("#dwrap .act")], i0 = all.indexOf(items[0]);
+      if (dy) { S.dfocus = Math.max(i0, Math.min(i0 + items.length - 1, S.dfocus + dy)); focusAct(); } else if (dx) closeRate();
       return;
     }
     if (dy > 0 && S.sim && S.sim.length) { S.dsub = "more"; d.classList.add("down"); focusAct(); moreFocus(); return; }
