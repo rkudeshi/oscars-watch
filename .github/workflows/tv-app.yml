@@ -60,4 +60,4 @@ jobs:
           gh release view tv-app >/dev/null 2>&1 || gh release create tv-app --title "Oscars Watch TV app" --latest=false \
             --notes "Android TV app. On the TV, open Downloader and go to oscars.raviudeshi.com/tv.apk"
           gh release upload tv-app oscars-watch-tv.apk --clobber
-          gh workflow run daily.yml --ref main
+          gh workflow run daily.yml --ref main -f quick=true   # quick: reuse the saved streaming links, so the new app is up in minutes
