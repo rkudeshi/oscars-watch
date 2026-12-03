@@ -129,7 +129,8 @@ body.ptr.allmode .tile { width: calc((100% - 2 * var(--tile-gap)) / 3); }
 .tile.gen .fallback { display: none; }
 .tile.focus { transform: scale(1.1); z-index: 3; }
 .row:not(.cur) .tile.focus { transform: none; }
-.row.cur .tile { will-change: transform; }   /* the row you're in gets its own GPU layers, so the zoom never repaints */
+.row.cur .tile { will-change: transform; }
+.row.cur .tile.focus { will-change: auto; }   /* once zoomed, the focused poster is redrawn at its new size, so it stays sharp instead of a stretched copy */   /* the row you're in gets its own GPU layers, so the zoom never repaints */
 .row:not(.cur) .tile.focus::after { opacity: 0; }
 body:not(.ptr) { cursor: none; }
 body { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
@@ -563,7 +564,7 @@ const GENRES = [
   ["Fantasy", "#5b3f7a", f => has(f, "Fantasy")], ["Music", "#7a2f63", f => has(f, "Music")], ["Romance", "#8a3a4f", f => has(f, "Romance")],
   ["War", "#4f5a3a", f => has(f, "War")], ["Family", "#2f6b4f", f => has(f, "Family")], ["Horror", "#4a1f1f", f => has(f, "Horror")], ["Sports", "#2f5a8a", f => has(f, "Sport")],
 ];
-const wideSrc = f => f.backdrop ? f.backdrop.replace("/s1920/", "/s640/").replace("/w1280/", "/w780/").replace("/original/", "/w780/") : f.poster;
+const wideSrc = f => f.backdrop ? f.backdrop.replace("/s1920/", "/s1440/").replace("/w1280/", "/w780/").replace("/original/", "/w780/") : f.poster;
 function genreRow(films) {
   const items = [], used = new Set();
   for (const [g, c, test] of GENRES) {
