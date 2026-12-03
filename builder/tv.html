@@ -116,6 +116,10 @@ body.ptr.allmode .tile { width: calc((100% - 2 * var(--tile-gap)) / 3); }
 .tile.wide .cap img { display: block; max-width: 62%; max-height: 46%; width: auto; height: auto; object-fit: contain; object-position: left bottom; filter: drop-shadow(0 2px 6px rgba(0,0,0,.6)); }
 .tile.wide .cap b { font-family: var(--display); font-weight: 800; font-size: calc(var(--s) * 1.7); line-height: 1.05; text-shadow: 0 2px 8px rgba(0,0,0,.7); max-width: 80%; }
 .tile.wide .fallback { display: none; }
+.lsp { display: block; flex: none; aspect-ratio: var(--ar); background-repeat: no-repeat; }
+.tlogo.lsp { width: min(calc(var(--s) * 34), calc(var(--s) * 11 * var(--ar))); filter: drop-shadow(0 calc(var(--s) * .2) calc(var(--s) * .8) rgba(0,0,0,.6)); }
+.tile.wide { --caph: calc((var(--tile-w) * 2 + var(--tile-gap)) * 9 / 16 * .46); }
+.tile.wide .cap .lsp { width: min(62%, calc(var(--caph) * var(--ar))); filter: drop-shadow(0 2px 6px rgba(0,0,0,.6)); }
 .tile.gen { width: calc(var(--tile-w) * 1.35); aspect-ratio: 16 / 10; background: var(--gc, #2a2433); }
 .tile.gen .gart { position: absolute; inset: 0; border-radius: inherit; background: center / cover no-repeat; opacity: .5; mix-blend-mode: luminosity; }
 .tile.gen::before { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: 1; background: linear-gradient(135deg, var(--gc) 0%, rgba(11,10,13,.25) 100%); opacity: .85; }
@@ -426,7 +430,8 @@ body.ptr .sbox.focus::after { opacity: 0; }
   .detail.dfull .awards { grid-template-columns: 1fr; }
   .tlogo { max-width: 72vw; max-height: 24vw; }
   .detail.dfull .logline, .detail.dfull .h-title { text-shadow: none; }
-  .tile.wide { width: 78vw; }
+  .tile.wide { width: 78vw; --caph: calc(78vw * 9 / 16 * .46); }
+  .tlogo.lsp { width: min(72vw, calc(24vw * var(--ar))); }
   .tile.gen { width: 44vw; }
   .tile.gen .gname { font-size: calc(var(--s) * 1.5); }
   .act { font-size: calc(var(--s) * 1.45); }
@@ -565,8 +570,14 @@ function genreRow(films) {
 const tileHtml = (r, i, f, j) => r.kind === "gen"
   ? `<button class="tile gen" data-r="${i}" data-c="${j}" style="--gc:${f.color}" aria-label="${esc(f.genre)}"><span class="gart"></span><span class="gname">${esc(f.genre)}<small>${f.n} films</small></span></button>`
   : `<button class="tile${r.kind === "wide" ? " wide" : ""}" data-r="${i}" data-c="${j}" aria-label="${esc(f.title)}"><span class="fallback">${esc(f.title)}</span>${
-      r.kind === "wide" ? `<span class="cap">${f.logo ? `<img src="${esc(f.logo)}" alt="${esc(f.title)}" onerror="const b=document.createElement('b');b.textContent=this.alt;this.replaceWith(b)">` : `<b>${esc(f.title)}</b>`}</span>` : ""}${badge(f)}</button>`;
+      r.kind === "wide" ? `<span class="cap">${f.logo ? logoHtml(f, "") : `<b>${esc(f.title)}</b>`}</span>` : ""}${badge(f)}</button>`;
+// a title logo: a picture, or (in the offline preview) one cell of a sheet; if the picture fails, the plain title shows
+function logoHtml(f, cls) {
+  if (f.logo.startsWith("sprite:")) { const p = f.logo.split("|"); return `<span class="${cls} lsp" role="img" aria-label="${esc(f.title)}" style="--ar:${(+p[3] / +p[4]).toFixed(3)}"></span>`; }
+  return `<img${cls ? ` class="${cls}"` : ""} src="${esc(f.logo)}" alt="${esc(f.title)}" onerror="const b=document.createElement('b');b.textContent=this.alt;this.replaceWith(b)">`;
+}
 function paintTile(t, r, f) {
+  if (r.kind === "wide") { const l = t.querySelector(".lsp"); if (l) paint(l, f.logo); }
   if (r.kind === "gen") { const a = t.querySelector(".gart"); if (a && f.backdrop) paint(a, wideSrc(f)); t.classList.add("has-img"); }
   else paint(t, r.kind === "wide" ? wideSrc(f) : f.poster);
 }
@@ -824,7 +835,9 @@ function openDetail(f, from) {
   // rest sit on the left over a dark fade. Films without a backdrop keep the big-poster page.
   const full = !!f.backdrop; d.classList.toggle("dfull", full);
   const ht = d.querySelector(".dmain .h-title");
-  if (full && f.logo && ht) { const im = new Image(); im.className = "tlogo"; im.alt = f.title; im.onerror = () => im.replaceWith(ht); im.src = f.logo; ht.replaceWith(im); }
+  if (full && f.logo && ht) {
+    if (f.logo.startsWith("sprite:")) { const sp = document.createElement("span"); sp.innerHTML = logoHtml(f, "tlogo"); const el = sp.firstChild; ht.replaceWith(el); requestAnimationFrame(() => paint(el, f.logo)); }
+    else { const im = new Image(); im.className = "tlogo"; im.alt = f.title; im.onerror = () => im.replaceWith(ht); im.src = f.logo; ht.replaceWith(im); } }
   const dp = $("dposter"); paint(dp, String(f.poster || "").replace("/s592/", "/s718/"));
   d.querySelectorAll(".face[data-p]").forEach(el => paint(el, el.dataset.p));
   d.classList.remove("open"); void d.offsetWidth; d.classList.add("open");
