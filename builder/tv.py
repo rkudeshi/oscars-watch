@@ -185,6 +185,28 @@ PHOTO_YEARS = (2027, 2026)   # cast photos: a first try on the two newest Oscar 
 
 
 
+TRAILER_PREFIX = {"marvel", "studios", "s", "disney", "pixar", "and", "the", "official", "dreamworks", "netflix", "a24", "new", "hbo", "max", "amazon", "apple", "focus", "features", "trailer", "teaser"}
+
+
+def trailer_for(vtitle, title, year):
+    """Is this YouTube video title a trailer for this film? Checked on every clip, because a loose match put the
+    Finnish trailer for Project Hail Mary ("Operaatio Ave Maria") behind the Ave Maria short (Ravi, 2026-12-03).
+    The film's title has to be there with nothing before it but a studio name, no other film's number after it,
+    no year more than a year off, and no fan-made concepts or TV series."""
+    n, want = norm(vtitle), norm(re.split(r" or \(|: | - ", title)[0])
+    if not want or f" {want} " not in f" {n} ":
+        return False
+    if re.search(r"concept|fan made|fanmade|tv series|syfy|reaction|review|explained", n):
+        return False
+    pre, post = n[:f" {n} ".index(f" {want} ")].split(), n[f" {n} ".index(f" {want} ") + len(want):].split()
+    if any(w not in TRAILER_PREFIX and not w.isdigit() for w in pre):
+        return False
+    if post and post[0].isdigit() and len(post[0]) <= 2 and not want.split()[-1].isdigit():
+        return False   # "K-Pop Demon Hunters 2": the sequel
+    ys = [int(y) for y in re.findall(r"\b(19[2-9]\d|20[0-4]\d)\b", vtitle) if y not in want.split()]
+    return not (year and ys and all(abs(y - int(year)) > 2 for y in ys))
+
+
 def youtube_search(title, year):
     """First YouTube result that is a trailer for this title (the trailer plays inside the TV page, never in the YouTube app)."""
     u = "https://www.youtube.com/results?search_query=" + urllib.parse.quote(f"{title} {year or ''} official trailer")
@@ -195,9 +217,17 @@ def youtube_search(title, year):
     want = norm(re.split(r" or \(|: | - ", title)[0])
     for vid, name in re.findall(r'"videoRenderer":\{"videoId":"([\w-]{11})".*?"title":\{"runs":\[\{"text":"(.*?)"', h)[:5]:
         n = norm(name.encode().decode("unicode_escape", "ignore") if "\\u" in name else name)
-        if "trailer" in n and want and want in n and embeddable(vid):
+        if "trailer" in n and trailer_for(name, title, year) and embeddable(vid):
             return vid
     return None
+
+
+def video_title(vid):
+    try:
+        return json.load(urllib.request.urlopen(urllib.request.Request("https://www.youtube.com/oembed?format=json&url=" + urllib.parse.quote(f"https://www.youtube.com/watch?v={vid}"),
+                                                                       headers={"user-agent": "Mozilla/5.0"}), timeout=15)).get("title") or ""
+    except Exception:
+        return ""
 
 
 def embeddable(vid, need_word=False):
@@ -244,7 +274,8 @@ def trailers(films, info, cache, today, budget=500):
 
         def one(f):
             v = wd.get(tmdb(f))
-            if v and embeddable(v, need_word=True):
+            c = (info[f["jw"]].get("content") or {})
+            if v and embeddable(v, need_word=True) and trailer_for(video_title(v), c.get("title") or f["title"], c.get("originalReleaseYear")):
                 return f, v
             c = (info[f["jw"]].get("content") or {})
             time.sleep(0.4)
@@ -657,6 +688,8 @@ def main():
         rt = cache.get("rt:" + f["jw"]) or {}
         cats = [r["cat"] for r in f.get("race", [])] or f.get("noms", [])
         kind = "short" if all("Short" in x for x in cats) else "doc" if "Best Documentary Feature" in cats else "feature"
+        if kind == "short" and (c.get("runtime") or 0) > 45:
+            continue   # a short matched to a feature of the same name (Sing, Skin, Parvaneh as A Man Called Ove)
         out.append({k: v for k, v in {
             "id": f["id"], "oscar": f["oscar"], "title": c.get("title") or f["title"], "year": c.get("originalReleaseYear"),
             "kind": kind, "race": f.get("race"), "noms": f.get("noms"), "wins": f.get("wins") or None,

@@ -332,6 +332,13 @@ body.gridmode .hero, body.gridmode .rows { visibility: hidden; }
 .act.sel { box-shadow: inset 0 0 0 calc(var(--s) * .14) var(--gold); color: var(--gold); }
 .act.sel.focus { color: var(--bg); }
 .act.ic { padding-inline: calc(var(--s) * 1.1); }
+.mlogos { display: inline-flex; gap: calc(var(--s) * .35); margin-left: calc(var(--s) * .15); }
+.mlogo { flex: none; display: inline-grid; place-items: center; width: calc(var(--s) * 1.9); height: calc(var(--s) * 1.9); border-radius: calc(var(--s) * .38); overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
+.mlogo svg { width: 70%; height: 70%; }
+.mlogo .wm { font-size: calc(var(--s) * .42); font-weight: 800; color: #fff; letter-spacing: -.02em; }
+.act .mlogo svg { width: 70%; height: 70%; }
+.rate-menu.watch .act { gap: calc(var(--s) * .8); padding-left: calc(var(--s) * 1); }
 .note { color: var(--muted); font-size: calc(var(--s) * 1); }
 /* two columns that read down, then across (Ravi, 2026-12-03) */
 .awards { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(var(--rows, 4), auto); gap: calc(var(--s) * .35) calc(var(--s) * 2); font-size: calc(var(--s) * 1.08); }
@@ -1074,14 +1081,16 @@ addEventListener("message", e => {
 });
 function pauseTrailer() { const fr = $("ytf"); if (!fr) return; paused = !paused;
   fr.contentWindow.postMessage(JSON.stringify({ event: "command", func: paused ? "pauseVideo" : "playVideo", args: [] }), "*"); }
+// a service's logo as a small tile: on the "Watch on" button, so you see where it streams before opening the menu (Ravi, 2026-12-03)
+const mlogo = s => { const ic = ICONS[s] || ["var(--panel)", `<b class="wm">${esc(s.slice(0, 1))}</b>`]; return `<span class="mlogo" style="background:${ic[0]}" title="${esc(s)}">${ic[1]}</span>`; };
 function actsHtml(f) {
   const on = svcsOf(f), off = Object.keys(f.offers).filter(s => !on.includes(s)), r = rated(f.id), inList = MINE.list.includes(f.id);
   // at most two service buttons; three or more fold into one "Watch on N services" menu (Ravi, 2026-12-03)
   const svcBtn = s => `<a class="act" href="${esc(f.offers[s].web || "#")}" target="_blank" rel="noopener" data-svc="${esc(s)}">${PLAY}Open in ${esc(s)}</a>`;
   const watch = on.length <= 2 ? on.map(svcBtn) : S.watchOpen
-    ? [`<span class="rate-wrap"><span class="rate-btn">${PLAY}Watch on ${on.length} services</span><span class="rate-menu watch">`,
-       ...on.map(s => `<a class="act" href="${esc(f.offers[s].web || "#")}" target="_blank" rel="noopener" data-svc="${esc(s)}"><span class="ri">${PLAY}</span>${esc(s)}</a>`), `</span></span>`]
-    : [`<button class="act" data-watch="open">${PLAY}Watch on ${on.length} services</button>`];
+    ? [`<span class="rate-wrap"><span class="rate-btn">Watch on<span class="mlogos">${on.map(mlogo).join("")}</span></span><span class="rate-menu watch">`,
+       ...on.map(s => `<a class="act" href="${esc(f.offers[s].web || "#")}" target="_blank" rel="noopener" data-svc="${esc(s)}">${mlogo(s)}${esc(s)}</a>`), `</span></span>`]
+    : [`<button class="act" data-watch="open" aria-label="Watch on ${on.length} services">Watch on<span class="mlogos">${on.map(mlogo).join("")}</span></button>`];
   return [...watch,
     ...(f.yt ? [`<button class="act" data-trailer="1">${PLAY}Trailer</button>`] : []),
     ...(firstOf(f) ? [`<button class="act" data-first="1">↩ Start with film 1</button>`] : []),
