@@ -40,6 +40,19 @@ def main():
     pub = {k: data[k] for k in KEEP if k in data}
     pub["films"] = {k: {kk: vv for kk, vv in f.items() if kk not in FILM_DROP} for k, f in data["films"].items()}
     pub["public"] = True
+    # sequels and series (series.py, Wikidata): shown on each film page, here and in the TV app
+    try:
+        import series
+        pasts = [f for y in (pub.get("past") or {}).values() for f in y["films"].values()]
+        found = series.lookup([f.get("tmdb") for f in pub["films"].values()] + [f.get("tmdb") for f in pasts])
+        for f in list(pub["films"].values()) + pasts:
+            sr = found.get(str(f.get("tmdb") or ""))
+            if sr:
+                f["series"] = {k: v for k, v in {"line": sr.get("line"), "uline": sr.get("uline"), "n": sr.get("n"),
+                                                 "first": sr["first"]["title"] if sr.get("n", 1) > 1 else None,
+                                                 "firstYear": sr["first"].get("year") if sr.get("n", 1) > 1 else None}.items() if v}
+    except Exception as e:
+        print("public.py: series skipped:", e, file=sys.stderr)
     os.makedirs(a.dst, exist_ok=True)
     for old in glob.glob(os.path.join(a.dst, "img.sheet*.jpg")) + glob.glob(os.path.join(a.dst, "past-*")) + glob.glob(os.path.join(a.dst, "stream*")):
         os.remove(old)

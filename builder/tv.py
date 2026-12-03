@@ -200,16 +200,21 @@ def youtube_search(title, year):
     return None
 
 
-def embeddable(vid):
-    """Studios can block playing a video inside other pages; YouTube's oEmbed answers 401 for those."""
+def embeddable(vid, need_word=False):
+    """A trailer we can play inside the page. Studios can block embedding (oEmbed answers 401/403); "YouTube Movies"
+    uploads are the paid film itself ("This video requires payment"), and full features or clips aren't trailers.
+    need_word: the video's title must say trailer or teaser (Wikidata's ids are often the paid film)."""
     try:
-        urllib.request.urlopen(urllib.request.Request("https://www.youtube.com/oembed?format=json&url=" + urllib.parse.quote(f"https://www.youtube.com/watch?v={vid}"),
-                                                      headers={"user-agent": "Mozilla/5.0"}), timeout=15)
-        return True
+        r = json.load(urllib.request.urlopen(urllib.request.Request("https://www.youtube.com/oembed?format=json&url=" + urllib.parse.quote(f"https://www.youtube.com/watch?v={vid}"),
+                                                                    headers={"user-agent": "Mozilla/5.0"}), timeout=15))
     except urllib.error.HTTPError as e:
         return e.code not in (401, 403, 404)
     except Exception:
         return True
+    title = (r.get("title") or "").lower()
+    if (r.get("author_name") or "") == "YouTube Movies" or "full feature" in title or "full movie" in title:
+        return False
+    return not need_word or "trailer" in title or "teaser" in title
 
 
 def trailers(films, info, cache, today, budget=500):
@@ -239,7 +244,7 @@ def trailers(films, info, cache, today, budget=500):
 
         def one(f):
             v = wd.get(tmdb(f))
-            if v and embeddable(v):
+            if v and embeddable(v, need_word=True):
                 return f, v
             c = (info[f["jw"]].get("content") or {})
             time.sleep(0.4)
@@ -317,6 +322,26 @@ def channels(films, year):
     rows = [("race", f"{year} Oscar contenders", race), ("bp", "Best Picture winners", won),
             ("bpnom", "Best Picture nominees", nom), ("fav", "Oscar favorites", fav)]
     return [{"key": k, "name": n, "films": [f["id"] for f in fs]} for k, n, fs in rows]
+
+
+def add_series(films):
+    """Sequels and series (series.py, from Wikidata): "Film 2 of 3 in The Godfather series", "Part of the Marvel
+    Cinematic Universe", and the first film's id when it is in the app too, for a "Start with" button."""
+    try:
+        import series
+        found = series.lookup(f.get("tmdb") for f in films)
+    except Exception as e:
+        print("tv: series skipped:", e, file=sys.stderr)
+        return
+    by_tmdb = {f.get("tmdb"): f["id"] for f in films if f.get("tmdb")}
+    for f in films:
+        s = found.get(f.get("tmdb"))
+        if not s:
+            continue
+        f["series"] = {k: v for k, v in {"line": s.get("line"), "uline": s.get("uline"), "n": s.get("n"),
+                                         "first": s["first"]["title"] if s.get("n", 1) > 1 else None,
+                                         "firstYear": s["first"].get("year") if s.get("n", 1) > 1 else None,
+                                         "firstId": by_tmdb.get(s["first"]["tmdb"]) if s.get("n", 1) > 1 else None}.items() if v}
 
 
 def main():
@@ -429,7 +454,7 @@ def main():
             "genres": [GENRE.get(g["shortName"], g["shortName"]) for g in (c.get("genres") or [])][:3],
             "director": [x["name"] for x in cr if x.get("role") == "DIRECTOR"][:2],
             "cast": cast_list(cr, pics.get(str((c.get("externalIds") or {}).get("tmdbId") or ""), {}) if f["oscar"] in PHOTO_YEARS else None),
-            "offers": offers, "yt": yt.get(f["id"]),
+            "offers": offers, "yt": yt.get(f["id"]), "tmdb": str((c.get("externalIds") or {}).get("tmdbId") or "") or None,
         }.items() if v not in (None, [], {})})
     os.makedirs(os.path.join(a.site, "tv"), exist_ok=True)
     doc = {"updated": data.get("updated"), "year": cur_year, "services": [s for s, _ in SERVICES], "free": FREE, "films": out}
@@ -441,6 +466,7 @@ def main():
         doc = last
     else:
         json.dump(doc, open(last_path, "w"), separators=(",", ":"))
+    add_series(doc["films"])
     doc["channels"] = channels(doc["films"], doc["year"])
     json.dump(doc, open(os.path.join(a.site, "tv", "tv.json"), "w"), separators=(",", ":"))
     tpl = os.path.join(HERE, "tv.html")

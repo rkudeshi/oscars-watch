@@ -287,6 +287,7 @@ dialog#detail::backdrop{background:rgba(10,12,18,.6)}
 .d-head .poster{flex:0 0 120px;width:120px;border-radius:8px;font-size:34px}
 .d-head .t{display:flex;flex-direction:column;gap:8px;min-width:0}
 .d-head h2{font-size:26px;line-height:1.1;margin:0;text-wrap:balance}
+.d-series{font-size:13.5px;margin-top:6px}.d-series small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.tag.seq{background:var(--gold-soft);color:var(--gold);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase}
 .d-meta{color:var(--muted);font-size:13.5px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
 
 .d-head .tag,.d-lockline .tag{white-space:normal;line-height:1.4;border-radius:8px;padding:2px 8px}
@@ -1737,7 +1738,7 @@ function openDetail(key){
   $("#d-content").innerHTML = `<button class="d-close" aria-label="Close">×</button>
     <div class="d-head">${poster(f)}<div class="t">
       <h2 id="d-title">${esc(info.film)}</h2>
-      ${metaHtml?`<div class="d-meta">${metaHtml}</div>`:""}
+      ${metaHtml?`<div class="d-meta">${metaHtml}</div>`:""}${seriesLine(info.series)}
       <div>${markBtn(key)}</div>
       ${f.doc?'<div><span class="tag doc">Documentary</span></div>':""}
       ${who?`<dl class="d-who">${who}</dl>`:""}
@@ -2000,6 +2001,13 @@ function renderPast(p){
 }
 document.addEventListener("click", e => { const t = e.target.closest && e.target.closest("[data-pastall]"); if (t) { const l = t.dataset.pastall, a = ui.pastAll || []; ui.pastAll = a.includes(l) ? a.filter(x => x!==l) : [...a, l]; save(); const y = scrollY; render(); scrollTo(0, y); return; }
   const j = e.target.closest && e.target.closest("[data-pjump]"); if (j) { const d = [...document.querySelectorAll("#past-cats [data-pcat]")].find(x => x.dataset.pcat===j.dataset.pjump); if (d) d.scrollIntoView({behavior:"smooth", block:"start"}); } });
+// Sequels and series (Wikidata): "Sequel · Film 2 of 3 in The Godfather series", then where it starts. Big shared worlds
+// like Marvel just get "Part of the Marvel Cinematic Universe", never a number.
+function seriesLine(x){
+  if (!x) return "";
+  const sub = [x.first ? `Starts with ${esc(x.first)}${x.firstYear ? ` (${x.firstYear})` : ""}` : "", x.line && x.uline ? esc(x.uline) : ""].filter(Boolean).join(" · ");
+  return `<div class="d-series">${x.n > 1 ? `<span class="tag seq">Sequel</span> ` : ""}${esc(x.line || x.uline)}${sub ? `<small>${sub}</small>` : ""}</div>`;
+}
 function openPast(key){
   const p = PAST[ui.oyear]; if (!p) return; const f = p.films[key]; if (!f) return;
   const d = f.details || {}, q = s => encodeURIComponent(s);
@@ -2020,7 +2028,7 @@ function openPast(key){
     <div class="d-head">${poster(ff)}<div class="t">
       <div class="eyebrow">${esc(p.year)} Oscars</div>
       <h2 id="d-title">${esc(f.film)}</h2>
-      ${meta.length?`<div class="d-meta">${meta.map(x => `<span>${x}</span>`).join("")}</div>`:""}
+      ${meta.length?`<div class="d-meta">${meta.map(x => `<span>${x}</span>`).join("")}</div>`:""}${seriesLine(f.series)}
       <div>${markBtn(key)}</div>
       ${who?`<dl class="d-who">${who}</dl>`:""}
     </div></div>
