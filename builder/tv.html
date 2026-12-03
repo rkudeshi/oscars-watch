@@ -314,7 +314,7 @@ body.gridmode .hero, body.gridmode .rows { visibility: hidden; }
 .credits b { color: var(--muted); font-weight: 500; }
 
 /* ---------- services ---------- */
-.svc-page { position: absolute; inset: 0; z-index: 30; background: var(--bg); display: grid; place-items: center; visibility: hidden; opacity: 0; transition: opacity .3s var(--ease), visibility 0s .3s; }
+.svc-page { position: absolute; inset: 0; z-index: 30; background: var(--bg); display: grid; place-items: start center; overflow-y: auto; scrollbar-width: none; padding-block: calc(var(--s) * 3); visibility: hidden; opacity: 0; transition: opacity .3s var(--ease), visibility 0s .3s; }
 .svc-page.open { visibility: visible; opacity: 1; transition: opacity .3s var(--ease); }
 .svc-box { width: min(92%, calc(var(--s) * 80)); transform: scale(.96); transition: transform .35s var(--ease); }
 .svc-page.open .svc-box { transform: none; }
@@ -958,6 +958,8 @@ let paused = false;
 // background clips (Ravi, 2026-12-03, a Settings switch): a few seconds into a film's page, a silent trailer plays behind
 // the title, cropped a little so YouTube's own title bar and logo sit off screen. It fades in only once it's really
 // playing (and past YouTube's opening title), and back to the picture when it ends or can't play.
+// earlier looks, kept as they were (Ravi, 2026-12-03); folders next to this page
+const OLD = [["Dec 2 evening", "v6/"], ["Dec 2 afternoon", "v5/"]];
 const CLIPS = { on: store.get("clips", true), t: 0, t2: 0, film: null };
 function clipStart(f) {
   if (S.detail !== f || S.zone !== "detail") return;
@@ -968,6 +970,7 @@ function clipStart(f) {
 }
 function clipStop() { clearTimeout(CLIPS.t); clearTimeout(CLIPS.t2); CLIPS.film = null; const box = $("dclip"); if (!box) return;
   box.classList.remove("on"); if (box.firstChild) setTimeout(() => { if (!CLIPS.film) box.innerHTML = ""; }, 900); }
+function openOld(j) { const o = OLD[j]; if (o) location.href = o[1]; }
 function toggleClips() { CLIPS.on = !CLIPS.on; store.set("clips", CLIPS.on); renderServices(); }
 addEventListener("message", e => {
   const fr = $("clipf"); if (!fr || e.source !== fr.contentWindow || !CLIPS.film) return;
@@ -1040,7 +1043,9 @@ function renderServices() {
   $("svcBox").innerHTML = `<h2>Settings</h2><div class="svc-h">Your streaming services</div><p>Oscars Watch helps you find great Oscar-winning and Oscar-nominated films. It doesn't host or play any movies: choosing one opens it in that service's own app, with your own account. Pick the services you have, and the app only shows films you can watch.</p><div class="svc-grid"><div class="svc-sub">Paid</div>${
     order.slice(0, paidN).map((s, i) => btn(s, i)).join("")}${free.length ? `<div class="svc-sub">Free${free.some(s => /Kanopy|Hoopla/.test(s)) ? " · Kanopy and Hoopla need a library card" : ""}</div>` + order.slice(paidN).map((s, i) => btn(s, paidN + i)).join("") : ""}
   </div><div class="svc-acts"><button class="done${S.svcFocus === n ? " focus" : ""}" data-done="1">Done</button></div>
-  <div class="svc-foot"><button class="done${S.svcFocus === n + 1 ? " focus" : ""}" data-refresh="1">↻ Refresh app</button><button class="done${S.svcFocus === n + 2 ? " focus" : ""}" data-clips="1">Background clips: ${CLIPS.on ? "On" : "Off"}</button><span class="note">Loads the newest films and app design. ${esc(updatedText())} Background clips play a silent trailer behind a film's title after a few seconds.</span></div>`;
+  <div class="svc-foot"><button class="done${S.svcFocus === n + 1 ? " focus" : ""}" data-refresh="1">↻ Refresh app</button><button class="done${S.svcFocus === n + 2 ? " focus" : ""}" data-clips="1">Background clips: ${CLIPS.on ? "On" : "Off"}</button><span class="note">Loads the newest films and app design. ${esc(updatedText())} Background clips play a silent trailer behind a film's title after a few seconds.</span></div>
+  <div class="svc-foot"><span class="svc-sub" style="margin:0">Older versions</span>${OLD.map(([l], j) => `<button class="done${S.svcFocus === n + 3 + j ? " focus" : ""}" data-old="${j}">${esc(l)}</button>`).join("")}<span class="note">Earlier looks of this app, with today's films. Press Back there to return.</span></div>`;
+  const fb = $("svcBox").querySelector(".focus"); if (fb && !document.body.classList.contains("ptr")) fb.scrollIntoView({ block: "nearest", behavior: "smooth" });   // the lower rows stay in view
 }
 function toggleSvc(i) {
   const s = gridOrder()[i]; S.on = S.on.includes(s) ? S.on.filter(x => x !== s) : D.services.filter(x => x === s || S.on.includes(x));
@@ -1056,7 +1061,10 @@ function move(dx, dy) {
     const n = D.services.length, paidN = n - (D.free || []).length, cols = matchMedia("(max-aspect-ratio:1/1),(max-width:760px)").matches ? 4 : 8; let i = S.svcFocus;
     const pos = k => k < paidN ? [Math.floor(k / cols), k % cols] : [Math.ceil(paidN / cols) + Math.floor((k - paidN) / cols), (k - paidN) % cols];
     const at = (r, c) => { const pr = Math.ceil(paidN / cols); if (r < pr) return Math.min(paidN - 1, r * cols + c); const k = paidN + (r - pr) * cols + c; return Math.min(n - 1, k); };
-    if (i >= n) { if (dx && i > n) i = dx > 0 ? n + 2 : n + 1; if (dy < 0) i = i > n ? n : at(pos(n - 1)[0], 0); if (dy > 0 && i === n) i = n + 1; }
+    if (i >= n) { const old = i >= n + 3;   // rows below the services: Done; Refresh and Clips; the older versions
+      if (dx && i > n) i = old ? Math.max(n + 3, Math.min(n + 2 + OLD.length, i + dx)) : dx > 0 ? n + 2 : n + 1;
+      if (dy < 0) i = old ? n + 1 : i > n ? n : at(pos(n - 1)[0], 0);
+      if (dy > 0) i = i === n ? n + 1 : !old && i > n && OLD.length ? n + 3 : i; }
     else { const [r, c] = pos(i); if (dx) i = Math.max(0, Math.min(n - 1, i + dx));
       if (dy > 0) i = r === pos(n - 1)[0] ? n : at(r + 1, c); if (dy < 0 && r > 0) i = at(r - 1, c); }
     S.svcFocus = i; renderServices(); return;
@@ -1113,7 +1121,7 @@ function select() {
   else if (S.zone === "detail" && S.dsub === "more") { const x = S.sim[S.mfocus]; if (x) openDetail(x, null); }
   else if (S.zone === "detail") { const a = document.querySelectorAll("#dwrap .act")[S.dfocus];
     if (a && S.detail) { if (a.dataset.trailer) { paused = false; playTrailer(S.detail); } else if (a.dataset.first) openDetail(firstOf(S.detail), null); else if (a.dataset.watch) openWatch(); else if (a.dataset.mylist || a.dataset.rate) mine(a); else if (!launch(S.detail, a.dataset.svc)) a.click(); } }
-  else if (S.zone === "svc") { if (S.svcFocus === D.services.length) closeServices(); else if (S.svcFocus === D.services.length + 2) toggleClips(); else if (S.svcFocus > D.services.length) refresh(); else toggleSvc(S.svcFocus); }
+  else if (S.zone === "svc") { if (S.svcFocus === D.services.length) closeServices(); else if (S.svcFocus === D.services.length + 2) toggleClips(); else if (S.svcFocus >= D.services.length + 3) openOld(S.svcFocus - D.services.length - 3); else if (S.svcFocus > D.services.length) refresh(); else toggleSvc(S.svcFocus); }
 }
 // back: returns true when the page handled it (the TV app closes itself otherwise)
 // Refresh: loads the newest page and films (the TV app also clears its cache)
@@ -1156,7 +1164,7 @@ document.addEventListener("keydown", e => {
 });
 // mouse and touch (the browser preview)
 document.addEventListener("click", e => {
-  const t = e.target.closest("[data-pclose],[data-sim],[data-rarr],[data-back],[data-more],.tile,[data-nav],[data-svc-i],[data-done],[data-refresh],[data-clips],[data-g],.act"); if (!t) return;
+  const t = e.target.closest("[data-pclose],[data-sim],[data-rarr],[data-back],[data-more],.tile,[data-nav],[data-svc-i],[data-done],[data-refresh],[data-clips],[data-old],[data-g],.act"); if (!t) return;
   if (t.dataset.g != null) { openSvc(+t.dataset.g); $("app").scrollTop = 0; return; }
   if (t.dataset.pclose) { stopTrailer(); return; }
   if (t.dataset.trailer) { paused = false; playTrailer(S.detail); return; }
@@ -1165,6 +1173,7 @@ document.addEventListener("click", e => {
   if (t.dataset.sim != null) { const x = S.sim[+t.dataset.sim]; if (x) { openDetail(x, null); $("detail").scrollTop = 0; } return; }
   if (t.dataset.mylist || t.dataset.rate) { const i = [...document.querySelectorAll("#dwrap .act")].indexOf(t); S.dfocus = i; mine(t); return; }
   if (t.dataset.refresh) { refresh(); return; }
+  if (t.dataset.old != null) { openOld(+t.dataset.old); return; }
   if (t.dataset.clips) { S.svcFocus = D.services.length + 2; toggleClips(); return; }
   if (t.dataset.rarr) { const tr = t.parentElement.querySelector(".track"); tr.scrollBy({ left: +t.dataset.rarr * tr.clientWidth * .8 }); return; }
   if (t.dataset.back) { tvBack(); return; }

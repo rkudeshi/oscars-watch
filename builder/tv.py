@@ -518,6 +518,10 @@ def main():
     tpl = os.path.join(HERE, "tv.html")
     if os.path.exists(tpl):
         open(os.path.join(a.site, "tv", "index.html"), "w").write(open(tpl).read())
+    for old in sorted(glob.glob(os.path.join(HERE, "tv_versions", "*.html"))):   # older looks, still openable from Settings
+        d = os.path.join(a.site, "tv", os.path.basename(old)[:-5])
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, "index.html"), "w").write(open(old).read())
     by = {}
     for x in out:
         for s in x["offers"]:
