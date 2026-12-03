@@ -472,6 +472,70 @@ def poster_picks(films):
             f["poster"] = "https://image.tmdb.org/t/p/w780" + p["poster"]
 
 
+# Wikidata's film genres, folded into the TV app's genre names. Stricter than JustWatch's tags, which call Marshall
+# (a courtroom drama) an action comedy (Ravi's dad, 2026-12-03).
+GENRE_WORDS = [
+    ("Animation", ("animated", "animation")),
+    ("Documentary", ("documentary",)),
+    ("Dark comedy", ("black comedy", "satir")),
+    ("Dramedy", ("comedy drama", "comedy-drama", "tragicomedy")),
+    ("Drama", ("drama", "melodrama")),
+    ("Action", ("action", "superhero", "martial arts", "spy film", "swashbuckler", "heist")),
+    ("Thriller", ("thriller", "suspense", "mystery", "neo-noir", "conspiracy")),
+    ("Crime", ("crime", "gangster", "heist", "neo-noir", "film noir", "legal drama", "trial film")),
+    ("Sci-Fi", ("science fiction", "dystopian", "cyberpunk", "space opera", "time-travel", "post-apocalyptic", "apocalyptic")),
+    ("Fantasy", ("fantasy", "fairy tale", "sword and sorcery")),
+    ("History", ("historical", "period drama", "biographical", "docudrama", "epic film")),
+    ("War", ("war film", "anti-war")),
+    ("Music", ("musical", "music film", "concert film", "jukebox")),
+    ("Romance", ("romance", "romantic")),
+    ("Family", ("family film", "children's film")),
+    ("Horror", ("horror", "zombie", "slasher")),
+    ("Sport", ("sport", "boxing", "baseball", "basketball", "football")),
+]
+
+
+def strict_genres(films, cache, today):
+    """Each film's genres from Wikidata (P136 via its TMDB id), cached as wg:<tmdb> for 90 days, set as f["gs"].
+    Comedy means a straight comedy; dark comedies and comedy-dramas are rows of their own. Animated films are never
+    filed under the comedies, and documentaries keep only Documentary, Music, Sport and History. Films Wikidata
+    doesn't know keep JustWatch's genres."""
+    ids = sorted({f["tmdb"] for f in films if f.get("tmdb")})
+    todo = [t for t in ids if "wg:" + t not in cache or (today - datetime.date.fromisoformat(cache["wg:" + t]["at"])).days > 90]
+    for i in range(0, len(todo), 200):
+        part = todo[i:i + 200]
+        q = 'SELECT ?t ?gl WHERE { VALUES ?t {%s} ?f wdt:P4947 ?t ; wdt:P136 ?g . ?g rdfs:label ?gl FILTER(lang(?gl)="en") }' % " ".join(f'"{x}"' for x in part)
+        try:
+            r = json.load(urllib.request.urlopen(urllib.request.Request("https://query.wikidata.org/sparql?format=json&query=" + urllib.parse.quote(q),
+                                                                        headers={"user-agent": "oscars-watch-tv/1.0"}), timeout=60))
+        except Exception as e:
+            print("tv: wikidata genres failed:", e, file=sys.stderr)
+            continue
+        got = {}
+        for b in r["results"]["bindings"]:
+            got.setdefault(b["t"]["value"], []).append(b["gl"]["value"].lower())
+        for t in part:
+            cache["wg:" + t] = {"v": sorted(set(got.get(t, []))), "at": today.isoformat()}
+    for f in films:
+        labels = (cache.get("wg:" + str(f.get("tmdb") or "")) or {}).get("v") or []
+        if not labels:   # Wikidata doesn't know it: JustWatch's genres, but still no animated "comedies"
+            jw = f.get("genres") or []
+            f["gs"] = [g for g in jw if not ("Animation" in jw and g == "Comedy")]
+            continue
+        gs = [g for g, words in GENRE_WORDS if any(w in l for l in labels for w in words)]
+        # Comedy only for out-and-out comedies; dark comedies and comedy-dramas get their own rows (Ravi's dad, 2026-12-03)
+        if any(("comedy film" in l and "black" not in l) or l in ("comedy", "musical comedy", "parody film", "romantic comedy", "farce") for l in labels):
+            gs.insert(0, "Comedy")
+        if "Animation" in (f.get("genres") or []) and "Animation" not in gs:
+            gs.insert(0, "Animation")
+        if "Documentary" in (f.get("genres") or []) or "Documentary" in gs:
+            gs = ["Documentary"] + [g for g in gs if g in ("Music", "Sport", "History")]
+        if "Animation" in gs:   # cartoons can be funny, but they live in Animation
+            gs = [g for g in gs if g not in ("Comedy", "Dark comedy", "Dramedy")]
+        jw = f.get("genres") or []
+        f["gs"] = gs or [g for g in jw if not ("Animation" in jw and g == "Comedy")]
+
+
 def add_series(films):
     """Sequels and series (series.py, from Wikidata): "Film 2 of 3 in The Godfather series", "Part of the Marvel
     Cinematic Universe", and the first film's id when it is in the app too, for a "Start with" button."""
@@ -615,6 +679,7 @@ def main():
     else:
         json.dump(doc, open(last_path, "w"), separators=(",", ":"))
     add_series(doc["films"])
+    strict_genres(doc["films"], cache, today)
     poster_picks(doc["films"])
     logos = title_logos(doc["films"], cache, today)
     bds = framed_backdrops(doc["films"], cache, today)
