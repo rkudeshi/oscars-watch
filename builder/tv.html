@@ -253,6 +253,9 @@ body.gridmode .hero, body.gridmode .rows { visibility: hidden; }
 /* full-screen artwork page */
 .detail.dfull .dbd { inset: 0; opacity: 1; -webkit-mask-image: none; mask-image: none; background-position: center 30%; transform: scale(1.16); transition: transform 1.9s cubic-bezier(.16,.84,.3,1); will-change: transform; }
 .detail.dfull.open .dbd { transform: scale(1); }
+.dclip { position: absolute; inset: 0; overflow: hidden; opacity: 0; transition: opacity 1.2s var(--ease); pointer-events: none; }
+.dclip.on { opacity: 1; }
+.dclip iframe { position: absolute; left: 50%; top: 50%; width: max(100%, calc(100vh * 16 / 9)); height: max(100%, calc(100vw * 9 / 16)); border: 0; transform: translate(-50%, -50%) scale(1.22); }   /* cropped: YouTube's title bar and logo fall off the edges */
 /* the page's text comes up one piece after another: title, details, story, buttons */
 .detail.dfull .dmain { transform: none; opacity: 1; transition: none; }
 .detail.dfull.open .dmain > * { animation: rise .6s var(--ease) both; animation-delay: calc(var(--k, 0) * 70ms + 180ms); }
@@ -431,6 +434,7 @@ body.ptr .sbox.focus::after { opacity: 0; }
   .dposter { order: 0; } .dmain { order: 1; } .dside .sec-h, .dside .cast { order: 2; }
   .awards { grid-template-columns: 1fr; grid-auto-flow: row; grid-template-rows: none; }
   /* phone: the artwork runs edge to edge across the top, the title logo sits on its lower edge */
+  .dclip { inset: 0 0 auto 0; height: 56.25vw; }
   .detail.dfull .dbd { inset: 0 0 auto 0; height: 56.25vw; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent); mask-image: linear-gradient(180deg, #000 55%, transparent); }
   .detail.dfull::after { background: linear-gradient(180deg, rgba(11,10,13,.45) 0%, rgba(11,10,13,0) 18%); }
   .detail.dfull .dwrap { align-items: stretch; padding-top: 38vw; }
@@ -471,7 +475,7 @@ body.ptr .sbox.focus::after { opacity: 0; }
   <nav class="nav" id="nav"></nav>
   <div class="rows" id="rows"><div class="rows-inner" id="rowsIn"></div></div>
   <div class="grid" id="grid"><div class="grid-in" id="gridIn"></div></div>
-  <section class="detail" id="detail" aria-modal="true"><div class="dbd" id="dbd"></div><button class="dback" data-back="1">‹ Back</button><div class="dpage" id="dpage"><div class="dwrap" id="dwrap"></div><div class="cstrip" id="cstrip"></div><div class="more" id="more"></div></div></section>
+  <section class="detail" id="detail" aria-modal="true"><div class="dbd" id="dbd"></div><div class="dclip" id="dclip"></div><button class="dback" data-back="1">‹ Back</button><div class="dpage" id="dpage"><div class="dwrap" id="dwrap"></div><div class="cstrip" id="cstrip"></div><div class="more" id="more"></div></div></section>
   <section class="player" id="player"><div class="pframe" id="pframe"></div><button class="pclose" data-pclose="1">✕ Close trailer</button><div class="phint">Back to close · OK to pause</div></section>
   <section class="svc-page" id="svcPage"><div class="svc-box" id="svcBox"></div></section>
   <div class="loading" id="loading">Loading the films…</div>
@@ -859,6 +863,7 @@ function openDetail(f, from) {
   if (sim.length && !document.body.classList.contains("ptr")) d.insertAdjacentHTML("beforeend", `<div class="more-hint">▼ More like this</div>`);
   $("more").querySelectorAll(".tile").forEach((t, j) => paint(t, sim[j].poster));
   S.zone = "detail"; focusAct(); if (full) flyFull(from, f); else fly(from, dp, false);
+  clipStop(); if (full && f.yt && CLIPS.on) CLIPS.t = setTimeout(() => clipStart(f), 4000);
 }
 // opening a film with full artwork (Ravi, 2026-12-03): a wide card grows into the full-screen picture; a poster lifts
 // toward you and fades while the picture settles in from where the poster was; then the title and the rest come up in turn
@@ -933,7 +938,7 @@ function moreFocus() {
 // ---------- trailer ----------
 let playing = false;
 function playTrailer(f) {
-  if (!f || !f.yt) return;
+  if (!f || !f.yt) return; clipStop();
   const src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(f.yt)}?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1&iv_load_policy=3&origin=${encodeURIComponent(location.origin)}`;
   $("pframe").innerHTML = `<iframe id="ytf" src="${src}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Trailer for ${esc(f.title)}"></iframe>`;
   const p = $("player"); p.querySelector(".phint").style.animation = "none"; void p.offsetWidth; p.querySelector(".phint").style.animation = "";
@@ -950,6 +955,29 @@ addEventListener("message", e => {
 });
 function stopTrailer() { $("pframe").innerHTML = ""; $("player").classList.remove("open"); playing = false; S.zone = "detail"; focusAct(); }
 let paused = false;
+// background clips (Ravi, 2026-12-03, a Settings switch): a few seconds into a film's page, a silent trailer plays behind
+// the title, cropped a little so YouTube's own title bar and logo sit off screen. It fades in only once it's really
+// playing (and past YouTube's opening title), and back to the picture when it ends or can't play.
+const CLIPS = { on: store.get("clips", true), t: 0, t2: 0, film: null };
+function clipStart(f) {
+  if (S.detail !== f || S.zone !== "detail") return;
+  CLIPS.film = f; const box = $("dclip");
+  const src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(f.yt)}?autoplay=1&mute=1&controls=0&disablekb=1&fs=0&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&cc_load_policy=0&start=6&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+  box.innerHTML = `<iframe id="clipf" src="${src}" allow="autoplay; encrypted-media" tabindex="-1" aria-hidden="true" title=""></iframe>`;
+  const fr = $("clipf"); fr.addEventListener("load", () => { try { fr.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 2, channel: "widget" }), "*"); } catch (e) {} });
+}
+function clipStop() { clearTimeout(CLIPS.t); clearTimeout(CLIPS.t2); CLIPS.film = null; const box = $("dclip"); if (!box) return;
+  box.classList.remove("on"); if (box.firstChild) setTimeout(() => { if (!CLIPS.film) box.innerHTML = ""; }, 900); }
+function toggleClips() { CLIPS.on = !CLIPS.on; store.set("clips", CLIPS.on); renderServices(); }
+addEventListener("message", e => {
+  const fr = $("clipf"); if (!fr || e.source !== fr.contentWindow || !CLIPS.film) return;
+  let m; try { m = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch (x) { return; }
+  const st = m && (m.event === "onStateChange" ? m.info : m.event === "infoDelivery" && m.info ? m.info.playerState : undefined);
+  const box = $("dclip");
+  if (st === 1) try { fr.contentWindow.postMessage(JSON.stringify({ event: "command", func: "unloadModule", args: ["captions"] }), "*"); } catch (x) {}   // never captions
+  if (st === 1 && !box.classList.contains("on") && !CLIPS.t2) CLIPS.t2 = setTimeout(() => { CLIPS.t2 = 0; if (CLIPS.film) box.classList.add("on"); }, 1800);
+  else if (st === 0 || (m && m.event === "onError")) clipStop();
+});
 function pauseTrailer() { const fr = $("ytf"); if (!fr) return; paused = !paused;
   fr.contentWindow.postMessage(JSON.stringify({ event: "command", func: paused ? "pauseVideo" : "playVideo", args: [] }), "*"); }
 function actsHtml(f) {
@@ -987,7 +1015,7 @@ function closeRate() { if (!(S.rateOpen || S.watchOpen) || !S.detail) return fal
   $("acts").innerHTML = actsHtml(S.detail); S.dfocus = w ? watchIdx() : rateIdx(); focusAct(); return true;
 }
 function focusAct() { document.querySelectorAll("#dwrap .act").forEach((a, i) => a.classList.toggle("focus", S.dsub !== "more" && i === S.dfocus)); }
-function closeDetail() { const back = S.zone === "detail" && !document.body.classList.contains("ptr") ? focusEl : null; fly(back, $("dposter"), true);
+function closeDetail() { clipStop(); const back = S.zone === "detail" && !document.body.classList.contains("ptr") ? focusEl : null; fly(back, $("dposter"), true);
   $("detail").classList.remove("open"); S.detail = null; S.zone = "rows"; place();
   if (mineChanged) { mineChanged = false; setTimeout(() => { if (S.zone === "rows") buildRows(true); }, 460); } }
 function launch(f, s) {
@@ -1012,7 +1040,7 @@ function renderServices() {
   $("svcBox").innerHTML = `<h2>Settings</h2><div class="svc-h">Your streaming services</div><p>Oscars Watch helps you find great Oscar-winning and Oscar-nominated films. It doesn't host or play any movies: choosing one opens it in that service's own app, with your own account. Pick the services you have, and the app only shows films you can watch.</p><div class="svc-grid"><div class="svc-sub">Paid</div>${
     order.slice(0, paidN).map((s, i) => btn(s, i)).join("")}${free.length ? `<div class="svc-sub">Free${free.some(s => /Kanopy|Hoopla/.test(s)) ? " · Kanopy and Hoopla need a library card" : ""}</div>` + order.slice(paidN).map((s, i) => btn(s, paidN + i)).join("") : ""}
   </div><div class="svc-acts"><button class="done${S.svcFocus === n ? " focus" : ""}" data-done="1">Done</button></div>
-  <div class="svc-foot"><button class="done${S.svcFocus === n + 1 ? " focus" : ""}" data-refresh="1">↻ Refresh app</button><span class="note">Loads the newest films and app design. ${esc(updatedText())}</span></div>`;
+  <div class="svc-foot"><button class="done${S.svcFocus === n + 1 ? " focus" : ""}" data-refresh="1">↻ Refresh app</button><button class="done${S.svcFocus === n + 2 ? " focus" : ""}" data-clips="1">Background clips: ${CLIPS.on ? "On" : "Off"}</button><span class="note">Loads the newest films and app design. ${esc(updatedText())} Background clips play a silent trailer behind a film's title after a few seconds.</span></div>`;
 }
 function toggleSvc(i) {
   const s = gridOrder()[i]; S.on = S.on.includes(s) ? S.on.filter(x => x !== s) : D.services.filter(x => x === s || S.on.includes(x));
@@ -1028,7 +1056,7 @@ function move(dx, dy) {
     const n = D.services.length, paidN = n - (D.free || []).length, cols = matchMedia("(max-aspect-ratio:1/1),(max-width:760px)").matches ? 4 : 8; let i = S.svcFocus;
     const pos = k => k < paidN ? [Math.floor(k / cols), k % cols] : [Math.ceil(paidN / cols) + Math.floor((k - paidN) / cols), (k - paidN) % cols];
     const at = (r, c) => { const pr = Math.ceil(paidN / cols); if (r < pr) return Math.min(paidN - 1, r * cols + c); const k = paidN + (r - pr) * cols + c; return Math.min(n - 1, k); };
-    if (i >= n) { if (dy < 0) i = i === n + 1 ? n : at(pos(n - 1)[0], 0); if (dy > 0) i = n + 1; }
+    if (i >= n) { if (dx && i > n) i = dx > 0 ? n + 2 : n + 1; if (dy < 0) i = i > n ? n : at(pos(n - 1)[0], 0); if (dy > 0 && i === n) i = n + 1; }
     else { const [r, c] = pos(i); if (dx) i = Math.max(0, Math.min(n - 1, i + dx));
       if (dy > 0) i = r === pos(n - 1)[0] ? n : at(r + 1, c); if (dy < 0 && r > 0) i = at(r - 1, c); }
     S.svcFocus = i; renderServices(); return;
@@ -1085,7 +1113,7 @@ function select() {
   else if (S.zone === "detail" && S.dsub === "more") { const x = S.sim[S.mfocus]; if (x) openDetail(x, null); }
   else if (S.zone === "detail") { const a = document.querySelectorAll("#dwrap .act")[S.dfocus];
     if (a && S.detail) { if (a.dataset.trailer) { paused = false; playTrailer(S.detail); } else if (a.dataset.first) openDetail(firstOf(S.detail), null); else if (a.dataset.watch) openWatch(); else if (a.dataset.mylist || a.dataset.rate) mine(a); else if (!launch(S.detail, a.dataset.svc)) a.click(); } }
-  else if (S.zone === "svc") { if (S.svcFocus === D.services.length) closeServices(); else if (S.svcFocus > D.services.length) refresh(); else toggleSvc(S.svcFocus); }
+  else if (S.zone === "svc") { if (S.svcFocus === D.services.length) closeServices(); else if (S.svcFocus === D.services.length + 2) toggleClips(); else if (S.svcFocus > D.services.length) refresh(); else toggleSvc(S.svcFocus); }
 }
 // back: returns true when the page handled it (the TV app closes itself otherwise)
 // Refresh: loads the newest page and films (the TV app also clears its cache)
@@ -1128,7 +1156,7 @@ document.addEventListener("keydown", e => {
 });
 // mouse and touch (the browser preview)
 document.addEventListener("click", e => {
-  const t = e.target.closest("[data-pclose],[data-sim],[data-rarr],[data-back],[data-more],.tile,[data-nav],[data-svc-i],[data-done],[data-refresh],[data-g],.act"); if (!t) return;
+  const t = e.target.closest("[data-pclose],[data-sim],[data-rarr],[data-back],[data-more],.tile,[data-nav],[data-svc-i],[data-done],[data-refresh],[data-clips],[data-g],.act"); if (!t) return;
   if (t.dataset.g != null) { openSvc(+t.dataset.g); $("app").scrollTop = 0; return; }
   if (t.dataset.pclose) { stopTrailer(); return; }
   if (t.dataset.trailer) { paused = false; playTrailer(S.detail); return; }
@@ -1137,6 +1165,7 @@ document.addEventListener("click", e => {
   if (t.dataset.sim != null) { const x = S.sim[+t.dataset.sim]; if (x) { openDetail(x, null); $("detail").scrollTop = 0; } return; }
   if (t.dataset.mylist || t.dataset.rate) { const i = [...document.querySelectorAll("#dwrap .act")].indexOf(t); S.dfocus = i; mine(t); return; }
   if (t.dataset.refresh) { refresh(); return; }
+  if (t.dataset.clips) { S.svcFocus = D.services.length + 2; toggleClips(); return; }
   if (t.dataset.rarr) { const tr = t.parentElement.querySelector(".track"); tr.scrollBy({ left: +t.dataset.rarr * tr.clientWidth * .8 }); return; }
   if (t.dataset.back) { tvBack(); return; }
   if (t.dataset.more) { openItem(current(), null); return; }
