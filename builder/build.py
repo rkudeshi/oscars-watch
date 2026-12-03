@@ -40,6 +40,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from imgsheets import load_json, save_json, pack, externalize, internalize  # image caches live in JPEG sheets, not base64 JSON
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+try:
+    POSTER_PICKS = json.load(open(os.path.join(HERE, "poster_picks.json")))
+except Exception:
+    POSTER_PICKS = {}
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
 GD_PAGE = "https://www.goldderby.com/odds/combined-odds/oscars-nominations-2027/"
 GD_LAZY = "https://www.goldderby.com/wp-json/gameplay/v1/lazy-nominees/{league}/{cat}/combined"
@@ -1616,6 +1620,9 @@ def film_info(title, ids):
             info["tmdb"] = info["tmdb"] or str((c.get("externalIds") or {}).get("tmdbId") or "") or None
             if c.get("posterUrl"):
                 info["poster"] = "https://images.justwatch.com" + c["posterUrl"].replace("{profile}", "s332").replace("{format}", "jpg")
+            pick = POSTER_PICKS.get(str(info["tmdb"] or ""))
+            if pick:   # a cleaner poster picked by hand (poster_picks.json)
+                info["poster"] = "https://image.tmdb.org/t/p/w342" + pick["poster"]
             cr = c.get("credits") or []
             sc = c.get("scoring") or {}
             info["details"] = {

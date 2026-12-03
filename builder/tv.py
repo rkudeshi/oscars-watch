@@ -351,6 +351,19 @@ def title_logos(films, cache, today, budget=150):
     return {t: (cache.get("logo:" + t) or {}).get("v") for t in ids}
 
 
+def poster_picks(films):
+    """Posters Ravi's eye would pick: where the usual poster carries actor names, studio logos, laurels or dates, a cleaner
+    TMDB poster chosen by hand (poster_picks.json, tmdb id -> file path; Ravi, 2026-12-03). TMDB images need no key."""
+    try:
+        picks = json.load(open(os.path.join(HERE, "poster_picks.json")))
+    except Exception:
+        return
+    for f in films:
+        p = picks.get(str(f.get("tmdb") or ""))
+        if p:
+            f["poster"] = "https://image.tmdb.org/t/p/w500" + p["poster"]
+
+
 def add_series(films):
     """Sequels and series (series.py, from Wikidata): "Film 2 of 3 in The Godfather series", "Part of the Marvel
     Cinematic Universe", and the first film's id when it is in the app too, for a "Start with" button."""
@@ -494,6 +507,7 @@ def main():
     else:
         json.dump(doc, open(last_path, "w"), separators=(",", ":"))
     add_series(doc["films"])
+    poster_picks(doc["films"])
     logos = title_logos(doc["films"], cache, today)
     json.dump(cache, open(CACHE, "w"), indent=0, sort_keys=True)
     for f in doc["films"]:
