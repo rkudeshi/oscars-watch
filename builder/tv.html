@@ -100,7 +100,7 @@ body.ptr.allmode .tile { width: calc((100% - 2 * var(--tile-gap)) / 3); }
 .row-h { font-family: var(--display); font-weight: 600; font-size: calc(var(--s) * 1.45); margin-bottom: calc(var(--s) * .7); display: flex; align-items: baseline; gap: calc(var(--s) * .8); }
 .row-h small { font-family: var(--body); font-weight: 500; color: var(--muted); font-size: calc(var(--s) * 1.05); }
 .track { display: flex; gap: var(--tile-gap); transition: transform .42s cubic-bezier(.25, .9, .25, 1); will-change: transform; padding: calc(var(--s) * .8) 0; }
-.tile { position: relative; flex: none; width: var(--tile-w); aspect-ratio: 2 / 3; border-radius: calc(var(--s) * .5); background: var(--panel) center / cover no-repeat;
+.tile { position: relative; flex: none; width: var(--tile-w); aspect-ratio: 592 / 841;   /* the posters' own shape, so nothing is trimmed off the edges (Ravi, 2026-12-03) */  border-radius: calc(var(--s) * .5); background: var(--panel) center / cover no-repeat;
   transition: transform .34s var(--spring); transform-origin: center; backface-visibility: hidden; }
 /* the focus ring and lift are a layer that fades, which is cheaper than animating a shadow */
 .tile::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .22s var(--ease);
@@ -239,7 +239,7 @@ body.gridmode .hero, body.gridmode .rows { visibility: hidden; }
 .detail.cast .dwrap { bottom: calc(var(--s) * 9.5); }
 .dmain { transform: translate3d(calc(var(--s) * 3), 0, 0); opacity: 0; transition: transform .6s var(--ease) .12s, opacity .45s var(--ease) .12s; }
 .detail.open .dmain { transform: none; opacity: 1; }
-.dposter { flex: none; align-self: center; width: calc(var(--s) * 29); aspect-ratio: 2 / 3; border-radius: calc(var(--s) * .7); background: var(--panel) center / cover;
+.dposter { flex: none; align-self: center; width: calc(var(--s) * 29); aspect-ratio: 592 / 841; border-radius: calc(var(--s) * .7); background: var(--panel) center / cover;
   box-shadow: 0 calc(var(--s) * 2) calc(var(--s) * 5) rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.06); }
 .dside { width: auto; }
 .dmain { flex: 1; min-width: 0; max-width: calc(var(--s) * 60); display: flex; flex-direction: column; gap: calc(var(--s) * 1.1); }
@@ -389,7 +389,7 @@ body.ptr .sbox.focus { transform: none; }
 body.ptr .sbox.focus::after { opacity: 0; }
 @media (hover: hover) {
   body.ptr .tile:hover { transform: scale(1.1); z-index: 3; box-shadow: 0 0 0 calc(var(--s) * .2) var(--ring), 0 calc(var(--s) * 1) calc(var(--s) * 2.4) rgba(0,0,0,.7); }
-  body.ptr .rarr { display: grid; place-items: center; position: absolute; z-index: 4; bottom: calc(var(--s) * 3.2); height: calc(var(--tile-w) * 1.5);
+  body.ptr .rarr { display: grid; place-items: center; position: absolute; z-index: 4; bottom: calc(var(--s) * 3.2); height: calc(var(--tile-w) * 1.42);
     width: calc(var(--s) * 3.6); font-size: calc(var(--s) * 3); color: var(--fg); opacity: 0; transition: opacity .2s; }
   body.ptr .rarr.l { left: 0; background: linear-gradient(90deg, rgba(11,10,13,.9), rgba(11,10,13,0)); }
   body.ptr .rarr.r { right: 0; background: linear-gradient(270deg, rgba(11,10,13,.9), rgba(11,10,13,0)); }
