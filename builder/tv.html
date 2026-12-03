@@ -135,6 +135,11 @@ body.ptr.allmode .tile { width: calc((100% - 2 * var(--tile-gap)) / 3); }
 .tile.top .tp { position: absolute; right: 0; top: 0; bottom: 0; width: var(--tile-w); border-radius: inherit; background: var(--panel) center / cover no-repeat; box-shadow: calc(var(--s) * -1) 0 calc(var(--s) * 2) rgba(0,0,0,.55); }
 .tile.top::after { left: auto; width: var(--tile-w); }
 .tile.top .tp.has-img .fallback { display: none; }
+/* the focused poster grows but its number stays put, so all ten numbers sit on one line */
+.row.cur .tile.top.focus { transform: none; }
+.tile.top .tp { transition: transform .32s var(--ease); }
+.tile.top::after { transition: transform .32s var(--ease), opacity .22s var(--ease); }
+.row.cur .tile.top.focus .tp, .row.cur .tile.top.focus::after { transform: scale(1.1); }
 .tile.focus { transform: scale(1.1); z-index: 3; }
 .row:not(.cur) .tile.focus { transform: none; }
 .row.cur .tile { will-change: transform; }
@@ -261,6 +266,12 @@ body.gridmode .hero, body.gridmode .rows { visibility: hidden; }
 /* full-screen artwork page */
 .detail.dfull .dbd { inset: 0; opacity: 1; -webkit-mask-image: none; mask-image: none; background-position: center 30%; transform: scale(1.16); transition: transform 1.9s cubic-bezier(.16,.84,.3,1); will-change: transform; }
 .detail.dfull.open .dbd { transform: scale(1); }
+/* subject in the middle or on the left: the whole picture slides right (part of it off the screen) so the subject
+   lands right of the text, with a soft fade along the picture's new left edge (Ravi, 2026-12-03, Dune) */
+.detail.dpan { overflow-x: clip; }
+.detail.dfull.dpan .dbd { left: calc(var(--bo) * 100%); right: calc(var(--bo) * -100%); }
+.detail.dfull.dpan .dbd::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 24%; background: linear-gradient(90deg, var(--bg) 8%, rgba(11,10,13,0)); opacity: 0; transition: opacity .6s var(--ease); }
+.detail.dfull.dpan.open:not(.xopen) .dbd::before { opacity: 1; }
 .xwin { position: absolute; left: 0; top: 0; overflow: hidden; transform-origin: 0 0; visibility: hidden; pointer-events: none; will-change: transform; border-radius: calc(var(--s) * .5); }
 .xwin.on { visibility: visible; }
 .xwin > div { position: absolute; inset: 0; background: var(--panel) center 30% / cover no-repeat; transform-origin: 0 0; will-change: transform; }
@@ -865,6 +876,9 @@ function openDetail(f, from) {
   // full-screen artwork like the HBO Max app (Ravi, 2026-12-03): the backdrop fills the screen, the title logo and the
   // rest sit on the left over a dark fade. Films without a backdrop keep the big-poster page.
   const full = !!f.backdrop; d.classList.toggle("dfull", full);
+  // where the subject sits (tv.py finds faces): slide a centered or left subject out from under the text, TV and computer only
+  const bo = full && f.bx != null && !matchMedia("(max-aspect-ratio:1/1),(max-width:760px)").matches ? Math.max(0, Math.min(.32, .7 - f.bx)) : 0;
+  d.style.setProperty("--bo", bo.toFixed(3)); d.classList.toggle("dpan", bo > .03);
   if (f.backdrop) paint($("dbd"), f.backdrop);   // after the layout is set, so the picture is sized for the final box; never a stretched poster
   d.querySelectorAll(".dmain > *").forEach((el, i) => el.style.setProperty("--k", i));
   d.querySelectorAll(".awards").forEach(a => a.style.setProperty("--rows", Math.ceil(a.children.length / 2)));
