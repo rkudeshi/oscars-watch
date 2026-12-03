@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oscars Watch TV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Manrope:wght@400;500;700&display=swap">
+<style>
+/* Layout: a ten-foot screen. Hero for the focused film on top, poster rows below that slide under it. Single dark look. */
+:root {
+  --bg: #0b0a0d;          /* theater dark, a touch of plum */
+  --panel: #17151b;
+  --fg: #f4f1ea;
+  --muted: #a59fae;
+  --gold: #e6b94c;        /* statuette gold, used only for Oscar facts and focus */
+  --gold-deep: #8a6a1f;
+  --ring: #ffffff;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body: "Manrope", "Segoe UI", Roboto, system-ui, sans-serif;
+  --s: min(1vw, 1.78vh);  /* one unit; the whole screen scales from it */
+  --tile-w: calc(var(--s) * 11.2);
+  --tile-gap: calc(var(--s) * 1.1);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --spring: cubic-bezier(.3, 1.25, .5, 1);   /* a little overshoot, like a TV focus */
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; background: var(--bg); color: var(--fg); overflow: hidden; }
+body { font-family: var(--body); font-size: calc(var(--s) * 1.25); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+
+#app { position: relative; width: 100%; height: 100%; overflow: hidden; }
+
+/* ---------- hero ---------- */
+.hero { position: absolute; inset: 0 0 auto 0; height: 60%; overflow: hidden; }
+.bd { position: absolute; top: 0; right: 0; width: 72%; height: 100%; background-size: cover; background-position: center 25%;
+  opacity: 0; transition: opacity .5s var(--ease), transform 6s linear; transform: scale(1.04); }
+.bd.on { opacity: 1; transform: scale(1); }
+.hero::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, var(--bg) 26%, rgba(11,10,13,.85) 40%, rgba(11,10,13,0) 70%),
+              linear-gradient(0deg, var(--bg) 0%, rgba(11,10,13,0) 40%); }
+.hero-text { position: absolute; z-index: 2; left: calc(var(--s) * 4); top: calc(var(--s) * 7.5); width: 44%; }
+.hero-text.swap { animation: rise .45s var(--ease); }
+@keyframes rise { from { opacity: 0; transform: translateY(calc(var(--s) * .8)); } to { opacity: 1; transform: none; } }
+.eyebrow { font-size: calc(var(--s) * 1.05); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); font-weight: 700;
+  display: flex; align-items: center; gap: calc(var(--s) * .6); }
+.eyebrow svg { width: calc(var(--s) * 1.2); height: calc(var(--s) * 1.8); flex: none; }
+.h-title { font-family: var(--display); font-weight: 800; font-size: calc(var(--s) * 4.1); line-height: 1; margin: calc(var(--s) * .7) 0;
+  letter-spacing: -.01em; text-wrap: balance; text-shadow: 0 2px 20px rgba(0,0,0,.6); }
+.meta { display: flex; flex-wrap: wrap; gap: calc(var(--s) * 1.1); color: var(--muted); font-weight: 500; align-items: center; }
+.meta .rt { color: var(--fg); }
+.meta .rtt { color: var(--muted); }
+.meta .tag { border: 1px solid var(--muted); padding: 0 calc(var(--s) * .4); border-radius: 3px; font-size: .85em; }
+.desc { margin-top: calc(var(--s) * 1); line-height: 1.45; color: #d9d4dd; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.on-svc { margin-top: calc(var(--s) * 1.1); display: flex; gap: calc(var(--s) * .6); flex-wrap: wrap; }
+.chip { font-size: calc(var(--s) * 1); font-weight: 700; padding: calc(var(--s) * .25) calc(var(--s) * .8); border-radius: 99px; background: rgba(255,255,255,.1); }
+.chip.off { opacity: .45; }
+
+/* ---------- top nav ---------- */
+.nav { position: absolute; z-index: 5; top: calc(var(--s) * 2.4); left: calc(var(--s) * 4); right: calc(var(--s) * 4);
+  display: flex; align-items: center; gap: calc(var(--s) * 2.6); }
+.brand { font-family: var(--display); font-weight: 800; font-size: calc(var(--s) * 1.7); letter-spacing: .02em; display: flex; align-items: center; gap: calc(var(--s) * .5); margin-right: calc(var(--s) * 1); }
+.brand svg { width: calc(var(--s) * 1.4); height: calc(var(--s) * 2.2); }
+.brand b { color: var(--gold); }
+.nav-item { font-weight: 700; color: var(--muted); padding: calc(var(--s) * .35) calc(var(--s) * 1); border-radius: 99px; transition: color .2s var(--ease); }
+.nav-item.cur { color: var(--fg); }
+.nav-item.focus { color: var(--bg); }
+.nav .count { margin-left: auto; color: var(--muted); font-size: calc(var(--s) * 1); }
+
+/* ---------- rows ---------- */
+.rows { position: absolute; left: 0; right: 0; top: 55%; bottom: 0; overflow: hidden; }
+.rows-inner { transition: transform .45s cubic-bezier(.25, .9, .25, 1); will-change: transform; }
+.row { padding: 0 0 calc(var(--s) * 2.2) calc(var(--s) * 4); transition: opacity .3s var(--ease); }
+.row.dim { opacity: .55; }
+.row-h { font-family: var(--display); font-weight: 600; font-size: calc(var(--s) * 1.6); margin-bottom: calc(var(--s) * .9); display: flex; align-items: baseline; gap: calc(var(--s) * .8); }
+.row-h small { font-family: var(--body); font-weight: 500; color: var(--muted); font-size: calc(var(--s) * 1.05); }
+.track { display: flex; gap: var(--tile-gap); transition: transform .42s cubic-bezier(.25, .9, .25, 1); will-change: transform; padding: calc(var(--s) * .8) 0; }
+.tile { position: relative; flex: none; width: var(--tile-w); aspect-ratio: 2 / 3; border-radius: calc(var(--s) * .5); background: var(--panel) center / cover no-repeat;
+  transition: transform .34s var(--spring); transform-origin: center; backface-visibility: hidden; }
+/* the focus ring and lift are a layer that fades, which is cheaper than animating a shadow */
+.tile::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .22s var(--ease);
+  box-shadow: 0 0 0 calc(var(--s) * .22) var(--ring), 0 calc(var(--s) * 1.4) calc(var(--s) * 3.2) rgba(0,0,0,.75); }
+.tile.focus::after { opacity: 1; }
+.tile .fallback { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: calc(var(--s) * .8);
+  font-family: var(--display); font-weight: 600; color: var(--muted); }
+.tile.has-img .fallback { display: none; }
+.tile.focus { transform: scale(1.16); z-index: 3; }
+.row:not(.cur) .tile.focus { transform: none; }
+.row:not(.cur) .tile.focus::after { opacity: 0; }
+/* TV: posters that scroll off the left slide under the edge */
+body:not(.ptr) .row { clip-path: inset(-12vh -10vw -12vh calc(var(--s) * 4 - var(--tile-w) * .09)); }
+body:not(.ptr) { cursor: none; }
+body { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+/* rows come in one after another when the screen opens or the grouping changes */
+.rows-inner.enter .row { animation: rowIn .7s var(--ease) both; animation-delay: calc(var(--i, 0) * 60ms + 80ms); }
+@keyframes rowIn { from { opacity: 0; transform: translate3d(calc(var(--s) * 3), calc(var(--s) * 1.5), 0); } }
+.rows-inner.leave { opacity: 0; transform: translate3d(0, calc(var(--s) * 1.5), 0) !important; transition: opacity .16s ease-in, transform .16s ease-in; }
+.hero-text { transition: opacity .14s ease-in; }
+.hero-text.out { opacity: 0; }
+.fly { position: fixed; z-index: 25; border-radius: calc(var(--s) * .5); transform-origin: 0 0; pointer-events: none; background: var(--panel) center / cover no-repeat;
+  box-shadow: 0 calc(var(--s) * 1.5) calc(var(--s) * 4) rgba(0,0,0,.6); will-change: transform; }
+.nav-pill { position: absolute; z-index: 0; left: 0; top: 0; border-radius: 99px; background: var(--fg); opacity: 0; pointer-events: none;
+  transition: transform .32s var(--spring), width .32s var(--spring), opacity .2s var(--ease); }
+.nav-item { position: relative; z-index: 1; }
+.dside { flex: none; width: calc(var(--s) * 15); display: flex; flex-direction: column; gap: calc(var(--s) * 1); }
+.dside .sec-h { margin-top: calc(var(--s) * 1.2); }
+.cast { display: flex; flex-direction: column; gap: calc(var(--s) * .9); }
+.person { display: flex; align-items: center; gap: calc(var(--s) * .9); font-size: calc(var(--s) * 1); line-height: 1.25; min-width: 0; opacity: 0; transform: translateY(calc(var(--s) * .8)); }
+.detail.open .person { animation: rowIn .55s var(--ease) both; animation-delay: calc(var(--i) * 45ms + 300ms); opacity: 1; transform: none; }
+.face { flex: none; width: calc(var(--s) * 4.4); height: calc(var(--s) * 4.4); margin: 0; border-radius: 50%; background: var(--panel) center 18% / cover no-repeat;
+  box-shadow: 0 0 0 calc(var(--s) * .12) rgba(255,255,255,.14); display: grid; place-items: center; font-family: var(--display); font-weight: 600; color: var(--muted); font-size: calc(var(--s) * 1.4); }
+.face.has-img { color: transparent; }
+.person b { display: block; font-weight: 700; }
+.person span { color: var(--muted); }
+.badge { position: absolute; left: 0; bottom: calc(var(--s) * .8); max-width: 92%; font-size: calc(var(--s) * .78); font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+  padding: calc(var(--s) * .25) calc(var(--s) * .55); border-radius: 0 3px 3px 0; background: var(--gold); color: #1a1405; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.badge.race { background: rgba(11,10,13,.82); color: var(--gold); }
+.badge.noms { background: rgba(11,10,13,.82); color: var(--fg); }
+.badge.up { bottom: calc(var(--s) * 2.3); }
+.empty { padding: calc(var(--s) * 3) calc(var(--s) * 4); color: var(--muted); font-size: calc(var(--s) * 1.5); }
+
+/* ---------- detail page ---------- */
+.detail { position: absolute; inset: 0; z-index: 20; background: var(--bg); visibility: hidden; opacity: 0; transition: opacity .35s var(--ease), visibility 0s .35s; }
+.detail.open { visibility: visible; opacity: 1; transition: opacity .35s var(--ease); }
+.detail .dbd { position: absolute; inset: 0 0 0 30%; background-size: cover; background-position: center 20%; transform: scale(1.12); transition: transform 1.4s var(--ease); }
+.detail.open .dbd { transform: scale(1); }
+.detail::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, var(--bg) 30%, rgba(11,10,13,.75) 52%, rgba(11,10,13,.15) 80%), linear-gradient(0deg, var(--bg), rgba(11,10,13,0) 45%); }
+.dwrap { position: absolute; z-index: 2; left: calc(var(--s) * 4); top: calc(var(--s) * 4); bottom: calc(var(--s) * 3); width: 54%; display: flex; gap: calc(var(--s) * 2.4);
+ }
+.dmain { transform: translate3d(calc(var(--s) * 3), 0, 0); opacity: 0; transition: transform .6s var(--ease) .12s, opacity .45s var(--ease) .12s; }
+.detail.open .dmain { transform: none; opacity: 1; }
+.dposter { flex: none; align-self: flex-start; width: calc(var(--s) * 15); aspect-ratio: 2 / 3; border-radius: calc(var(--s) * .6); background: var(--panel) center / cover; box-shadow: 0 calc(var(--s) * 1.5) calc(var(--s) * 4) rgba(0,0,0,.6); }
+.dmain { min-width: 0; display: flex; flex-direction: column; gap: calc(var(--s) * 1); }
+.dmain .h-title { font-size: calc(var(--s) * 3.6); margin: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: calc(var(--s) * 1); margin: calc(var(--s) * .6) 0; }
+.act { display: inline-flex; align-items: center; gap: calc(var(--s) * .6); font-weight: 700; font-size: calc(var(--s) * 1.25); padding: calc(var(--s) * .75) calc(var(--s) * 1.6);
+  border-radius: calc(var(--s) * .45); background: rgba(255,255,255,.14); transition: transform .2s var(--ease), background .2s; }
+.act svg { width: calc(var(--s) * 1.1); height: calc(var(--s) * 1.1); }
+.act.focus { background: var(--fg); color: var(--bg); transform: scale(1.07); }
+.act.dimmed { opacity: .5; }
+.note { color: var(--muted); font-size: calc(var(--s) * 1); }
+.awards { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--s) * .35) calc(var(--s) * 2); font-size: calc(var(--s) * 1.08); }
+.awards div { display: flex; align-items: center; gap: calc(var(--s) * .5); min-width: 0; }
+.awards .won { color: var(--gold); font-weight: 700; }
+.awards svg { width: calc(var(--s) * .8); height: calc(var(--s) * 1.2); flex: none; }
+.bar { flex: none; width: calc(var(--s) * 4); height: calc(var(--s) * .45); border-radius: 9px; background: rgba(255,255,255,.15); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--gold); }
+.pct { flex: none; width: calc(var(--s) * 3); text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+.sec-h { font-size: calc(var(--s) * .95); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-top: calc(var(--s) * .5); }
+.credits { color: #d9d4dd; line-height: 1.5; }
+.credits b { color: var(--muted); font-weight: 500; }
+
+/* ---------- services ---------- */
+.svc-page { position: absolute; inset: 0; z-index: 30; background: rgba(11,10,13,.97); display: grid; place-items: center; visibility: hidden; opacity: 0; transition: opacity .3s var(--ease), visibility 0s .3s; }
+.svc-page.open { visibility: visible; opacity: 1; transition: opacity .3s var(--ease); }
+.svc-box { width: min(92%, calc(var(--s) * 80)); transform: scale(.96); transition: transform .35s var(--ease); }
+.svc-page.open .svc-box { transform: none; }
+.svc-box h2 { font-family: var(--display); font-size: calc(var(--s) * 3); margin: 0 0 calc(var(--s) * .4); }
+.svc-box p { color: var(--muted); margin: 0 0 calc(var(--s) * 2); }
+.svc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(var(--s) * 1.2); }
+.svc { position: relative; padding: calc(var(--s) * 1.6) calc(var(--s) * 1.4); border-radius: calc(var(--s) * .7); background: var(--panel); text-align: left; transition: transform .22s var(--ease), box-shadow .22s var(--ease), opacity .2s; }
+.svc .n { font-family: var(--display); font-weight: 600; font-size: calc(var(--s) * 1.7); display: block; }
+.svc .c { color: var(--muted); font-size: calc(var(--s) * 1); }
+.svc .sw { position: absolute; right: calc(var(--s) * 1.2); top: calc(var(--s) * 1.4); width: calc(var(--s) * 3.2); height: calc(var(--s) * 1.8); border-radius: 99px; background: #3a3640; transition: background .2s; }
+.svc .sw::after { content: ""; position: absolute; top: 12%; left: 8%; width: calc(var(--s) * 1.4); height: calc(var(--s) * 1.4); border-radius: 50%; background: #fff; transition: transform .25s var(--ease); }
+.svc.on .sw { background: var(--gold); }
+.svc.on .sw::after { transform: translateX(calc(var(--s) * 1.4)); }
+.svc:not(.on) { opacity: .6; }
+.svc.focus { transform: scale(1.06); box-shadow: 0 0 0 calc(var(--s) * .22) var(--ring); opacity: 1; }
+.svc-acts { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--s) * 1.2); margin-top: calc(var(--s) * 2); }
+.svc-acts .note { flex-basis: 100%; }
+.done { font-weight: 700; padding: calc(var(--s) * .8) calc(var(--s) * 2.4); border-radius: calc(var(--s) * .45); background: rgba(255,255,255,.14); transition: transform .2s var(--ease); }
+.done.focus { background: var(--fg); color: var(--bg); transform: scale(1.07); }
+
+.hint { position: absolute; right: calc(var(--s) * 2); bottom: calc(var(--s) * 1.2); z-index: 40; color: var(--muted); font-size: calc(var(--s) * .95); background: rgba(23,21,27,.9); padding: calc(var(--s) * .5) calc(var(--s) * 1); border-radius: 6px; }
+.toast { position: absolute; left: 50%; bottom: calc(var(--s) * 3); z-index: 50; transform: translate(-50%, calc(var(--s) * 2)); opacity: 0; transition: all .3s var(--ease);
+  background: var(--fg); color: var(--bg); font-weight: 700; padding: calc(var(--s) * .8) calc(var(--s) * 1.6); border-radius: 8px; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+.loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: calc(var(--s) * 1.6); }
+/* ---------- touch and mouse: the same screens as a page that scrolls (browsers, phones, computers) ---------- */
+.dback, .hero-acts, .rarr { display: none; }
+body.ptr #app { overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; }
+body.ptr .hero { position: relative; height: auto; min-height: 62vh; }
+body.ptr .bd { height: 70vh; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+body.ptr .hero-text { position: relative; left: auto; right: auto; top: auto; bottom: auto; margin-left: calc(var(--s) * 4); padding-block: calc(var(--s) * 7.5) 13vh; }
+.hbtn svg { width: calc(var(--s) * 1); height: calc(var(--s) * 1); }
+body.ptr .nav { position: fixed; top: 0; left: 0; right: 0; padding: calc(var(--s) * 1.8) calc(var(--s) * 4) calc(var(--s) * 3);
+  background: linear-gradient(rgba(11,10,13,.96) 60%, rgba(11,10,13,0)); }
+body.ptr .rows { position: relative; top: auto; margin-top: -12vh; overflow: visible; z-index: 3; padding-bottom: calc(var(--s) * 4); }
+body.ptr .rows-inner { transform: none !important; }
+body.ptr .row { position: relative; padding-left: 0; }
+body.ptr .row.dim { opacity: 1; }
+body.ptr .row-h { padding-left: calc(var(--s) * 4); }
+body.ptr .track { transform: none !important; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: calc(var(--s) * 4);
+  padding: calc(var(--s) * 1) calc(var(--s) * 4); scrollbar-width: none; scroll-behavior: smooth; }
+body.ptr .track::-webkit-scrollbar { display: none; }
+body.ptr .tile { scroll-snap-align: start; }
+body.ptr .tile.gone { opacity: 1; }
+body.ptr .tile.focus { transform: none; box-shadow: none; }
+body.ptr .hero-acts { display: flex; gap: calc(var(--s) * 1); margin-top: calc(var(--s) * 1.4); }
+.hbtn { white-space: nowrap; display: inline-flex; align-items: center; gap: calc(var(--s) * .6); font-weight: 700; padding: calc(var(--s) * .75) calc(var(--s) * 1.8);
+  border-radius: calc(var(--s) * .45); background: var(--fg); color: var(--bg); transition: transform .2s var(--ease); }
+.hbtn:hover { transform: scale(1.05); }
+body.ptr .dback { display: inline-flex; align-items: center; gap: calc(var(--s) * .5); position: absolute; z-index: 5; top: calc(var(--s) * 1.6); left: calc(var(--s) * 4);
+  font-weight: 700; padding: calc(var(--s) * .55) calc(var(--s) * 1.4) calc(var(--s) * .55) calc(var(--s) * 1); border-radius: 99px; background: rgba(23,21,27,.85); }
+body.ptr .dback:hover { background: var(--fg); color: var(--bg); }
+body.ptr .detail, body.ptr .svc-page, body.ptr .toast { position: fixed; }
+body.ptr .detail { overflow-y: auto; }
+body.ptr .dwrap { top: calc(var(--s) * 6); }
+body.ptr .svc-page { overflow-y: auto; padding-block: calc(var(--s) * 4); }
+@media (hover: hover) {
+  body.ptr .tile:hover { transform: scale(1.1); z-index: 3; box-shadow: 0 0 0 calc(var(--s) * .2) var(--ring), 0 calc(var(--s) * 1) calc(var(--s) * 2.4) rgba(0,0,0,.7); }
+  body.ptr .rarr { display: grid; place-items: center; position: absolute; z-index: 4; bottom: calc(var(--s) * 3.2); height: calc(var(--tile-w) * 1.5);
+    width: calc(var(--s) * 3.6); font-size: calc(var(--s) * 3); color: var(--fg); opacity: 0; transition: opacity .2s; }
+  body.ptr .rarr.l { left: 0; background: linear-gradient(90deg, rgba(11,10,13,.9), rgba(11,10,13,0)); }
+  body.ptr .rarr.r { right: 0; background: linear-gradient(270deg, rgba(11,10,13,.9), rgba(11,10,13,0)); }
+  body.ptr .row:hover .rarr { opacity: 1; }
+  body.ptr .nav-item:hover, body.ptr .svc:hover { color: var(--fg); background: rgba(255,255,255,.12); }
+  body.ptr .act:hover { background: var(--fg); color: var(--bg); }
+}
+
+/* ---------- phones and other tall screens ---------- */
+@media (max-aspect-ratio: 1/1), (max-width: 760px) {
+  :root { --s: min(2.5vw, 11px); --tile-w: calc(var(--s) * 11.5); }
+  body { font-size: calc(var(--s) * 1.45); }
+  .nav { flex-wrap: wrap; row-gap: calc(var(--s) * .6); gap: calc(var(--s) * .4); left: calc(var(--s) * 2); right: calc(var(--s) * 2); }
+  body.ptr .nav { padding: calc(var(--s) * 1.4) calc(var(--s) * 2) calc(var(--s) * 3); }
+  .brand { width: 100%; }
+  .nav .count { display: none; }
+  .nav-item { font-size: calc(var(--s) * 1.4); padding: calc(var(--s) * .5) calc(var(--s) * 1.1); }
+  .hero { height: 78vh; }
+  body.ptr .hero { min-height: 0; }
+  body.ptr .hero-text { margin-inline: calc(var(--s) * 2); width: auto; padding-block: 34vh 14vh; }
+  .bd { width: 100%; background-position: center 20%; }
+  .hero::after { background: linear-gradient(0deg, var(--bg) 8%, rgba(11,10,13,.7) 45%, rgba(11,10,13,.1) 75%, rgba(11,10,13,.6) 100%); }
+  .hero-text { top: auto; bottom: calc(var(--s) * 13); left: calc(var(--s) * 2); right: calc(var(--s) * 2); width: auto; }
+  .h-title { font-size: calc(var(--s) * 4.4); }
+  .hero-text .desc { -webkit-line-clamp: 2; }
+  .hero-text .eyebrow { font-size: calc(var(--s) * 1.2); }
+  .row-h, body.ptr .row-h { padding-left: calc(var(--s) * 2); font-size: calc(var(--s) * 1.9); }
+  body.ptr .track { padding-inline: calc(var(--s) * 2); scroll-padding-inline: calc(var(--s) * 2); }
+  .row { padding-left: calc(var(--s) * 2); }
+  .detail .dbd { inset: 0 0 auto 0; height: 55vh; }
+  .detail::after { background: linear-gradient(0deg, var(--bg) 45%, rgba(11,10,13,.3) 80%); }
+  .dwrap { position: relative; flex-direction: column; width: auto; left: auto; top: auto; bottom: auto; padding: 24vh calc(var(--s) * 2) calc(var(--s) * 4); gap: calc(var(--s) * 1.6); }
+  body.ptr .dwrap { top: auto; }
+  body.ptr .dback { left: calc(var(--s) * 2); }
+  .dposter { width: calc(var(--s) * 13); }
+  .dside { display: contents; }
+  .dposter { order: 0; } .dmain { order: 1; } .dside .sec-h, .dside .cast { order: 2; }
+  .awards { grid-template-columns: 1fr; }
+  .act { font-size: calc(var(--s) * 1.45); }
+  .svc-grid { grid-template-columns: 1fr 1fr; }
+  .svc .n { font-size: calc(var(--s) * 1.8); }
+  .hint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="hero" id="hero">
+    <div class="bd" id="bd0"></div><div class="bd" id="bd1"></div>
+    <div class="hero-text" id="htext"></div>
+  </div>
+  <nav class="nav" id="nav"></nav>
+  <div class="rows" id="rows"><div class="rows-inner" id="rowsIn"></div></div>
+  <section class="detail" id="detail" aria-modal="true"><div class="dbd" id="dbd"></div><button class="dback" data-back="1">‹ Back</button><div class="dwrap" id="dwrap"></div></section>
+  <section class="svc-page" id="svcPage"><div class="svc-box" id="svcBox"></div></section>
+  <div class="loading" id="loading">Loading the films…</div>
+  <div class="toast" id="toast"></div>
+  <div class="hint" id="hint" hidden>Arrow keys to move · Enter to open · Esc to go back</div>
+</div>
+<script>
+"use strict";
+// Statuette mark (drawn here, used for wins and the brand)
+const STATUE = `<svg viewBox="0 0 12 18" aria-hidden="true"><path fill="currentColor" d="M6 0a1.6 1.6 0 1 1 0 3.2A1.6 1.6 0 0 1 6 0Zm-1.6 3.6h3.2l.5 3.2-.9.5.3 6.2H4.5l.3-6.2-.9-.5.5-3.2ZM3.6 14.2h4.8l.6 1.4H3l.6-1.4ZM2.2 16h7.6v2H2.2v-2Z"/></svg>`;
+const PLAY = `<svg viewBox="0 0 10 10" aria-hidden="true"><path fill="currentColor" d="M1.5 .6 9.2 5l-7.7 4.4z"/></svg>`;
+const APP = window.OscarsTV || null;           // set by the Android TV app
+const DEFAULT_ON = ["Netflix", "HBO Max", "Disney+", "Hulu", "Prime Video"];
+const SHORT = {"Best Picture":"Picture","Best Director":"Director","Best Actress":"Actress","Best Actor":"Actor","Best Supporting Actress":"Supporting Actress","Best Supporting Actor":"Supporting Actor","Best Adapted Screenplay":"Adapted Screenplay","Best Original Screenplay":"Original Screenplay","Best Cinematography":"Cinematography","Best Costume Design":"Costume Design","Best Film Editing":"Film Editing","Best Makeup and Hairstyling":"Makeup & Hairstyling","Best Production Design":"Production Design","Best Score":"Score","Best Song":"Song","Best Sound":"Sound","Best Visual Effects":"Visual Effects","Best Animated Feature":"Animated Feature","Best Documentary Feature":"Documentary","Best International Film":"International Film","Best Animated Short":"Animated Short","Best Documentary Short":"Documentary Short","Best Live Action Short":"Live Action Short","Best Casting":"Casting","Best Stunt Design":"Stunt Design"};
+const ORD = y => { const n = y - 1928, s = ["th","st","nd","rd"], v = n % 100; return n + (s[(v-20)%10] || s[v] || s[0]); };
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $ = id => document.getElementById(id);
+const store = { get(k, d) { try { const v = localStorage.getItem("otv-" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+                set(k, v) { try { localStorage.setItem("otv-" + k, JSON.stringify(v)); } catch (e) {} } };
+
+let D = null, BY_ID = {};
+const S = { group: store.get("group", "service"), on: store.get("services", DEFAULT_ON), zone: "rows", nav: 0, row: 0, col: {}, rows: [],
+            detail: null, dfocus: 0, svcFocus: 0 };
+
+// ---------- images: plain URLs, or "sprite:file|x|y|w|h|W|H" for the offline preview ----------
+function paint(el, src) {
+  if (!src) return;
+  if (src.startsWith("sprite:")) {   // cover the box with one cell of the sheet
+    const [file, x, y, sw, sh, W, H] = src.slice(7).split("|").map((v, i) => i ? +v : v);
+    const bw = el.offsetWidth || 100, bh = el.offsetHeight || 150, k = Math.max(bw / sw, bh / sh);
+    el.style.backgroundImage = `url("${file}")`; el.style.backgroundSize = `${W*k}px ${H*k}px`;
+    el.style.backgroundPosition = `${-x*k + (bw - sw*k) / 2}px ${-y*k + (bh - sh*k) / 2}px`;
+  } else { el.style.backgroundImage = `url("${src}")`; el.style.backgroundSize = "cover"; el.style.backgroundPosition = ""; }
+  el.classList.add("has-img");
+}
+
+// ---------- what each film says in one line ----------
+function oscarLine(f) {
+  if (f.race) { const b = f.race[0]; return `${D.year} race · ${b.nom}% to be nominated for ${SHORT[b.cat] || b.cat}`; }
+  const w = f.wins || [];
+  if (w.includes("Best Picture")) return `${ORD(f.oscar)} Oscars · Won Best Picture`;
+  if (w.length) return `${ORD(f.oscar)} Oscars · Won ${w.length > 1 ? w.length + " Oscars" : SHORT[w[0]] || w[0]}`;
+  const n = (f.noms || []).length; return `${ORD(f.oscar)} Oscars · ${n} nomination${n === 1 ? "" : "s"}`;
+}
+function badge(f) {
+  if (f.race && S.group === "year") return "";
+  if (f.race) return `<span class="badge race">${D.year} race</span>`;
+  const w = f.wins || [], n = (f.noms || []).length, noms = `${n} nom${n === 1 ? "" : "s"}`;
+  if (w.includes("Best Picture")) return `<span class="badge noms up">${noms}</span><span class="badge">Best Picture</span>`;
+  if (w.length) return `<span class="badge">${w.length} win${w.length === 1 ? "" : "s"} · ${noms}</span>`;
+  return n ? `<span class="badge noms">${noms}</span>` : "";
+}
+const svcsOf = f => Object.keys(f.offers).filter(s => S.on.includes(s));
+const rank = f => f.race ? 1e6 + f.race[0].nom * 10 + Math.max(...f.race.map(r => r.win)) :
+  ((f.wins || []).includes("Best Picture") ? 5e5 : 0) + (f.wins || []).length * 2e3 + (f.noms || []).length * 100 + (f.oscar - 2000);
+const byRank = (a, b) => rank(b) - rank(a);
+const runtime = m => m ? `${Math.floor(m/60) ? Math.floor(m/60) + "h " : ""}${m % 60}m` : "";
+
+// ---------- rows ----------
+function buildRows() {
+  const films = D.films.filter(f => svcsOf(f).length);
+  const rows = [];
+  if (S.group === "service") {
+    const race = films.filter(f => f.race).sort(byRank);
+    if (race.length) rows.push({ title: `The ${D.year} race`, sub: "Contenders streaming now", films: race });
+    const bp = films.filter(f => (f.wins || []).includes("Best Picture")).sort((a, b) => b.oscar - a.oscar);
+    if (bp.length) rows.push({ title: "Best Picture winners", sub: `${bp.length} on your services`, films: bp });
+    for (const s of D.services) if (S.on.includes(s)) {
+      const fs = films.filter(f => f.offers[s]).sort(byRank);
+      if (fs.length) rows.push({ title: s, sub: `${fs.length} films`, films: fs });
+    }
+  } else {
+    const years = [...new Set(films.map(f => f.oscar))].sort((a, b) => b - a);
+    for (const y of years) {
+      const fs = films.filter(f => f.oscar === y).sort(byRank);
+      rows.push({ title: y === D.year ? `${y} · this year's race` : `${y} Oscars`, sub: y === D.year ? "Contenders streaming now" : `${ORD(y)} Academy Awards · ${fs.length} films`, films: fs });
+    }
+  }
+  S.rows = rows;
+  S.row = Math.min(S.row, Math.max(0, rows.length - 1));
+  $("rowsIn").innerHTML = rows.map((r, i) => `<div class="row" data-r="${i}" style="--i:${Math.min(i, 6)}"><div class="row-h">${esc(r.title)} <small>${esc(r.sub)}</small></div><button class="rarr l" data-rarr="-1" aria-label="Scroll left">‹</button><button class="rarr r" data-rarr="1" aria-label="Scroll right">›</button><div class="track">${
+    r.films.map((f, j) => `<button class="tile" data-r="${i}" data-c="${j}" aria-label="${esc(f.title)}"><span class="fallback">${esc(f.title)}</span>${badge(f)}</button>`).join("")}</div></div>`).join("")
+    || `<div class="empty">${D.films.length ? "Nothing here. Turn on a service under Settings." : "The film list didn't load today. Try Refresh under Settings in a little while."}</div>`;
+  M = null; applied = {}; focusEl = null;
+  const ri = $("rowsIn"); ri.classList.remove("leave", "enter"); void ri.offsetWidth; ri.classList.add("enter");
+  clearTimeout(enterT); enterT = setTimeout(() => ri.classList.remove("enter"), 1400);
+  if (ptrIO) document.querySelectorAll(".tile").forEach(t => ptrIO.observe(t));
+  renderNav(); place(true);
+}
+let enterT = 0;
+// switching grouping: the rows slip away, then the new ones come in
+function regroup(k) { S.group = k; store.set("group", k); S.row = 0; S.col = {}; heroId = null; $("rowsIn").classList.add("leave"); setTimeout(buildRows, 170); }
+// sizes are read once (reading layout on every button press makes a TV stutter)
+let M = null, applied = {}, focusEl = null;
+function metrics() {
+  if (M) return M;
+  const t = document.querySelector(".tile"), rows = $("rowsIn").children;
+  M = { w: t ? t.offsetWidth : 100, g: t ? parseFloat(getComputedStyle(t.parentElement).columnGap) || 0 : 0,
+        top: [...rows].map(r => r.offsetTop) };
+  return M;
+}
+function loadImgs() {
+  for (let i = Math.max(0, S.row - 1); i <= Math.min(S.rows.length - 1, S.row + 2); i++) {
+    const c = S.col[i] || 0, tr = $("rowsIn").children[i]?.querySelector(".track"); if (!tr) continue;
+    for (let j = Math.max(0, c - 2); j < Math.min(tr.children.length, c + 12); j++) { const t = tr.children[j]; if (!t.dataset.p) { t.dataset.p = 1; paint(t, S.rows[i].films[j].poster); } }
+  }
+}
+function place(all) {
+  const rows = $("rowsIn").children, m = metrics();
+  if (!S.rows.length) { hero(); return; }
+  const slide = i => { const c = S.col[i] || 0; if (applied[i] === c) return; applied[i] = c;
+    const tr = rows[i] && rows[i].querySelector(".track"); if (tr) tr.style.transform = `translate3d(${-c * (m.w + m.g)}px,0,0)`; };
+  if (all) for (let i = 0; i < rows.length; i++) slide(i); else slide(S.row);
+  for (let i = 0; i < rows.length; i++) { rows[i].classList.toggle("cur", i === S.row && S.zone === "rows"); rows[i].classList.toggle("dim", i < S.row); }
+  const tr = rows[S.row] && rows[S.row].querySelector(".track"), t = tr ? tr.children[S.col[S.row] || 0] : null;
+  if (focusEl !== t) { if (focusEl) focusEl.classList.remove("focus"); if (t) t.classList.add("focus"); focusEl = t; }
+  $("rowsIn").style.transform = `translate3d(0,${-(m.top[S.row] || 0)}px,0)`;
+  loadImgs(); hero();
+}
+let heroT = 0, heroId = null, bdFlip = 0;
+function current() { const r = S.rows[S.row]; return r ? r.films[S.col[S.row] || 0] : null; }
+function hero() {
+  clearTimeout(heroT);
+  heroT = setTimeout(() => {
+    const f = current(); if (!f || f.id === heroId) return; heroId = f.id; const want = f.id;
+    const src = f.backdrop || f.poster, ht = $("htext");
+    ht.classList.add("out");
+    const show = () => {
+      if (heroId !== want) return;
+      const a = $("bd" + bdFlip), b = $("bd" + (1 - bdFlip)); bdFlip = 1 - bdFlip;
+      b.classList.remove("on"); b.style.backgroundImage = ""; paint(b, src);
+      requestAnimationFrame(() => { b.classList.add("on"); a.classList.remove("on"); });
+      ht.innerHTML = filmHead(f, true); ht.classList.remove("out", "swap"); void ht.offsetWidth; ht.classList.add("swap");
+    };
+    if (src && !src.startsWith("sprite:")) { const im = new Image(); let done = false; const go = () => { if (!done) { done = true; show(); } };
+      im.onload = im.onerror = go; setTimeout(go, 900); im.src = src; } else setTimeout(show, 120);
+  }, 110);
+}
+function filmHead(f, short) {
+  const meta = [f.year, runtime(f.runtime), f.rating ? `<span class="tag">${esc(f.rating)}</span>` : "", f.rt != null ? `<span class="rt">${f.fresh ? "Certified Fresh" : "Tomatometer"} ${f.rt}%${f.rtt != null ? ` <span class="rtt">· Top critics ${f.rtt}%</span>` : ""}</span>` : "", (f.genres || []).join(" · ")].filter(Boolean);
+  const svc = Object.keys(f.offers).map(s => `<span class="chip${S.on.includes(s) ? "" : " off"}">${esc(s)}</span>`).join("");
+  return `<div class="eyebrow">${STATUE}${esc(oscarLine(f))}</div><div class="h-title">${esc(f.title)}</div><div class="meta">${meta.map(m => `<span>${m}</span>`).join("")}</div>
+    ${short ? `<div class="desc">${esc(f.desc || "")}</div><div class="on-svc">${svc}</div><div class="hero-acts"><button class="hbtn" data-more="1">${PLAY}More info</button></div>` : ""}`;
+}
+
+// ---------- nav ----------
+const NAV = [["service", "By service"], ["year", "By Oscar year"], ["services", "Settings"]];
+function renderNav() {
+  $("nav").innerHTML = `<span class="nav-pill" id="pill"></span><div class="brand">${STATUE}<span>Oscars <b>Watch</b></span></div>` +
+    NAV.map(([k, l], i) => `<button class="nav-item${k === S.group ? " cur" : ""}" data-nav="${i}">${l}</button>`).join("") +
+    `<span class="count">${new Set(D.films.filter(f => svcsOf(f).length).map(f => f.title)).size} films on ${S.on.length} services</span>`;
+  navFocus();
+}
+function navFocus() {
+  const items = document.querySelectorAll(".nav-item"), pill = $("pill"); if (!pill) return;
+  items.forEach((b, i) => b.classList.toggle("focus", S.zone === "nav" && i === S.nav));
+  const b = items[S.nav];
+  if (S.zone === "nav" && b) { pill.style.width = b.offsetWidth + "px"; pill.style.height = b.offsetHeight + "px";
+    pill.style.transform = `translate3d(${b.offsetLeft}px,${b.offsetTop}px,0)`; pill.style.opacity = 1; }
+  else pill.style.opacity = 0;
+}
+
+// ---------- detail ----------
+function openDetail(f, from) {
+  S.detail = f; S.dfocus = 0; from = from === undefined ? focusEl : from;
+  const d = $("detail"), on = svcsOf(f), off = Object.keys(f.offers).filter(s => !on.includes(s));
+  $("dbd").style.backgroundImage = ""; paint($("dbd"), f.backdrop || f.poster);
+  const acts = [...on.map(s => `<a class="act" href="${esc(f.offers[s].web || "#")}" target="_blank" rel="noopener" data-svc="${esc(s)}">${PLAY}Open in ${esc(s)}</a>`),
+                ...off.map(s => `<a class="act dimmed" href="${esc(f.offers[s].web || "#")}" target="_blank" rel="noopener" data-svc="${esc(s)}">${esc(s)} (turned off)</a>`)];
+  let aw = "";
+  if (f.race) aw = `<div class="sec-h">Chance of a nomination · Gold Derby</div><div class="awards">${f.race.slice(0, 8).map(r =>
+      `<div><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(SHORT[r.cat] || r.cat)}</span><span class="bar"><i style="width:${r.nom}%"></i></span><span class="pct">${r.nom}%</span></div>`).join("")}</div>`;
+  else { const w = f.wins || [], rest = (f.noms || []).filter(c => !w.includes(c));
+    const room = Math.max(2, 8 - w.length), more = rest.length - room;   // long lists end in "+N more" so the page fits a TV
+    aw = `<div class="sec-h">${ORD(f.oscar)} Academy Awards · ${f.oscar} · ${(f.noms || []).length} nominations</div><div class="awards">${[...w.map(c => `<div class="won">${STATUE}Won ${esc(c)}</div>`),
+      ...rest.slice(0, more > 0 ? room - 1 : room).map(c => `<div>Nominated · ${esc(c.replace(/^Best /, ""))}</div>`), ...(more > 0 ? [`<div class="note">+${more + 1} more nominations</div>`] : [])].join("")}</div>`; }
+  const side = castSide(f);
+  $("dwrap").innerHTML = `<div class="dside"><div class="dposter" id="dposter"></div>${side}</div><div class="dmain">${filmHead(f, false)}<div class="acts">${acts.join("")}</div>
+    ${on.length ? "" : `<div class="note">Not on any of your services. Turn one on under Services.</div>`}
+    <div class="desc" style="-webkit-line-clamp:4">${esc(f.desc || "")}</div>${aw}
+    ${castBlock(f)}</div>`;
+  const dp = $("dposter"); paint(dp, String(f.poster || "").replace("/s592/", "/s718/"));
+  d.querySelectorAll(".face[data-p]").forEach(el => paint(el, el.dataset.p));
+  d.classList.remove("open"); void d.offsetWidth; d.classList.add("open");
+  S.zone = "detail"; focusAct(); fly(from, dp, false);
+}
+const CALM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+// a copy of the poster glides between the tile and the movie page
+function fly(tile, dp, back) {
+  if (CALM || !tile || !dp || !tile.animate) return;
+  const a = tile.getBoundingClientRect(), b = dp.getBoundingClientRect();
+  if (!a.width || !b.width || a.bottom < 0 || a.top > innerHeight) return;
+  const [from, to] = back ? [b, a] : [a, b];
+  const el = document.createElement("div"); el.className = "fly";
+  el.style.cssText = `left:${from.left}px;top:${from.top}px;width:${from.width}px;height:${from.height}px`;
+  const src = String(S.detail ? S.detail.poster : tile.dataset.src || "");
+  document.body.appendChild(el); paint(el, back ? src.replace("/s592/", "/s718/") : src);
+  dp.style.visibility = "hidden"; if (back) tile.style.visibility = "hidden";
+  const k = to.width / from.width;
+  el.animate([{ transform: "translate3d(0,0,0)" }, { transform: `translate3d(${to.left - from.left}px,${to.top - from.top}px,0) scale(${k})` }],
+    { duration: back ? 420 : 520, easing: "cubic-bezier(.2,.85,.25,1)", fill: "forwards" }).onfinish = () => {
+      dp.style.visibility = ""; tile.style.visibility = ""; el.remove(); };
+}
+// directed by / starring under the description; with photos, the cast sits under the poster instead
+const hasFaces = f => (f.cast || []).some(c => c && c.p);
+function castBlock(f) {
+  const cast = f.cast || [], dir = f.director ? `<b>Directed by</b> ${esc(f.director.join(", "))}` : "";
+  const starring = !hasFaces(f) && cast.length ? `<b>Starring</b> ${esc(cast.slice(0, 5).map(c => c.n || c).join(", "))}` : "";
+  return dir || starring ? `<div class="credits">${dir}${dir && starring ? "<br>" : ""}${starring}</div>` : "";
+}
+function castSide(f) {
+  if (!hasFaces(f)) return "";
+  const ini = n => n.split(/\s+/).map(w => w[0]).slice(0, 2).join("");
+  return `<div class="sec-h">Cast</div><div class="cast">${f.cast.slice(0, 4).map((c, i) =>
+    `<div class="person" style="--i:${i}"><div class="face"${c.p ? ` data-p="${esc(c.p)}"` : ""}>${esc(ini(c.n))}</div><div><b>${esc(c.n)}</b>${c.c ? `<span>${esc(c.c)}</span>` : ""}</div></div>`).join("")}</div>`;
+}
+function focusAct() { document.querySelectorAll("#dwrap .act").forEach((a, i) => a.classList.toggle("focus", i === S.dfocus)); }
+function closeDetail() { const back = S.zone === "detail" && !document.body.classList.contains("ptr") ? focusEl : null; fly(back, $("dposter"), true);
+  $("detail").classList.remove("open"); S.detail = null; S.zone = "rows"; place(); }
+function launch(f, s) {
+  const o = f.offers[s]; if (!o) return;
+  if (APP && APP.open) { const ok = APP.open(s, o.tv || "", o.web || ""); if (!ok) toast(`Couldn't open ${s}. Is the app installed?`); return true; }
+  return false;   // browser: the link opens the service's web page
+}
+let toastT = 0;
+function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("on"), 2600); }
+
+// ---------- services ----------
+function openServices() {
+  S.zone = "svc"; S.svcFocus = 0; renderServices();
+  const p = $("svcPage"); p.classList.add("open");
+}
+function renderServices() {
+  const cnt = s => D.films.filter(f => f.offers[s]).length;
+  $("svcBox").innerHTML = `<h2>Settings</h2><p>Turn on the services you pay for. Rows and buttons only show these.</p><div class="svc-grid">${
+    D.services.map((s, i) => `<button class="svc${S.on.includes(s) ? " on" : ""}${S.svcFocus === i ? " focus" : ""}" data-svc-i="${i}"><span class="n">${esc(s)}</span><span class="c">${cnt(s)} Oscar films</span><span class="sw"></span></button>`).join("")
+  }</div><div class="svc-acts"><button class="done${S.svcFocus === D.services.length ? " focus" : ""}" data-done="1">Done</button><button class="done${S.svcFocus === D.services.length + 1 ? " focus" : ""}" data-refresh="1">↻ Refresh</button>
+    <span class="note">Refresh loads the newest films and app design. ${esc(updatedText())}</span></div>`;
+}
+function toggleSvc(i) {
+  const s = D.services[i]; S.on = S.on.includes(s) ? S.on.filter(x => x !== s) : D.services.filter(x => x === s || S.on.includes(x));
+  store.set("services", S.on); tellApp(); renderServices();
+}
+function tellApp() { try { if (APP && APP.setServices) APP.setServices(JSON.stringify(S.on)); } catch (e) {} }
+function closeServices() { $("svcPage").classList.remove("open"); S.zone = "nav"; S.nav = 2; S.col = {}; S.row = 0; heroId = null; buildRows(); }
+
+// ---------- remote / keyboard ----------
+function move(dx, dy) {
+  if (S.zone === "svc") {
+    const n = D.services.length, cols = 4; let i = S.svcFocus;
+    if (i >= n) { if (dy < 0) i = n - cols; if (dx) i = Math.max(n, Math.min(n + 1, i + dx)); }
+    else { if (dx) i = Math.max(0, Math.min(n - 1, i + dx)); if (dy > 0) i = i + cols >= n ? n : i + cols; if (dy < 0 && i - cols >= 0) i -= cols; }
+    S.svcFocus = i; renderServices(); return;
+  }
+  if (S.zone === "detail") { const n = document.querySelectorAll("#dwrap .act").length; if (dx) S.dfocus = Math.max(0, Math.min(n - 1, S.dfocus + dx)); focusAct(); return; }
+  if (S.zone === "nav") {
+    if (dx) S.nav = Math.max(0, Math.min(NAV.length - 1, S.nav + dx));
+    if (dy > 0 && S.rows.length) { S.zone = "rows"; navFocus(); place(); return; }
+    navFocus(); return;
+  }
+  if (dy) {
+    if (dy < 0 && S.row === 0) { S.zone = "nav"; S.nav = NAV.findIndex(n => n[0] === S.group); navFocus(); place(); return; }
+    S.row = Math.max(0, Math.min(S.rows.length - 1, S.row + dy));
+  }
+  if (dx) { const r = S.rows[S.row]; if (r) S.col[S.row] = Math.max(0, Math.min(r.films.length - 1, (S.col[S.row] || 0) + dx)); }
+  place();
+}
+function select() {
+  if (S.zone === "rows") { const f = current(); if (f) openDetail(f); }
+  else if (S.zone === "nav") { const k = NAV[S.nav][0]; if (k === "services") openServices(); else if (k !== S.group) regroup(k); }
+  else if (S.zone === "detail") { const a = document.querySelectorAll("#dwrap .act")[S.dfocus]; if (a && S.detail) { if (!launch(S.detail, a.dataset.svc)) a.click(); } }
+  else if (S.zone === "svc") { if (S.svcFocus === D.services.length) closeServices(); else if (S.svcFocus > D.services.length) refresh(); else toggleSvc(S.svcFocus); }
+}
+// back: returns true when the page handled it (the TV app closes itself otherwise)
+// Refresh: loads the newest page and films (the TV app also clears its cache)
+function updatedText() {
+  const d = new Date(D && D.updated || 0); if (isNaN(d)) return "";
+  return "Films last updated " + d.toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" }) + ".";
+}
+function refresh() {
+  toast("Refreshing…");
+  if (APP && APP.reload) { APP.reload(); return; }
+  const u = new URL(location.href); u.searchParams.set("r", Date.now()); location.replace(u.toString());
+}
+window.tvBack = function () {
+  if (S.zone === "svc") { closeServices(); return true; }
+  if (S.zone === "detail") { closeDetail(); return true; }
+  if (S.zone === "rows" && (S.row > 0 || (S.col[S.row] || 0) > 0)) { if ((S.col[S.row] || 0) > 0) S.col[S.row] = 0; else S.row = 0; place(); return true; }
+  return false;
+};
+// opened from a home screen poster: the app calls this with the film's id
+window.tvOpenFilm = function (id) { const f = BY_ID[id]; if (!f || !D) return false; if (S.zone === "svc") closeServices(); openDetail(f, null); return true; };
+
+// the TV app sends remote buttons here (Up, Down, Left, Right, Select)
+window.tvKey = function (k) {
+  const map = { Left: [-1, 0], Right: [1, 0], Up: [0, -1], Down: [0, 1] };
+  if (map[k]) move(...map[k]); else if (k === "Select") select();
+};
+let lastKey = 0;
+document.addEventListener("keydown", e => {
+  const k = e.key, now = performance.now();
+  const map = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+  if (map[k] || k === "Enter") setPtr(false);
+  if (map[k]) { e.preventDefault(); if (e.repeat && now - lastKey < 70) return; lastKey = now; move(...map[k]); }
+  else if (k === "Enter" || k === " ") { e.preventDefault(); select(); }
+  else if (k === "Escape" || k === "Backspace" || k === "GoBack" || k === "BrowserBack") { e.preventDefault(); tvBack(); }
+});
+// mouse and touch (the browser preview)
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-rarr],[data-back],[data-more],.tile,[data-nav],[data-svc-i],[data-done],[data-refresh],.act"); if (!t) return;
+  if (t.dataset.refresh) { refresh(); return; }
+  if (t.dataset.rarr) { const tr = t.parentElement.querySelector(".track"); tr.scrollBy({ left: +t.dataset.rarr * tr.clientWidth * .8 }); return; }
+  if (t.dataset.back) { tvBack(); return; }
+  if (t.dataset.more) { const f = current(); if (f) openDetail(f, null); return; }
+  if (t.classList.contains("act")) { const i = [...document.querySelectorAll("#dwrap .act")].indexOf(t); S.dfocus = i; focusAct(); if (launch(S.detail, t.dataset.svc)) e.preventDefault(); return; }
+  e.preventDefault();
+  if (t.dataset.nav != null) { S.zone = "nav"; S.nav = +t.dataset.nav; select(); return; }
+  if (t.dataset.svcI != null) { S.svcFocus = +t.dataset.svcI; toggleSvc(S.svcFocus); return; }
+  if (t.dataset.done) { closeServices(); return; }
+  if (t.dataset.c != null) { const r = +t.dataset.r, c = +t.dataset.c; const same = S.zone === "rows" && S.row === r && (S.col[r] || 0) === c;
+    S.zone = "rows"; S.row = r; S.col[r] = c; place(); openDetail(current(), t); }
+});
+$("detail").addEventListener("click", e => { if (e.target === $("detail") || e.target.id === "dbd") closeDetail(); });
+// Two ways to use it: remote or arrow keys (TV), or touch and mouse (a page that scrolls). The last one used wins.
+let ptrIO = null;
+function setPtr(on) {
+  if (on === document.body.classList.contains("ptr")) return;
+  document.body.classList.toggle("ptr", on);
+  $("hint").hidden = on || !!APP;
+  if (on) {   // posters load as they scroll into view
+    ptrIO = ptrIO || new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting && !x.target.dataset.p) { x.target.dataset.p = 1;
+      const r = S.rows[+x.target.dataset.r]; if (r) paint(x.target, r.films[+x.target.dataset.c].poster); } }), { root: null, rootMargin: "300px 600px" });
+    document.querySelectorAll(".tile").forEach(t => ptrIO.observe(t));
+  } else { $("app").scrollTop = 0; if (S.zone === "rows") place(); }
+}
+addEventListener("pointerdown", e => { if (e.pointerType) setPtr(true); }, true);
+addEventListener("wheel", () => setPtr(true), { passive: true });
+addEventListener("mousemove", e => { if (Math.abs(e.movementX) + Math.abs(e.movementY) > 6) setPtr(true); });
+let rsT = 0;
+addEventListener("resize", () => { clearTimeout(rsT); rsT = setTimeout(() => { M = null; applied = {}; document.querySelectorAll(".tile").forEach(t => { delete t.dataset.p; t.style.backgroundImage = ""; }); place(true); navFocus(); }, 150); });
+
+// ---------- start ----------
+fetch("../tv.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
+  D = d; D.films.forEach(f => BY_ID[f.id] = f);
+  S.on = S.on.filter(s => D.services.includes(s));
+  $("loading").remove();
+  buildRows(); tellApp();
+  if (!APP) setPtr(true);
+  const want = new URLSearchParams(location.search).get("film"); if (want) tvOpenFilm(want);
+  if (APP && APP.ready) APP.ready();
+}).catch(() => { $("loading").textContent = "Couldn't load the films. Check the internet connection and try again."; });
+</script>
+<div style="position:fixed;right:2.2vw;bottom:2vw;z-index:50;padding:.5em 1em;border-radius:99px;background:rgba(11,10,13,.85);color:#e6b94c;font:600 14px system-ui,sans-serif;pointer-events:none">Version 2 of 9 · press Back for the list</div>
+<script>/* an older look of the app, kept as it was so it can be opened again from Settings (Ravi, 2026-12-03).
+   Back on its home screen returns to the newest app, straight to the list of versions. */
+(function () { const b = window.tvBack; window.tvBack = function () { if (b && b()) return true; location.href = "../?old=2"; return true; }; })();</script>
+</body>
+</html>

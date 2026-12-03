@@ -6,7 +6,7 @@ eight paid services, with posters, backdrops and each service's Android TV deep 
 Usage: python3 tv.py --site ../site      (reads site/index.html from public.py, writes site/tv/tv.json)
 Keeps JustWatch ids for past films in tv_cache.json next to this file, so daily runs only look up new films.
 """
-import argparse, datetime, glob, gzip, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
+import argparse, datetime, glob, gzip, io, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -351,6 +351,52 @@ def title_logos(films, cache, today, budget=150):
     return {t: (cache.get("logo:" + t) or {}).get("v") for t in ids}
 
 
+def framed_backdrops(films, cache, today, budget=150):
+    """{tmdb id: backdrop URL}: of each film's textless TMDB backdrops, the one whose left side is quiet and whose subject
+    sits to the right, since the film page puts its title and text on the left (Ravi liked Sound of Metal, not Dune;
+    2026-12-03). Scored on small copies: picture detail on the right minus detail on the left, a bright left side
+    counts against it, TMDB votes break ties. Kept in tv_cache.json as bd:<tmdb>, re-checked every 60 days."""
+    key = os.environ.get("TMDB_API_KEY", "").strip()
+    ids = sorted({f["tmdb"] for f in films if f.get("tmdb")})
+    try:
+        from PIL import Image, ImageFilter, ImageStat
+    except Exception:
+        Image = None
+    if key and Image:
+        auth = {"Authorization": f"Bearer {key}"} if len(key) > 40 else {}
+        todo = [t for t in ids if "bd:" + t not in cache or (today - datetime.date.fromisoformat(cache["bd:" + t]["at"])).days > 60][:budget]
+
+        def score(path, vote):
+            try:
+                im = Image.open(io.BytesIO(urllib.request.urlopen("https://image.tmdb.org/t/p/w300" + path, timeout=20).read())).convert("L")
+            except Exception:
+                return None
+            w, h = im.size
+            ed = im.filter(ImageFilter.FIND_EDGES)
+            el = ImageStat.Stat(ed.crop((0, 0, int(w * .42), h))).mean[0]
+            er = ImageStat.Stat(ed.crop((int(w * .45), 0, w, h))).mean[0]
+            lum = ImageStat.Stat(im.crop((0, 0, int(w * .42), h))).mean[0] / 255
+            return (er - el) / (er + el + 1) + .02 * (vote or 0) - .6 * max(0, lum - .5)
+
+        def one(t):
+            u = f"https://api.themoviedb.org/3/movie/{t}/images?include_image_language=null" + ("" if auth else f"&api_key={key}")
+            try:
+                d = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"Accept": "application/json", **auth}), timeout=20))
+            except Exception:
+                return t, False
+            bds = [b for b in d.get("backdrops") or [] if (b.get("aspect_ratio") or 0) > 1.6 and (b.get("width") or 0) >= 1280]
+            bds = sorted(bds, key=lambda b: -(b.get("vote_average") or 0))[:6]
+            best = max(((score(b["file_path"], b.get("vote_average")), b["file_path"]) for b in bds), key=lambda x: x[0] if x[0] is not None else -9, default=(None, None))
+            return t, best[1] if best[0] is not None else None
+        with ThreadPoolExecutor(max_workers=6) as ex:
+            for t, v in ex.map(one, todo):
+                if v is not False:
+                    cache["bd:" + t] = {"v": v, "at": today.isoformat()}
+        if todo:
+            print(f"tv: backdrops framed for {len(todo)} films", file=sys.stderr)
+    return {t: "https://image.tmdb.org/t/p/original" + cache["bd:" + t]["v"] for t in ids if (cache.get("bd:" + t) or {}).get("v")}
+
+
 def poster_picks(films):
     """Posters Ravi's eye would pick: where the usual poster carries actor names, studio logos, laurels or dates, a cleaner
     TMDB poster chosen by hand (poster_picks.json, tmdb id -> file path; Ravi, 2026-12-03). TMDB images need no key."""
@@ -509,10 +555,14 @@ def main():
     add_series(doc["films"])
     poster_picks(doc["films"])
     logos = title_logos(doc["films"], cache, today)
+    bds = framed_backdrops(doc["films"], cache, today)
     json.dump(cache, open(CACHE, "w"), indent=0, sort_keys=True)
     for f in doc["films"]:
         if logos.get(f.get("tmdb")):
             f["logo"] = logos[f["tmdb"]]
+    for f in doc["films"]:
+        if bds.get(f.get("tmdb")):
+            f["backdrop"] = bds[f["tmdb"]]
     doc["channels"] = channels(doc["films"], doc["year"])
     json.dump(doc, open(os.path.join(a.site, "tv", "tv.json"), "w"), separators=(",", ":"))
     tpl = os.path.join(HERE, "tv.html")

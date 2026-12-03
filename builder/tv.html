@@ -89,7 +89,7 @@ body.allmode .hero-text .desc { display: none; }
   padding: calc(var(--s) * .35) calc(var(--s) * .9); border-radius: 99px; background: rgba(11,10,13,.78); }
 body.solo .row.cur .row-h .ud { display: inline-flex; }
 .row-h .ud b { font-weight: 600; opacity: .9; }
-.rows-inner { transition: transform .45s cubic-bezier(.25, .9, .25, 1); will-change: transform; }
+.rows-inner { transition: transform .55s cubic-bezier(.2, .75, .2, 1); will-change: transform; }
 .row { padding: 0 0 calc(var(--s) * 1.2) calc(var(--s) * 4); transition: opacity .3s var(--ease); }
 .row.dim { opacity: .55; }
 body.allmode .row.dim { opacity: 0; }   /* rows already passed get out of the way, so the focus ring has room on top */
@@ -127,6 +127,14 @@ body.ptr.allmode .tile { width: calc((100% - 2 * var(--tile-gap)) / 3); }
   font-family: var(--display); font-weight: 800; font-size: calc(var(--s) * 1.75); line-height: 1.05; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.45); }
 .tile.gen .gname small { display: block; font-family: var(--body); font-weight: 600; font-size: calc(var(--s) * .95); opacity: .85; margin-top: calc(var(--s) * .3); }
 .tile.gen .fallback { display: none; }
+/* Top 10: a big outlined number, half behind the poster */
+.tile.top { width: calc(var(--tile-w) * 1.42); aspect-ratio: auto; height: calc(var(--tile-w) * 841 / 592); background: none; }
+.tile.top .num { position: absolute; left: calc(var(--tile-w) * -.04); bottom: calc(var(--tile-w) * -.1); font-family: var(--display); font-weight: 800; line-height: .8;
+  font-size: calc(var(--tile-w) * 1.12); letter-spacing: -.08em; color: #0b0a0d; -webkit-text-stroke: calc(var(--s) * .22) #8c8494; paint-order: stroke; }
+.tile.top.focus .num { -webkit-text-stroke-color: var(--gold); }
+.tile.top .tp { position: absolute; right: 0; top: 0; bottom: 0; width: var(--tile-w); border-radius: inherit; background: var(--panel) center / cover no-repeat; box-shadow: calc(var(--s) * -1) 0 calc(var(--s) * 2) rgba(0,0,0,.55); }
+.tile.top::after { left: auto; width: var(--tile-w); }
+.tile.top .tp.has-img .fallback { display: none; }
 .tile.focus { transform: scale(1.1); z-index: 3; }
 .row:not(.cur) .tile.focus { transform: none; }
 .row.cur .tile { will-change: transform; }
@@ -253,12 +261,16 @@ body.gridmode .hero, body.gridmode .rows { visibility: hidden; }
 /* full-screen artwork page */
 .detail.dfull .dbd { inset: 0; opacity: 1; -webkit-mask-image: none; mask-image: none; background-position: center 30%; transform: scale(1.16); transition: transform 1.9s cubic-bezier(.16,.84,.3,1); will-change: transform; }
 .detail.dfull.open .dbd { transform: scale(1); }
-.dclip { position: absolute; inset: 0; overflow: hidden; opacity: 0; transition: opacity 1.2s var(--ease); pointer-events: none; }
+.xwin { position: absolute; left: 0; top: 0; overflow: hidden; transform-origin: 0 0; visibility: hidden; pointer-events: none; will-change: transform; border-radius: calc(var(--s) * .5); }
+.xwin.on { visibility: visible; }
+.xwin > div { position: absolute; inset: 0; background: var(--panel) center 30% / cover no-repeat; transform-origin: 0 0; will-change: transform; }
+.detail.dfull.xopen .dbd { visibility: hidden; transform: none; transition: none; }
+.dclip { position: absolute; inset: 0; overflow: hidden; opacity: .01; transition: opacity 1.2s var(--ease); pointer-events: none; }
 .dclip.on { opacity: 1; }
 .dclip iframe { position: absolute; left: 50%; top: 50%; width: max(100%, calc(100vh * 16 / 9)); height: max(100%, calc(100vw * 9 / 16)); border: 0; transform: translate(-50%, -50%) scale(1.22); }   /* cropped: YouTube's title bar and logo fall off the edges */
 /* the page's text comes up one piece after another: title, details, story, buttons */
 .detail.dfull .dmain { transform: none; opacity: 1; transition: none; }
-.detail.dfull.open .dmain > * { animation: rise .6s var(--ease) both; animation-delay: calc(var(--k, 0) * 70ms + 180ms); }
+.detail.dfull.open .dmain > * { animation: rise .7s var(--ease) both; animation-delay: calc(var(--k, 0) * 80ms + 260ms); }
 .detail.dfull.open .dmain > .tlogo { animation: logoIn .8s var(--ease) both; animation-delay: 120ms; }
 @keyframes logoIn { from { opacity: 0; transform: translate3d(0, calc(var(--s) * 1), 0) scale(.94); } }
 .detail.dfull::after { background: linear-gradient(90deg, rgba(11,10,13,.94) 0%, rgba(11,10,13,.82) 30%, rgba(11,10,13,.35) 55%, rgba(11,10,13,0) 72%),
@@ -475,7 +487,7 @@ body.ptr .sbox.focus::after { opacity: 0; }
   <nav class="nav" id="nav"></nav>
   <div class="rows" id="rows"><div class="rows-inner" id="rowsIn"></div></div>
   <div class="grid" id="grid"><div class="grid-in" id="gridIn"></div></div>
-  <section class="detail" id="detail" aria-modal="true"><div class="dbd" id="dbd"></div><div class="dclip" id="dclip"></div><button class="dback" data-back="1">‹ Back</button><div class="dpage" id="dpage"><div class="dwrap" id="dwrap"></div><div class="cstrip" id="cstrip"></div><div class="more" id="more"></div></div></section>
+  <section class="detail" id="detail" aria-modal="true"><div class="dbd" id="dbd"></div><div class="xwin" id="xwin"><div></div></div><div class="dclip" id="dclip"></div><button class="dback" data-back="1">‹ Back</button><div class="dpage" id="dpage"><div class="dwrap" id="dwrap"></div><div class="cstrip" id="cstrip"></div><div class="more" id="more"></div></div></section>
   <section class="player" id="player"><div class="pframe" id="pframe"></div><button class="pclose" data-pclose="1">✕ Close trailer</button><div class="phint">Back to close · OK to pause</div></section>
   <section class="svc-page" id="svcPage"><div class="svc-box" id="svcBox"></div></section>
   <div class="loading" id="loading">Loading the films…</div>
@@ -568,7 +580,7 @@ const GENRES = [
   ["Fantasy", "#5b3f7a", f => has(f, "Fantasy")], ["Music", "#7a2f63", f => has(f, "Music")], ["Romance", "#8a3a4f", f => has(f, "Romance")],
   ["War", "#4f5a3a", f => has(f, "War")], ["Family", "#2f6b4f", f => has(f, "Family")], ["Horror", "#4a1f1f", f => has(f, "Horror")], ["Sports", "#2f5a8a", f => has(f, "Sport")],
 ];
-const wideSrc = f => f.backdrop ? f.backdrop.replace("/s1920/", "/s1440/").replace("/w1280/", "/w780/").replace("/original/", "/w780/") : f.poster;
+const wideSrc = f => f.backdrop ? f.backdrop.replace("/s1920/", "/s1440/").replace("/w1280/", "/w780/").replace("/original/", "/w1280/") : f.poster;
 function genreRow(films) {
   const items = [], used = new Set();
   for (const [g, c, test] of GENRES) {
@@ -579,7 +591,9 @@ function genreRow(films) {
   }
   return items.length ? { title: "Browse by genre", sub: `${items.length} genres`, films: items, fixed: true, kind: "gen" } : null;
 }
-const tileHtml = (r, i, f, j) => r.kind === "gen"
+const tileHtml = (r, i, f, j) => r.kind === "top"
+  ? `<button class="tile top" data-r="${i}" data-c="${j}" aria-label="${j + 1}. ${esc(f.title)}"><span class="num">${j + 1}</span><span class="tp"><span class="fallback">${esc(f.title)}</span>${badge(f)}</span></button>`
+  : r.kind === "gen"
   ? `<button class="tile gen" data-r="${i}" data-c="${j}" style="--gc:${f.color}" aria-label="${esc(f.genre)}"><span class="gart"></span><span class="gname">${esc(f.genre)}<small>${f.n} films</small></span></button>`
   : `<button class="tile${r.kind === "wide" ? " wide" : ""}" data-r="${i}" data-c="${j}" aria-label="${esc(f.title)}"><span class="fallback">${esc(f.title)}</span>${
       r.kind === "wide" ? `<span class="cap">${f.logo ? logoHtml(f, "") : `<b>${esc(f.title)}</b>`}</span>` : ""}${badge(f)}</button>`;
@@ -589,6 +603,7 @@ function logoHtml(f, cls) {
   return `<img${cls ? ` class="${cls}"` : ""} src="${esc(f.logo)}" alt="${esc(f.title)}" onerror="const b=document.createElement('b');b.textContent=this.alt;this.replaceWith(b)">`;
 }
 function paintTile(t, r, f) {
+  if (r.kind === "top") { const p = t.querySelector(".tp"); if (p) paint(p, f.poster); return; }
   if (r.kind === "wide") { const l = t.querySelector(".lsp"); if (l) paint(l, f.logo); }
   if (r.kind === "gen") { const a = t.querySelector(".gart"); if (a && f.backdrop) paint(a, wideSrc(f)); t.classList.add("has-img"); }
   else paint(t, r.kind === "wide" ? wideSrc(f) : f.poster);
@@ -601,7 +616,10 @@ function homeRows(films, mine) {
     if (l.length) rows.push({ title: "My list", sub: `${l.length} to watch`, films: l, fixed: true }); }
   const bp = past.filter(f => (f.wins || []).includes("Best Picture")).sort((a, b) => b.oscar - a.oscar);
   if (bp.length) rows.push({ title: "Best Picture winners", sub: `${bp.length} film${bp.length === 1 ? "" : "s"}`, films: bp, fixed: true, kind: "wide" });
-  if (mine) { const g = genreRow(films); if (g) rows.push(g); }
+  if (mine) {   // Top 10: the most nominated films you can stream, with big numbers behind the posters (Ravi, 2026-12-03)
+    const top = [...past].sort((a, b) => (b.noms || []).length - (a.noms || []).length || (b.wins || []).length - (a.wins || []).length || b.oscar - a.oscar).slice(0, 10);
+    if (top.length >= 5) rows.push({ title: "Top 10 most nominated", sub: "The most Oscar nominations of any film you can stream", films: top, fixed: true, kind: "top" });
+    const g = genreRow(films); if (g) rows.push(g); }
   const bpn = past.filter(f => (f.noms || []).includes("Best Picture") && !(f.wins || []).includes("Best Picture")).sort((a, b) => acclaim(b) - acclaim(a));
   if (bpn.length) rows.push({ title: "Best Picture nominees", sub: `${bpn.length} film${bpn.length === 1 ? "" : "s"}`, films: bpn });
   for (const [title, label, cats] of CATS) {
@@ -751,6 +769,7 @@ function place(all) {
   const lift = S.row > 0 && rows[S.row] && !rows[S.row].querySelector(".row-h") ? m.w * .12 : 0;
   $("rowsIn").style.transform = `translate3d(0,${-(m.top[S.row] || 0) + lift}px,0)`;
   loadImgs(); hero();
+  clearTimeout(preT); preT = setTimeout(() => { const f = current(); if (f && f.backdrop) preload(f.backdrop); }, 300);
 }
 let heroT = 0, heroId = null, bdFlip = 0;
 function current() { const r = S.rows[S.row]; return r ? r.films[S.col[S.row] || 0] : null; }
@@ -868,22 +887,51 @@ function openDetail(f, from) {
 // opening a film with full artwork (Ravi, 2026-12-03): a wide card grows into the full-screen picture; a poster lifts
 // toward you and fades while the picture settles in from where the poster was; then the title and the rest come up in turn
 function flyFull(tile, f) {
-  const bd = $("dbd"); bd.style.transformOrigin = "";
-  if (CALM || !tile || !tile.animate) return;
-  const a = tile.getBoundingClientRect(); if (!a.width || a.bottom < 0 || a.top > innerHeight) return;
-  const b = { left: bd.offsetLeft, top: bd.offsetTop - ($("detail").scrollTop || 0), width: bd.offsetWidth, height: bd.offsetHeight };
-  bd.style.transformOrigin = `${a.left + a.width / 2 - b.left}px ${a.top + a.height / 2 - b.top}px`;
-  const wide = tile.classList.contains("wide"), el = document.createElement("div"); el.className = "fly";
-  el.style.cssText = `left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px`;
-  document.body.appendChild(el); paint(el, wide ? wideSrc(f) : f.poster);
-  tile.style.visibility = "hidden"; setTimeout(() => { tile.style.visibility = ""; }, 700);
-  let kf, ms;
-  if (wide) { const k = b.width / a.width, end = `translate3d(${b.left - a.left}px,${b.top - a.top}px,0) scale(${k})`;
-    kf = [{ transform: "translate3d(0,0,0)", opacity: 1 }, { transform: end, opacity: 1, offset: .8 }, { transform: end, opacity: 0 }]; ms = 620; }
-  else { el.style.transformOrigin = "50% 50%";
-    kf = [{ transform: "translate3d(0,0,0) scale(1)", opacity: 1 }, { transform: "translate3d(0,0,0) scale(1.28)", opacity: 0 }]; ms = 480; }
-  el.animate(kf, { duration: ms, easing: "cubic-bezier(.2,.85,.25,1)", fill: "forwards" }).onfinish = () => el.remove();
+  const d = $("detail"), bd = $("dbd"), xw = $("xwin");
+  if (CALM || !tile || !tile.animate || !xw) return;
+  const a = (tile.querySelector(".tp") || tile).getBoundingClientRect(); if (!a.width || a.bottom < 0 || a.top > innerHeight) return;
+  const sc = d.scrollTop || 0, W = bd.offsetWidth, H = bd.offsetHeight, L = bd.offsetLeft, T = bd.offsetTop - sc;
+  const wide = tile.classList.contains("wide");
+  if (!wide) {   // the poster lifts toward you and melts away as the picture opens out from where it stood
+    const el = document.createElement("div"); el.className = "fly";
+    el.style.cssText = `left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px;transform-origin:50% 50%`;
+    document.body.appendChild(el); paint(el, f.poster);
+    el.animate([{ transform: "scale(1)", opacity: 1 }, { transform: "scale(1.06)", opacity: 1, offset: .35 }, { transform: "scale(1.14)", opacity: 0 }],
+      { duration: 560, easing: "cubic-bezier(.3,.6,.3,1)", fill: "forwards" }).onfinish = () => el.remove();
+  }
+  tile.style.visibility = "hidden"; setTimeout(() => { tile.style.visibility = ""; }, 900);
+  d.classList.add("xopen");
+  xw.style.cssText = `left:${L}px;top:${T + sc}px;width:${W}px;height:${H}px`;
+  const inner = xw.firstElementChild; inner.style.backgroundImage = "";
+  // the opening window: the whole picture grows from the card (wide cards), or a window onto the still picture grows
+  // from the poster's spot (posters). Only transforms move, worked out in steps here, so the TV's graphics chip does it all.
+  const go = () => {
+    if (S.detail !== f) { d.classList.remove("xopen"); return; }
+    paint(inner, f.backdrop);
+    const N = 20, ease = t => 1 - Math.pow(1 - t, 3), ko = [], ki = [];
+    for (let i = 0; i <= N; i++) {
+      const e = ease(i / N), x = (a.left - L) * (1 - e), y = (a.top - T) * (1 - e);
+      const sx = a.width / W + (1 - a.width / W) * e, sy = a.height / H + (1 - a.height / H) * e;
+      ko.push({ transform: `translate3d(${x}px,${y}px,0) scale(${sx},${sy})` });
+      ki.push({ transform: `scale(${1 / sx},${1 / sy}) translate3d(${-x}px,${-y}px,0)` });
+    }
+    xw.classList.add("on");
+    const opt = { duration: wide ? 760 : 860, easing: "linear", fill: "forwards" };
+    const an = xw.animate(ko, opt), ai = wide ? null : inner.animate(ki, opt);
+    an.onfinish = () => { d.classList.remove("xopen"); requestAnimationFrame(() => { xw.classList.remove("on"); an.cancel(); if (ai) ai.cancel(); }); };
+  };
+  Promise.race([preload(f.backdrop), new Promise(r => setTimeout(r, 260))]).then(go);
 }
+// pictures for the film you're on are fetched and decoded ahead, so opening it never waits on the network
+const PRE = new Map();
+function preload(src) {
+  if (!src || src.startsWith("sprite:")) return Promise.resolve();
+  let p = PRE.get(src);
+  if (!p) { const im = new Image(); im.src = src; p = (im.decode ? im.decode() : new Promise(r => { im.onload = im.onerror = r; })).catch(() => {});
+    p.im = im; PRE.set(src, p); if (PRE.size > 30) PRE.delete(PRE.keys().next().value); }
+  return p;
+}
+let preT = 0;
 const CALM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // a copy of the poster glides between the tile and the movie page
 function fly(tile, dp, back) {
@@ -959,16 +1007,21 @@ let paused = false;
 // the title, cropped a little so YouTube's own title bar and logo sit off screen. It fades in only once it's really
 // playing (and past YouTube's opening title), and back to the picture when it ends or can't play.
 // earlier looks, kept as they were (Ravi, 2026-12-03); folders next to this page
-const OLD = [["Dec 2 evening", "v6/"], ["Dec 2 afternoon", "v5/"]];
-const CLIPS = { on: store.get("clips", true), t: 0, t2: 0, film: null };
+const OLD = [["1 · First version", "v1/"], ["2 · Cast photos", "v2/"], ["3 · Service logos", "v3/"], ["4 · One row at a time", "v4/"],
+  ["5 · Years and ratings", "v5/"], ["6 · Smoother scrolling", "v6/"], ["7 · Bigger posters", "v7/"], ["8 · Rows peeking", "v8/"], ["9 · Full-screen artwork", "v9/"]];
+const CLIPS = { on: store.get("clips", true), t: 0, t2: 0, t3: 0, film: null, log: [] };
+const clipLog = x => { CLIPS.log.push(x); if (CLIPS.log.length > 8) CLIPS.log.shift(); };
 function clipStart(f) {
   if (S.detail !== f || S.zone !== "detail") return;
-  CLIPS.film = f; const box = $("dclip");
+  CLIPS.film = f; CLIPS.log = []; CLIPS.lt = undefined; clipLog("start"); const box = $("dclip");
   const src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(f.yt)}?autoplay=1&mute=1&controls=0&disablekb=1&fs=0&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&cc_load_policy=0&start=6&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
   box.innerHTML = `<iframe id="clipf" src="${src}" allow="autoplay; encrypted-media" tabindex="-1" aria-hidden="true" title=""></iframe>`;
-  const fr = $("clipf"); fr.addEventListener("load", () => { try { fr.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 2, channel: "widget" }), "*"); } catch (e) {} });
+  const fr = $("clipf"), say = (o) => { try { fr.contentWindow.postMessage(JSON.stringify(o), "*"); } catch (e) {} };
+  fr.addEventListener("load", () => { clipLog("loaded"); say({ event: "listening", id: 2, channel: "widget" }); });
+  // if it hasn't started on its own after a while, ask it to (muted)
+  CLIPS.t3 = setTimeout(() => { if (CLIPS.film === f && !$("dclip").classList.contains("on")) { clipLog("nudge"); say({ event: "command", func: "mute", args: [] }); say({ event: "command", func: "playVideo", args: [] }); } }, 6000);
 }
-function clipStop() { clearTimeout(CLIPS.t); clearTimeout(CLIPS.t2); CLIPS.film = null; const box = $("dclip"); if (!box) return;
+function clipStop() { clearTimeout(CLIPS.t); clearTimeout(CLIPS.t2); clearTimeout(CLIPS.t3); CLIPS.t2 = 0; CLIPS.film = null; const box = $("dclip"); if (!box) return;
   box.classList.remove("on"); if (box.firstChild) setTimeout(() => { if (!CLIPS.film) box.innerHTML = ""; }, 900); }
 function openOld(j) { const o = OLD[j]; if (o) location.href = o[1]; }
 function toggleClips() { CLIPS.on = !CLIPS.on; store.set("clips", CLIPS.on); renderServices(); }
@@ -977,8 +1030,14 @@ addEventListener("message", e => {
   let m; try { m = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch (x) { return; }
   const st = m && (m.event === "onStateChange" ? m.info : m.event === "infoDelivery" && m.info ? m.info.playerState : undefined);
   const box = $("dclip");
+  if (m && m.event === "onReady") clipLog("ready");
+  if (st !== undefined && CLIPS.log[CLIPS.log.length - 1] !== "state " + st) clipLog("state " + st);
+  if (m && m.event === "onError") clipLog("error " + m.info);
+  const ct = m && m.event === "infoDelivery" && m.info ? m.info.currentTime : undefined;   // the clock moving means it's really playing
+  const playingNow = st === 1 || (ct !== undefined && CLIPS.lt !== undefined && ct > CLIPS.lt + .2);
+  if (ct !== undefined) CLIPS.lt = ct;
+  if (playingNow && !box.classList.contains("on") && !CLIPS.t2) CLIPS.t2 = setTimeout(() => { CLIPS.t2 = 0; if (CLIPS.film) box.classList.add("on"); }, 1800);
   if (st === 1) try { fr.contentWindow.postMessage(JSON.stringify({ event: "command", func: "unloadModule", args: ["captions"] }), "*"); } catch (x) {}   // never captions
-  if (st === 1 && !box.classList.contains("on") && !CLIPS.t2) CLIPS.t2 = setTimeout(() => { CLIPS.t2 = 0; if (CLIPS.film) box.classList.add("on"); }, 1800);
   else if (st === 0 || (m && m.event === "onError")) clipStop();
 });
 function pauseTrailer() { const fr = $("ytf"); if (!fr) return; paused = !paused;
@@ -1043,8 +1102,8 @@ function renderServices() {
   $("svcBox").innerHTML = `<h2>Settings</h2><div class="svc-h">Your streaming services</div><p>Oscars Watch helps you find great Oscar-winning and Oscar-nominated films. It doesn't host or play any movies: choosing one opens it in that service's own app, with your own account. Pick the services you have, and the app only shows films you can watch.</p><div class="svc-grid"><div class="svc-sub">Paid</div>${
     order.slice(0, paidN).map((s, i) => btn(s, i)).join("")}${free.length ? `<div class="svc-sub">Free${free.some(s => /Kanopy|Hoopla/.test(s)) ? " · Kanopy and Hoopla need a library card" : ""}</div>` + order.slice(paidN).map((s, i) => btn(s, paidN + i)).join("") : ""}
   </div><div class="svc-acts"><button class="done${S.svcFocus === n ? " focus" : ""}" data-done="1">Done</button></div>
-  <div class="svc-foot"><button class="done${S.svcFocus === n + 1 ? " focus" : ""}" data-refresh="1">↻ Refresh app</button><button class="done${S.svcFocus === n + 2 ? " focus" : ""}" data-clips="1">Background clips: ${CLIPS.on ? "On" : "Off"}</button><span class="note">Loads the newest films and app design. ${esc(updatedText())} Background clips play a silent trailer behind a film's title after a few seconds.</span></div>
-  <div class="svc-foot"><span class="svc-sub" style="margin:0">Older versions</span>${OLD.map(([l], j) => `<button class="done${S.svcFocus === n + 3 + j ? " focus" : ""}" data-old="${j}">${esc(l)}</button>`).join("")}<span class="note">Earlier looks of this app, with today's films. Press Back there to return.</span></div>`;
+  <div class="svc-foot"><button class="done${S.svcFocus === n + 1 ? " focus" : ""}" data-refresh="1">↻ Refresh app</button><button class="done${S.svcFocus === n + 2 ? " focus" : ""}" data-clips="1">Background clips: ${CLIPS.on ? "On" : "Off"}</button><span class="note">Loads the newest films and app design. ${esc(updatedText())} Background clips play a silent trailer behind a film's title after a few seconds.${CLIPS.log.length ? ` Last clip: ${esc(CLIPS.log.join(", "))}.` : ""}</span></div>
+  <div class="svc-foot"><span class="svc-sub" style="margin:0;flex-basis:100%">Older versions of this app</span>${OLD.map(([l], j) => `<button class="done${S.svcFocus === n + 3 + j ? " focus" : ""}" data-old="${j}">${esc(l)}</button>`).join("")}<span class="note">Each earlier look, with today's films. Press Back on its home screen to come back to this list.</span></div>`;
   const fb = $("svcBox").querySelector(".focus"); if (fb && !document.body.classList.contains("ptr")) fb.scrollIntoView({ block: "nearest", behavior: "smooth" });   // the lower rows stay in view
 }
 function toggleSvc(i) {
@@ -1214,6 +1273,8 @@ fetch("tv.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
   buildRows(); tellApp();
   if (!APP) setPtr(true);
   const want = new URLSearchParams(location.search).get("film"); if (want) tvOpenFilm(want);
+  const back = +new URLSearchParams(location.search).get("old");   // back from an older version: straight to the list
+  if (back) { openServices(); S.svcFocus = D.services.length + 2 + back; renderServices(); setTimeout(() => { const fb = $("svcBox").querySelector(".focus"); if (fb) fb.scrollIntoView({ block: "center" }); }, 50); }
   if (APP && APP.ready) APP.ready();
 }).catch(() => { $("loading").textContent = "Couldn't load the films. Check the internet connection and try again."; });
 </script>
