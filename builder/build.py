@@ -40,6 +40,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from imgsheets import load_json, save_json, pack, externalize, internalize  # image caches live in JPEG sheets, not base64 JSON
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+try:
+    POSTER_PICKS = json.load(open(os.path.join(HERE, "poster_picks.json")))
+except Exception:
+    POSTER_PICKS = {}
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
 GD_PAGE = "https://www.goldderby.com/odds/combined-odds/oscars-nominations-2027/"
 GD_LAZY = "https://www.goldderby.com/wp-json/gameplay/v1/lazy-nominees/{league}/{cat}/combined"
@@ -1616,6 +1620,9 @@ def film_info(title, ids):
             info["tmdb"] = info["tmdb"] or str((c.get("externalIds") or {}).get("tmdbId") or "") or None
             if c.get("posterUrl"):
                 info["poster"] = "https://images.justwatch.com" + c["posterUrl"].replace("{profile}", "s332").replace("{format}", "jpg")
+            pick = POSTER_PICKS.get(str(info["tmdb"] or ""))
+            if pick:   # a cleaner poster picked by hand (poster_picks.json)
+                info["poster"] = "https://image.tmdb.org/t/p/w342" + pick["poster"]
             cr = c.get("credits") or []
             sc = c.get("scoring") or {}
             info["details"] = {
@@ -1840,11 +1847,66 @@ def image_data_uri(url, width=240, aspect=None):
 PHOTO_BUDGET = float(os.environ.get("PHOTO_BUDGET", 480))   # seconds per run
 
 
-def person_photos(names, path):
+def tmdb_get(path, key):
+    auth = {"Authorization": f"Bearer {key}"} if len(key) > 40 else {}
+    sep = "&" if "?" in path else "?"
+    return fetch(f"{TMDB_API}{path}" + ("" if auth else f"{sep}api_key={key}"), headers={"Accept": "application/json", **auth}, as_json=True) or {}
+
+
+def tmdb_headshots(names, film_ids, src, key, budget=240):
+    """{name: TMDB profile path} for performers not yet on TMDB photos: the cast list of the film they're up for
+    (so the right person), else TMDB's person search. TMDB's profile photos are mostly clean headshots, much
+    better than Wikipedia's candid shots (Ravi, 2026-12-03). src: name -> "tmdb:<path>" / "tmdb:" (none)."""
+    out, credits, t0 = {}, {}, time.time()
+    norm_n = lambda x: unicodedata.normalize("NFKD", x).encode("ascii", "ignore").decode().lower().strip()
+    for n in names:
+        if src.get(n, "").startswith("tmdb:") or time.time() - t0 > budget:
+            continue
+        path = None
+        for tid in film_ids.get(n, ()):
+            if tid not in credits:
+                try:
+                    credits[tid] = {norm_n(c["name"]): c.get("profile_path") for c in tmdb_get(f"/movie/{tid}/credits", key).get("cast", [])}
+                except Exception as e:
+                    print("tmdb credits failed:", tid, e, file=sys.stderr)
+                    credits[tid] = {}
+            path = credits[tid].get(norm_n(n)) or path
+            if path:
+                break
+        if not path:
+            try:
+                res = [r for r in tmdb_get("/search/person?query=" + urllib.parse.quote(n), key).get("results", [])
+                       if r.get("known_for_department") == "Acting" and norm_n(r.get("name", "")) == norm_n(n)]
+                path = res[0].get("profile_path") if res else None
+            except Exception as e:
+                print("tmdb person search failed:", n, e, file=sys.stderr)
+                continue
+        out[n] = path or ""
+    return out
+
+
+def person_photos(names, path, film_ids=None):
     """Headshots for the acting categories, from each performer's English Wikipedia page image (Wikimedia
     Commons). Cached in photos.json by name ("" = looked up, nothing usable) so the daily refresh only looks
     up new names. Wikimedia rate-limits hard, so requests are paced and retried."""
     cache = load_json(path, {})
+    # TMDB headshots first when there's a key; Wikipedia stays the fallback
+    key = os.environ.get("TMDB_API_KEY", "").strip()
+    src_path = os.path.join(os.path.dirname(path), "photos_src.json")
+    src = load_json(src_path, {})
+    if key:
+        for n, prof in tmdb_headshots(names, film_ids or {}, src, key).items():
+            if prof:
+                try:
+                    uri = image_data_uri("https://image.tmdb.org/t/p/w600_and_h900_face" + prof, width=240, aspect=2 / 3)
+                except Exception as e:
+                    print("tmdb photo failed:", n, e, file=sys.stderr)
+                    continue
+                if uri:
+                    cache[n] = uri
+            src[n] = "tmdb:" + (prof or "")
+        save_json(src, src_path, indent=0, sort_keys=True)
+        save_json(cache, path, indent=0, sort_keys=True)
     todo = [n for n in names if n not in cache]
     t0 = time.time()
     for i, n in enumerate(todo):
@@ -2251,7 +2313,20 @@ def build(raw, outdir, skip_films=False, reuse=None, public=False):
     performers = sorted({p.strip() for c in out_cats if c["label"] in ACTING for r in c["rows"] if r.get("person")
                          for p in [r["person"]]} | {r["title"].strip() for py in past.values() for c in py["categories"] if c["label"] in ACTING
                                                     for r in c["rows"]})   # past years: the nominees
-    photos = {} if skip_films else person_photos(performers, os.path.join(HERE, "photos.json"))
+    film_ids = {}   # performer -> TMDB ids of the films they're up for (picks the right person on TMDB)
+    for c in out_cats:
+        if c["label"] in ACTING:
+            for r in c["rows"]:
+                if r.get("person") and (films.get(r["key"]) or {}).get("tmdb"):
+                    film_ids.setdefault(r["person"].strip(), []).append(str(films[r["key"]]["tmdb"]))
+    for py in past.values():
+        for c in py["categories"]:
+            if c["label"] in ACTING:
+                for r in c["rows"]:
+                    t = (py["films"].get(r["key"]) or {}).get("tmdb")
+                    if t:
+                        film_ids.setdefault(r["title"].strip(), []).append(str(t))
+    photos = {} if skip_films else person_photos(performers, os.path.join(HERE, "photos.json"), film_ids)
     data = {"updated": raw["fetched_at"], "built": datetime.now(timezone.utc).isoformat(), "today": today.isoformat(),
             "source": raw.get("source"), "default_cutoff": DEFAULT_CUTOFF, "keep_docs": keep_docs, "photos": photos, "new": new, "boxoffice_wk": (chart or {}).get("wk"), "past": past, "diary": diary, "dfilms": dfilms, "xposters": xposters, "theater_names": {**lb_theaters, **{k: v for k, v in cfg.get("letterboxd_theaters", {}).items() if not k.startswith("_")}}, "win_weights": weights, "categories": out_cats, "films": films}
     data["hist"] = update_history(data, os.path.join(HERE, "history.json"))

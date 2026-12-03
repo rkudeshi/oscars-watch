@@ -38,12 +38,16 @@ jobs:
 
       - name: Build (Gold Derby, JustWatch, The Numbers, Wikipedia)
         working-directory: builder
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}   # actor headshots and limited/wide release dates
         run: python3 build.py --public --out ../out
 
       - name: Make the public page
         run: python3 builder/public.py --src out --dst site
 
       - name: Make the TV app page (oscars.raviudeshi.com/tv/)
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}   # title logos for the movie page
         run: python3 builder/tv.py --site site ${{ (inputs.quick || github.event_name == 'push') && '--quick' || '' }} || echo "TV page not updated"
 
       - name: Add the TV app download (oscars.raviudeshi.com/tv.apk)

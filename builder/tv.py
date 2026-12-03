@@ -324,6 +324,46 @@ def channels(films, year):
     return [{"key": k, "name": n, "films": [f["id"] for f in fs]} for k, n, fs in rows]
 
 
+def title_logos(films, cache, today, budget=150):
+    """{tmdb id: logo URL}: each film's title logo from TMDB (English, else no-language), for the full-screen movie
+    page (Ravi, 2026-12-03). Needs TMDB_API_KEY; kept in tv_cache.json as logo:<tmdb>, misses re-checked monthly."""
+    key = os.environ.get("TMDB_API_KEY", "").strip()
+    ids = sorted({f["tmdb"] for f in films if f.get("tmdb")})
+    if key:
+        auth = {"Authorization": f"Bearer {key}"} if len(key) > 40 else {}
+        todo = [t for t in ids if "logo:" + t not in cache or (not cache["logo:" + t].get("v") and
+                (today - datetime.date.fromisoformat(cache["logo:" + t]["at"])).days > 30)][:budget]
+
+        def one(t):
+            u = f"https://api.themoviedb.org/3/movie/{t}/images?include_image_language=en,null" + ("" if auth else f"&api_key={key}")
+            try:
+                d = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"Accept": "application/json", **auth}), timeout=20))
+            except Exception:
+                return t, False
+            logos = sorted(d.get("logos") or [], key=lambda x: (x.get("iso_639_1") != "en", -(x.get("vote_average") or 0)))
+            return t, ("https://image.tmdb.org/t/p/w500" + logos[0]["file_path"]) if logos else None
+        with ThreadPoolExecutor(max_workers=4) as ex:
+            for t, v in ex.map(one, todo):
+                if v is not False:
+                    cache["logo:" + t] = {"v": v, "at": today.isoformat()}
+        if todo:
+            print(f"tv: title logos looked up for {len(todo)} films", file=sys.stderr)
+    return {t: (cache.get("logo:" + t) or {}).get("v") for t in ids}
+
+
+def poster_picks(films):
+    """Posters Ravi's eye would pick: where the usual poster carries actor names, studio logos, laurels or dates, a cleaner
+    TMDB poster chosen by hand (poster_picks.json, tmdb id -> file path; Ravi, 2026-12-03). TMDB images need no key."""
+    try:
+        picks = json.load(open(os.path.join(HERE, "poster_picks.json")))
+    except Exception:
+        return
+    for f in films:
+        p = picks.get(str(f.get("tmdb") or ""))
+        if p:
+            f["poster"] = "https://image.tmdb.org/t/p/w780" + p["poster"]
+
+
 def add_series(films):
     """Sequels and series (series.py, from Wikidata): "Film 2 of 3 in The Godfather series", "Part of the Marvel
     Cinematic Universe", and the first film's id when it is in the app too, for a "Start with" button."""
@@ -448,7 +488,7 @@ def main():
         out.append({k: v for k, v in {
             "id": f["id"], "oscar": f["oscar"], "title": c.get("title") or f["title"], "year": c.get("originalReleaseYear"),
             "kind": kind, "race": f.get("race"), "noms": f.get("noms"), "wins": f.get("wins") or None,
-            "poster": img(c.get("posterUrl"), "s592"), "backdrop": img(bd, "s1920"),
+            "poster": img(c.get("posterUrl"), "s718"), "backdrop": img(bd, "s1920"),
             "desc": c.get("shortDescription"), "runtime": c.get("runtime"), "rating": c.get("ageCertification"),
             "rt": rt.get("c", sc.get("tomatoMeter")), "fresh": (rt.get("cf") if "c" in rt else sc.get("certifiedFresh")) or None, "rtt": rt.get("t"),
             "genres": [GENRE.get(g["shortName"], g["shortName"]) for g in (c.get("genres") or [])][:3],
@@ -467,11 +507,21 @@ def main():
     else:
         json.dump(doc, open(last_path, "w"), separators=(",", ":"))
     add_series(doc["films"])
+    poster_picks(doc["films"])
+    logos = title_logos(doc["films"], cache, today)
+    json.dump(cache, open(CACHE, "w"), indent=0, sort_keys=True)
+    for f in doc["films"]:
+        if logos.get(f.get("tmdb")):
+            f["logo"] = logos[f["tmdb"]]
     doc["channels"] = channels(doc["films"], doc["year"])
     json.dump(doc, open(os.path.join(a.site, "tv", "tv.json"), "w"), separators=(",", ":"))
     tpl = os.path.join(HERE, "tv.html")
     if os.path.exists(tpl):
         open(os.path.join(a.site, "tv", "index.html"), "w").write(open(tpl).read())
+    for old in sorted(glob.glob(os.path.join(HERE, "tv_versions", "*.html"))):   # older looks, still openable from Settings
+        d = os.path.join(a.site, "tv", os.path.basename(old)[:-5])
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, "index.html"), "w").write(open(old).read())
     by = {}
     for x in out:
         for s in x["offers"]:
