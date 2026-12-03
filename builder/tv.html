@@ -19,7 +19,7 @@
   --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --body: "Manrope", "Segoe UI", Roboto, system-ui, sans-serif;
   --s: min(1vw, 1.78vh);  /* one unit; the whole screen scales from it */
-  --tile-w: calc(var(--s) * 15.4);   /* about 1.25 rows on screen (Ravi, 2026-12-02) */
+  --tile-w: calc(var(--s) * 14.4);   /* six across with a third of the next row showing (Ravi, 2026-12-03) */
   --tile-gap: calc(var(--s) * 1.1);
   --ease: cubic-bezier(.2, .8, .2, 1);
   --spring: cubic-bezier(.3, 1.25, .5, 1);   /* a little overshoot, like a TV focus */
@@ -44,7 +44,7 @@ body.solo .bd { display: block; }
 .hero, .rows { transition: transform .5s var(--ease); }
 body.solo .row:not(.cur) { opacity: .28; }   /* the next row still peeks in, so you know there's more below */
 .row { transition: opacity .3s var(--ease); }
-.hero-text .desc { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; -webkit-line-clamp: 3; font-size: calc(var(--s) * 1.45); line-height: 1.45; color: #e9e4ee; max-width: calc(var(--s) * 64); }
+.hero-text .desc { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; -webkit-line-clamp: 2; font-size: calc(var(--s) * 1.45); line-height: 1.45; color: #e9e4ee; max-width: calc(var(--s) * 64); }
 body.solo .hero { height: 72%; }
 body.solo .hero::after { background: linear-gradient(180deg, var(--bg) 0%, rgba(11,10,13,0) 24%), linear-gradient(90deg, var(--bg) 24%, rgba(11,10,13,.85) 40%, rgba(11,10,13,0) 72%), linear-gradient(0deg, var(--bg) 0%, rgba(11,10,13,0) 42%); }
 .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -81,8 +81,7 @@ body.solo .hero::after { background: linear-gradient(180deg, var(--bg) 0%, rgba(
 .nav .count { margin-left: auto; color: var(--muted); font-size: calc(var(--s) * 1); }
 
 /* ---------- rows ---------- */
-.rows { position: absolute; left: 0; right: 0; top: 41%; bottom: 0; overflow: hidden; }
-body.allmode { --tile-w: calc(var(--s) * 12.2); }
+.rows { position: absolute; left: 0; right: 0; top: 36%; bottom: 0; overflow: hidden; }
 body.allmode .rows { top: 31%; }
 body.allmode .hero-text .desc { display: none; }
 /* up/down hint beside the current row's name: which ways there are more rows */
@@ -93,7 +92,7 @@ body.solo .row.cur .row-h .ud { display: inline-flex; }
 .rows-inner { transition: transform .45s cubic-bezier(.25, .9, .25, 1); will-change: transform; }
 .row { padding: 0 0 calc(var(--s) * 1.2) calc(var(--s) * 4); transition: opacity .3s var(--ease); }
 .row.dim { opacity: .55; }
-body.allmode .row.dim { opacity: .35; }
+body.allmode .row.dim { opacity: 0; }   /* rows already passed get out of the way, so the focus ring has room on top */
 body.allmode .row { padding-bottom: calc(var(--s) * .4); }
 body.ptr.allmode .track { flex-wrap: wrap; overflow: visible; row-gap: calc(var(--s) * 1.4); }
 body.ptr.allmode .rarr { display: none !important; }
@@ -218,11 +217,11 @@ body.gridmode .hero, body.gridmode .rows { visibility: hidden; }
 .detail .dbd { position: absolute; inset: 0 0 0 34%; background-size: cover; background-position: center 20%; transform: scale(1.08); transition: transform 1.4s var(--ease); opacity: .55; }
 .detail.open .dbd { transform: scale(1); }
 .detail::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, var(--bg) 34%, rgba(11,10,13,.8) 55%, rgba(11,10,13,.35) 100%), linear-gradient(0deg, var(--bg) 8%, rgba(11,10,13,0) 50%); }
-.dwrap { position: absolute; z-index: 2; left: calc(var(--s) * 4); top: calc(var(--s) * 4.2); bottom: calc(var(--s) * 3); right: calc(var(--s) * 4); display: flex; gap: calc(var(--s) * 3.4); }
+.dwrap { position: absolute; z-index: 2; left: calc(var(--s) * 4); top: calc(var(--s) * 4.2); bottom: calc(var(--s) * 3); right: calc(var(--s) * 4); display: flex; align-items: center; gap: calc(var(--s) * 3.4); }   /* poster fills the height, text sits in the middle: no empty band at the bottom */
 .detail.cast .dwrap { bottom: calc(var(--s) * 9.5); }
 .dmain { transform: translate3d(calc(var(--s) * 3), 0, 0); opacity: 0; transition: transform .6s var(--ease) .12s, opacity .45s var(--ease) .12s; }
 .detail.open .dmain { transform: none; opacity: 1; }
-.dposter { flex: none; align-self: flex-start; width: calc(var(--s) * 25); aspect-ratio: 2 / 3; border-radius: calc(var(--s) * .7); background: var(--panel) center / cover;
+.dposter { flex: none; align-self: center; width: calc(var(--s) * 29); aspect-ratio: 2 / 3; border-radius: calc(var(--s) * .7); background: var(--panel) center / cover;
   box-shadow: 0 calc(var(--s) * 2) calc(var(--s) * 5) rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.06); }
 .dside { width: auto; }
 .dmain { flex: 1; min-width: 0; max-width: calc(var(--s) * 60); display: flex; flex-direction: column; gap: calc(var(--s) * 1.1); }
@@ -232,6 +231,7 @@ body.gridmode .hero, body.gridmode .rows { visibility: hidden; }
 .dmain .meta { font-size: calc(var(--s) * 1.3); }
 .logline { margin: calc(var(--s) * .4) 0 0; font-size: calc(var(--s) * 1.42); line-height: 1.5; color: #ece7f0; -webkit-line-clamp: 5; }
 .dmain .credits { font-size: calc(var(--s) * 1.12); }
+.dmain .also { font-size: calc(var(--s) * 1.05); color: var(--muted); margin-top: calc(var(--s) * -.3); }
 .series { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: calc(var(--s) * .7); row-gap: calc(var(--s) * .2); font-size: calc(var(--s) * 1.15); color: #ece7f0; }
 .series .seq { font-size: calc(var(--s) * .82); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--gold);
   padding: calc(var(--s) * .18) calc(var(--s) * .55); border-radius: calc(var(--s) * .3); box-shadow: inset 0 0 0 1px rgba(230,190,90,.55); align-self: center; }
@@ -651,7 +651,9 @@ function place(all) {
   for (let i = 0; i < rows.length; i++) { rows[i].classList.toggle("cur", i === S.row && S.zone === "rows"); rows[i].classList.toggle("dim", i < S.row); }
   const tr = rows[S.row] && rows[S.row].querySelector(".track"), t = tr ? tr.children[S.col[S.row] || 0] : null;
   if (focusEl !== t) { if (focusEl) focusEl.classList.remove("focus"); if (t) t.classList.add("focus"); focusEl = t; }
-  $("rowsIn").style.transform = `translate3d(0,${-(m.top[S.row] || 0)}px,0)`;
+  // rows without a heading (the All films grid) keep a little room above, so the focus ring isn't cut off
+  const lift = S.row > 0 && rows[S.row] && !rows[S.row].querySelector(".row-h") ? m.w * .12 : 0;
+  $("rowsIn").style.transform = `translate3d(0,${-(m.top[S.row] || 0) + lift}px,0)`;
   loadImgs(); hero();
 }
 let heroT = 0, heroId = null, bdFlip = 0;
@@ -724,7 +726,7 @@ function navFocus() {
 
 // ---------- detail ----------
 function openDetail(f, from) {
-  S.detail = f; S.dfocus = 0; S.rateOpen = false; from = from === undefined ? focusEl : from;
+  S.detail = f; S.dfocus = 0; S.rateOpen = S.watchOpen = false; from = from === undefined ? focusEl : from;
   const d = $("detail"), on = svcsOf(f), off = Object.keys(f.offers).filter(s => !on.includes(s));
   $("dbd").style.backgroundImage = ""; if (f.backdrop) paint($("dbd"), f.backdrop);   // never stretch the poster into a backdrop
   const acts = actsHtml(f);
@@ -741,6 +743,7 @@ function openDetail(f, from) {
     ${f.desc ? `<div class="desc logline">${esc(f.desc)}</div>` : ""}${castBlock(f)}
     <div class="acts" id="acts">${acts}</div>
     ${on.length ? "" : `<div class="note">Not on any of your services. Turn one on under Settings.</div>`}
+    ${off.length ? `<div class="also">${on.length ? "Also on" : "On"} ${esc(off.join(", "))} · not in your services</div>` : ""}
     <div class="aw">${aw}</div></div>`;
   const dp = $("dposter"); paint(dp, String(f.poster || "").replace("/s592/", "/s718/"));
   d.querySelectorAll(".face[data-p]").forEach(el => paint(el, el.dataset.p));
@@ -828,7 +831,13 @@ function pauseTrailer() { const fr = $("ytf"); if (!fr) return; paused = !paused
   fr.contentWindow.postMessage(JSON.stringify({ event: "command", func: paused ? "pauseVideo" : "playVideo", args: [] }), "*"); }
 function actsHtml(f) {
   const on = svcsOf(f), off = Object.keys(f.offers).filter(s => !on.includes(s)), r = rated(f.id), inList = MINE.list.includes(f.id);
-  return [...on.map(s => `<a class="act" href="${esc(f.offers[s].web || "#")}" target="_blank" rel="noopener" data-svc="${esc(s)}">${PLAY}Open in ${esc(s)}</a>`),
+  // at most two service buttons; three or more fold into one "Watch on N services" menu (Ravi, 2026-12-03)
+  const svcBtn = s => `<a class="act" href="${esc(f.offers[s].web || "#")}" target="_blank" rel="noopener" data-svc="${esc(s)}">${PLAY}Open in ${esc(s)}</a>`;
+  const watch = on.length <= 2 ? on.map(svcBtn) : S.watchOpen
+    ? [`<span class="rate-wrap"><span class="rate-btn">${PLAY}Watch on ${on.length} services</span><span class="rate-menu watch">`,
+       ...on.map(s => `<a class="act" href="${esc(f.offers[s].web || "#")}" target="_blank" rel="noopener" data-svc="${esc(s)}"><span class="ri">${PLAY}</span>${esc(s)}</a>`), `</span></span>`]
+    : [`<button class="act" data-watch="open">${PLAY}Watch on ${on.length} services</button>`];
+  return [...watch,
     ...(f.yt ? [`<button class="act" data-trailer="1">${PLAY}Trailer</button>`] : []),
     ...(firstOf(f) ? [`<button class="act" data-first="1">↩ Start with film 1</button>`] : []),
     `<button class="act${inList ? " sel" : ""}" data-mylist="1">${inList ? "✓ In My list" : "+ My list"}</button>`,
@@ -836,8 +845,7 @@ function actsHtml(f) {
         `<button class="act${r === 1 ? " sel" : ""}" data-rate="1"><span class="ri">${THUMB}</span>Like it</button>`,
         `<button class="act${r === 2 ? " sel" : ""}" data-rate="2"><span class="ri two">${THUMB}${THUMB}</span>Love it</button>`,
         ...(r ? [`<button class="act" data-rate="0"><span class="ri"></span>Not rated</button>`] : []), `</span></span>`]
-      : [`<button class="act${r ? " sel" : ""}" data-rate="open" aria-label="Rate this">${r === 2 ? `<span class="two">${THUMB}${THUMB}</span>Loved it` : r === 1 ? `${THUMB}Liked it` : `${THUMB_O}Rate`}</button>`]),
-    ...off.map(s => `<a class="act dimmed" href="${esc(f.offers[s].web || "#")}" target="_blank" rel="noopener" data-svc="${esc(s)}">${esc(s)} (not yours)</a>`)].join("");
+      : [`<button class="act${r ? " sel" : ""}" data-rate="open" aria-label="Rate this">${r === 2 ? `<span class="two">${THUMB}${THUMB}</span>Loved it` : r === 1 ? `${THUMB}Liked it` : `${THUMB_O}Rate`}</button>`])].join("");
 }
 let mineChanged = false;
 function mine(a) {   // My list and thumbs: saved on this TV only
@@ -849,8 +857,11 @@ function mine(a) {   // My list and thumbs: saved on this TV only
     toast(v === 2 ? "Loved it" : v === 1 ? "Liked it" : "Rating cleared"); S.rateOpen = false; $("acts").innerHTML = actsHtml(f); S.dfocus = rateIdx(); }
   mineChanged = true; $("acts").innerHTML = actsHtml(f); focusAct();
 }
+function watchIdx() { return [...document.querySelectorAll("#dwrap .act")].findIndex(b => b.dataset.watch || b.closest(".rate-menu.watch")); }
+function openWatch() { const f = S.detail; if (!f) return; S.watchOpen = true; $("acts").innerHTML = actsHtml(f); S.dfocus = watchIdx(); focusAct(); }
 function rateIdx() { return [...document.querySelectorAll("#dwrap .act")].findIndex(b => b.dataset.rate); }
-function closeRate() { if (!S.rateOpen || !S.detail) return false; S.rateOpen = false; $("acts").innerHTML = actsHtml(S.detail); S.dfocus = rateIdx(); focusAct(); return true;
+function closeRate() { if (!(S.rateOpen || S.watchOpen) || !S.detail) return false; const w = S.watchOpen; S.rateOpen = S.watchOpen = false;
+  $("acts").innerHTML = actsHtml(S.detail); S.dfocus = w ? watchIdx() : rateIdx(); focusAct(); return true;
 }
 function focusAct() { document.querySelectorAll("#dwrap .act").forEach((a, i) => a.classList.toggle("focus", S.dsub !== "more" && i === S.dfocus)); }
 function closeDetail() { const back = S.zone === "detail" && !document.body.classList.contains("ptr") ? focusEl : null; fly(back, $("dposter"), true);
@@ -917,7 +928,7 @@ function move(dx, dy) {
       if (dx) { S.mfocus = Math.max(0, Math.min(S.sim.length - 1, S.mfocus + dx)); moreFocus(); }
       return;
     }
-    if (S.rateOpen) {   // the rating menu is a short vertical list: up and down move in it, left or right closes it
+    if (S.rateOpen || S.watchOpen) {   // the rating and watch menus is a short vertical list: up and down move in it, left or right closes it
       const items = [...document.querySelectorAll("#dwrap .rate-menu .act")], all = [...document.querySelectorAll("#dwrap .act")], i0 = all.indexOf(items[0]);
       if (dy) { S.dfocus = Math.max(i0, Math.min(i0 + items.length - 1, S.dfocus + dy)); focusAct(); } else if (dx) closeRate();
       return;
@@ -946,7 +957,7 @@ function select() {
   else if (S.zone === "trailer") pauseTrailer();
   else if (S.zone === "detail" && S.dsub === "more") { const x = S.sim[S.mfocus]; if (x) openDetail(x, null); }
   else if (S.zone === "detail") { const a = document.querySelectorAll("#dwrap .act")[S.dfocus];
-    if (a && S.detail) { if (a.dataset.trailer) { paused = false; playTrailer(S.detail); } else if (a.dataset.first) openDetail(firstOf(S.detail), null); else if (a.dataset.mylist || a.dataset.rate) mine(a); else if (!launch(S.detail, a.dataset.svc)) a.click(); } }
+    if (a && S.detail) { if (a.dataset.trailer) { paused = false; playTrailer(S.detail); } else if (a.dataset.first) openDetail(firstOf(S.detail), null); else if (a.dataset.watch) openWatch(); else if (a.dataset.mylist || a.dataset.rate) mine(a); else if (!launch(S.detail, a.dataset.svc)) a.click(); } }
   else if (S.zone === "svc") { if (S.svcFocus === D.services.length) closeServices(); else if (S.svcFocus > D.services.length) refresh(); else toggleSvc(S.svcFocus); }
 }
 // back: returns true when the page handled it (the TV app closes itself otherwise)
@@ -994,6 +1005,7 @@ document.addEventListener("click", e => {
   if (t.dataset.pclose) { stopTrailer(); return; }
   if (t.dataset.trailer) { paused = false; playTrailer(S.detail); return; }
   if (t.dataset.first) { openDetail(firstOf(S.detail), null); return; }
+  if (t.dataset.watch) { S.dfocus = [...document.querySelectorAll("#dwrap .act")].indexOf(t); openWatch(); return; }
   if (t.dataset.sim != null) { const x = S.sim[+t.dataset.sim]; if (x) { openDetail(x, null); $("detail").scrollTop = 0; } return; }
   if (t.dataset.mylist || t.dataset.rate) { const i = [...document.querySelectorAll("#dwrap .act")].indexOf(t); S.dfocus = i; mine(t); return; }
   if (t.dataset.refresh) { refresh(); return; }
