@@ -38,6 +38,8 @@ jobs:
 
       - name: Build (Gold Derby, JustWatch, The Numbers, Wikipedia)
         working-directory: builder
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}   # actor headshots and limited/wide release dates
         run: python3 build.py --public --out ../out
 
       - name: Make the public page
