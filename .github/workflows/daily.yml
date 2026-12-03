@@ -33,8 +33,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install Pillow
-        run: pip install pillow
+      - name: Install Pillow and OpenCV
+        run: pip install pillow "opencv-python-headless<5"   # OpenCV finds where the subject sits in each TV backdrop
 
       - name: Build (Gold Derby, JustWatch, The Numbers, Wikipedia)
         working-directory: builder

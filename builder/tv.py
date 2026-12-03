@@ -397,6 +397,68 @@ def framed_backdrops(films, cache, today, budget=150):
     return {t: "https://image.tmdb.org/t/p/original" + cache["bd:" + t]["v"] for t in ids if (cache.get("bd:" + t) or {}).get("v")}
 
 
+def subject_x(films, cache, budget=300):
+    """Where the subject sits across each film's backdrop (0 = left edge, 1 = right), so the film page can slide a
+    centered subject out from under the title and text (Ravi, 2026-12-03: Paul in Dune was hidden behind the text).
+    The largest face OpenCV finds, else the centre of a spectral-residual saliency map. No OpenCV installed: skipped.
+    Cached in tv_cache.json as bx:<image path>; backdrops rarely change, so no re-check."""
+    try:
+        import cv2
+        import numpy as np
+        cv2.CascadeClassifier
+    except Exception:
+        return
+    import threading
+    tl = threading.local()   # OpenCV's face finders can't be shared between threads
+
+    def cascades():
+        if not hasattr(tl, "c"):
+            tl.c = [cv2.CascadeClassifier(cv2.data.haarcascades + n) for n in ("haarcascade_frontalface_default.xml", "haarcascade_profileface.xml")]
+        return tl.c
+
+    def key(u):
+        return "bx:" + u.split("/")[-1]
+
+    def small(u):
+        return u.replace("/original/", "/w780/").replace("/w1280/", "/w780/").replace("/s1920/", "/s1440/")
+
+    def one(u):
+        try:
+            a = np.frombuffer(urllib.request.urlopen(urllib.request.Request(small(u), headers={"User-Agent": "Mozilla/5.0 (OscarsWatch TV)"}), timeout=20).read(), np.uint8)
+            im = cv2.imdecode(a, cv2.IMREAD_GRAYSCALE)
+        except Exception:
+            return u, None
+        if im is None:
+            return u, None
+        h, w = im.shape
+        g = cv2.equalizeHist(im)
+        faces = []
+        casc = cascades()
+        for c, flip in ((casc[0], 0), (casc[1], 0), (casc[1], 1)):
+            gg = cv2.flip(g, 1) if flip else g
+            for (x, y, fw, fh) in c.detectMultiScale(gg, 1.1, 6, minSize=(int(h * .07), int(h * .07))):
+                faces.append((fh, (w - x - fw / 2) if flip else (x + fw / 2)))
+        if faces:
+            return u, round(max(faces)[1] / w, 3)
+        sm = cv2.resize(g, (128, 72)).astype(np.float32)
+        F = np.fft.fft2(sm)
+        A = np.log(np.abs(F) + 1e-6)
+        m = np.abs(np.fft.ifft2(np.exp(A - cv2.blur(A, (3, 3)) + 1j * np.angle(F)))) ** 2
+        col = cv2.GaussianBlur(m, (0, 0), 3).sum(0)
+        return u, round(float((col / col.sum() * (np.arange(128) + .5) / 128).sum()), 3)
+
+    todo = list(dict.fromkeys(f["backdrop"] for f in films if f.get("backdrop") and key(f["backdrop"]) not in cache))[:budget]
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        for u, v in ex.map(one, todo):
+            if v is not None:
+                cache[key(u)] = v
+    if todo:
+        print(f"tv: found the subject in {len(todo)} backdrops", file=sys.stderr)
+    for f in films:
+        if f.get("backdrop") and key(f["backdrop"]) in cache:
+            f["bx"] = cache[key(f["backdrop"])]
+
+
 def poster_picks(films):
     """Posters Ravi's eye would pick: where the usual poster carries actor names, studio logos, laurels or dates, a cleaner
     TMDB poster chosen by hand (poster_picks.json, tmdb id -> file path; Ravi, 2026-12-03). TMDB images need no key."""
@@ -563,6 +625,8 @@ def main():
     for f in doc["films"]:
         if bds.get(f.get("tmdb")):
             f["backdrop"] = bds[f["tmdb"]]
+    subject_x(doc["films"], cache)
+    json.dump(cache, open(CACHE, "w"), indent=0, sort_keys=True)
     doc["channels"] = channels(doc["films"], doc["year"])
     json.dump(doc, open(os.path.join(a.site, "tv", "tv.json"), "w"), separators=(",", ":"))
     tpl = os.path.join(HERE, "tv.html")
