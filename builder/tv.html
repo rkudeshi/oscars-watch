@@ -231,6 +231,19 @@ body.gridmode .hero, body.gridmode .rows { visibility: hidden; }
 .dmain .meta { font-size: calc(var(--s) * 1.3); }
 .logline { margin: calc(var(--s) * .4) 0 0; font-size: calc(var(--s) * 1.42); line-height: 1.5; color: #ece7f0; -webkit-line-clamp: 5; }
 .dmain .credits { font-size: calc(var(--s) * 1.12); }
+/* full-screen artwork page */
+.detail.dfull .dbd { inset: 0; opacity: 1; -webkit-mask-image: none; mask-image: none; background-position: center 30%; }
+.detail.dfull::after { background: linear-gradient(90deg, rgba(11,10,13,.94) 0%, rgba(11,10,13,.82) 30%, rgba(11,10,13,.35) 55%, rgba(11,10,13,0) 72%),
+  linear-gradient(0deg, rgba(11,10,13,.85) 0%, rgba(11,10,13,0) 38%), linear-gradient(180deg, rgba(11,10,13,.5) 0%, rgba(11,10,13,0) 18%); }
+.detail.dfull .dside { display: none; }
+.detail.dfull .dwrap { align-items: flex-end; padding-bottom: calc(var(--s) * 1); }
+.detail.dfull .dmain { max-width: calc(var(--s) * 74); }
+.detail.dfull .dmain .logline, .detail.dfull .dmain .credits, .detail.dfull .dmain .awards { max-width: calc(var(--s) * 58); }
+.detail.dfull .logline { -webkit-line-clamp: 3; text-shadow: 0 1px 12px rgba(0,0,0,.6); }
+.detail.dfull .h-title { text-shadow: 0 2px 24px rgba(0,0,0,.6); }
+.tlogo { display: block; max-width: calc(var(--s) * 34); max-height: calc(var(--s) * 11); width: auto; height: auto; object-fit: contain; object-position: left bottom;
+  filter: drop-shadow(0 2px 16px rgba(0,0,0,.55)); margin: calc(var(--s) * .4) 0 calc(var(--s) * .3); }
+.detail.dfull .awards { grid-template-columns: 1fr 1fr; }
 .dmain .also { font-size: calc(var(--s) * 1.05); color: var(--muted); margin-top: calc(var(--s) * -.3); }
 .series { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: calc(var(--s) * .7); row-gap: calc(var(--s) * .2); font-size: calc(var(--s) * 1.15); color: #ece7f0; }
 .series .seq { font-size: calc(var(--s) * .82); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--gold);
@@ -745,6 +758,11 @@ function openDetail(f, from) {
     ${on.length ? "" : `<div class="note">Not on any of your services. Turn one on under Settings.</div>`}
     ${off.length ? `<div class="also">${on.length ? "Also on" : "On"} ${esc(off.join(", "))} · not in your services</div>` : ""}
     <div class="aw">${aw}</div></div>`;
+  // full-screen artwork like the HBO Max app (Ravi, 2026-12-03): the backdrop fills the screen, the title logo and the
+  // rest sit on the left over a dark fade. Films without a backdrop keep the big-poster page.
+  const full = !!f.backdrop && !matchMedia("(max-aspect-ratio:1/1),(max-width:760px)").matches; d.classList.toggle("dfull", full);
+  const ht = d.querySelector(".dmain .h-title");
+  if (full && f.logo && ht) { const im = new Image(); im.className = "tlogo"; im.alt = f.title; im.src = f.logo; ht.replaceWith(im); }
   const dp = $("dposter"); paint(dp, String(f.poster || "").replace("/s592/", "/s718/"));
   d.querySelectorAll(".face[data-p]").forEach(el => paint(el, el.dataset.p));
   d.classList.remove("open"); void d.offsetWidth; d.classList.add("open");
