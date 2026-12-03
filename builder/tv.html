@@ -250,7 +250,13 @@ body.gridmode .hero, body.gridmode .rows { visibility: hidden; }
 .logline { margin: calc(var(--s) * .4) 0 0; font-size: calc(var(--s) * 1.42); line-height: 1.5; color: #ece7f0; -webkit-line-clamp: 5; }
 .dmain .credits { font-size: calc(var(--s) * 1.12); }
 /* full-screen artwork page */
-.detail.dfull .dbd { inset: 0; opacity: 1; -webkit-mask-image: none; mask-image: none; background-position: center 30%; }
+.detail.dfull .dbd { inset: 0; opacity: 1; -webkit-mask-image: none; mask-image: none; background-position: center 30%; transform: scale(1.16); transition: transform 1.9s cubic-bezier(.16,.84,.3,1); will-change: transform; }
+.detail.dfull.open .dbd { transform: scale(1); }
+/* the page's text comes up one piece after another: title, details, story, buttons */
+.detail.dfull .dmain { transform: none; opacity: 1; transition: none; }
+.detail.dfull.open .dmain > * { animation: rise .6s var(--ease) both; animation-delay: calc(var(--k, 0) * 70ms + 180ms); }
+.detail.dfull.open .dmain > .tlogo { animation: logoIn .8s var(--ease) both; animation-delay: 120ms; }
+@keyframes logoIn { from { opacity: 0; transform: translate3d(0, calc(var(--s) * 1), 0) scale(.94); } }
 .detail.dfull::after { background: linear-gradient(90deg, rgba(11,10,13,.94) 0%, rgba(11,10,13,.82) 30%, rgba(11,10,13,.35) 55%, rgba(11,10,13,0) 72%),
   linear-gradient(0deg, rgba(11,10,13,.85) 0%, rgba(11,10,13,0) 38%), linear-gradient(180deg, rgba(11,10,13,.5) 0%, rgba(11,10,13,0) 18%); }
 .detail.dfull .dside { display: none; }
@@ -291,7 +297,8 @@ body.gridmode .hero, body.gridmode .rows { visibility: hidden; }
 .act.sel.focus { color: var(--bg); }
 .act.ic { padding-inline: calc(var(--s) * 1.1); }
 .note { color: var(--muted); font-size: calc(var(--s) * 1); }
-.awards { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--s) * .35) calc(var(--s) * 2); font-size: calc(var(--s) * 1.08); }
+/* two columns that read down, then across (Ravi, 2026-12-03) */
+.awards { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(var(--rows, 4), auto); gap: calc(var(--s) * .35) calc(var(--s) * 2); font-size: calc(var(--s) * 1.08); }
 .awards div { display: flex; align-items: center; gap: calc(var(--s) * .5); min-width: 0; }
 .awards .won { color: var(--gold); font-weight: 700; }
 .awards svg { width: calc(var(--s) * .8); height: calc(var(--s) * 1.2); flex: none; }
@@ -421,11 +428,11 @@ body.ptr .sbox.focus::after { opacity: 0; }
   .dposter { width: calc(var(--s) * 21); }
   .dside { display: contents; }
   .dposter { order: 0; } .dmain { order: 1; } .dside .sec-h, .dside .cast { order: 2; }
-  .awards { grid-template-columns: 1fr; }
+  .awards { grid-template-columns: 1fr; grid-auto-flow: row; grid-template-rows: none; }
   /* phone: the artwork runs edge to edge across the top, the title logo sits on its lower edge */
-  .detail.dfull .dbd { inset: 0 0 auto 0; height: 64vw; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent); mask-image: linear-gradient(180deg, #000 55%, transparent); }
+  .detail.dfull .dbd { inset: 0 0 auto 0; height: 56.25vw; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent); mask-image: linear-gradient(180deg, #000 55%, transparent); }
   .detail.dfull::after { background: linear-gradient(180deg, rgba(11,10,13,.45) 0%, rgba(11,10,13,0) 18%); }
-  .detail.dfull .dwrap { align-items: stretch; padding-top: 44vw; }
+  .detail.dfull .dwrap { align-items: stretch; padding-top: 38vw; }
   .detail.dfull .dmain, .detail.dfull .dmain .logline, .detail.dfull .dmain .credits, .detail.dfull .dmain .awards { max-width: none; }
   .detail.dfull .awards { grid-template-columns: 1fr; }
   .tlogo { max-width: 72vw; max-height: 24vw; }
@@ -814,7 +821,7 @@ function navFocus() {
 function openDetail(f, from) {
   S.detail = f; S.dfocus = 0; S.rateOpen = S.watchOpen = false; from = from === undefined ? focusEl : from;
   const d = $("detail"), on = svcsOf(f), off = Object.keys(f.offers).filter(s => !on.includes(s));
-  $("dbd").style.backgroundImage = ""; if (f.backdrop) paint($("dbd"), f.backdrop);   // never stretch the poster into a backdrop
+  $("dbd").style.backgroundImage = "";
   const acts = actsHtml(f);
   let aw = "";
   if (f.race) aw = `<div class="sec-h">Chance of a nomination · Gold Derby</div><div class="awards">${f.race.slice(0, 8).map(r =>
@@ -834,6 +841,9 @@ function openDetail(f, from) {
   // full-screen artwork like the HBO Max app (Ravi, 2026-12-03): the backdrop fills the screen, the title logo and the
   // rest sit on the left over a dark fade. Films without a backdrop keep the big-poster page.
   const full = !!f.backdrop; d.classList.toggle("dfull", full);
+  if (f.backdrop) paint($("dbd"), f.backdrop);   // after the layout is set, so the picture is sized for the final box; never a stretched poster
+  d.querySelectorAll(".dmain > *").forEach((el, i) => el.style.setProperty("--k", i));
+  d.querySelectorAll(".awards").forEach(a => a.style.setProperty("--rows", Math.ceil(a.children.length / 2)));
   const ht = d.querySelector(".dmain .h-title");
   if (full && f.logo && ht) {
     if (f.logo.startsWith("sprite:")) { const sp = document.createElement("span"); sp.innerHTML = logoHtml(f, "tlogo"); const el = sp.firstChild; ht.replaceWith(el); requestAnimationFrame(() => paint(el, f.logo)); }
@@ -847,7 +857,26 @@ function openDetail(f, from) {
   d.querySelector(".more-hint")?.remove();
   if (sim.length && !document.body.classList.contains("ptr")) d.insertAdjacentHTML("beforeend", `<div class="more-hint">▼ More like this</div>`);
   $("more").querySelectorAll(".tile").forEach((t, j) => paint(t, sim[j].poster));
-  S.zone = "detail"; focusAct(); fly(from, dp, false);
+  S.zone = "detail"; focusAct(); if (full) flyFull(from, f); else fly(from, dp, false);
+}
+// opening a film with full artwork (Ravi, 2026-12-03): a wide card grows into the full-screen picture; a poster lifts
+// toward you and fades while the picture settles in from where the poster was; then the title and the rest come up in turn
+function flyFull(tile, f) {
+  const bd = $("dbd"); bd.style.transformOrigin = "";
+  if (CALM || !tile || !tile.animate) return;
+  const a = tile.getBoundingClientRect(); if (!a.width || a.bottom < 0 || a.top > innerHeight) return;
+  const b = { left: bd.offsetLeft, top: bd.offsetTop - ($("detail").scrollTop || 0), width: bd.offsetWidth, height: bd.offsetHeight };
+  bd.style.transformOrigin = `${a.left + a.width / 2 - b.left}px ${a.top + a.height / 2 - b.top}px`;
+  const wide = tile.classList.contains("wide"), el = document.createElement("div"); el.className = "fly";
+  el.style.cssText = `left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px`;
+  document.body.appendChild(el); paint(el, wide ? wideSrc(f) : f.poster);
+  tile.style.visibility = "hidden"; setTimeout(() => { tile.style.visibility = ""; }, 700);
+  let kf, ms;
+  if (wide) { const k = b.width / a.width, end = `translate3d(${b.left - a.left}px,${b.top - a.top}px,0) scale(${k})`;
+    kf = [{ transform: "translate3d(0,0,0)", opacity: 1 }, { transform: end, opacity: 1, offset: .8 }, { transform: end, opacity: 0 }]; ms = 620; }
+  else { el.style.transformOrigin = "50% 50%";
+    kf = [{ transform: "translate3d(0,0,0) scale(1)", opacity: 1 }, { transform: "translate3d(0,0,0) scale(1.28)", opacity: 0 }]; ms = 480; }
+  el.animate(kf, { duration: ms, easing: "cubic-bezier(.2,.85,.25,1)", fill: "forwards" }).onfinish = () => el.remove();
 }
 const CALM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // a copy of the poster glides between the tile and the movie page
