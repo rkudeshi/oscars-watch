@@ -712,6 +712,7 @@ body.qrmode .hero, body.qrmode .rows { visibility: hidden; }
 
 /* Find a movie: the choices start at the top, no film banner */
 body.findmode .hero { visibility: hidden; }
+body.ptr.findmode .hero { display: none; }
 body.findmode .rows { top: calc(var(--s) * 7.2); }
 body.findmode .row:has(.chip) { padding-bottom: calc(var(--s) * .5); }
 body.findmode .tile.chip { height: calc(var(--s) * 2.8); }
