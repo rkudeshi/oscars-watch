@@ -786,6 +786,24 @@ body.qrmode .hint { display: none; }
 
 .navback { font: inherit; color: inherit; padding: 0; }
 body.ptr .navback { padding: calc(var(--s) * .35) calc(var(--s) * .9); border-radius: 99px; background: rgba(255,255,255,.1); color: var(--fg); font-weight: 700; }
+
+/* menu: a colour tile for each page */
+.side-item .si { flex: none; display: grid; place-items: center; width: calc(var(--s) * 2.3); height: calc(var(--s) * 2.3); border-radius: calc(var(--s) * .65);
+  background: color-mix(in srgb, var(--c) 18%, transparent); color: var(--c); transition: background .2s var(--ease), color .2s var(--ease), transform .25s var(--spring); }
+.side-item .si svg { width: 60%; height: 60%; }
+.side-item.cur .si { background: var(--c); color: #141217; }
+.side-item.focus .si { background: var(--c); color: #141217; transform: scale(1.08); }
+.side-item.cur { color: var(--fg); }
+@media (max-aspect-ratio: 1/1), (max-width: 760px) {
+  /* phones: big, easy-to-tap entries; the menu only as wide as it needs to be */
+  .side { width: min(300px, 80vw); padding: 18px 12px 24px; }
+  .side .brand { font-size: 21px; margin: 4px 0 14px 8px; }
+  .side .brand svg.wgm { width: 26px; height: 26px; }
+  .side-item { font-size: 18px; gap: 14px; padding: 9px 10px; border-radius: 12px; }
+  .side-item .si { width: 36px; height: 36px; border-radius: 10px; }
+  .side .sep { margin: 6px 10px; }
+  .side-item.cur::after { width: 7px; height: 7px; }
+}
 </style>
 </head>
 <body>
@@ -1419,6 +1437,9 @@ const firstOf = f => f.series && f.series.firstId && BY_ID[f.series.firstId];
 const NAV = [["home", "Home"], ["new", "New"], ["popular", "Popular"], ["leaving", "Leaving soon"], ["race", "This year's Oscars"], ["oscars", "Oscar films"],
   ["collections", "Collections"], ["directors", "Directors"], ["find", "Find a movie"], ["rate", "Quick rate"], ["service", "By service"], ["all", "All films"],
   ["list", "My list"], ["watched", "Watched"], ["services", "Settings"]];
+// each page gets its own colour tile in the menu (Ravi, 2026-12-05: "nice and interesting and engaging")
+const NAV_COLOR = { home: "#e8b84a", new: "#4fd1c5", popular: "#ff7a45", leaving: "#ff5d6c", race: "#e8b84a", oscars: "#d4a72c", collections: "#8b7cf6",
+  directors: "#5aa9ff", find: "#4ade80", rate: "#f472b6", service: "#38bdf8", all: "#a3a3ff", list: "#facc15", watched: "#34d399", services: "#9ca3af" };
 const NAV_SEP = { race: 1, collections: 1, find: 1, service: 1, list: 1, services: 1 };
 // the app's mark: a play button in a frame (Watch Good Movies, Ravi 2026-12-05); the Oscar pages keep the statuette
 const MARK = `<svg class="wgm" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="var(--gold)" d="M10 8.6v6.8l5.6-3.4z"/></svg>`;
@@ -1445,7 +1466,7 @@ function renderNav() {
   renderSide();
 }
 function renderSide() {
-  $("side").innerHTML = `<div class="brand">${MARK}<span>Watch <b>Good Movies</b></span></div>` + NAV.map(([k, l], i) => `${NAV_SEP[k] ? `<div class="sep"></div>` : ""}<button class="side-item${k === S.group ? " cur" : ""}${S.zone === "side" && i === S.side ? " focus" : ""}" data-side="${i}">${NAV_ICON[k] || ""}<span>${l}</span></button>`).join("") +
+  $("side").innerHTML = `<div class="brand">${MARK}<span>Watch <b>Good Movies</b></span></div>` + NAV.map(([k, l], i) => `${NAV_SEP[k] ? `<div class="sep"></div>` : ""}<button class="side-item${k === S.group ? " cur" : ""}${S.zone === "side" && i === S.side ? " focus" : ""}" data-side="${i}"><i class="si" style="--c:${NAV_COLOR[k] || "#9a93a3"}">${NAV_ICON[k] || ""}</i><span>${l}</span></button>`).join("") +
     `<div class="shint">▲ ▼ to choose · ▶ or Back to close</div>`;
 }
 function navFocus() { const b = document.querySelector(".burger"); if (b) b.classList.toggle("focus", S.zone === "nav"); }
