@@ -775,6 +775,11 @@ body.qrmode .hint { display: none; }
   .qr-top { padding-right: 0; }
   .qr-stage { bottom: calc(var(--s) * 13.5); right: calc(var(--s) * 2); }
 }
+
+/* collections: films you can't stream are dimmed, with a placeholder when there's no poster */
+.tile.stub { opacity: .38; filter: grayscale(.7); }
+.tile.stub.focus { opacity: .75; filter: grayscale(.3); }
+.tile.stub:not(.has-img)::after { content: attr(aria-label); position: absolute; inset: 0; display: grid; place-items: center; padding: calc(var(--s) * 1); text-align: center; font-weight: 700; color: #bdb6c4; }
 </style>
 </head>
 <body>
@@ -916,7 +921,7 @@ const tileHtml = (r, i, f, j) => r.kind === "chip"
   ? `<button class="tile top${awayCls(f)}" data-r="${i}" data-c="${j}" aria-label="${j + 1}. ${esc(f.title)}"><span class="num">${j + 1}</span><span class="tp"><span class="fallback">${esc(f.title)}</span>${badge(f)}</span></button>`
   : r.kind === "gen"
   ? `<button class="tile gen" data-r="${i}" data-c="${j}" style="--gc:${f.color}" aria-label="${esc(f.genre)}"><span class="gart"></span><span class="gname">${esc(f.genre)}<small>${f.n} films</small></span></button>`
-  : `<button class="tile${r.kind === "wide" ? " wide" : ""}${r.tag && r.tag(f) ? ` lv" data-lv="${esc(r.tag(f))}` : awayCls(f)}" data-r="${i}" data-c="${j}" aria-label="${esc(f.title)}"><span class="fallback">${esc(f.title)}</span>${
+  : `<button class="tile${r.kind === "wide" ? " wide" : ""}${f.stub ? " stub" : ""}${r.tag && r.tag(f) ? ` lv" data-lv="${esc(r.tag(f))}` : awayCls(f)}" data-r="${i}" data-c="${j}" aria-label="${esc(f.title)}"><span class="fallback">${esc(f.title)}</span>${
       r.kind === "wide" ? `<span class="cap">${f.logo ? logoHtml(f, "") : `<b>${esc(f.title)}</b>`}</span>` : ""}${badge(f)}</button>`;
 // a title logo: a picture, or (in the offline preview) one cell of a sheet; if the picture fails, the plain title shows
 function logoHtml(f, cls) {
@@ -1063,7 +1068,8 @@ const daysAgo = d => d ? (Date.now() - Date.parse(d + "T12:00:00")) / 864e5 : 1e
 const newOf = f => { let first = null; for (const s of svcsOf(f)) { const a = daysAgo(f.offers[s].new); if (!first || a > first.a) first = { s, a }; } return first && first.a <= 30 ? first : null; };
 const dirItem = x => { const fs = x.films.map(id => BY_ID[id]).filter(f => f && shows(f)); return { id: "d:" + x.name, dir: x.name, title: x.name, photo: x.photo, n: fs.length, films: fs,
   backdrop: (fs.find(f => f.backdrop) || {}).backdrop, wins: fs.reduce((a, f) => a + (f.wins || []).length, 0) }; };
-const colItem = c => { const fs = c.films.map(id => BY_ID[id]).filter(f => f && shows(f)); return { id: "c:" + c.id, col: c.id, title: c.name, backdrop: c.art, n: fs.length, films: fs, all: c.films.length }; };
+const stubTag = f => f.stub ? (f.d && f.d > new Date().toISOString().slice(0, 10) ? `Coming ${day(Date.parse(f.d + "T12:00:00"))}` : f.other && f.other.length ? `On ${f.other[0]}` : "Not on your services") : null;
+const colItem = c => { const fs = c.films.map(id => BY_ID[id]).filter(f => f && shows(f)); return { id: "c:" + c.id, col: c.id, title: c.name, backdrop: c.art, n: fs.length, films: fs, all: c.parts ? c.parts.length : c.films.length }; };
 const RACE_CATS = [["Best Picture", "Picture"], ["Best Director", "Director"], ["Best Actress", "Actress"], ["Best Actor", "Actor"], ["Best Supporting Actress", "Supporting Actress"],
   ["Best Supporting Actor", "Supporting Actor"], ["Best Original Screenplay", "Original Screenplay"], ["Best Adapted Screenplay", "Adapted Screenplay"],
   ["Best International Film", "International Film"], ["Best Animated Feature", "Animated Feature"], ["Best Documentary Feature", "Documentary"], ["Best Cinematography", "Cinematography"],
@@ -1162,8 +1168,16 @@ function openPick(kind, id) { S.genreBack = { row: S.row, col: { ...S.col } }; S
 function pickTitle() { const [k, ...r] = S.genre.split(":"), id = r.join(":"); if (k === "c") { const c = D.collections.find(x => x.id === id); return c ? c.name : ""; } if (k === "d") return id; return S.genre; }
 function pickRows(films) {
   const [k, ...r] = S.genre.split(":"), id = r.join(":");
-  if (k === "c") { const c = D.collections.find(x => x.id === id) || { films: [] }, fs = c.films.map(x => BY_ID[x]).filter(f => f && (shows(f) || Object.keys(f.offers).length));
-    return allRows(fs, c.name, `${fs.length} films, in order · Back to return`, true); }
+  if (k === "c") {   // the whole series in order; films you can't stream are dimmed (Ravi, 2026-12-05)
+    const c = D.collections.find(x => x.id === id) || { films: [] };
+    const all = c.parts ? c.parts.map((p, i) => { const f = p.id && BY_ID[p.id];
+        if (f && shows(f)) return f;
+        return { id: `x:${c.id}:${i}`, stub: 1, title: f ? f.title : p.t, year: f ? f.year : p.d && +p.d.slice(0, 4), d: p.d, poster: f ? f.poster : p.p, other: f && Object.keys(f.offers) }; })
+      : c.films.map(x => BY_ID[x]).filter(f => f && shows(f));
+    const on = all.filter(f => !f.stub).length;
+    const rows = allRows(all, c.name, `${on} of ${all.length} films on your services, in order · Back to return`, true);
+    rows.forEach(r => { r.cls = "lvrow"; r.tag = stubTag; });
+    return rows; }
   if (k === "d") { const x = DIR[id] || { films: [] }, fs = x.films.map(i => BY_ID[i]).filter(f => f && shows(f));
     return allRows(fs, id, `${fs.length} films on your services, newest first · Back to return`, true); }
   const g = GENRES.find(x => x[0] === S.genre), fs = films.filter(g[2]).sort((a, b) => loved(b) - loved(a));
@@ -1365,6 +1379,7 @@ function solo(on) {
   b.classList.toggle("solo", on); heroId = null;
 }
 function filmHead(f, short) {
+  if (f.stub) return `<div class="eyebrow">${esc(stubTag(f))}</div><div class="h-title">${esc(f.title)}</div><div class="meta">${f.year ? `<span>${f.year}</span>` : ""}<span>Part of this series, but you can't stream it here</span></div>`;
   if (f.chip) return `<div class="eyebrow">${f.chip === "sort" ? "All films" : "Find a movie"}</div><div class="h-title">${esc(f.title)}</div><div class="meta"><span>${f.chip === "sort" ? "Choose how to sort" : `${FIND[f.chip][0]} · OK to choose`}</span></div>`;
   if (f.dir) return `<div class="eyebrow">Director</div><div class="h-title">${esc(f.title)}</div><div class="meta"><span>${f.n} film${f.n === 1 ? "" : "s"} on your services</span>${f.wins ? `<span>${f.wins} Oscar${f.wins === 1 ? "" : "s"} for these films</span>` : ""}</div>
     ${short ? `<div class="desc">${esc(f.films.slice(0, 4).map(x => x.title).join(" · "))}</div><div class="hero-acts"><button class="hbtn" data-more="1">${PLAY}See all</button></div>` : ""}`;
@@ -1831,7 +1846,7 @@ function move(dx, dy) {
   if (dx) { const r = S.rows[S.row]; if (r) S.col[S.row] = Math.max(0, Math.min(r.films.length - 1, (S.col[S.row] || 0) + dx)); }
   place();
 }
-function openItem(f, tile) { if (!f) return; if (f.chip) chipPick(f); else if (f.genre) openGenre(f.genre); else if (f.col) openPick("c", f.col); else if (f.dir) openPick("d", f.dir); else openDetail(f, tile); }
+function openItem(f, tile) { if (!f) return; if (f.stub) { toast(`${f.title} isn't streaming on your services right now`); return; } if (f.chip) chipPick(f); else if (f.genre) openGenre(f.genre); else if (f.col) openPick("c", f.col); else if (f.dir) openPick("d", f.dir); else openDetail(f, tile); }
 // a genre opens as a grid like All films; Back returns to the same spot on Home
 function openGenre(g) { openPick("g", g); }
 function openGenreOld(g) { S.genreBack = { row: S.row, col: { ...S.col } }; S.genre = g; S.row = 0; S.col = {}; heroId = null; S.zone = "rows"; solo(false); $("rowsIn").classList.add("leave"); setTimeout(buildRows, 170); }
