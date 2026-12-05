@@ -869,6 +869,66 @@ body.ptr .qr .qr-keys .qk:hover b { background: rgba(255,255,255,.1); }
   .qr .qr-keys .qk { font-size: 15px; }
   .qr-stage { bottom: calc(var(--s) * 20) !important; }
 }
+
+/* Netflix-style view on Ravi's picks (2026-12-05) */
+body.nfx:not(.ptr) .hero { display: none; }
+body.nfx:not(.ptr) .rows { top: calc(var(--s) * 9.5); }
+body.ptr .row.feat { display: none; }
+body.nfx:not(.ptr) .row.feat { padding-right: calc(var(--s) * 4); padding-bottom: calc(var(--s) * 2.2); }
+body.nfx:not(.ptr) .row.feat .track { transform: none !important; }
+body.nfx:not(.ptr) .tile.featt { width: calc(100vw - var(--s) * 8); aspect-ratio: auto; height: calc(var(--s) * 36); border-radius: calc(var(--s) * 1.2); overflow: hidden; text-align: left; background: #111; transform: none; }
+body.nfx:not(.ptr) .tile.featt.focus { box-shadow: 0 0 0 calc(var(--s) * .3) var(--fg); transform: none; }
+.featt .fart { position: absolute; inset: 0; background: center 25% / cover no-repeat; }
+.featt .fart::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,7,10,.92) 0%, rgba(8,7,10,.6) 38%, transparent 70%), linear-gradient(0deg, rgba(8,7,10,.7), transparent 45%); }
+.featt .ftxt { position: absolute; left: calc(var(--s) * 3.4); bottom: calc(var(--s) * 3); width: 44%; display: flex; flex-direction: column; gap: calc(var(--s) * .9); }
+.featt .feb { color: var(--gold); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: calc(var(--s) * .95); }
+.featt .flogo { max-width: 85%; max-height: calc(var(--s) * 9); object-fit: contain; object-position: left bottom; align-self: flex-start; }
+.featt .lsp.flogo { width: calc(var(--s) * 26); aspect-ratio: var(--ar); background: left bottom / contain no-repeat; }
+.featt .fti { font-size: calc(var(--s) * 4.2); line-height: 1; font-weight: 900; letter-spacing: -.02em; color: var(--fg); }
+.featt .meta { display: flex; gap: calc(var(--s) * 1.1); align-items: center; color: var(--fg); font-size: calc(var(--s) * 1.15); }
+.featt .fdesc { color: rgba(255,255,255,.82); font-size: calc(var(--s) * 1.15); line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+body.nfx:not(.ptr) .row:not(.feat) .tile { aspect-ratio: auto; height: calc(var(--tile-w) * 841 / 592); transition: width .38s cubic-bezier(.25, .9, .25, 1), box-shadow .2s; }
+body.nfx:not(.ptr) .row.cur:not(.feat) .tile.focus { width: calc(var(--tile-w) * 841 / 592 * 16 / 9); transform: none; }
+.tile .wart { position: absolute; inset: 0; background: center / cover no-repeat; opacity: 0; transition: opacity .35s .1s; border-radius: inherit; pointer-events: none; }
+.tile .wart::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(0deg, rgba(0,0,0,.75), transparent 45%); }
+.tile .wcap { position: absolute; z-index: 1; left: 5%; bottom: 7%; width: 55%; }
+.tile .wcap img { max-width: 100%; max-height: calc(var(--s) * 5); object-fit: contain; object-position: left bottom; display: block; }
+.tile .wcap .lsp { display: block; width: 100%; aspect-ratio: var(--ar); background: left bottom / contain no-repeat; }
+.tile .wcap b { font-size: calc(var(--s) * 1.8); font-weight: 900; color: #fff; line-height: 1.05; }
+body.nfx:not(.ptr) .row.cur .tile.focus .wart { opacity: 1; }
+body:not(.nfx) .tile .wart, body.ptr .tile .wart { display: none; }
+.ninfo { display: none; }
+body.nfx:not(.ptr) .row.cur .ninfo { display: block; padding: calc(var(--s) * .6) calc(var(--s) * 4) 0 0; max-width: calc(var(--s) * 62); animation: ninfo .35s var(--ease); }
+.ninfo .meta { display: flex; gap: calc(var(--s) * 1.1); align-items: center; color: var(--fg); font-size: calc(var(--s) * 1.1); margin-bottom: calc(var(--s) * .5); }
+.ninfo .ndesc { color: var(--muted); font-size: calc(var(--s) * 1.1); line-height: 1.45; }
+@keyframes ninfo { from { opacity: 0; transform: translateY(calc(var(--s) * -.5)); } }
+
+/* welcome, take two (Ravi, 2026-12-05): full screen, a wall of posters, the real logo, little text */
+.pop-box.welbox { width: 100vw; height: 100vh; max-height: none; border-radius: 0; padding: 0; overflow: hidden; background: #0b0a0d; display: grid; place-items: center; }
+.wel-wall { position: absolute; inset: -20% -10%; display: grid; grid-template-columns: repeat(10, 1fr); gap: calc(var(--s) * 1); transform: rotate(-8deg); opacity: .32; }
+.wel-wall span { aspect-ratio: 2 / 3; border-radius: calc(var(--s) * .5); background: #1b1920 center / cover no-repeat; }
+.welbox::before { content: ""; position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse 60% 70% at 50% 50%, rgba(11,10,13,.96) 30%, rgba(11,10,13,.55) 75%, rgba(11,10,13,.3)); }
+.wel-c { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 calc(var(--s) * 3); }
+.wel-brand { font-size: calc(var(--s) * 4.4); margin: 0; gap: calc(var(--s) * 1.2); }
+.wel-brand svg.wgm { width: calc(var(--s) * 5); height: calc(var(--s) * 5); }
+.wel-tag { margin-top: calc(var(--s) * 1); font-size: calc(var(--s) * 1.5); color: var(--muted); }
+.wel-items { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(var(--s) * 1.4); margin-top: calc(var(--s) * 3.4); width: min(calc(var(--s) * 92), 92vw); }
+.wel-i { display: flex; flex-direction: column; align-items: center; gap: calc(var(--s) * .45); padding: calc(var(--s) * 1.6) calc(var(--s) * 1); border-radius: calc(var(--s) * 1); background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); }
+.wel-i i { display: grid; place-items: center; width: calc(var(--s) * 3); height: calc(var(--s) * 3); color: var(--gold); margin-bottom: calc(var(--s) * .4); }
+.wel-i i svg { width: 100%; height: 100%; }
+.wel-i b { font-size: calc(var(--s) * 1.25); color: var(--fg); }
+.wel-i span { font-size: calc(var(--s) * 1); color: var(--muted); line-height: 1.35; }
+.welbox .wel-btns { justify-content: center; margin-top: calc(var(--s) * 3.4); }
+.welbox .wel-btns .act { font-size: calc(var(--s) * 1.3); padding: calc(var(--s) * .9) calc(var(--s) * 2); }
+@media (max-aspect-ratio: 1/1), (max-width: 760px) {
+  .wel-brand { font-size: 30px; } .wel-brand svg.wgm { width: 36px; height: 36px; }
+  .wel-tag { font-size: 16px; }
+  .wel-items { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; width: 100%; }
+  .wel-c { padding: 0 16px; }
+  .wel-i { padding: 14px 8px; } .wel-i b { font-size: 15px; } .wel-i span { font-size: 13px; } .wel-i i { width: 30px; height: 30px; }
+  .welbox .wel-btns .act { font-size: 16px; padding: 12px 18px; }
+  .wel-wall { grid-template-columns: repeat(5, 1fr); }
+}
 </style>
 </head>
 <body>
@@ -1246,6 +1306,9 @@ const HUBS = {
     for (const [title, g] of MORE_GENRES) add(title, "", fs.filter(f => has(f, g)));
     add("Older gems", "Before 1995", fs.filter(f => f.year && f.year < 1995));
     add("Everything Ravi loves", `${fs.length} films, 4½ or 5 stars on Letterboxd`, fs, {});
+    // the big featured film on top (the Netflix-style view, Ravi 2026-12-05): his latest favorite that has artwork
+    const ft = [...fs].filter(f => f.backdrop && f.pkd).sort((a, b) => b.pkd.localeCompare(a.pkd))[0] || fs.find(f => f.backdrop);
+    if (ft) rows.unshift({ title: "", sub: "", feat: true, films: [ft], fixed: true });
     return rows;
   },
   new(all) {
@@ -1424,13 +1487,15 @@ function buildRows(keep) {
     else if (!was.t && rows[was.row]) { S.row = was.row; S.col[was.row] = Math.min(was.col, rows[was.row].films.length - 1); }   // it was hidden (watched): stay put
   }
   S.row = Math.min(S.row, Math.max(0, rows.length - 1));
-  $("rowsIn").innerHTML = rows.map((r, i) => `<div class="row${r.cls ? " " + r.cls : ""}" data-r="${i}" style="--i:${Math.min(i, 6)}">${r.title ? `<div class="row-h">${esc(r.title)} <small>${esc(r.sub)}</small>${udHint(i, rows.length)}</div>` : ""}<button class="rarr l" data-rarr="-1" aria-label="Scroll left">‹</button><button class="rarr r" data-rarr="1" aria-label="Scroll right">›</button><div class="track">${
-    r.films.map((f, j) => tileHtml(r, i, f, j)).join("")}</div></div>`).join("")
+  document.body.classList.toggle("nfx", S.group === "picks" && !S.genre && !S.svcView);
+  $("rowsIn").innerHTML = rows.map((r, i) => r.feat ? `<div class="row feat" data-r="${i}"><div class="track"><button class="tile featt" data-r="${i}" data-c="0" data-p="1" aria-label="${esc(r.films[0].title)}"><span class="fart"></span><span class="ftxt">${featHead(r.films[0])}</span></button></div></div>` : `<div class="row${r.cls ? " " + r.cls : ""}" data-r="${i}" style="--i:${Math.min(i, 6)}">${r.title ? `<div class="row-h">${esc(r.title)} <small>${esc(r.sub)}</small>${udHint(i, rows.length)}</div>` : ""}<button class="rarr l" data-rarr="-1" aria-label="Scroll left">‹</button><button class="rarr r" data-rarr="1" aria-label="Scroll right">›</button><div class="track">${
+    r.films.map((f, j) => tileHtml(r, i, f, j)).join("")}</div>${S.group === "picks" ? `<div class="ninfo"></div>` : ""}</div>`).join("")
     || `<div class="empty">${S.group === "rated" ? "Nothing yet. Movies you mark in Quick rate, or rate on a film's page, show up here so you can change them." : S.group === "list" ? "Nothing here yet. On a film's page, choose + My list, or press Up in Quick rate." : S.group === "watched" ? "Nothing here yet. On a film's page, choose Rate, then Like it, Love it or Seen it, and it shows up here." : D.films.length ? "Nothing here. Turn on a service under Settings." : "The film list didn't load today. Try Refresh app under Settings in a little while."}</div>`;
   M = null; applied = {}; focusEl = null;
   const ri = $("rowsIn"); ri.classList.remove("leave", "enter");
   if (!keep) { void ri.offsetWidth; ri.classList.add("enter"); clearTimeout(enterT); enterT = setTimeout(() => ri.classList.remove("enter"), 1400); }
   if (ptrIO) document.querySelectorAll(".tile").forEach(t => ptrIO.observe(t));
+  const fa = $("rowsIn").querySelector(".featt .fart"); if (fa) paint(fa, wideSrc(rows[0].films[0]));
   renderNav(); place(true);
 }
 function udHint(i, n) { const up = i > 0, dn = i < n - 1; return up || dn ? `<span class="ud">${up ? "<b>▲</b>" : ""}${dn ? "<b>▼</b>" : ""}<span>${up && dn ? "More rows above and below" : up ? "More rows above" : "More rows below"}</span></span>` : ""; }
@@ -1487,15 +1552,16 @@ function place(all) {
   const rows = $("rowsIn").children, m = metrics();
   if (!S.rows.length) { hero(); return; }
   // the focused poster walks to the middle of the row, then stays there while the row slides under it (and walks on at the end)
+  const nf = isNfx();
   const slide = i => { const c = S.col[i] || 0; if (applied[i] === c) return; applied[i] = c;
-    const w = m.ws[i] ??= (rows[i] && rows[i].querySelector(".tile") || {}).offsetWidth || m.w;
+    const w = m.ws[i] ??= (rows[i] && rows[i].querySelector(".tile:not(.focus)") || rows[i] && rows[i].querySelector(".tile") || {}).offsetWidth || m.w;
     const n = S.rows[i] ? S.rows[i].films.length : 0, step = w + m.g, max = Math.max(0, n * step - m.g - m.vis);
-    const x = Math.max(0, Math.min(max, c * step - (m.vis - w) / 2));
+    const x = nf ? c * step : Math.max(0, Math.min(max, c * step - (m.vis - w) / 2));   // Netflix-style: the film you're on is always the first one
     const tr = rows[i] && rows[i].querySelector(".track"); if (tr) tr.style.transform = `translate3d(${-x}px,0,0)`; };
   if (all) for (let i = 0; i < rows.length; i++) slide(i); else slide(S.row);
   for (let i = 0; i < rows.length; i++) { rows[i].classList.toggle("cur", i === S.row && S.zone === "rows"); rows[i].classList.toggle("dim", i < S.row); }
   const tr = rows[S.row] && rows[S.row].querySelector(".track"), t = tr ? tr.children[S.col[S.row] || 0] : null;
-  if (focusEl !== t) { if (focusEl) focusEl.classList.remove("focus"); if (t) t.classList.add("focus"); focusEl = t; }
+  if (focusEl !== t) { if (focusEl) focusEl.classList.remove("focus"); if (t) t.classList.add("focus"); focusEl = t; if (nf) nfxFocus(t); }
   // rows without a heading (the All films grid) keep a little room above, so the focus ring isn't cut off
   const lift = S.row > 0 && rows[S.row] && !rows[S.row].querySelector(".row-h") ? m.w * .12 : 0;
   $("rowsIn").style.transform = `translate3d(0,${-(m.top[S.row] || 0) + lift}px,0)`;
@@ -1503,6 +1569,23 @@ function place(all) {
   clearTimeout(preT); preT = setTimeout(() => { const f = current(); if (f && f.backdrop) preload(f.backdrop); }, 300);
 }
 let heroT = 0, heroId = null, bdFlip = 0;
+// ---------- Netflix-style view (Ravi's picks, 2026-12-05): a big featured film on top; in each row the film you're on
+// is the first one and opens up into its wide picture, with its story underneath the row ----------
+const isNfx = () => document.body.classList.contains("nfx") && !document.body.classList.contains("ptr");
+function featHead(f) {
+  const meta = [f.year, runtime(f.runtime), f.rating ? `<span class="tag">${esc(f.rating)}</span>` : "", rtHtml(f), (f.gs || f.genres || []).slice(0, 2).join(" · ")].filter(Boolean);
+  return `<span class="feb">${f.pk >= 5 ? "Five stars from Ravi" : "Ravi loved it"}${f.pkd ? " · watched lately" : ""}</span>${f.logo ? logoHtml(f, "flogo") : `<b class="fti">${esc(f.title)}</b>`}
+    <span class="meta">${meta.map(x => `<span>${x}</span>`).join("")}</span>${f.desc ? `<span class="fdesc">${esc(f.desc)}</span>` : ""}`;
+}
+function nfxFocus(t) {
+  if (!t || t.classList.contains("featt")) return;
+  const f = S.rows[+t.dataset.r]?.films[+t.dataset.c]; if (!f) return;
+  if (!t.querySelector(".wart")) { t.insertAdjacentHTML("beforeend", `<span class="wart"><span class="wcap">${f.logo ? logoHtml(f, "") : `<b>${esc(f.title)}</b>`}</span></span>`);
+    paint(t.querySelector(".wart"), wideSrc(f)); const l = t.querySelector(".wart .lsp"); if (l) paint(l, f.logo); }
+  const box = t.closest(".row").querySelector(".ninfo"); if (!box) return;
+  const meta = [f.year, runtime(f.runtime), f.rating ? `<span class="tag">${esc(f.rating)}</span>` : "", rtHtml(f), (f.gs || f.genres || []).slice(0, 3).join(" · ")].filter(Boolean);
+  box.innerHTML = `<div class="meta">${meta.map(x => `<span>${x}</span>`).join("")}</div>${f.desc ? `<div class="ndesc">${esc(f.desc)}</div>` : ""}`;
+}
 function current() { const r = S.rows[S.row]; return r ? r.films[S.col[S.row] || 0] : null; }
 const PHONE = matchMedia("(max-aspect-ratio: 1/1), (max-width: 760px)");
 function hero() {
@@ -1899,17 +1982,16 @@ function openPop(html, vids) { POP.vids = vids || null; POP.i = 0; POP.from = S.
   $("pop").classList.add("open"); S.zone = "pop"; if (vids) { b.querySelectorAll(".vth[data-t]").forEach(el => paint(el, el.dataset.t)); vidFocus(); } }
 function closePop() { $("pop").classList.remove("open"); POP.vids = null; if (POP.welcome) { POP.welcome = false; store.set("welcome1", 1); S.zone = "rows"; place(); return; } S.zone = "detail"; focusAct(); }
 // a welcome the first time the app opens (Ravi, 2026-12-05)
-function welcome() {
-  const ptr = document.body.classList.contains("ptr");
-  openPop(`<div class="wel"><div class="wel-mark">${MARK}</div><div class="pop-t">Welcome to Watch Good Movies</div>
-    <div class="pop-x">This app helps you find good movies on your streaming services.</div>
-    <ul class="wel-list">
-      <li><b>Only good movies.</b> Almost everything here has 80% or more on Rotten Tomatoes, or was nominated for an Oscar.</li>
-      <li><b>Open the Menu</b> to browse what's new, popular and leaving streaming soon, plus collections, great directors and Ravi's picks.</li>
-      <li><b>Don't miss This year's Oscars:</b> the films in this year's race that you can stream right now.</li>
-      <li><b>Quick rate</b> lets you mark lots of movies you've already seen, fast, so the app can set them aside.</li>
-      <li><b>Just your services.</b> Pick the streaming services you have in Settings, and the app shows only what you can watch.</li>
-    </ul><div class="wel-btns"><button class="act focus" data-wel="start">Start watching</button><button class="act" data-wel="svc">Pick my services</button></div></div>`);
+function welcome() {   // a poster wall, the real logo, four short lines and two buttons (Ravi, 2026-12-05: less text, more welcoming)
+  const wall = D.all.filter(f => f.poster && f.pop).sort((a, b) => a.pop - b.pop).slice(0, 40);
+  const items = [[RT.fresh, "Only good movies", "80%+ on Rotten Tomatoes or up for an Oscar"], [STATUE, "This year's Oscars", "The race, streaming now"],
+    [NAV_ICON.rate, "Quick rate", "Mark what you've already seen"], [NAV_ICON.service, "Just your services", "Pick the ones you have"]];
+  openPop(`<div class="wel-wall">${wall.map(f => `<span data-p="${esc(f.poster)}"></span>`).join("")}</div>
+    <div class="wel-c"><div class="brand wel-brand">${MARK}<span>Watch <b>Good Movies</b></span></div>
+    <div class="wel-tag">Good movies on your streaming services, all in one place</div>
+    <div class="wel-items">${items.map(([ic, t, d]) => `<div class="wel-i"><i>${ic}</i><b>${t}</b><span>${d}</span></div>`).join("")}</div>
+    <div class="wel-btns"><button class="act focus" data-wel="start">${PLAY}Start watching</button><button class="act" data-wel="svc">Pick my services</button></div></div>`);
+  $("popBox").classList.add("welbox"); $("popBox").querySelectorAll(".wel-wall span").forEach(el => paint(el, el.dataset.p));
   POP.welcome = true; POP.wi = 0;
 }
 function welFocus() { document.querySelectorAll("[data-wel]").forEach((b, i) => b.classList.toggle("focus", i === POP.wi)); }
