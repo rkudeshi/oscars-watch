@@ -39,8 +39,8 @@ FREE = ["Kanopy", "Hoopla", "YouTube", "Roku Channel", "Tubi", "Pluto TV", "Plex
 PKG = {t: name for name, ts in SERVICES for t in ts}
 
 FIELDS = """id content(country:US,language:"en"){title originalReleaseYear posterUrl backdrops{backdropUrl} shortDescription
- runtime ageCertification genres{shortName} externalIds{tmdbId imdbId} credits{role name} scoring{tomatoMeter certifiedFresh}}
- offers(country:US,platform:WEB){monetizationType package{technicalName} standardWebURL deeplinkURL(platform:ANDROID_TV) availableTo}"""
+ runtime ageCertification genres{shortName} externalIds{tmdbId imdbId} credits{role name} scoring{tomatoMeter certifiedFresh imdbVotes}}
+ offers(country:US,platform:WEB){monetizationType package{technicalName} standardWebURL deeplinkURL(platform:ANDROID_TV) availableTo dateCreated}"""
 GENRE = {"act": "Action", "ani": "Animation", "cmy": "Comedy", "crm": "Crime", "doc": "Documentary", "drm": "Drama",
          "fnt": "Fantasy", "hst": "History", "hrr": "Horror", "fml": "Family", "msc": "Music", "trl": "Thriller",
          "rma": "Romance", "scf": "Sci-Fi", "spt": "Sport", "war": "War", "wsn": "Western", "rly": "Reality", "eur": "European"}
@@ -94,7 +94,7 @@ def find_jw(title, tmdb, year):
 # More movies (Ravi, 2026-12-05): popular, well-reviewed feature films on the family's services that aren't Oscar
 # films, for their own tab in the TV app. Tomatometer 80%+, enough IMDb votes that a tiny 100% can't sneak in, no
 # documentaries, no shorts or hour-long specials.
-MORE_RT, MORE_VOTES, MORE_MIN_RUNTIME, MORE_MAX = 80, 10000, 70, 900
+MORE_RT, MORE_VOTES, MORE_MIN_RUNTIME, MORE_MAX, MIXED_RT = 80, 10000, 70, 1500, 60
 POOL_Q = """query P($f:TitleFilter,$s:PopularTitlesSorting!,$a:String,$n:Int!){popularTitles(country:US,first:$n,after:$a,sortBy:$s,filter:$f){
  pageInfo{endCursor hasNextPage} edges{node{id content(country:US,language:"en"){runtime genres{shortName} scoring{tomatoMeter imdbVotes}}}}}}"""
 
@@ -108,9 +108,10 @@ def more_pool():
         return {}
     pool = {}
 
-    def run(pkgs, sort, pages, base, votes=MORE_VOTES, n=100):
-        f = {"objectTypes": ["MOVIE"], "packages": pkgs, "excludeGenres": ["doc", "rly"],
-             "tomatoMeter": {"min": MORE_RT}, "imdbVotes": {"min": votes}}
+    def run(pkgs, sort, pages, base, votes=MORE_VOTES, n=100, unscored=False, rt=MORE_RT):
+        f = {"objectTypes": ["MOVIE"], "packages": pkgs, "excludeGenres": ["doc", "rly"], "imdbVotes": {"min": votes}}
+        if not unscored:
+            f["tomatoMeter"] = {"min": rt}
         after, i = None, 0
         for _ in range(pages):
             d = ((post(POOL_Q, {"f": f, "s": sort, "a": after, "n": n}).get("data") or {}).get("popularTitles")) or {}
@@ -119,19 +120,48 @@ def more_pool():
                 c = nd.get("content") or {}
                 if (c.get("runtime") or 0) < MORE_MIN_RUNTIME or any(g.get("shortName") == "doc" for g in c.get("genres") or []):
                     continue
+                if unscored and (c.get("scoring") or {}).get("tomatoMeter") is not None:
+                    continue
+                mixed = (c.get("scoring") or {}).get("tomatoMeter") is not None and c["scoring"]["tomatoMeter"] < MORE_RT
+                if mixed and nd["id"] in pool:
+                    continue
                 old = pool.get(nd["id"])
                 if not old or old["pop"] > base + i:
                     pool[nd["id"]] = {"pop": base + i, "v": int((c.get("scoring") or {}).get("imdbVotes") or 0)}
+                    if mixed:
+                        pool[nd["id"]]["mx"] = 1   # 60-79%: only in the Popular page's "mixed reviews" row
+                    if unscored:
+                        pool[nd["id"]]["u"] = 1   # JustWatch has no Tomatometer (Locke): checked on Rotten Tomatoes itself
             after = (d.get("pageInfo") or {}).get("endCursor")
             if not (d.get("pageInfo") or {}).get("hasNextPage"):
                 break
     allp = [pk[t] for _, ts in SERVICES for t in ts if t in pk]
     run(allp, "POPULAR", 5, 0)                       # this week's most popular, across every service
+    run(allp, "POPULAR", 3, 0, unscored=True)        # popular films JustWatch has no score for (Locke, 2026-12-05)
+    run(allp, "POPULAR", 2, 0, rt=MIXED_RT)          # popular with mixed reviews (Home Alone, 66%): one row on Popular (Ravi, 2026-12-05)
     for _, ts in SERVICES:
         mine = [pk[t] for t in ts if t in pk]
         if mine:
             run(mine, "POPULAR", 1, 1000)            # each service's own popular films
             run(mine, "IMDB_SCORE", 1, 3000, votes=50000, n=60)   # and its best-loved older ones
+    # new on the services in the last 30 days (for the New page; Ravi, 2026-12-05)
+    q = POOL_Q.replace("popularTitles(country:US,first:$n,after:$a,sortBy:$s,filter:$f)", "newTitles(country:US,first:$n,after:$a,date:$d,filter:$f)") \
+              .replace("$s:PopularTitlesSorting!,", "$d:Date!,").replace("edges{node{id content", "edges{node{... on Movie{id content").replace("imdbVotes}}}}}}", "imdbVotes}}}}}}}")
+    f = {"objectTypes": ["MOVIE"], "packages": allp, "excludeGenres": ["doc", "rly"], "tomatoMeter": {"min": MORE_RT}, "imdbVotes": {"min": MORE_VOTES}}
+    for back in range(30):
+        day = (datetime.date.today() - datetime.timedelta(days=back)).isoformat()
+        after, i = None, 0
+        for _ in range(3):
+            d = ((post(q, {"f": f, "d": day, "a": after, "n": 100}).get("data") or {}).get("newTitles")) or {}
+            for e in d.get("edges") or []:
+                nd, i = e.get("node") or {}, i + 1
+                c = nd.get("content") or {}
+                if not nd.get("id") or (c.get("runtime") or 0) < MORE_MIN_RUNTIME:
+                    continue
+                pool.setdefault(nd["id"], {"pop": 6000 + back * 100 + i, "v": int((c.get("scoring") or {}).get("imdbVotes") or 0)})
+            after = (d.get("pageInfo") or {}).get("endCursor")
+            if not (d.get("pageInfo") or {}).get("hasNextPage"):
+                break
     print(f"tv: more movies pool {len(pool)} films", file=sys.stderr)
     return pool
 
@@ -712,6 +742,177 @@ def film_videos(films, cache, today, budget=250):
         if len(vs) > 1:
             f["vids"] = vs[:8]
 
+WD = "https://query.wikidata.org/sparql"
+OSCAR_NAME = {"Best Original Score": "Best Score", "Best Original Song": "Best Song", "Best Foreign Language Film": "Best International Film",
+              "Best International Feature Film": "Best International Film", "Best Art Direction": "Best Production Design",
+              "Best Makeup": "Best Makeup and Hairstyling", "Best Documentary Feature Film": "Best Documentary Feature",
+              "Best Animated Feature Film": "Best Animated Feature", "Best Sound Effects Editing": "Best Sound Editing",
+              "Best Original Musical or Comedy Score": "Best Score", "Best Original Dramatic Score": "Best Score",
+              "Best Writing (Adapted Screenplay)": "Best Adapted Screenplay", "Best Writing (Original Screenplay)": "Best Original Screenplay",
+              "Best Effects, Visual Effects": "Best Visual Effects", "Best Film": "Best Picture",
+              "Best Writing, Original Screenplay": "Best Original Screenplay", "Best Writing, Adapted Screenplay": "Best Adapted Screenplay",
+              "Best Original Score, no Musical": "Best Score", "Best Original Dramatic or Comedy Score": "Best Score", "Best Art Direction, Color": "Best Production Design",
+              "Best Art Direction, Black and White": "Best Production Design", "Best Cinematography, Color": "Best Cinematography",
+              "Best Cinematography, Black-and-White": "Best Cinematography", "Best Costume Design, Color": "Best Costume Design",
+              "Best Costume Design, Black-and-White": "Best Costume Design", "Best Special Effects": "Best Visual Effects"}
+
+
+def _wd(q):
+    r = urllib.request.Request(WD, data=urllib.parse.urlencode({"query": q}).encode(),
+                               headers={"Accept": "application/sparql-results+json", "Content-Type": "application/x-www-form-urlencoded", "User-Agent": "oscars-watch-tv/1.0"})
+    return json.load(urllib.request.urlopen(r, timeout=90))["results"]["bindings"]
+
+
+def film_links(films, cache, today):
+    """Directors (with a photo), collections and every film's Oscar history, for Watch Good Movies (Ravi, 2026-12-05).
+    Wikidata (by TMDB id, cached wl:<tmdb> for 90 days): each film's directors and their Commons photo, and its Academy
+    Award nominations and wins, including ones filed on the people (acting, directing) "for" this film, with the
+    ceremony's year. With TMDB_API_KEY, TMDB's collection (with its art) and the directors' TMDB portraits too
+    (tc:<tmdb>). Without it, collections come from Wikidata's film series (series.py)."""
+    ids = sorted({f["tmdb"] for f in films if f.get("tmdb")})
+    todo = [t for t in ids if "wl:" + t not in cache or (today - datetime.date.fromisoformat(cache["wl:" + t]["at"])).days > 90]
+    def ask(q, tries=3):
+        for k in range(tries):
+            try:
+                return _wd(q)
+            except Exception as e:
+                if k == tries - 1:
+                    print("tv: wikidata links failed:", e, file=sys.stderr)
+                    return None
+                time.sleep(3 * (k + 1))
+    YR = 'OPTIONAL { ?s pq:P805 ?c . ?c wdt:P585 ?cd } OPTIONAL { ?s pq:P585 ?sd } BIND(YEAR(COALESCE(?cd, ?sd)) AS ?y) }'
+    names = {}   # award QID -> category ("Best Actress"), or None when it isn't a competitive Oscar
+    q = lambda b, k: b[k]["value"].rsplit("/", 1)[-1]
+    t0 = time.time()
+    for i in range(0, len(todo), 60):
+        if time.time() - t0 > 600:   # ten minutes a run at most; the rest fill in on later days
+            break
+        part = todo[i:i + 60]
+        got = {t: {"d": {}, "n": set(), "w": set(), "y": []} for t in part}
+        # look the films up by TMDB id first: queries keyed on the items themselves stay fast (string joins time out)
+        r0 = ask('SELECT ?t ?f WHERE { VALUES ?t {%s} ?f wdt:P4947 ?t }' % " ".join(f'"{t}"' for t in part))
+        if r0 is None:
+            continue
+        tid = {q(b, "f"): b["t"]["value"] for b in r0}
+        if not tid:
+            for t in part:
+                cache["wl:" + t] = {"at": today.isoformat(), "d": [], "o": None}
+            continue
+        fv = " ".join("wd:" + x for x in tid)
+        r1 = ask('SELECT ?f ?dl ?img WHERE { VALUES ?f {%s} ?f wdt:P57 ?d . ?d rdfs:label ?dl FILTER(lang(?dl)="en") OPTIONAL { ?d wdt:P18 ?img } }' % fv)
+        # nominations and wins filed on the film, then on people "for" the film (acting, directing)
+        r2 = ask(('SELECT ?f ?k ?a ?y WHERE { VALUES ?f {%s} { ?f p:P1411 ?s . ?s ps:P1411 ?a . BIND("n" AS ?k) } UNION { ?f p:P166 ?s . ?s ps:P166 ?a . BIND("w" AS ?k) } ' + YR) % fv)
+        r3 = ask(('SELECT ?f ?k ?a ?y WHERE { VALUES ?f {%s} { ?s pq:P1686 ?f . ?x p:P1411 ?s . ?s ps:P1411 ?a . BIND("n" AS ?k) } UNION { ?s pq:P1686 ?f . ?x p:P166 ?s . ?s ps:P166 ?a . BIND("w" AS ?k) } ' + YR) % fv)
+        if r1 is None or r2 is None or r3 is None:
+            continue
+        new = {q(b, "a") for b in r2 + r3} - set(names)
+        for j in range(0, len(new), 200):
+            chunk = list(new)[j:j + 200]
+            r4 = ask('SELECT ?a ?al WHERE { VALUES ?a {%s} ?a rdfs:label ?al FILTER(lang(?al)="en") }' % " ".join("wd:" + x for x in chunk)) or []
+            for x in chunk:
+                names.setdefault(x, None)
+            for b in r4:
+                al = b["al"]["value"]
+                if al.startswith("Academy Award for Best"):
+                    cat = al.replace("Academy Award for ", "")
+                    names[q(b, "a")] = OSCAR_NAME.get(cat, cat)
+        for b in r1:
+            got[tid[q(b, "f")]]["d"].setdefault(b["dl"]["value"], (b.get("img") or {}).get("value"))
+        for b in r2 + r3:
+            cat = names.get(q(b, "a"))
+            if not cat:
+                continue
+            g = got[tid[q(b, "f")]]
+            g[b["k"]["value"]].add(cat)
+            if b.get("y"):
+                g["y"].append(int(b["y"]["value"]))
+        for t, g in got.items():
+            y = max(set(g["y"]), key=g["y"].count) if g["y"] else None
+            cache["wl:" + t] = {"at": today.isoformat(), "d": [[n, p] for n, p in g["d"].items()],
+                                "o": {"n": sorted(g["n"] | g["w"]), "w": sorted(g["w"]), "y": y} if g["n"] or g["w"] else None}
+    # TMDB: collections and portraits
+    key = os.environ.get("TMDB_API_KEY", "").strip()
+    if key:
+        auth = {"Authorization": f"Bearer {key}"} if len(key) > 40 else {}
+        tt = [t for t in ids if "tc:" + t not in cache or (today - datetime.date.fromisoformat(cache["tc:" + t]["at"])).days > 90][:400]
+
+        def one(t):
+            u = f"https://api.themoviedb.org/3/movie/{t}?append_to_response=credits" + ("" if auth else f"&api_key={key}")
+            try:
+                d = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"Accept": "application/json", **auth}), timeout=20))
+            except Exception:
+                return t, None
+            c = d.get("belongs_to_collection") or None
+            dirs = [[x["name"], x.get("profile_path")] for x in (d.get("credits") or {}).get("crew") or [] if x.get("job") == "Director"]
+            return t, {"c": c and {k: c.get(k) for k in ("id", "name", "poster_path", "backdrop_path")}, "d": dirs}
+        with ThreadPoolExecutor(max_workers=6) as ex:
+            for t, v in ex.map(one, tt):
+                if v is not None:
+                    cache["tc:" + t] = dict(v, at=today.isoformat())
+    # Oscar history for films the Oscar lists don't cover (before 2015, or never on them)
+    n = 0
+    for f in films:
+        o = (cache.get("wl:" + str(f.get("tmdb") or "")) or {}).get("o")
+        if o and not f.get("noms") and not f.get("race"):
+            f["noms"], f["oscar"] = o["n"], o.get("y") or ((f.get("year") or 0) + 1)
+            if o["w"]:
+                f["wins"] = o["w"]
+            n += 1
+    # directors with three or more films
+    by_dir, photo = {}, {}
+    for f in films:
+        t = str(f.get("tmdb") or "")
+        tc = (cache.get("tc:" + t) or {}).get("d") or []
+        wl = (cache.get("wl:" + t) or {}).get("d") or []
+        for name, p in tc:
+            if p:
+                photo.setdefault(name, "https://image.tmdb.org/t/p/w300_and_h300_face" + p)
+        for name, p in wl:
+            if p:
+                photo.setdefault(name, "https://commons.wikimedia.org/wiki/Special:FilePath/" + urllib.parse.quote(urllib.parse.unquote(p.rsplit("/", 1)[-1])) + "?width=300")
+        for name in f.get("director") or []:
+            by_dir.setdefault(name, []).append(f)
+    dirs = []
+    for name, fs in by_dir.items():
+        if len(fs) >= 3:
+            fs.sort(key=lambda f: -(f.get("year") or 0))
+            dirs.append({"name": name, "photo": photo.get(name), "films": [f["id"] for f in fs]})
+    dirs.sort(key=lambda d: -len(d["films"]))
+    # collections: TMDB's when we have them, else Wikidata's series
+    cols = {}
+    for f in films:
+        c = (cache.get("tc:" + str(f.get("tmdb") or "")) or {}).get("c")
+        if c:
+            k = "c" + str(c["id"])
+            e = cols.setdefault(k, {"id": k, "name": re.sub(r" (Collection|Trilogy)$", lambda m: "" if m.group(1) == "Collection" else m.group(0), c["name"]),
+                                    "art": c.get("backdrop_path") and "https://image.tmdb.org/t/p/w1280" + c["backdrop_path"],
+                                    "poster": c.get("poster_path") and "https://image.tmdb.org/t/p/w500" + c["poster_path"], "films": []})
+            e["films"].append(f)
+    if not cols:
+        try:
+            import series
+            found = series.lookup(f.get("tmdb") for f in films)
+        except Exception as e:
+            found = {}
+            print("tv: series for collections skipped:", e, file=sys.stderr)
+        for f in films:
+            sr = found.get(f.get("tmdb")) or {}
+            name = sr.get("name") or sr.get("universe")
+            if name:
+                cols.setdefault("s:" + name, {"id": "s:" + name, "name": name, "films": []})["films"].append(f)
+    out = []
+    for e in cols.values():
+        fs = sorted(e["films"], key=lambda f: f.get("year") or 0)
+        if len(fs) < 2:
+            continue
+        e["films"] = [f["id"] for f in fs]
+        e["art"] = e.get("art") or next((f.get("backdrop") for f in fs if f.get("backdrop")), None)
+        e["n"] = len(fs)
+        out.append({k: v for k, v in e.items() if v})
+    out.sort(key=lambda e: -sum((x.get("votes") or 0) for x in films if x["id"] in e["films"]) - 1e6 * sum(1 for x in films if x["id"] in e["films"] and x.get("noms")))
+    print(f"tv: Oscar history added for {n} films, {len(dirs)} directors, {len(out)} collections", file=sys.stderr)
+    return dirs, out
+
 
 def add_series(films):
     """Sequels and series (series.py, from Wikidata): "Film 2 of 3 in The Godfather series", "Part of the Marvel
@@ -814,6 +1015,7 @@ def main():
     print(f"tv: {'weekly JustWatch refresh' if weekly else 'streaming links from ' + saved.get('at', '?')}, {len(info)} films", file=sys.stderr)
     with gzip.open(NODES, "wt") as z:
         json.dump(saved, z, separators=(",", ":"))
+    add_rt([m for m in more if m["more"].get("u")], info, cache, today)
     add_rt([f for f in films if f.get("jw") and info.get(f["jw"]) and any(PKG.get((o.get("package") or {}).get("technicalName")) for o in info[f["jw"]].get("offers") or [])],
            info, cache, today)
     json.dump(cache, open(CACHE, "w"), indent=0, sort_keys=True)
@@ -834,7 +1036,7 @@ def main():
                 continue
             prev = offers.get(svc)
             if not prev or (not prev.get("tv") and o.get("deeplinkURL")):
-                offers[svc] = {k: v for k, v in {"tv": o.get("deeplinkURL"), "web": o.get("standardWebURL"), "end": o.get("availableTo")}.items() if v}
+                offers[svc] = {k: v for k, v in {"tv": o.get("deeplinkURL"), "web": o.get("standardWebURL"), "end": o.get("availableTo"), "new": o.get("dateCreated")}.items() if v}
         if not offers:
             continue
         c = n.get("content") or {}
@@ -845,14 +1047,15 @@ def main():
         if f.get("more"):
             m = f["more"]
             tm = str((c.get("externalIds") or {}).get("tmdbId") or "")
-            if tm in oscar_tmdb or (sc.get("tomatoMeter") or 0) < MORE_RT or any(g["shortName"] == "doc" for g in c.get("genres") or []) \
+            rtv = sc.get("tomatoMeter") if sc.get("tomatoMeter") is not None else (cache.get("rt:" + f["jw"]) or {}).get("c")
+            if tm in oscar_tmdb or (rtv or 0) < (MIXED_RT if m.get("mx") else MORE_RT) or any(g["shortName"] == "doc" for g in c.get("genres") or []) \
                     or (c.get("runtime") or 0) < MORE_MIN_RUNTIME:
                 continue
             more_out.append({k: v for k, v in {
-                "id": f["id"], "more": 1, "pop": m["pop"], "votes": m["v"], "title": c.get("title"), "year": c.get("originalReleaseYear"),
+                "id": f["id"], "more": 1, "mx": 1 if m.get("mx") and (rtv or 0) < MORE_RT else None, "pop": m["pop"], "votes": m["v"], "title": c.get("title"), "year": c.get("originalReleaseYear"),
                 "kind": "feature", "poster": img(c.get("posterUrl"), "s718"), "backdrop": img(bd, "s1920"),
                 "desc": c.get("shortDescription"), "runtime": c.get("runtime"), "rating": c.get("ageCertification"),
-                "rt": sc.get("tomatoMeter"), "fresh": sc.get("certifiedFresh") or None,
+                "rt": rtv, "fresh": sc.get("certifiedFresh") or (cache.get("rt:" + f["jw"]) or {}).get("cf") or None,
                 "genres": [GENRE.get(g["shortName"], g["shortName"]) for g in (c.get("genres") or [])][:3],
                 "director": [x["name"] for x in cr if x.get("role") == "DIRECTOR"][:2], "cast": cast_list(cr, None),
                 "offers": offers, "yt": yt.get(f["id"]), "tmdb": tm or None, "imdb": (c.get("externalIds") or {}).get("imdbId"),
@@ -872,6 +1075,8 @@ def main():
             "director": [x["name"] for x in cr if x.get("role") == "DIRECTOR"][:2],
             "cast": cast_list(cr, pics.get(str((c.get("externalIds") or {}).get("tmdbId") or ""), {}) if f["oscar"] in PHOTO_YEARS else None),
             "offers": offers, "yt": yt.get(f["id"]), "tmdb": str((c.get("externalIds") or {}).get("tmdbId") or "") or None, "imdb": (c.get("externalIds") or {}).get("imdbId"),
+            # popularity and votes from the good-movies pool, so Oscar films rank with everything else (Watch Good Movies)
+            "pop": (pool.get(f["jw"]) or {}).get("pop"), "votes": (pool.get(f["jw"]) or {}).get("v") or (sc.get("imdbVotes") and int(sc["imdbVotes"])),
         }.items() if v not in (None, [], {})})
     os.makedirs(os.path.join(a.site, "tv"), exist_ok=True)
     doc = {"updated": data.get("updated"), "year": cur_year, "services": [s for s, _ in SERVICES], "free": FREE, "films": out}
@@ -904,6 +1109,8 @@ def main():
         if bds.get(f.get("tmdb")):
             f["backdrop"] = bds[f["tmdb"]]
     subject_x(both, cache, budget=600)
+    json.dump(cache, open(CACHE, "w"), indent=0, sort_keys=True)
+    doc["directors"], doc["collections"] = film_links(both, cache, today)
     json.dump(cache, open(CACHE, "w"), indent=0, sort_keys=True)
     doc["channels"] = channels(doc["films"], doc["year"])
     json.dump(doc, open(os.path.join(a.site, "tv", "tv.json"), "w"), separators=(",", ":"))

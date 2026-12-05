@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oscars Watch TV</title>
+<title>Watch Good Movies</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Manrope:wght@400;500;700&display=swap">
 <style>
@@ -97,6 +97,9 @@ body.allmode .row { padding-bottom: calc(var(--s) * .4); }
 body.ptr.allmode .track { flex-wrap: wrap; overflow: visible; row-gap: calc(var(--s) * 1.4); }
 body.ptr.allmode .rarr { display: none !important; }
 body.ptr.allmode .tile { width: calc((100% - 2 * var(--tile-gap)) / 3); }
+body.ptr.allmode .tile.wide { width: 100%; }
+body.ptr.allmode .tile.chip { width: auto; }
+body.ptr.allmode .tile.dirt { width: min(var(--tile-w), calc((100% - 2 * var(--tile-gap)) / 3)); }
 .row-h { font-family: var(--display); font-weight: 600; font-size: calc(var(--s) * 1.45); margin-bottom: calc(var(--s) * .7); display: flex; align-items: baseline; gap: calc(var(--s) * .8); }
 .row-h small { font-family: var(--body); font-weight: 500; color: var(--muted); font-size: calc(var(--s) * 1.05); }
 .track { display: flex; gap: var(--tile-gap); transition: transform .42s cubic-bezier(.25, .9, .25, 1); will-change: transform; padding: calc(var(--s) * .8) 0; }
@@ -610,6 +613,111 @@ body.ptr .side-item.cur.focus { color: var(--fg); }
   .row-h::before { display: none; }
   .row-h small { flex-basis: 100%; }
 }
+
+/* ---------- Watch Good Movies (2026-12-05) ---------- */
+.brand svg.wgm { width: calc(var(--s) * 2); height: calc(var(--s) * 2); color: var(--fg); flex: none; }
+.side-item { padding: calc(var(--s) * .42) calc(var(--s) * 1.1); font-size: calc(var(--s) * 1.15); }
+.side { overflow-y: auto; scrollbar-width: none; }
+.side .shint { display: none; }
+.side-item svg { width: calc(var(--s) * 1.45); height: calc(var(--s) * 1.45); }
+.side .sep { margin: calc(var(--s) * .35) calc(var(--s) * 1.1); }
+.side .brand { margin-bottom: calc(var(--s) * 1.2); }
+/* the sidebar pushes the page over instead of covering it */
+#hero, #nav, #rows, #grid, #qr { transition: transform .42s cubic-bezier(.2,.85,.2,1); }
+body.sideopen #hero, body.sideopen #nav, body.sideopen #rows, body.sideopen #grid, body.sideopen #qr { transform: translate3d(calc(var(--s) * 24), 0, 0); }
+.side-scrim { background: rgba(0,0,0,.35); }
+body.ptr.sideopen #hero, body.ptr.sideopen #rows { transform: none; }
+/* chips (Find a movie, sorting) */
+.tile.chip { width: calc(var(--tile-w) * .95); height: calc(var(--s) * 3.4); aspect-ratio: auto; display: grid; place-items: center; text-align: center; padding: 0 calc(var(--s) * .6);
+  border-radius: 99px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); font-weight: 700; font-size: calc(var(--s) * 1.1); color: #d9d4dd; box-shadow: none; }
+.tile.chip.on { background: var(--gold); color: #1a1405; border-color: var(--gold); }
+.tile.chip.focus { background: var(--fg); color: var(--bg); }
+.tile.chip.on.focus { background: #f5d27a; color: #1a1405; }
+.tile.chip::after { display: none; }
+body.allmode .row:has(.chip) { padding-bottom: calc(var(--s) * .9); }
+body.allmode .row:has(.chip) .row-h { font-size: calc(var(--s) * 1.1); color: var(--muted); margin-bottom: calc(var(--s) * .45); }
+body.allmode .row:has(.chip) .row-h::before { display: none; }
+/* directors: round portraits */
+.tile.dirt { width: var(--tile-w); aspect-ratio: auto; height: calc(var(--tile-w) * 1.42); background: none; box-shadow: none; display: flex; flex-direction: column; align-items: center; gap: calc(var(--s) * .8); padding-top: calc(var(--s) * .6); }
+.tile.dirt::after { display: none; }
+.tile.dirt .ph { width: calc(var(--tile-w) * .86); aspect-ratio: 1; border-radius: 50%; background: #2a2630 center 20% / cover no-repeat; display: grid; place-items: center;
+  font-family: var(--display); font-weight: 800; font-size: calc(var(--s) * 2.6); color: #8c8494; box-shadow: 0 0 0 calc(var(--s) * .2) rgba(255,255,255,.08); transition: box-shadow .2s var(--ease), transform .3s var(--spring); }
+.tile.dirt .ph.has-img { color: transparent; }
+.tile.dirt .dn { text-align: center; font-weight: 700; font-size: calc(var(--s) * 1.15); line-height: 1.25; }
+.tile.dirt .dn small { display: block; color: var(--muted); font-weight: 500; font-size: calc(var(--s) * .9); }
+.tile.dirt.focus { transform: none; }
+.tile.dirt.focus .ph { box-shadow: 0 0 0 calc(var(--s) * .3) var(--fg); transform: scale(1.06); }
+/* collections: wide art with the name */
+.tile.colt .cap b { font-size: calc(var(--s) * 1.6); }
+.tile.colt .cap small { display: block; color: #d9d4dd; font-size: calc(var(--s) * .95); margin-top: calc(var(--s) * .2); text-shadow: 0 1px 6px rgba(0,0,0,.7); }
+.tile.colt .cap { flex-direction: column; justify-content: flex-end; align-items: flex-start; background: linear-gradient(to top, rgba(0,0,0,.75), rgba(0,0,0,0) 60%); }
+/* film page: director and collection links */
+.links { display: flex; flex-wrap: wrap; gap: calc(var(--s) * .7); margin-top: calc(var(--s) * 1); }
+.lnk { font-weight: 700; font-size: calc(var(--s) * 1.05); padding: calc(var(--s) * .55) calc(var(--s) * 1.1); border-radius: 99px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); color: #e9e4ee; transition: transform .25s var(--spring); }
+.lnk.focus { background: var(--fg); color: var(--bg); transform: scale(1.05); }
+body.ptr .lnk:hover { background: rgba(255,255,255,.16); }
+/* Settings switches */
+.opt .val { display: flex; align-items: center; gap: calc(var(--s) * .7); }
+.sw { position: relative; flex: none; width: calc(var(--s) * 3.2); height: calc(var(--s) * 1.8); border-radius: 99px; background: rgba(255,255,255,.2); transition: background .2s var(--ease); }
+.sw i { position: absolute; top: calc(var(--s) * .2); left: calc(var(--s) * .2); width: calc(var(--s) * 1.4); height: calc(var(--s) * 1.4); border-radius: 50%; background: #fff; transition: transform .25s var(--spring); box-shadow: 0 1px 3px rgba(0,0,0,.4); }
+.sw.on { background: var(--gold); }
+.sw.on i { transform: translateX(calc(var(--s) * 1.4)); }
+.opt.focus .sw:not(.on) { background: rgba(0,0,0,.2); }
+.seg { display: inline-flex; border-radius: 99px; background: rgba(255,255,255,.12); padding: calc(var(--s) * .18); font-family: var(--body); font-size: calc(var(--s) * .95); }
+.seg i { font-style: normal; padding: calc(var(--s) * .3) calc(var(--s) * .75); border-radius: 99px; color: var(--muted); font-weight: 700; }
+.seg i.on { background: var(--gold); color: #1a1405; }
+.opt.focus .seg { background: rgba(0,0,0,.12); }
+.opt.focus .seg i { color: #4a4650; }
+.opt.focus .seg i.on { color: #1a1405; }
+/* Quick rate */
+.qr { position: absolute; inset: 0; z-index: 4; display: none; overflow: hidden; }
+body.qrmode .qr { display: block; }
+body.qrmode .hero, body.qrmode .rows { visibility: hidden; }
+.qr-bd { position: absolute; inset: 0; background: center / cover no-repeat; opacity: .28; filter: blur(2px) saturate(1.1); transform: scale(1.04); transition: opacity .5s; }
+.qr::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 45%, rgba(11,10,13,.35), rgba(11,10,13,.92) 75%); pointer-events: none; }
+.qr-top { position: absolute; z-index: 2; top: calc(var(--s) * 7); left: calc(var(--s) * 4); right: calc(var(--s) * 4); display: flex; align-items: baseline; gap: calc(var(--s) * 1.2); }
+.qr-top b { font-family: var(--display); font-size: calc(var(--s) * 1.8); }
+.qr-top span { color: var(--muted); font-size: calc(var(--s) * 1.05); }
+.qr-stage { position: absolute; z-index: 2; top: calc(var(--s) * 10.5); left: calc(var(--s) * 4); right: calc(var(--s) * 4); bottom: calc(var(--s) * 7.5); }
+.qr-card { position: absolute; inset: 0; display: flex; gap: calc(var(--s) * 3); align-items: center; transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .45s var(--ease); }
+.qr-card.in { opacity: 0; transform: scale(.94); }
+.qr-card.go-r { transform: translate3d(60%, 0, 0) rotate(6deg); opacity: 0; }
+.qr-card.go-l { transform: translate3d(-60%, 0, 0) rotate(-6deg); opacity: 0; }
+.qr-card.go-u { transform: translate3d(0, -40%, 0) scale(.9); opacity: 0; }
+.qr-card.go-d { transform: translate3d(0, 40%, 0) scale(.9); opacity: 0; }
+.qr-poster { flex: none; height: 100%; aspect-ratio: 2/3; border-radius: calc(var(--s) * 1); background: var(--panel) center / cover no-repeat; box-shadow: 0 calc(var(--s) * 1.5) calc(var(--s) * 5) rgba(0,0,0,.7); }
+.qr-info { max-width: calc(var(--s) * 62); }
+.qr-info .h-title { margin: calc(var(--s) * .3) 0 calc(var(--s) * .5); }
+.qr-info .desc { margin-top: calc(var(--s) * 1); font-size: calc(var(--s) * 1.35); line-height: 1.5; -webkit-line-clamp: 5; }
+.qr-info .credits { margin-top: calc(var(--s) * 1); }
+.qr-on { margin-top: calc(var(--s) * 1.2); color: var(--gold); font-weight: 700; }
+.qr-keys { position: absolute; z-index: 2; left: 0; right: 0; bottom: calc(var(--s) * 2.2); display: flex; justify-content: center; gap: calc(var(--s) * 1); }
+.qk { display: flex; align-items: center; gap: calc(var(--s) * .6); padding: calc(var(--s) * .7) calc(var(--s) * 1.3); border-radius: 99px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); font-weight: 700; color: #e9e4ee; transition: transform .2s var(--spring), background .2s; }
+.qk b { display: inline-grid; place-items: center; min-width: calc(var(--s) * 1.9); height: calc(var(--s) * 1.9); padding: 0 calc(var(--s) * .3); border-radius: calc(var(--s) * .45); background: rgba(255,255,255,.14); font-size: calc(var(--s) * .85); }
+.qk.r b { background: #2f8f5b; } .qk.l b { background: #5a5560; } .qk.u b { background: #b5832a; } .qk.d b { background: #8a3a3a; }
+.qk.hit { transform: scale(1.12); background: rgba(255,255,255,.22); }
+.qr-end { justify-content: center; text-align: center; }
+@media (max-aspect-ratio: 1/1), (max-width: 760px) {
+  body.sideopen #hero, body.sideopen #nav, body.sideopen #rows, body.sideopen #grid, body.sideopen #qr { transform: none; }
+  .qr { position: fixed; }
+  .qr-top { top: calc(var(--s) * 6.5); left: calc(var(--s) * 2); right: calc(var(--s) * 2); flex-wrap: wrap; }
+  .qr-stage { top: calc(var(--s) * 10.5); left: calc(var(--s) * 2); right: calc(var(--s) * 2); bottom: calc(var(--s) * 13); }
+  .qr-card { flex-direction: column; align-items: flex-start; gap: calc(var(--s) * 1); }
+  .qr-poster { height: 46%; }
+  .qr-info .desc { font-size: calc(var(--s) * 1.15); -webkit-line-clamp: 4; }
+  .qr-keys { flex-wrap: wrap; padding: 0 calc(var(--s) * 1.5); gap: calc(var(--s) * .6); }
+  .qk { font-size: calc(var(--s) * 1); padding: calc(var(--s) * .55) calc(var(--s) * .9); }
+  .tile.chip { width: auto; min-width: calc(var(--s) * 8); padding: 0 calc(var(--s) * 1.2); }
+}
+
+/* Find a movie: the choices start at the top, no film banner */
+body.findmode .hero { visibility: hidden; }
+body.findmode .rows { top: calc(var(--s) * 7.2); }
+body.findmode .row:has(.chip) { padding-bottom: calc(var(--s) * .5); }
+body.findmode .tile.chip { height: calc(var(--s) * 2.8); }
+.opt .val { font-size: calc(var(--s) * 1.25); margin-top: calc(var(--s) * .3); }
+.seg { font-size: calc(var(--s) * .9); }
+body.qrmode .hint { display: none; }
 </style>
 </head>
 <body>
@@ -627,6 +735,8 @@ body.ptr .side-item.cur.focus { color: var(--fg); }
   <section class="svc-page" id="svcPage"><div class="svc-box" id="svcBox"></div></section>
   <div class="loading" id="loading">Loading the films…</div>
   <div class="pop" id="pop"><div class="pop-box" id="popBox"></div></div>
+  <section class="qr" id="qr"><div class="qr-bd" id="qrBd"></div><div class="qr-top" id="qrTop"></div><div class="qr-stage" id="qrStage"></div>
+    <div class="qr-keys"><button class="qk l" data-qr="no"><b>◀</b>Haven't seen</button><button class="qk u" data-qr="list"><b>▲</b>My list</button><button class="qk o" data-qr="open"><b>OK</b>Details</button><button class="qk d" data-qr="hide"><b>▼</b>Not for me</button><button class="qk r" data-qr="seen"><b>▶</b>Seen it</button></div></section>
   <div class="toast" id="toast"></div>
   <div class="hint" id="hint" hidden>Arrow keys to move · Enter to open · Esc to go back</div>
 </div>
@@ -663,12 +773,12 @@ const $ = id => document.getElementById(id);
 const store = { get(k, d) { try { const v = localStorage.getItem("otv-" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
                 set(k, v) { try { localStorage.setItem("otv-" + k, JSON.stringify(v)); } catch (e) {} } };
 
-let D = null, BY_ID = {};
+let D = null, BY_ID = {}, COL_OF = {}, DIR = {};
 // on this TV only: thumbs (1 or 2) and My list
-const MINE = { rate: store.get("rate", {}), list: store.get("list", []) };
+const MINE = { rate: store.get("rate", {}), list: store.get("list", []), no: store.get("qrno", []), hide: store.get("hide", []) };
 const rated = id => MINE.rate[id] || 0;
 let OTHERS0 = store.get("others", false);
-const S = { others: OTHERS0, seen: store.get("seen", "show"), oldOpen: false, group: ({ home: 1, more: 1, service: 1, year: 1, all: 1, watched: 1 })[store.get("group2", "home")] ? store.get("group2", "home") : "home", on: store.get("services2", DEFAULT_ON), svcView: null, gi: 0, zone: "rows", nav: 0, row: 0, col: {}, rows: [],
+const S = { others: OTHERS0, seen: store.get("seen", "show"), oldOpen: false, group: "home", on: store.get("services2", DEFAULT_ON), svcView: null, gi: 0, zone: "rows", nav: 0, row: 0, col: {}, rows: [],
             detail: null, dfocus: 0, svcFocus: 0 };
 
 // ---------- images: plain URLs, or "sprite:file|x|y|w|h|W|H" for the offline preview ----------
@@ -702,7 +812,7 @@ function badge(f) {
 const svcsOf = f => Object.keys(f.offers).filter(s => S.on.includes(s));
 // "Films on other services" (Settings, Ravi 2026-12-03): films on services you don't have still show, dimmed, with the
 // service named under the poster
-const shows = f => (svcsOf(f).length || (S.others && Object.keys(f.offers).length)) && !(S.seen === "hide" && rated(f.id));
+const shows = f => (svcsOf(f).length || (S.others && Object.keys(f.offers).length)) && !(S.seen === "hide" && rated(f.id)) && !MINE.hide.includes(f.id);
 const awayOf = f => svcsOf(f).length ? "" : Object.keys(f.offers)[0] || "";
 const rank = f => f.race ? 1e6 + f.race[0].nom * 10 + Math.max(...f.race.map(r => r.win)) :
   ((f.wins || []).includes("Best Picture") ? 5e5 : 0) + (f.wins || []).length * 2e3 + (f.noms || []).length * 100 + (f.oscar - 2000);
@@ -729,7 +839,7 @@ const wideSrc = f => !f.backdrop ? hiSrc(f.poster) : HI ? f.backdrop.replace("/w
 function genreRow(films) {
   const items = [], used = new Set();
   for (const [g, c, test] of GENRES) {
-    const fs = films.filter(test); if (fs.length < 6) continue;
+    const fs = films.filter(test); if (fs.length < 6) continue;   // (films is the whole pool now)
     const top = fs.filter(f => f.backdrop && !used.has(f.id)).sort((a, b) => acclaim(b) - acclaim(a)), art = top[DAY % Math.min(3, top.length || 1)];
     if (art) used.add(art.id);
     items.push({ id: "g:" + g, genre: g, color: c, n: fs.length, title: g, backdrop: art && art.backdrop });
@@ -738,11 +848,17 @@ function genreRow(films) {
 }
 const awayCls = f => { const a = f.offers && awayOf(f), w = S.seen === "dim" && S.group !== "watched" && f.offers && rated(f.id) ? " seen" : "";
   return a ? `${w} away" data-away="On ${esc(a)}` : w; };   // closes the class list and adds the label
-const tileHtml = (r, i, f, j) => r.kind === "top"
+const tileHtml = (r, i, f, j) => r.kind === "chip"
+  ? `<button class="tile chip${chipOn(f) ? " on" : ""}" data-r="${i}" data-c="${j}">${esc(f.title)}</button>`
+  : r.kind === "dir"
+  ? `<button class="tile dirt" data-r="${i}" data-c="${j}" aria-label="${esc(f.title)}"><span class="ph">${esc(f.title.split(/\s+/).map(w => w[0]).slice(0, 2).join(""))}</span><span class="dn">${esc(f.title)}<small>${f.n} film${f.n === 1 ? "" : "s"}</small></span></button>`
+  : r.kind === "wide" && f.col
+  ? `<button class="tile wide colt" data-r="${i}" data-c="${j}" aria-label="${esc(f.title)}"><span class="cap"><b>${esc(f.title)}</b><small>${f.n} of ${f.all} films</small></span></button>`
+  : r.kind === "top"
   ? `<button class="tile top${awayCls(f)}" data-r="${i}" data-c="${j}" aria-label="${j + 1}. ${esc(f.title)}"><span class="num">${j + 1}</span><span class="tp"><span class="fallback">${esc(f.title)}</span>${badge(f)}</span></button>`
   : r.kind === "gen"
   ? `<button class="tile gen" data-r="${i}" data-c="${j}" style="--gc:${f.color}" aria-label="${esc(f.genre)}"><span class="gart"></span><span class="gname">${esc(f.genre)}<small>${f.n} films</small></span></button>`
-  : `<button class="tile${r.kind === "wide" ? " wide" : ""}${r.lv && leavingOf(f) ? ` lv" data-lv="${esc(leavingOf(f).s)} · ${day(leavingOf(f).t)}` : awayCls(f)}" data-r="${i}" data-c="${j}" aria-label="${esc(f.title)}"><span class="fallback">${esc(f.title)}</span>${
+  : `<button class="tile${r.kind === "wide" ? " wide" : ""}${r.tag && r.tag(f) ? ` lv" data-lv="${esc(r.tag(f))}` : awayCls(f)}" data-r="${i}" data-c="${j}" aria-label="${esc(f.title)}"><span class="fallback">${esc(f.title)}</span>${
       r.kind === "wide" ? `<span class="cap">${f.logo ? logoHtml(f, "") : `<b>${esc(f.title)}</b>`}</span>` : ""}${badge(f)}</button>`;
 // a title logo: a picture, or (in the offline preview) one cell of a sheet; if the picture fails, the plain title shows
 function logoHtml(f, cls) {
@@ -750,6 +866,8 @@ function logoHtml(f, cls) {
   return `<img${cls ? ` class="${cls}"` : ""} src="${esc(hiSrc(f.logo))}" alt="${esc(f.title)}" onerror="const b=document.createElement('b');b.textContent=this.alt;this.replaceWith(b)">`;
 }
 function paintTile(t, r, f) {
+  if (r.kind === "chip") { t.classList.add("has-img"); return; }
+  if (r.kind === "dir") { const ph = t.querySelector(".ph"); if (f.photo && ph) { paint(ph, f.photo); } t.classList.add("has-img"); return; }
   if (r.kind === "top") { const p = t.querySelector(".tp"); if (p) paint(p, f.poster); return; }
   if (r.kind === "wide") { const l = t.querySelector(".lsp"); if (l) paint(l, f.logo); }
   if (r.kind === "gen") { const a = t.querySelector(".gart"); if (a && f.backdrop) paint(a, wideSrc(f)); t.classList.add("has-img"); }
@@ -759,7 +877,7 @@ function homeRows(films, mine) {
   const rows = [], past = films.filter(f => !f.race);
   const race = films.filter(f => f.race).sort(byRank);
   if (race.length) rows.push({ title: `${D.year} Oscar contenders`, sub: "This year's race, streaming now", films: race, fixed: true });
-  if (mine) { const l = MINE.list.map(id => BY_ID[id]).filter(f => f && (films.includes(f) || (f.more && shows(f))));
+  if (mine && S.group !== "oscars") { const l = MINE.list.map(id => BY_ID[id]).filter(f => f && (films.includes(f) || (f.more && shows(f))));
     if (l.length) rows.push({ title: "My list", sub: `${l.length} to watch`, films: l, fixed: true }); }
   const bp = past.filter(f => (f.wins || []).includes("Best Picture")).sort((a, b) => b.oscar - a.oscar);
   if (bp.length) rows.push({ title: "Best Picture winners", sub: `${bp.length} film${bp.length === 1 ? "" : "s"}`, films: bp, fixed: true, kind: "wide" });
@@ -799,7 +917,7 @@ function moreRows(films) {
   const pop = [...films].sort((a, b) => a.pop - b.pop);
   add("Popular right now", "What people are watching this week · all 80%+ on Rotten Tomatoes", pop.slice(0, 30));
   const lv = films.filter(leaving).sort((a, b) => leaving(a) - leaving(b));
-  if (lv.length >= 3) rows.push({ title: "Leaving soon", sub: "Catch these before they leave your services", films: top(lv), fixed: true, cls: "lvrow", lv: true });
+  if (lv.length >= 3) rows.push({ title: "Leaving soon", sub: "Catch these before they leave your services", films: top(lv), fixed: true, cls: "lvrow", tag: lvTag });
   add("Critics' favorites", "95% or higher on Rotten Tomatoes", films.filter(f => f.rt >= 95).sort((a, b) => loved(b) - loved(a)));
   const byLove = [...films].sort((a, b) => loved(b) - loved(a));
   add("Cult classics", `Older favorites that still have a following`, films.filter(f => f.year && f.year <= NOW_Y - 20 && (f.votes || 0) >= 80000).sort((a, b) => (b.votes || 0) - (a.votes || 0)), { kind: "wide" });
@@ -808,6 +926,159 @@ function moreRows(films) {
   const rest = films.filter(f => !rows.some(r => r.films.includes(f))).sort((a, b) => loved(b) - loved(a));
   if (rest.length >= 4) rows.push({ title: "Even more", sub: "Everything else on your services", films: top(rest, 60), fixed: true });
   return rows;
+}
+// ---------- Quick rate (Ravi, 2026-12-05): one film at a time, mark it fast ----------
+// ▶ Seen it (goes to Watched) · ◀ Haven't seen (asked again another time? no: it just moves on) · ▲ My list · ▼ Not for me (hidden everywhere) · OK the film page
+const QR = { q: [], i: 0, done: 0 };
+function qrQueue() {
+  const skip = new Set([...MINE.no, ...MINE.hide, ...MINE.list]);
+  QR.q = D.all.filter(f => svcsOf(f).length && !rated(f.id) && !skip.has(f.id)).sort((a, b) => popOf(a) - popOf(b) || loved(b) - loved(a)); QR.i = 0;
+}
+function qrShow(dir) {
+  const f = QR.q[QR.i], st = $("qrStage"), rc = Object.keys(MINE.rate).length;
+  $("qrTop").innerHTML = `<b>Quick rate</b><span>${rc} rated · ${MINE.list.length} on My list · ${Math.max(0, QR.q.length - QR.i)} to go</span>`;
+  const old = st.querySelector(".qr-card:not(.gone)");
+  if (old) { old.classList.add("gone", "go-" + (dir || "l")); setTimeout(() => old.remove(), 520); }
+  if (!f) { st.insertAdjacentHTML("beforeend", `<div class="qr-card qr-end"><div class="qr-info"><div class="h-title">All caught up</div><div class="desc">You've gone through every film on your services. New ones show up here as they arrive.</div></div></div>`); return; }
+  const el = document.createElement("div"); el.className = "qr-card in";
+  el.innerHTML = `<div class="qr-poster" id="qrP"></div><div class="qr-info">${f.race || (f.noms || []).length ? `<div class="eyebrow">${STATUE}${esc(oscarLine(f))}</div>` : ""}<div class="h-title">${esc(f.title)}</div>
+    <div class="meta">${[f.year, runtime(f.runtime), rtHtml(f), (f.gs || f.genres || []).slice(0, 2).join(" · ")].filter(Boolean).map(m => `<span>${m}</span>`).join("")}</div>
+    ${f.desc ? `<div class="desc">${esc(f.desc)}</div>` : ""}${f.director ? `<div class="credits"><b>Directed by</b> ${esc(f.director.join(", "))}</div>` : ""}
+    <div class="qr-on">On ${esc(svcsOf(f).join(", "))}</div></div>`;
+  st.appendChild(el); paint(el.querySelector(".qr-poster"), f.poster);
+  const bd = $("qrBd"); bd.style.backgroundImage = ""; if (f.backdrop) paint(bd, wideSrc(f));
+  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove("in")));
+  const nx = QR.q[QR.i + 1]; if (nx) { preload(nx.poster); }
+}
+function qrAct(a) {
+  const f = QR.q[QR.i]; if (!f) { if (a === "open") return; return; }
+  if (a === "open") { openDetail(f, null); return; }
+  if (a === "seen") { MINE.rate[f.id] = MINE.rate[f.id] || 3; store.set("rate", MINE.rate); }
+  if (a === "list" && !MINE.list.includes(f.id)) { MINE.list = [f.id, ...MINE.list]; store.set("list", MINE.list); }
+  if (a === "no") { MINE.no.push(f.id); store.set("qrno", MINE.no); }
+  if (a === "hide") { MINE.hide.push(f.id); store.set("hide", MINE.hide); }
+  document.querySelectorAll(".qk").forEach(b => b.classList.toggle("hit", b.dataset.qr === a)); setTimeout(() => document.querySelectorAll(".qk.hit").forEach(b => b.classList.remove("hit")), 260);
+  QR.i++; mineChanged = true; qrShow({ seen: "r", no: "l", list: "u", hide: "d" }[a]);
+}
+function qrOpen() { document.body.classList.add("qrmode"); S.zone = "qr"; qrQueue(); $("qrStage").innerHTML = ""; qrShow(); renderNav(); }
+// swipes on a phone
+(function () { let x0 = 0, y0 = 0, on = false;
+  addEventListener("pointerdown", e => { if (S.zone !== "qr" || !e.target.closest(".qr-card")) return; on = true; x0 = e.clientX; y0 = e.clientY; });
+  addEventListener("pointerup", e => { if (!on) return; on = false; const dx = e.clientX - x0, dy = e.clientY - y0, ax = Math.abs(dx), ay = Math.abs(dy);
+    if (Math.max(ax, ay) < 60) return; qrAct(ax > ay ? (dx > 0 ? "seen" : "no") : (dy < 0 ? "list" : "hide")); });
+})();
+
+// ---------- Watch Good Movies pages ----------
+const popOf = f => f.pop || 9e9;
+const daysAgo = d => d ? (Date.now() - Date.parse(d + "T12:00:00")) / 864e5 : 1e9;
+const newOf = f => { let best = null; for (const s of svcsOf(f)) { const a = daysAgo(f.offers[s].new); if (a <= 30 && (!best || a < best.a)) best = { s, a }; } return best; };
+const dirItem = x => { const fs = x.films.map(id => BY_ID[id]).filter(f => f && shows(f)); return { id: "d:" + x.name, dir: x.name, title: x.name, photo: x.photo, n: fs.length, films: fs,
+  backdrop: (fs.find(f => f.backdrop) || {}).backdrop, wins: fs.reduce((a, f) => a + (f.wins || []).length, 0) }; };
+const colItem = c => { const fs = c.films.map(id => BY_ID[id]).filter(f => f && shows(f)); return { id: "c:" + c.id, col: c.id, title: c.name, backdrop: c.art, n: fs.length, films: fs, all: c.films.length }; };
+const RACE_CATS = [["Best Picture", "Picture"], ["Best Director", "Director"], ["Best Actress", "Actress"], ["Best Actor", "Actor"], ["Best Supporting Actress", "Supporting Actress"],
+  ["Best Supporting Actor", "Supporting Actor"], ["Best Original Screenplay", "Original Screenplay"], ["Best Adapted Screenplay", "Adapted Screenplay"],
+  ["Best International Film", "International Film"], ["Best Animated Feature", "Animated Feature"], ["Best Documentary Feature", "Documentary"], ["Best Cinematography", "Cinematography"],
+  ["Best Visual Effects", "Visual Effects"], ["Best Score", "Score"], ["Best Song", "Song"]];
+const HUBS = {
+  home(all) {   // a mix to browse: what's popular, this year's race, what's new and leaving, then ways in
+    const rows = [], used = new Map(), byLove = [...all].sort((a, b) => loved(b) - loved(a));
+    const add = (title, sub, fs, extra) => { fs = fs.slice(0, ROW_MAX); if (fs.length >= 4) rows.push(Object.assign({ title, sub, films: fs, fixed: true }, extra)); };
+    add("Popular right now", "What people are watching this week · all 80%+ on Rotten Tomatoes", all.filter(f => f.pop).sort((a, b) => a.pop - b.pop).slice(0, 30));
+    const race = all.filter(f => f.race).sort(byRank); if (race.length) rows.push({ title: `${D.year} Oscar contenders`, sub: "This year's race, streaming now", films: race, fixed: true });
+    const l = MINE.list.map(id => BY_ID[id]).filter(f => f && shows(f)); if (l.length) rows.push({ title: "My list", sub: `${l.length} to watch`, films: l, fixed: true });
+    add("New on your services", "Arrived in the last month", all.filter(newOf).sort((a, b) => newOf(a).a - newOf(b).a || loved(b) - loved(a)), { cls: "lvrow", tag: f => { const n = newOf(f); return n && `${n.s} · ${n.a < 1 ? "today" : n.a < 2 ? "yesterday" : Math.floor(n.a) + " days ago"}`; } });
+    add("Leaving soon", "Your last chance on these", all.filter(f => leavingOf(f)).sort((a, b) => leavingOf(a).t - leavingOf(b).t), { cls: "lvrow", tag: lvTag });
+    add("Critics' favorites", "95% or higher on Rotten Tomatoes", byLove.filter(f => f.rt >= 95));
+    const cols = D.collections.map(colItem).filter(x => x.n >= 2).slice(0, 20); if (cols.length) rows.push({ title: "Collections", sub: "Series and franchises, in order", films: cols, fixed: true, kind: "wide" });
+    const dirs = D.directors.map(dirItem).filter(x => x.n >= 3).slice(0, 20); if (dirs.length) rows.push({ title: "Great directors", sub: "Their films on your services", films: dirs, fixed: true, kind: "dir" });
+    const g = genreRow(all); if (g) rows.push(g);
+    add("Cult classics", "Older favorites that still have a following", all.filter(f => f.year && f.year <= NOW_Y - 20 && (f.votes || 0) >= 80000).sort((a, b) => (b.votes || 0) - (a.votes || 0)), { kind: "wide" });
+    const bp = all.filter(f => (f.wins || []).includes("Best Picture")).sort((a, b) => b.oscar - a.oscar); add("Best Picture winners", `${bp.length} films`, bp, { kind: "wide" });
+    for (const [title, gg] of MORE_GENRES) add(title, "", byLove.filter(f => has(f, gg)));
+    return rows;
+  },
+  new(all) {
+    const rows = [], fs = all.filter(newOf).sort((a, b) => newOf(a).a - newOf(b).a || loved(b) - loved(a));
+    const tag = f => { const n = newOf(f); return n && `${n.s} · ${n.a < 1 ? "today" : n.a < 2 ? "yesterday" : Math.floor(n.a) + " days ago"}`; };
+    const add = (title, sub, x) => { if (x.length) rows.push({ title, sub, films: x.slice(0, 60), fixed: true, cls: "lvrow", tag }); };
+    add("New this week", "Good films that arrived on your services in the last 7 days", fs.filter(f => newOf(f).a <= 7));
+    add("Earlier this month", "Arrived 8 to 30 days ago", fs.filter(f => newOf(f).a > 7).sort((a, b) => loved(b) - loved(a)));
+    for (const s of S.on) add(`New on ${s}`, "In the last month", fs.filter(f => f.offers[s] && daysAgo(f.offers[s].new) <= 30));
+    return rows;
+  },
+  popular(all) {
+    const rows = [], fs = all.filter(f => f.pop).sort((a, b) => a.pop - b.pop);
+    if (fs.length >= 5) rows.push({ title: "Top 10 this week", sub: "The most watched good films on your services", films: fs.slice(0, 10), fixed: true, kind: "top" });
+    if (fs.length > 10) rows.push({ title: "Also popular", sub: "Ranked by what people are watching", films: fs.slice(10, 60), fixed: true });
+    for (const s of S.on) { const x = fs.filter(f => f.offers[s]); if (x.length >= 4) rows.push({ title: `Popular on ${s}`, sub: "", films: x.slice(0, 40), fixed: true }); }
+    const old = fs.filter(f => f.year && f.year <= NOW_Y - 20); if (old.length >= 4) rows.push({ title: "Popular classics", sub: "Older films people are watching now", films: old.slice(0, 40), fixed: true, kind: "wide" });
+    // what everyone's watching that critics liked less (60-79%), kept to this one row (Ravi, 2026-12-05)
+    const mx = (D.mixed || []).filter(shows).sort((a, b) => a.pop - b.pop);
+    if (mx.length >= 3) rows.push({ title: "Popular, mixed reviews", sub: "People are watching these, but critics were split · 60 to 79% on Rotten Tomatoes", films: mx.slice(0, 40), fixed: true, cls: "lvrow", tag: f => `${f.rt}% on Rotten Tomatoes` });
+    return rows;
+  },
+  leaving(all) {   // its own page (Ravi and his dad, 2026-12-05: "my last chance to watch")
+    const rows = [], fs = all.filter(f => leavingOf(f)).sort((a, b) => leavingOf(a).t - leavingOf(b).t), d = f => (leavingOf(f).t - Date.now()) / 864e5;
+    const add = (title, sub, x) => { if (x.length) rows.push({ title, sub, films: x, fixed: true, cls: "lvrow", tag: lvTag }); };
+    add("Last chance this week", "Leaving in the next 7 days", fs.filter(f => d(f) <= 7));
+    add("Leaving next week", "8 to 14 days left", fs.filter(f => d(f) > 7 && d(f) <= 14));
+    add("Later this month", "15 to 31 days left", fs.filter(f => d(f) > 14));
+    for (const s of S.on) add(`Leaving ${s}`, "", fs.filter(f => { const e = f.offers[s] && f.offers[s].end && Date.parse(f.offers[s].end + "T23:59:59"); return e && e > Date.now() && e - Date.now() < 31 * 864e5; }));
+    return rows;
+  },
+  race(all) {   // this year's race, by chance of a nomination
+    const race = all.filter(f => f.race), rows = [], pct = (f, c) => (f.race.find(r => r.cat === c) || {}).nom || 0;
+    if (race.length) rows.push({ title: "Most likely nominees", sub: `${D.year} Oscars · Gold Derby's odds of a nomination`, films: race.sort(byRank), fixed: true, cls: "lvrow", tag: f => `${f.race[0].nom}% · ${SHORT[f.race[0].cat] || f.race[0].cat}` });
+    for (const [c, short] of RACE_CATS) { const x = race.filter(f => pct(f, c)).sort((a, b) => pct(b, c) - pct(a, c));
+      if (x.length) rows.push({ title: short, sub: "Chance of a nomination", films: x, fixed: true, cls: "lvrow", tag: f => `${pct(f, c)}% chance` }); }
+    return rows;
+  },
+};
+const lvTag = f => { const l = leavingOf(f); return l && `${l.s} · ${day(l.t)}`; };
+// Find a movie: pick a mood, a length, an era, a score and a service (Ravi, 2026-12-05)
+const FIND = {
+  genre: ["Mood", [["", "Any"], ["Comedy", "Funny"], ["Thriller", "Tense"], ["Action", "Action"], ["Drama", "Drama"], ["Dramedy", "Bittersweet"], ["Romance", "Romantic"], ["Sci-Fi", "Sci-fi"], ["Horror", "Scary"], ["Family", "Family"], ["Animation", "Animated"], ["Crime", "Crime"], ["History", "True stories"], ["War", "War"]]],
+  len: ["Length", [["", "Any"], ["90", "Under 90 min"], ["120", "90 min to 2 hours"], ["999", "Over 2 hours"]]],
+  era: ["Era", [["", "Any"], ["new", "Last 5 years"], ["2000", "2000s and 2010s"], ["80", "'80s and '90s"], ["old", "Classics"]]],
+  score: ["Rotten Tomatoes", [["", "80% and up"], ["90", "90% and up"], ["95", "95% and up"]]],
+  svc: ["Service", null],
+};
+S.find = {};
+function findTest(f) {
+  const q = S.find, rt = f.rt || 0, m = f.runtime || 0, y = f.year || 0;
+  if (q.genre && !has(f, q.genre)) return false;
+  if (q.len === "90" && !(m && m < 90)) return false; if (q.len === "120" && !(m >= 90 && m <= 120)) return false; if (q.len === "999" && !(m > 120)) return false;
+  if (q.era === "new" && y < NOW_Y - 5) return false; if (q.era === "2000" && !(y >= 2000 && y < 2020)) return false; if (q.era === "80" && !(y >= 1980 && y < 2000)) return false; if (q.era === "old" && !(y && y < 1980)) return false;
+  if (q.score && rt < +q.score) return false;
+  if (q.svc && !f.offers[q.svc]) return false;
+  return true;
+}
+function chipRow(key, label, opts) { return { title: label, sub: "", films: opts.map(([v, l]) => ({ id: `f:${key}:${v}`, chip: key, val: v, title: l })), fixed: true, kind: "chip" }; }
+function findRows(all) {
+  const rows = Object.entries(FIND).map(([k, [label, opts]]) => chipRow(k, label, opts || [["", "Any"], ...S.on.map(x => [x, x])]));
+  const fs = all.filter(findTest).sort((a, b) => loved(b) - loved(a));
+  return [...rows, ...(fs.length ? allRows(fs, `${fs.length} film${fs.length === 1 ? "" : "s"} match`, "Best first", true) : [{ title: "No films match", sub: "Try fewer choices", films: [], fixed: true }])];
+}
+const SORTS = [["pop", "Popular"], ["rt", "Rotten Tomatoes"], ["new", "Newest"], ["az", "A to Z"]];
+S.find.sort = store.get("sort", "pop");
+const sortBy = fs => [...fs].sort(S.find.sort === "rt" ? (a, b) => (b.rt || 0) - (a.rt || 0) || loved(b) - loved(a) : S.find.sort === "new" ? (a, b) => (b.year || 0) - (a.year || 0) || loved(b) - loved(a)
+  : S.find.sort === "az" ? (a, b) => a.title.replace(/^(The|A|An) /, "").localeCompare(b.title.replace(/^(The|A|An) /, "")) : (a, b) => popOf(a) - popOf(b) || loved(b) - loved(a));
+function chipPick(c) {
+  if (c.chip === "sort") { S.find.sort = c.val; store.set("sort", c.val); } else S.find[c.chip] = c.val;
+  const r = S.row, col = S.col[r]; buildRows(true); S.row = r; S.col[r] = col; place(true); heroId = null; hero();
+}
+const chipOn = c => (S.find[c.chip] || "") === c.val;
+// a collection or a director opens as a grid, like a genre; Back returns to where you were
+function openPick(kind, id) { S.genreBack = { row: S.row, col: { ...S.col } }; S.genre = kind === "g" ? id : kind + ":" + id; S.row = 0; S.col = {}; heroId = null; S.zone = "rows"; solo(false); $("rowsIn").classList.add("leave"); setTimeout(buildRows, 170); }
+function pickTitle() { const [k, ...r] = S.genre.split(":"), id = r.join(":"); if (k === "c") { const c = D.collections.find(x => x.id === id); return c ? c.name : ""; } if (k === "d") return id; return S.genre; }
+function pickRows(films) {
+  const [k, ...r] = S.genre.split(":"), id = r.join(":");
+  if (k === "c") { const c = D.collections.find(x => x.id === id) || { films: [] }, fs = c.films.map(x => BY_ID[x]).filter(f => f && (shows(f) || Object.keys(f.offers).length));
+    return allRows(fs, c.name, `${fs.length} films, in order · Back to return`, true); }
+  if (k === "d") { const x = DIR[id] || { films: [] }, fs = x.films.map(i => BY_ID[i]).filter(f => f && shows(f));
+    return allRows(fs, id, `${fs.length} films on your services, newest first · Back to return`, true); }
+  const g = GENRES.find(x => x[0] === S.genre), fs = films.filter(g[2]).sort((a, b) => loved(b) - loved(a));
+  return allRows(fs, S.genre, `${fs.length} films · best first · Back to return`, true);
 }
 // a new mix each day (same all day, so things don't jump around), strong films still lean to the front
 const DAY = Math.floor(Date.now() / 864e5);
@@ -834,44 +1105,50 @@ function mix(rows) {
   return rows;
 }
 // All films: a plain grid, newest Oscars first; on a TV it's rows exactly one screen wide
-function perRow() {
+function perRow(kind) {
   const tr = document.createElement("div"); tr.className = "row"; tr.style.visibility = "hidden";
-  tr.innerHTML = `<div class="track"><button class="tile"></button></div>`; $("rowsIn").appendChild(tr);
+  tr.innerHTML = `<div class="track"><button class="tile${kind ? " " + (kind === "dir" ? "dirt" : kind) : ""}"></button></div>`; $("rowsIn").appendChild(tr);
   const t = tr.querySelector(".tile"), w = t.offsetWidth, g = parseFloat(getComputedStyle(t.parentElement).columnGap) || 0,
     vis = $("rows").clientWidth - 1.5 * (parseFloat(getComputedStyle(tr).paddingLeft) || 0);
   tr.remove(); return Math.max(1, Math.floor((vis + g) / (w + g)));
 }
-function allRows(films, title, sub) {
-  const fs = [...films].sort((a, b) => (b.oscar || 0) - (a.oscar || 0) || (a.more ? (a.pop || 0) - (b.pop || 0) : byRank(a, b))), n = document.body.classList.contains("ptr") ? fs.length : perRow(), rows = [];
-  for (let i = 0; i < fs.length; i += n) rows.push({ title: i ? "" : title || "All films", sub: i ? "" : sub || `${fs.length} films · newest Oscars first`, films: fs.slice(i, i + n), fixed: true });
+function allRows(films, title, sub, sorted, kind) {
+  const fs = sorted ? films : [...films].sort((a, b) => (b.oscar || 0) - (a.oscar || 0) || (a.more ? (a.pop || 0) - (b.pop || 0) : byRank(a, b))), n = document.body.classList.contains("ptr") ? fs.length : perRow(kind), rows = [];
+  for (let i = 0; i < fs.length; i += n) rows.push({ title: i ? "" : title || "All films", sub: i ? "" : sub || `${fs.length} films · newest Oscars first`, films: fs.slice(i, i + n), fixed: true, kind });
   return rows;
 }
 function buildRows(keep) {
+  document.body.classList.toggle("findmode", S.group === "find" && !S.svcView && !S.genre);
   document.body.classList.toggle("gridmode", S.group === "service" && !S.svcView);
   if (S.group === "service" && !S.svcView) { S.zone = S.zone === "nav" ? "nav" : "grid"; renderGrid(); renderNav(); return; }
-  const films = S.svcView ? D.films.filter(f => f.offers[S.svcView]) : D.films.filter(shows);
+  const films = S.svcView ? D.all.filter(f => f.offers[S.svcView]) : D.all.filter(shows);
   let rows = [];
-  const grid = (S.group === "all" || S.group === "watched" || !!S.genre) && !S.svcView;
+  const grid = (["all", "watched", "list", "directors", "collections", "find"].includes(S.group) || !!S.genre) && !S.svcView;
   document.body.classList.toggle("allmode", grid);
-  if (S.genre && !S.svcView) { const g = GENRES.find(x => x[0] === S.genre), fs = films.filter(g[2]);
-    rows = allRows(fs, S.genre, `${fs.length} films · newest Oscars first · Back for Home`); }
-  else if (S.group === "all" && !S.svcView) rows = allRows(films);
+  if (S.genre && !S.svcView) rows = pickRows(films);
+  else if (S.group === "all" && !S.svcView) rows = [chipRow("sort", "Sort by", SORTS.map(x => [x[0], x[1]])), ...allRows(sortBy(films), "All films", `${films.length} good films`, true)];
+  else if (S.group === "list" && !S.svcView) { const l = MINE.list.map(id => BY_ID[id]).filter(Boolean);
+    rows = l.length ? allRows(l, "My list", `${l.length} to watch · newest added first`, true) : []; }
+  else if (S.group === "directors" && !S.svcView) rows = allRows(D.directors.map(dirItem).filter(x => x.n), "Directors", `${D.directors.length} directors with three or more films here`, true, "dir");
+  else if (S.group === "collections" && !S.svcView) rows = allRows(D.collections.map(colItem).filter(x => x.n >= 2), "Collections", "Series and franchises, in order", true, "wide");
+  else if (S.group === "find" && !S.svcView) rows = findRows(films);
   else if (S.group === "watched" && !S.svcView) {   // everything you've rated or marked seen, on any service (Ravi, 2026-12-03)
-    const ws = [...D.films, ...D.more].filter(f => rated(f.id));
+    const ws = D.all.filter(f => rated(f.id));
     rows = ws.length ? allRows(ws, "Watched", `${ws.length} ${ws.length === 1 ? "film" : "films"} you've rated or seen · newest Oscars first`) : []; }
-  else if (S.group === "more" && !S.svcView) rows = moreRows(D.more.filter(shows));
-  else if (S.group !== "year") rows = homeRows(films, !S.svcView);
-  if (grid || (S.group === "more" && !S.svcView)) {}
-  else if (S.svcView) rows.unshift({ title: `Everything on ${S.svcView}`, sub: `${films.length} Oscar films`, films: [...films].sort(byRank), fixed: true });
-  else {
-    const years = [...new Set(films.map(f => f.oscar))].sort((a, b) => b - a);
+  else if (HUBS[S.group] && !S.svcView) rows = HUBS[S.group](films);
+  else if (S.group === "oscars" || S.svcView) rows = homeRows(S.svcView ? films : films.filter(f => !f.race && (f.noms || []).length), !S.svcView);
+  if (grid || (HUBS[S.group] && !S.svcView)) {}
+  else if (S.svcView) rows.unshift({ title: `Everything on ${S.svcView}`, sub: `${films.length} good films`, films: [...films].sort(byRank), fixed: true });
+  else if (S.group === "oscars") {   // then by year: each recent ceremony, older ones by decade
+    const past = films.filter(f => !f.race && (f.noms || []).length && f.oscar);
+    const years = [...new Set(past.map(f => f.oscar >= 2015 ? f.oscar : Math.floor(f.oscar / 10) * 10 + "s"))].sort((a, b) => parseInt(b) - parseInt(a));
     for (const y of years) {
-      const fs = films.filter(f => f.oscar === y).sort(byRank);
-      rows.push({ title: y === D.year ? `${y} · this year's race` : `${y} Oscars`, sub: y === D.year ? "Contenders streaming now" : `${fs.length} films`, films: fs, fixed: true });
+      const fs = past.filter(f => (f.oscar >= 2015 ? f.oscar : Math.floor(f.oscar / 10) * 10 + "s") === y).sort(byRank);
+      if (fs.length) rows.push({ title: `${y} Oscars`, sub: `${fs.length} film${fs.length === 1 ? "" : "s"}`, films: fs, fixed: true });
     }
   }
   const was = keep && S.rows[S.row] ? { t: S.rows[S.row].title, id: current() && current().id, row: S.row, col: S.col[S.row] || 0, cols: Object.fromEntries(S.rows.map((r, i) => [r.title, (r.films[S.col[i] || 0] || {}).id])) } : null;
-  S.rows = grid || S.group === "more" ? rows : mix(rows);
+  S.rows = S.group === "oscars" && !grid ? mix(rows) : rows;
   if (was) {   // same film stays focused after My list or thumbs change the rows
     S.col = {}; rows.forEach((r, i) => { const j = r.films.findIndex(f => f.id === was.cols[r.title]); if (j > 0) S.col[i] = j; });
     const i = rows.findIndex(r => r.title === was.t); if (i >= 0) S.row = i;
@@ -884,7 +1161,7 @@ function buildRows(keep) {
   S.row = Math.min(S.row, Math.max(0, rows.length - 1));
   $("rowsIn").innerHTML = rows.map((r, i) => `<div class="row${r.cls ? " " + r.cls : ""}" data-r="${i}" style="--i:${Math.min(i, 6)}">${r.title ? `<div class="row-h">${esc(r.title)} <small>${esc(r.sub)}</small>${udHint(i, rows.length)}</div>` : ""}<button class="rarr l" data-rarr="-1" aria-label="Scroll left">‹</button><button class="rarr r" data-rarr="1" aria-label="Scroll right">›</button><div class="track">${
     r.films.map((f, j) => tileHtml(r, i, f, j)).join("")}</div></div>`).join("")
-    || `<div class="empty">${S.group === "more" && !S.svcView ? (D.more.length ? "Nothing here. Turn on a service under Settings." : "More movies will show up after tonight's update.") : S.group === "watched" ? "Nothing here yet. On a film's page, choose Rate, then Like it, Love it or Seen it, and it shows up here." : D.films.length ? "Nothing here. Turn on a service under Settings." : "The film list didn't load today. Try Refresh app under Settings in a little while."}</div>`;
+    || `<div class="empty">${S.group === "list" ? "Nothing here yet. On a film's page, choose + My list, or press Up in Quick rate." : S.group === "watched" ? "Nothing here yet. On a film's page, choose Rate, then Like it, Love it or Seen it, and it shows up here." : D.films.length ? "Nothing here. Turn on a service under Settings." : "The film list didn't load today. Try Refresh app under Settings in a little while."}</div>`;
   M = null; applied = {}; focusEl = null;
   const ri = $("rowsIn"); ri.classList.remove("leave", "enter");
   if (!keep) { void ri.offsetWidth; ri.classList.add("enter"); clearTimeout(enterT); enterT = setTimeout(() => ri.classList.remove("enter"), 1400); }
@@ -893,7 +1170,7 @@ function buildRows(keep) {
 }
 function udHint(i, n) { const up = i > 0, dn = i < n - 1; return up || dn ? `<span class="ud">${up ? "<b>▲</b>" : ""}${dn ? "<b>▼</b>" : ""}<span>${up && dn ? "More rows above and below" : up ? "More rows above" : "More rows below"}</span></span>` : ""; }
 // ---------- By service: a box per service ----------
-const svcFilms = s => D.films.filter(f => f.offers[s]).sort(byRank);
+const svcFilms = s => D.all.filter(f => f.offers[s]).sort((a, b) => loved(b) - loved(a));
 let gridKey = "";
 function renderGrid() {
   // moving between boxes only moves the focus; rebuilding would repaint every poster (they flickered)
@@ -923,7 +1200,8 @@ function gridScroll() {
 function openSvc(i) { S.svcView = gridOrder()[i]; S.gi = i; S.row = 0; S.col = {}; heroId = null; S.zone = "rows"; buildRows(); }
 let enterT = 0;
 // switching grouping: the rows slip away, then the new ones come in
-function regroup(k) { S.group = k; S.svcView = null; S.genre = null; store.set("group2", k); S.row = 0; S.col = {}; heroId = null; $("rowsIn").classList.add("leave"); setTimeout(buildRows, 170); }
+function regroup(k) { const was = S.group; S.group = k; document.body.classList.toggle("qrmode", k === "rate"); if (k === "rate") { S.svcView = null; S.genre = null; store.set("group2", k); qrOpen(); return; }
+  if (was === "rate" && mineChanged) mineChanged = false; S.svcView = null; S.genre = null; store.set("group2", k); S.row = 0; S.col = {}; heroId = null; $("rowsIn").classList.add("leave"); setTimeout(buildRows, 170); }
 // sizes are read once (reading layout on every button press makes a TV stutter)
 let M = null, applied = {}, focusEl = null;
 function metrics() {
@@ -997,11 +1275,16 @@ function solo(on) {
   b.classList.toggle("solo", on); heroId = null;
 }
 function filmHead(f, short) {
-  if (f.genre) return `<div class="eyebrow">Browse by genre</div><div class="h-title">${esc(f.genre)}</div><div class="meta"><span>${f.n} Oscar films on your services</span></div>
+  if (f.chip) return `<div class="eyebrow">${f.chip === "sort" ? "All films" : "Find a movie"}</div><div class="h-title">${esc(f.title)}</div><div class="meta"><span>${f.chip === "sort" ? "Choose how to sort" : `${FIND[f.chip][0]} · OK to choose`}</span></div>`;
+  if (f.dir) return `<div class="eyebrow">Director</div><div class="h-title">${esc(f.title)}</div><div class="meta"><span>${f.n} film${f.n === 1 ? "" : "s"} on your services</span>${f.wins ? `<span>${f.wins} Oscar${f.wins === 1 ? "" : "s"} for these films</span>` : ""}</div>
+    ${short ? `<div class="desc">${esc(f.films.slice(0, 4).map(x => x.title).join(" · "))}</div><div class="hero-acts"><button class="hbtn" data-more="1">${PLAY}See all</button></div>` : ""}`;
+  if (f.col) return `<div class="eyebrow">Collection</div><div class="h-title">${esc(f.title)}</div><div class="meta"><span>${f.n} of ${f.all} films on your services</span></div>
+    ${short ? `<div class="desc">${esc(f.films.map(x => `${x.title}${x.year ? ` (${x.year})` : ""}`).slice(0, 5).join(" · "))}</div><div class="hero-acts"><button class="hbtn" data-more="1">${PLAY}See all</button></div>` : ""}`;
+  if (f.genre) return `<div class="eyebrow">Browse by genre</div><div class="h-title">${esc(f.genre)}</div><div class="meta"><span>${f.n} good films on your services</span></div>
     ${short ? `<div class="hero-acts"><button class="hbtn" data-more="1">${PLAY}See all</button></div>` : ""}`;
   const meta = [f.year, runtime(f.runtime), f.rating ? `<span class="tag">${esc(f.rating)}</span>` : "", rtHtml(f), (f.gs || f.genres || []).slice(0, 3).join(" · ")].filter(Boolean);
   if (f.offers && awayOf(f)) meta.push(`<span class="awaynote">Not on your services · on ${esc(Object.keys(f.offers).slice(0, 2).join(", "))}</span>`);
-  const eb = f.more ? `<div class="eyebrow">${f.pop <= 60 ? "Popular this week" : f.year && f.year <= NOW_Y - 20 ? "A classic" : "More movies"}${f.rt >= 95 ? " · A critics' favorite" : ""}</div>` : `<div class="eyebrow">${STATUE}${esc(oscarLine(f))}</div>`;
+  const eb = f.more && !(f.noms || []).length ? `<div class="eyebrow">${f.pop <= 60 ? "Popular this week" : f.year && f.year <= NOW_Y - 20 ? "A classic" : "More movies"}${f.rt >= 95 ? " · A critics' favorite" : ""}</div>` : `<div class="eyebrow">${STATUE}${esc(oscarLine(f))}</div>`;
   const lv = f.offers && leavingOf(f); if (lv) meta.push(`<span class="awaynote">Leaving ${esc(lv.s)} ${day(lv.t)}${lv.stays.length ? ` · stays on ${esc(lv.stays[0])}` : ""}</span>`);
   return `${eb}<div class="h-title${f.title.length > 34 ? " long" : ""}">${esc(f.title)}</div><div class="meta">${meta.map(m => `<span>${m}</span>`).join("")}</div>
     ${short ? "" : seriesHtml(f)}${short && f.desc ? `<div class="desc">${esc(f.desc)}</div>` : ""}${short ? `<div class="hero-acts"><button class="hbtn" data-more="1">${PLAY}More info</button></div>` : ""}`;
@@ -1016,24 +1299,35 @@ function seriesHtml(f) {
 const firstOf = f => f.series && f.series.firstId && BY_ID[f.series.firstId];
 
 // ---------- nav ----------
-const NAV = [["home", "Home"], ["more", "More movies"], ["service", "By service"], ["year", "By Oscar year"], ["all", "All films"], ["watched", "Watched"], ["services", "Settings"]];
+// Watch Good Movies (Ravi, 2026-12-05): one pool of good films, with the Oscars as two of its pages
+const NAV = [["home", "Home"], ["new", "New"], ["popular", "Popular"], ["leaving", "Leaving soon"], ["race", "This year's Oscars"], ["oscars", "Oscar films"],
+  ["collections", "Collections"], ["directors", "Directors"], ["find", "Find a movie"], ["rate", "Quick rate"], ["service", "By service"], ["all", "All films"],
+  ["list", "My list"], ["watched", "Watched"], ["services", "Settings"]];
+const NAV_SEP = { race: 1, collections: 1, find: 1, service: 1, list: 1, services: 1 };
+// the app's mark: a play button in a frame (Watch Good Movies, Ravi 2026-12-05); the Oscar pages keep the statuette
+const MARK = `<svg class="wgm" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="var(--gold)" d="M10 8.6v6.8l5.6-3.4z"/></svg>`;
 const BURGER = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M3 6h18M3 12h18M3 18h18"/></svg>`;
 const ic = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="${d}"/></svg>`;
 const NAV_ICON = {
   home: ic("M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8"), more: ic("M12 3.5l2.5 5.3 5.8.7-4.3 4 1.1 5.7L12 16.4l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"),
   service: ic("M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"), year: ic("M4 6h16v14H4zM4 10h16M8 3.5v4M16 3.5v4"),
   all: ic("M4 5h4v4H4zM10 5h4v4h-4zM16 5h4v4h-4zM4 11h4v4H4zM10 11h4v4h-4zM16 11h4v4h-4zM4 17h4v2H4zM10 17h4v2h-4z"),
-  watched: ic("M4.5 12.5l4.5 4.5L19.5 6.5"), services: ic("M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM19.4 13.5l1.6 1.2-1.8 3.1-1.9-.7a7.3 7.3 0 0 1-2.1 1.2l-.3 2H9.1l-.3-2a7.3 7.3 0 0 1-2.1-1.2l-1.9.7-1.8-3.1 1.6-1.2a7.4 7.4 0 0 1 0-3l-1.6-1.2 1.8-3.1 1.9.7a7.3 7.3 0 0 1 2.1-1.2l.3-2h3.8l.3 2a7.3 7.3 0 0 1 2.1 1.2l1.9-.7 1.8 3.1-1.6 1.2a7.4 7.4 0 0 1 0 3z"),
+  watched: ic("M4.5 12.5l4.5 4.5L19.5 6.5"), new: ic("M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"),
+  popular: ic("M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.2 1-3.6 2-4.6.3 1.6 1.2 2.6 2.2 2.8C10.5 8.7 11.2 5.6 12 3z"), leaving: ic("M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"),
+  race: ic("M12 3.5c1.6 0 2.6 1.2 2.6 2.6 0 1.5-1.1 2.6-2.6 2.6S9.4 7.6 9.4 6.1c0-1.4 1-2.6 2.6-2.6zM10 9.6h4l-.6 6h-2.8zM9 17.5h6M8.5 20.5h7"), oscars: ic("M7 4h10v4a5 5 0 0 1-10 0zM7 6H4.5a2.5 2.5 0 0 0 2.8 3M17 6h2.5a2.5 2.5 0 0 1-2.8 3M12 13v4M8.5 20.5h7M9.5 17h5"),
+  collections: ic("M4 7h16v13H4zM6 4h12M8 7V4.5M16 7V4.5"), directors: ic("M4 9h13v10H4zM17 12l4-2.5v8L17 15M6 9l2-4M10.5 9l2-4"),
+  find: ic("M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5 21 21"), rate: ic("M7 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9.5 12l2 2 3.5-4"),
+  list: ic("M12 5v14M5 12h14"), services: ic("M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM19.4 13.5l1.6 1.2-1.8 3.1-1.9-.7a7.3 7.3 0 0 1-2.1 1.2l-.3 2H9.1l-.3-2a7.3 7.3 0 0 1-2.1-1.2l-1.9.7-1.8-3.1 1.6-1.2a7.4 7.4 0 0 1 0-3l-1.6-1.2 1.8-3.1 1.9.7a7.3 7.3 0 0 1 2.1-1.2l.3-2h3.8l.3 2a7.3 7.3 0 0 1 2.1 1.2l1.9-.7 1.8 3.1-1.6 1.2a7.4 7.4 0 0 1 0 3z"),
 };
 function renderNav() {
   const cur = NAV.find(n => n[0] === S.group);
-  $("nav").innerHTML = `<button class="burger${S.zone === "nav" ? " focus" : ""}" data-burger="1" aria-label="Menu">${BURGER}</button><div class="brand">${STATUE}<span>Oscars <b>Watch</b></span></div>` +
-    `<span class="sect">${esc(S.genre || S.svcView || (cur ? cur[1] : ""))}</span>` +
-    `<span class="count">${S.genre ? `${esc(S.genre)} · Back for Home` : S.svcView ? `${esc(S.svcView)} · ${svcFilms(S.svcView).length} films · Back for all services` : S.group === "more" ? `${D.more.filter(f => svcsOf(f).length).length} more movies on ${S.on.length} services` : `${new Set(D.films.filter(f => svcsOf(f).length).map(f => f.title)).size} films on ${S.on.length} services`}</span>`;
+  $("nav").innerHTML = `<button class="burger${S.zone === "nav" ? " focus" : ""}" data-burger="1" aria-label="Menu">${BURGER}</button><div class="brand">${MARK}<span>Watch <b>Good Movies</b></span></div>` +
+    `<span class="sect">${esc(S.genre ? pickTitle() : S.svcView || (cur ? cur[1] : ""))}</span>` +
+    `<span class="count">${S.genre ? `Back to ${esc((NAV.find(n => n[0] === S.group) || [, "Home"])[1])}` : S.svcView ? `${svcFilms(S.svcView).length} films · Back for all services` : `${D.all.filter(f => svcsOf(f).length).length} good films on ${S.on.length} services`}</span>`;
   renderSide();
 }
 function renderSide() {
-  $("side").innerHTML = `<div class="brand">${STATUE}<span>Oscars <b>Watch</b></span></div>` + NAV.map(([k, l], i) => `${k === "services" ? `<div class="sep"></div>` : ""}<button class="side-item${k === S.group ? " cur" : ""}${S.zone === "side" && i === S.side ? " focus" : ""}" data-side="${i}">${NAV_ICON[k] || ""}<span>${l}</span></button>`).join("") +
+  $("side").innerHTML = `<div class="brand">${MARK}<span>Watch <b>Good Movies</b></span></div>` + NAV.map(([k, l], i) => `${NAV_SEP[k] ? `<div class="sep"></div>` : ""}<button class="side-item${k === S.group ? " cur" : ""}${S.zone === "side" && i === S.side ? " focus" : ""}" data-side="${i}">${NAV_ICON[k] || ""}<span>${l}</span></button>`).join("") +
     `<div class="shint">▲ ▼ to choose · ▶ or Back to close</div>`;
 }
 function navFocus() { const b = document.querySelector(".burger"); if (b) b.classList.toggle("focus", S.zone === "nav"); }
@@ -1042,18 +1336,20 @@ function navFocus() { const b = document.querySelector(".burger"); if (b) b.clas
 function openSide() {
   if (S.zone === "side") return;
   S.sideFrom = S.zone; S.zone = "side"; S.side = Math.max(0, NAV.findIndex(n => n[0] === S.group));
-  solo(false); renderSide(); $("side").classList.add("open"); navFocus();
+  solo(false); renderSide(); $("side").classList.add("open"); document.body.classList.add("sideopen"); navFocus();
+  const fi = $("side").querySelector(".focus"); if (fi) fi.scrollIntoView({ block: "nearest" });
   document.querySelectorAll(".row.cur").forEach(r => r.classList.remove("cur")); if (S.group === "service" && !S.svcView) renderGrid();
 }
 function closeSide() {
-  $("side").classList.remove("open"); S.zone = S.sideFrom === "nav" ? "nav" : S.group === "service" && !S.svcView ? "grid" : "rows";
+  $("side").classList.remove("open"); document.body.classList.remove("sideopen"); S.zone = S.sideFrom === "nav" ? "nav" : S.group === "rate" ? "qr" : S.group === "service" && !S.svcView ? "grid" : "rows";
   if (S.zone === "grid") renderGrid(); else place(); navFocus(); renderSide();
 }
 function sidePick(i) {
-  const k = NAV[i][0]; $("side").classList.remove("open");
+  const k = NAV[i][0]; $("side").classList.remove("open"); document.body.classList.remove("sideopen");
   if (k === "services") { S.zone = "rows"; renderSide(); openServices(); return; }
-  S.zone = k === "service" ? "grid" : "rows";
-  if (k !== S.group || S.svcView || S.genre) regroup(k); else { renderSide(); if (S.zone === "grid") renderGrid(); else place(); }
+  if ($("svcPage").classList.contains("open")) { $("svcPage").classList.remove("open"); S.svcView = null; S.genre = null; }
+  S.zone = k === "service" ? "grid" : k === "rate" ? "qr" : "rows";
+  if (k !== S.group || S.svcView || S.genre || k === "rate") regroup(k); else { renderSide(); if (S.zone === "grid") renderGrid(); else place(); }
   navFocus();
 }
 
@@ -1064,7 +1360,7 @@ function openDetail(f, from) {
   $("dbd").style.backgroundImage = "";
   const acts = actsHtml(f);
   let aw = "";
-  if (f.more) aw = "";
+  if (!f.race && !(f.noms || []).length) aw = "";
   else if (f.race) aw = `<div class="sec-h">Chance of a nomination · Gold Derby</div><div class="awards">${f.race.slice(0, 8).map(r =>
       `<div><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(SHORT[r.cat] || r.cat)}</span><span class="bar"><i style="width:${r.nom}%"></i></span><span class="pct">${r.nom}%</span></div>`).join("")}</div>`;
   else { const w = f.wins || [], rest = (f.noms || []).filter(c => !w.includes(c));
@@ -1075,7 +1371,7 @@ function openDetail(f, from) {
   d.classList.toggle("cast", !!strip); $("cstrip").innerHTML = strip;
   $("dwrap").innerHTML = `<div class="dside"><div class="dposter" id="dposter"></div>${side}</div><div class="dmain">${filmHead(f, false)}
     ${f.desc ? `<div class="desc logline" data-full="1">${esc(f.desc)}</div><div class="readmore">${document.body.classList.contains("ptr") ? "Tap to read it all" : "▲ Up, then OK, to read it all"}</div>` : ""}${castBlock(f)}
-    <div class="acts" id="acts">${acts}</div>
+    <div class="acts" id="acts">${acts}</div>${linksHtml(f)}
     ${on.length ? "" : `<div class="note">Not on any of your services. Turn one on under Settings.</div>`}
     ${off.length ? `<div class="also">${on.length ? "Also on" : "On"} ${esc(off.join(", "))} · not in your services</div>` : ""}
     <div class="aw">${aw}</div></div>`;
@@ -1308,6 +1604,14 @@ function rateIdx() { return [...document.querySelectorAll("#dwrap .act")].findIn
 function closeRate() { if (!(S.rateOpen || S.watchOpen) || !S.detail) return false; const w = S.watchOpen; S.rateOpen = S.watchOpen = false;
   $("acts").innerHTML = actsHtml(S.detail); S.dfocus = w ? watchIdx() : rateIdx(); focusAct(); return true;
 }
+function linksHtml(f) {
+  const l = [], c = COL_OF[f.id];
+  for (const n of f.director || []) if (DIR[n] && DIR[n].films.length >= 3) l.push(`<button class="lnk" data-lnk="d:${esc(n)}">More from ${esc(n)}</button>`);
+  if (c) l.push(`<button class="lnk" data-lnk="c:${esc(c.id)}">${esc(c.name)} · ${c.films.length} films</button>`);
+  return l.length ? `<div class="links" id="links">${l.join("")}</div>` : "";
+}
+function goLink(v) { const i = v.indexOf(":"); closeDetail(); setTimeout(() => openPick(v.slice(0, i), v.slice(i + 1)), 120); }
+function focusLinks() { document.querySelectorAll("#dwrap .lnk").forEach((a, i) => a.classList.toggle("focus", S.dsub === "links" && i === S.lfocus)); }
 function focusAct() { document.querySelectorAll("#dwrap .act").forEach((a, i) => a.classList.toggle("focus", S.dsub === "acts" && i === S.dfocus));
   const l = document.querySelector("#dwrap .logline"); if (l) l.classList.toggle("focus", S.dsub === "desc"); }
 // pop-ups over the film page: the whole description, or the film's videos
@@ -1326,7 +1630,7 @@ function openVids() { const f = S.detail, vs = vidsOf(f); if (vs.length < 2) { p
 const vidsOf = f => { const vs = (f.vids || []).filter(v => v.v); if (f.yt && !vs.some(v => v.v === f.yt)) vs.unshift({ k: "Trailer", n: "Main trailer", v: f.yt }); return vs; };
 function vidFocus() { const l = $("vlist"); if (!l) return; [...l.children].forEach((b, j) => b.classList.toggle("focus", j === POP.i && !document.body.classList.contains("ptr")));
   const t = l.children[0], step = t ? t.offsetWidth + (parseFloat(getComputedStyle(l).columnGap) || 0) : 0; if (!document.body.classList.contains("ptr")) l.style.transform = `translate3d(${-Math.max(0, POP.i - 2) * step}px,0,0)`; }
-function closeDetail() { clipStop(); const back = S.zone === "detail" && !document.body.classList.contains("ptr") ? focusEl : null; fly(back, $("dposter"), true);
+function closeDetail() { if (S.group === "rate" && !S.genre) { clipStop(); $("detail").classList.remove("open"); S.detail = null; S.zone = "qr"; return; } clipStop(); const back = S.zone === "detail" && !document.body.classList.contains("ptr") ? focusEl : null; fly(back, $("dposter"), true);
   $("detail").classList.remove("open"); S.detail = null; S.zone = "rows"; place();
   if (mineChanged) { mineChanged = false; setTimeout(() => { if (S.zone === "rows") buildRows(true); }, 460); } }
 function launch(f, s) {
@@ -1343,18 +1647,19 @@ function openServices() {
   S.zone = "svc"; S.svcFocus = 0; renderServices();
   const p = $("svcPage"); p.classList.add("open");
 }
+const sw = on => `<span class="sw${on ? " on" : ""}" aria-hidden="true"><i></i></span>`;
 function renderServices() {
-  const cnt = s => D.films.filter(f => f.offers[s]).length, order = gridOrder(), n = order.length, free = D.free || [];
+  const cnt = s => D.all.filter(f => f.offers[s]).length, order = gridOrder(), n = order.length, free = D.free || [];
   const logo = s => { const ic = ICONS[s]; return ic ? `<span class="logo" style="background:${ic[0]}">${ic[1]}<span class="ck">✓</span></span>` : `<span class="logo" style="background:var(--panel)"><b class="wm">${esc(s)}</b><span class="ck">✓</span></span>`; };
   const btn = (s, i) => `<button class="svc${S.on.includes(s) ? " on" : ""}${S.svcFocus === i ? " focus" : ""}" data-svc-i="${i}" aria-pressed="${S.on.includes(s)}">${logo(s)}<span class="n">${esc(s)}</span><span class="c">${S.on.includes(s) ? cnt(s) + " films" : "Off"}</span></button>`;
   const paidN = n - free.length;
-  $("svcBox").innerHTML = `<h2>Settings</h2><div class="svc-h">Your streaming services</div><p>Oscars Watch helps you find great Oscar-winning and Oscar-nominated films. It doesn't host or play any movies: choosing one opens it in that service's own app, with your own account. Pick the services you have, and the app only shows films you can watch.</p><div class="svc-grid"><div class="svc-sub">Paid</div>${
+  $("svcBox").innerHTML = `<h2>Settings</h2><div class="svc-h">Your streaming services</div><p>Watch Good Movies helps you find good films to watch, from this year's Oscar race to classics. It doesn't host or play any movies: choosing one opens it in that service's own app, with your own account. Pick the services you have, and the app only shows films you can watch.</p><div class="svc-grid"><div class="svc-sub">Paid</div>${
     order.slice(0, paidN).map((s, i) => btn(s, i)).join("")}${free.length ? `<div class="svc-sub">Free${free.some(s => /Kanopy|Hoopla/.test(s)) ? " · Kanopy and Hoopla need a library card" : ""}</div>` + order.slice(paidN).map((s, i) => btn(s, paidN + i)).join("") : ""}
   </div><div class="svc-acts"><button class="done${S.svcFocus === n ? " focus" : ""}" data-done="1">Done</button></div>
-  <div class="svc-h" style="margin-top:calc(var(--s)*2.4)">Viewing options</div><div class="opts">
-    <button class="opt${S.svcFocus === n + 1 ? " focus" : ""}" data-others="1"><b>Films on other services</b><span class="val">${S.others ? "Shown" : "Hidden"}</span><small>Also show films on services you don't have, dimmed, with the service named under the poster.</small></button>
-    <button class="opt${S.svcFocus === n + 2 ? " focus" : ""}" data-seen="1"><b>Watched films</b><span class="val">${{ show: "Shown", dim: "Dimmed", hide: "Hidden" }[S.seen]}</span><small>Films you've rated or marked seen. Dim or hide them so the rest stand out. They're always under Watched.</small></button>
-    <button class="opt${S.svcFocus === n + 3 ? " focus" : ""}" data-clips="1"><b>Background clips</b><span class="val">${CLIPS.on ? "On" : "Off"}</span><small>A silent trailer plays behind a film's title after a few seconds.</small></button>
+  <div class="svc-h" style="margin-top:calc(var(--s)*2.4)">Viewing options</div>${MINE.hide.length || MINE.no.length ? `<p>${MINE.hide.length} film${MINE.hide.length === 1 ? "" : "s"} marked "Not for me" in Quick rate are hidden. <button class="done small" data-unhide="1">Show them again</button></p>` : ""}<div class="opts">
+    <button class="opt${S.svcFocus === n + 1 ? " focus" : ""}" data-others="1"><b>Films on other services</b><span class="val">${sw(S.others)}${S.others ? "Shown" : "Hidden"}</span><small>Also show films on services you don't have, dimmed, with the service named under the poster.</small></button>
+    <button class="opt${S.svcFocus === n + 2 ? " focus" : ""}" data-seen="1"><b>Watched films</b><span class="val"><span class="seg">${["show", "dim", "hide"].map(k => `<i${S.seen === k ? ' class="on"' : ""}>${{ show: "Shown", dim: "Dimmed", hide: "Hidden" }[k]}</i>`).join("")}</span></span><small>Films you've rated or marked seen. Dim or hide them so the rest stand out. They're always under Watched.</small></button>
+    <button class="opt${S.svcFocus === n + 3 ? " focus" : ""}" data-clips="1"><b>Background clips</b><span class="val">${sw(CLIPS.on)}${CLIPS.on ? "On" : "Off"}</span><small>A silent trailer plays behind a film's title after a few seconds.</small></button>
     <button class="opt${S.svcFocus === n + 4 ? " focus" : ""}" data-refresh="1"><b>Refresh app</b><span class="val">↻ Refresh</span><small>Loads the newest films and design. ${esc(updatedText())}${CLIPS.log.length ? ` Last clip: ${esc(CLIPS.log.join(", "))}.` : ""}</small></button>
   </div>
   <div class="svc-foot"><button class="done${S.svcFocus === n + 5 ? " focus" : ""}" data-oldlist="1">Older versions of this app ${S.oldOpen ? "▴" : "▾"}</button>${S.oldOpen ? OLD.map(([l], j) => `<button class="done small${S.svcFocus === n + 6 + j ? " focus" : ""}" data-old="${j}">${esc(l)}</button>`).join("") + `<span class="note">Each earlier look, with today's films. Press Back on its home screen to come back here.</span>` : ""}</div>`;
@@ -1369,8 +1674,9 @@ function closeServices() { if (S.first) { S.first = false; store.set("setup1", 1
 
 // ---------- remote / keyboard ----------
 function move(dx, dy) {
+  if (S.zone === "qr") { if (dx || dy) qrAct(dx > 0 ? "seen" : dx < 0 ? "no" : dy < 0 ? "list" : "hide"); return; }
   if (S.zone === "side") {
-    if (dy) { S.side = Math.max(0, Math.min(NAV.length - 1, S.side + dy)); renderSide(); }
+    if (dy) { S.side = Math.max(0, Math.min(NAV.length - 1, S.side + dy)); renderSide(); const fi = $("side").querySelector(".focus"); if (fi) fi.scrollIntoView({ block: "nearest" }); }
     else if (dx > 0) closeSide();
     return;
   }
@@ -1414,6 +1720,9 @@ function move(dx, dy) {
     }
     if (S.dsub === "desc") { if (dy > 0) { S.dsub = "acts"; focusAct(); } return; }
     if (dy < 0) { const l = d.querySelector(".logline.clamped"); if (l) { S.dsub = "desc"; focusAct(); l.scrollIntoView({ block: "nearest", behavior: "smooth" }); } return; }
+    if (S.dsub === "links") { const n = document.querySelectorAll("#dwrap .lnk").length;
+      if (dy < 0) { S.dsub = "acts"; focusLinks(); focusAct(); } else if (dx) { S.lfocus = Math.max(0, Math.min(n - 1, S.lfocus + dx)); focusLinks(); } return; }
+    if (dy > 0 && document.querySelector("#dwrap .lnk")) { S.dsub = "links"; S.lfocus = 0; focusAct(); focusLinks(); document.querySelector("#dwrap .lnk").scrollIntoView({ block: "nearest", behavior: "smooth" }); return; }
     if (dy > 0 && S.sim && S.sim.length) { S.dsub = "more"; d.classList.add("down"); focusAct(); moreFocus(); return; }
     const n = document.querySelectorAll("#dwrap .act").length; if (dx) S.dfocus = Math.max(0, Math.min(n - 1, S.dfocus + dx)); focusAct(); return; }
   if (S.zone === "nav") {
@@ -1425,16 +1734,17 @@ function move(dx, dy) {
   if (dy) {
     if (dy < 0 && S.row === 0) { solo(false); S.zone = "nav"; S.nav = NAV.findIndex(n => n[0] === S.group); navFocus(); place(); return; }
     const from = S.row; S.row = Math.max(0, Math.min(S.rows.length - 1, S.row + dy));
-    if ((S.group === "all" || S.group === "watched" || S.genre) && !S.svcView && S.row !== from) S.col[S.row] = Math.min(S.col[from] || 0, S.rows[S.row].films.length - 1);
+    if (document.body.classList.contains("allmode") && S.row !== from) S.col[S.row] = Math.min(S.col[from] || 0, Math.max(0, S.rows[S.row].films.length - 1));
   }
   if (dx < 0 && !dy && !(S.col[S.row] || 0) && !document.body.classList.contains("ptr")) { openSide(); return; }
   if (dy) solo(false); if (dx) solo(true);
   if (dx) { const r = S.rows[S.row]; if (r) S.col[S.row] = Math.max(0, Math.min(r.films.length - 1, (S.col[S.row] || 0) + dx)); }
   place();
 }
-function openItem(f, tile) { if (!f) return; if (f.genre) openGenre(f.genre); else openDetail(f, tile); }
+function openItem(f, tile) { if (!f) return; if (f.chip) chipPick(f); else if (f.genre) openGenre(f.genre); else if (f.col) openPick("c", f.col); else if (f.dir) openPick("d", f.dir); else openDetail(f, tile); }
 // a genre opens as a grid like All films; Back returns to the same spot on Home
-function openGenre(g) { S.genreBack = { row: S.row, col: { ...S.col } }; S.genre = g; S.row = 0; S.col = {}; heroId = null; S.zone = "rows"; solo(false); $("rowsIn").classList.add("leave"); setTimeout(buildRows, 170); }
+function openGenre(g) { openPick("g", g); }
+function openGenreOld(g) { S.genreBack = { row: S.row, col: { ...S.col } }; S.genre = g; S.row = 0; S.col = {}; heroId = null; S.zone = "rows"; solo(false); $("rowsIn").classList.add("leave"); setTimeout(buildRows, 170); }
 function closeGenre() { const b = S.genreBack || { row: 0, col: {} }; S.genre = null; S.row = b.row; S.col = b.col; heroId = null; S.zone = "rows"; buildRows(); }
 function select() {
   if (S.zone === "rows") openItem(current());
@@ -1442,6 +1752,8 @@ function select() {
   else if (S.zone === "side") sidePick(S.side);
   else if (S.zone === "pop") { if (POP.vids) { const v = POP.vids[POP.i]; closePop(); if (v) { paused = false; playTrailer(S.detail, v.v); } } else closePop(); }
   else if (S.zone === "detail" && S.dsub === "desc") openFull();
+  else if (S.zone === "detail" && S.dsub === "links") { const a = document.querySelectorAll("#dwrap .lnk")[S.lfocus]; if (a) goLink(a.dataset.lnk); }
+  else if (S.zone === "qr") qrAct("open");
   else if (S.zone === "grid") openSvc(S.gi);
   else if (S.zone === "trailer") pauseTrailer();
   else if (S.zone === "detail" && S.dsub === "more") { const x = S.sim[S.mfocus]; if (x) openDetail(x, null); }
@@ -1464,7 +1776,8 @@ window.tvBack = function () {
   if (wake()) return true;
   if (S.zone === "pop") { closePop(); return true; }
   if (S.zone === "side") { if (S.group !== "home") { sidePick(0); return true; } closeSide(); return false; }
-  if (S.zone === "detail" && S.dsub === "desc") { S.dsub = "acts"; focusAct(); return true; }
+  if (S.zone === "detail" && (S.dsub === "desc" || S.dsub === "links")) { S.dsub = "acts"; focusAct(); focusLinks(); return true; }
+  if (S.zone === "qr") { openSide(); return true; }
   if (S.zone === "svc") { closeServices(); return true; }
   if (S.zone === "trailer") { stopTrailer(); return true; }
   if (S.zone === "detail" && S.dsub === "more") { S.dsub = "acts"; $("detail").classList.remove("down"); moreFocus(); focusAct(); return true; }
@@ -1499,7 +1812,10 @@ let wokeAt = 0;
 document.addEventListener("pointerdown", e => { if (wake()) { wokeAt = performance.now(); e.preventDefault(); } }, true);
 document.addEventListener("click", e => {
   if (performance.now() - wokeAt < 600) return;
-  const t = e.target.closest("[data-pclose],[data-sim],[data-rarr],[data-back],[data-more],.tile,[data-nav],[data-burger],[data-side],[data-sclose],[data-vid],[data-full],.pop,[data-svc-i],[data-done],[data-refresh],[data-clips],[data-others],[data-seen],[data-oldlist],[data-old],[data-g],.act"); if (!t) return;
+  const t = e.target.closest("[data-pclose],[data-sim],[data-rarr],[data-back],[data-more],.tile,[data-nav],[data-burger],[data-side],[data-sclose],[data-vid],[data-full],[data-lnk],[data-unhide],[data-qr],.pop,[data-svc-i],[data-done],[data-refresh],[data-clips],[data-others],[data-seen],[data-oldlist],[data-old],[data-g],.act"); if (!t) return;
+  if (t.dataset.unhide) { MINE.hide = []; MINE.no = []; store.set("hide", []); store.set("qrno", []); renderServices(); return; }
+  if (t.dataset.lnk) { goLink(t.dataset.lnk); return; }
+  if (t.dataset.qr) { qrAct(t.dataset.qr); return; }
   if (t.dataset.burger) { if (S.zone === "side") closeSide(); else openSide(); return; }
   if (t.dataset.side != null) { S.side = +t.dataset.side; sidePick(S.side); return; }
   if (t.dataset.sclose) { closeSide(); return; }
@@ -1551,7 +1867,9 @@ addEventListener("resize", () => { clearTimeout(rsT); rsT = setTimeout(() => { M
 
 // ---------- start ----------
 fetch("tv.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
-  D = d; D.more = D.more || []; D.films.forEach(f => BY_ID[f.id] = f); D.more.forEach(f => BY_ID[f.id] = f);
+  D = d; D.more = D.more || []; D.films.forEach(f => BY_ID[f.id] = f); D.more.forEach(f => BY_ID[f.id] = f); D.mixed = D.more.filter(f => f.mx); D.more = D.more.filter(f => !f.mx); D.all = D.films.concat(D.more);
+  D.directors = D.directors || []; D.collections = D.collections || [];
+  D.collections.forEach(c => c.films.forEach(id => { if (!COL_OF[id]) COL_OF[id] = c; })); D.directors.forEach(x => DIR[x.name] = x);
   D.services.sort(byOrder); if (D.free) D.free.sort(byOrder);
   S.on = S.on.filter(s => D.services.includes(s));
   $("loading").remove();
