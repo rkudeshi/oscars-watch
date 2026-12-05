@@ -1180,8 +1180,13 @@ function pickRows(films) {
         if (f && shows(f)) return f;
         return { id: `x:${c.id}:${i}`, stub: 1, title: f ? f.title : p.t, year: f ? f.year : p.d && +p.d.slice(0, 4), d: p.d, poster: f ? f.poster : p.p, other: f && Object.keys(f.offers) }; })
       : c.films.map(x => BY_ID[x]).filter(f => f && shows(f));
-    const on = all.filter(f => !f.stub).length;
-    const rows = allRows(all, c.name, `${on} of ${all.length} films on your services, in order · Back to return`, true);
+    const on = all.filter(f => !f.stub);
+    // a series you watch in order (Star Wars, Toy Story) keeps its gaps visible; a long franchise (Bond, Marvel) puts what
+    // you can stream first and the rest in a dimmed row below (Ravi, 2026-12-05)
+    const long = all.length > 12 && on.length < all.length;
+    const rows = long ? [...allRows(on, c.name, `${on.length} of ${all.length} films on your services, in order · Back to return`, true),
+                         ...allRows(all.filter(f => f.stub), "Also in the series", "Not streaming on your services", true)]
+      : allRows(all, c.name, `${on.length} of ${all.length} films on your services, in order · Back to return`, true);
     rows.forEach(r => { r.cls = "lvrow"; r.tag = stubTag; });
     return rows; }
   if (k === "d") { const x = DIR[id] || { films: [] }, fs = x.films.map(i => BY_ID[i]).filter(f => f && shows(f));
