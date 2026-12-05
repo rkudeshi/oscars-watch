@@ -6,7 +6,7 @@ eight paid services, with posters, backdrops and each service's Android TV deep 
 Usage: python3 tv.py --site ../site      (reads site/index.html from public.py, writes site/tv/tv.json)
 Keeps JustWatch ids for past films in tv_cache.json next to this file, so daily runs only look up new films.
 """
-import argparse, datetime, glob, gzip, io, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
+import argparse, datetime, glob, gzip, io, json, os, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -961,6 +961,29 @@ def add_series(films):
                                          "firstId": by_tmdb.get(s["first"]["tmdb"]) if s.get("n", 1) > 1 else None}.items() if v}
 
 
+PICKS = os.path.join(HERE, "picks.json")
+
+
+def add_picks(films):
+    """Ravi's picks: his Letterboxd 4.5 and 5 star films (builder/picks.json), matched by title and year (Ravi, 2026-12-05)."""
+    path = PICKS
+    if not os.path.exists(path):
+        return
+    def key(t):
+        t = unicodedata.normalize("NFKD", t or "").encode("ascii", "ignore").decode().lower().replace("&", "and")
+        return re.sub(r"[^a-z0-9]", "", t)
+    by = {}
+    for f in films:
+        by.setdefault(key(f.get("title")), []).append(f)
+    n = 0
+    for title, year, stars, when in json.load(open(path))["films"]:
+        for f in by.get(key(title), []):
+            if abs((f.get("year") or 0) - year) <= 1:
+                f["pk"], f["pkd"] = stars, when; n += 1
+                break
+    print(f"tv: {n} of Ravi's picks are in the app", file=sys.stderr)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--site", required=True, help="site folder from public.py (reads index.html, writes tv/tv.json)")
@@ -1024,6 +1047,20 @@ def main():
             pool = fresh
     oscar_jw = {f["jw"] for f in films if f.get("jw")}
     more = [{"id": "m-" + j, "jw": j, "title": "", "more": p} for j, p in pool.items() if j not in oscar_jw]
+    # Ravi's picks (his Letterboxd 4.5 and 5 star films) come in even when they aren't in the pool (Ravi, 2026-12-05)
+    picks = json.load(open(PICKS))["films"] if os.path.exists(PICKS) else []
+    todo = [x for x in picks if f"pk:{x[0]}|{x[1]}" not in cache] if not a.quick else []
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        for x, jid in zip(todo, ex.map(lambda x: find_jw(x[0], None, x[1]), todo)):
+            if jid is not False:
+                cache[f"pk:{x[0]}|{x[1]}"] = jid
+    have = oscar_jw | set(pool)
+    pick_jw = {cache.get(f"pk:{x[0]}|{x[1]}") for x in picks} - {None}
+    for x in picks:
+        j = cache.get(f"pk:{x[0]}|{x[1]}")
+        if j and j not in have:
+            have.add(j)
+            more.append({"id": "m-" + j, "jw": j, "title": "", "more": {"pop": 90000, "v": 0, "pk": 1}})
     ids = oscar_jw | {m["jw"] for m in more}
     if weekly:
         info = nodes(ids)
@@ -1050,7 +1087,7 @@ def main():
                        for f in films if f["oscar"] in PHOTO_YEARS and info.get(f.get("jw")))
     yt = trailers(films + more, info, cache, today) if not a.quick else {f["id"]: (cache.get("yt:" + f["id"]) or {}).get("v") for f in films + more}
     json.dump(cache, open(CACHE, "w"), indent=0, sort_keys=True)
-    out, more_out = [], []
+    out, more_out, picks_out = [], [], []
     oscar_tmdb = {str(((info.get(f.get("jw")) or {}).get("content") or {}).get("externalIds", {}).get("tmdbId") or "") for f in films} - {""}
     for f in films + more:
         n = info.get(f.get("jw"))
@@ -1075,11 +1112,18 @@ def main():
             m = f["more"]
             tm = str((c.get("externalIds") or {}).get("tmdbId") or "")
             rtv = sc.get("tomatoMeter") if sc.get("tomatoMeter") is not None else (cache.get("rt:" + f["jw"]) or {}).get("c")
-            if tm in oscar_tmdb or (rtv or 0) < (MIXED_RT if m.get("mx") else MORE_RT) or any(g["shortName"] == "doc" for g in c.get("genres") or []) \
+            # a pick that misses the 80% bar shows only on Ravi's picks (po)
+            ispk = m.get("pk") or f["jw"] in pick_jw
+            po = ispk and ((rtv or 0) < (MIXED_RT if m.get("mx") else MORE_RT) or any(g["shortName"] == "doc" for g in c.get("genres") or []) or (c.get("runtime") or 0) < MORE_MIN_RUNTIME)
+            if tm in oscar_tmdb:
+                continue
+            if ispk:
+                pass
+            elif (rtv or 0) < (MIXED_RT if m.get("mx") else MORE_RT) or any(g["shortName"] == "doc" for g in c.get("genres") or []) \
                     or (c.get("runtime") or 0) < MORE_MIN_RUNTIME:
                 continue
-            more_out.append({k: v for k, v in {
-                "id": f["id"], "more": 1, "mx": 1 if m.get("mx") and (rtv or 0) < MORE_RT else None, "pop": m["pop"], "votes": m["v"], "title": c.get("title"), "year": c.get("originalReleaseYear"),
+            (picks_out if m.get("pk") or po else more_out).append({k: v for k, v in {
+                "id": f["id"], "more": 1, "po": 1 if po else None, "mx": None if po else (1 if m.get("mx") and (rtv or 0) < MORE_RT else None), "pop": m["pop"], "votes": m["v"], "title": c.get("title"), "year": c.get("originalReleaseYear"),
                 "kind": "feature", "poster": img(c.get("posterUrl"), "s718"), "backdrop": img(bd, "s1920"),
                 "desc": c.get("shortDescription"), "runtime": c.get("runtime"), "rating": c.get("ageCertification"),
                 "rt": rtv, "fresh": sc.get("certifiedFresh") or (cache.get("rt:" + f["jw"]) or {}).get("cf") or None,
@@ -1119,7 +1163,9 @@ def main():
     doc["more"] = more_out[:MORE_MAX] if len(more_out) >= 0.8 * len((last or {}).get("more") or []) else last["more"]
     if doc is not last:
         json.dump(doc, open(last_path, "w"), separators=(",", ":"))
+    doc["more"] = [m for m in doc["more"] if not m.get("pk")] + picks_out   # picks ride outside the cap
     both = doc["films"] + doc["more"]
+    add_picks(both)
     add_series(both)
     strict_genres(both, cache, today)
     imdb_plots(both, cache, today)
