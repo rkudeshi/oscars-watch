@@ -719,6 +719,44 @@ body.findmode .tile.chip { height: calc(var(--s) * 2.8); }
 .opt .val { font-size: calc(var(--s) * 1.25); margin-top: calc(var(--s) * .3); }
 .seg { font-size: calc(var(--s) * .9); }
 body.qrmode .hint { display: none; }
+
+/* Quick rate: undo and Tinder-style dragging (Ravi, 2026-12-05) */
+.qk.b b { background: rgba(255,255,255,.2); font-size: calc(var(--s) * 1.1); }
+.qk.off { opacity: .35; pointer-events: none; }
+.qr-undo { margin-left: auto; color: var(--gold) !important; font-weight: 700; }
+.qr-card { touch-action: none; user-select: none; -webkit-user-select: none; }
+.qr-card.drag { transition: none; cursor: grabbing; }
+.qr-card.go-under { transform: scale(.92); opacity: 0; }
+.qr-card.from-l { transform: translate3d(-70%, 0, 0) rotate(-8deg); opacity: 0; }
+.qr-card.from-r { transform: translate3d(70%, 0, 0) rotate(8deg); opacity: 0; }
+.qr-card.from-u { transform: translate3d(0, -50%, 0); opacity: 0; }
+.qr-card.from-d { transform: translate3d(0, 50%, 0); opacity: 0; }
+.qr-card.gone { pointer-events: none; }
+.stamp { position: absolute; top: calc(var(--s) * 2); padding: calc(var(--s) * .3) calc(var(--s) * .9); border: calc(var(--s) * .25) solid; border-radius: calc(var(--s) * .5);
+  font-family: var(--display); font-weight: 800; font-size: calc(var(--s) * 2); text-transform: uppercase; letter-spacing: .04em; opacity: 0; pointer-events: none; background: rgba(0,0,0,.25); }
+.stamp[data-s="seen"] { left: calc(var(--s) * 2); color: #3fd88a; transform: rotate(-12deg); }
+.stamp[data-s="no"] { right: calc(var(--s) * 2); color: #d9d4dd; transform: rotate(12deg); }
+.stamp[data-s="list"] { left: 50%; top: auto; bottom: 38%; color: var(--gold); transform: translateX(-50%); }
+.stamp[data-s="hide"] { left: 50%; top: calc(var(--s) * 2); color: #ff6b6b; transform: translateX(-50%); }
+@media (max-aspect-ratio: 1/1), (max-width: 760px) {
+  /* a phone card: the poster fills it, the title sits on top of the picture */
+  .qr-card { display: block; border-radius: calc(var(--s) * 1.4); overflow: hidden; background: var(--panel); box-shadow: 0 calc(var(--s) * 1) calc(var(--s) * 4) rgba(0,0,0,.6); }
+  .qr-card .qr-poster { position: absolute; inset: 0; height: 100%; width: 100%; aspect-ratio: auto; border-radius: 0; box-shadow: none; }
+  .qr-card .qr-info { position: absolute; left: 0; right: 0; bottom: 0; padding: calc(var(--s) * 6) calc(var(--s) * 1.6) calc(var(--s) * 1.6); background: linear-gradient(transparent, rgba(0,0,0,.88) 38%); max-width: none; }
+  .qr-card .qr-info .h-title { font-size: calc(var(--s) * 3); }
+  .qr-card .qr-info .desc { -webkit-line-clamp: 3; font-size: calc(var(--s) * 1.1); }
+  .qr-card .qr-info .credits { display: none; }
+  .qr-card.qr-end { background: none; box-shadow: none; }
+  .qr-card.qr-end .qr-info { position: static; background: none; padding: 0; }
+  .qr-top span:not(.qr-undo) { font-size: calc(var(--s) * 1); }
+}
+/* phones: the banner at the top is a featured film with its picture, like a streaming app's home (Ravi, 2026-12-05) */
+@media (max-aspect-ratio: 1/1), (max-width: 760px) {
+  body.ptr .bd { display: block; width: 100%; height: calc(var(--s) * 52); -webkit-mask-image: linear-gradient(#000 45%, transparent); mask-image: linear-gradient(#000 45%, transparent); opacity: 0; }
+  body.ptr .bd.on { opacity: .75; }
+  body.ptr .hero-text { padding-top: calc(var(--s) * 20); }
+  body.ptr.qrmode .bd, body.ptr.findmode .bd { display: none; }
+}
 </style>
 </head>
 <body>
@@ -737,7 +775,7 @@ body.qrmode .hint { display: none; }
   <div class="loading" id="loading">Loading the films…</div>
   <div class="pop" id="pop"><div class="pop-box" id="popBox"></div></div>
   <section class="qr" id="qr"><div class="qr-bd" id="qrBd"></div><div class="qr-top" id="qrTop"></div><div class="qr-stage" id="qrStage"></div>
-    <div class="qr-keys"><button class="qk l" data-qr="no"><b>◀</b>Haven't seen</button><button class="qk u" data-qr="list"><b>▲</b>My list</button><button class="qk o" data-qr="open"><b>OK</b>Details</button><button class="qk d" data-qr="hide"><b>▼</b>Not for me</button><button class="qk r" data-qr="seen"><b>▶</b>Seen it</button></div></section>
+    <div class="qr-keys"><button class="qk b off" data-qr="undo"><b>↶</b>Undo</button><button class="qk l" data-qr="no"><b>◀</b>Haven't seen</button><button class="qk u" data-qr="list"><b>▲</b>My list</button><button class="qk o" data-qr="open"><b>OK</b>Details</button><button class="qk d" data-qr="hide"><b>▼</b>Not for me</button><button class="qk r" data-qr="seen"><b>▶</b>Seen it</button></div></section>
   <div class="toast" id="toast"></div>
   <div class="hint" id="hint" hidden>Arrow keys to move · Enter to open · Esc to go back</div>
 </div>
@@ -930,43 +968,73 @@ function moreRows(films) {
 }
 // ---------- Quick rate (Ravi, 2026-12-05): one film at a time, mark it fast ----------
 // ▶ Seen it (goes to Watched) · ◀ Haven't seen (asked again another time? no: it just moves on) · ▲ My list · ▼ Not for me (hidden everywhere) · OK the film page
-const QR = { q: [], i: 0, done: 0 };
+const QR = { q: [], i: 0, done: 0, hist: [], at: 0 };
 function qrQueue() {
   const skip = new Set([...MINE.no, ...MINE.hide, ...MINE.list]);
   QR.q = D.all.filter(f => svcsOf(f).length && !rated(f.id) && !skip.has(f.id)).sort((a, b) => popOf(a) - popOf(b) || loved(b) - loved(a)); QR.i = 0;
 }
-function qrShow(dir) {
+function qrShow(dir, flung, from) {
   const f = QR.q[QR.i], st = $("qrStage"), rc = Object.keys(MINE.rate).length;
-  $("qrTop").innerHTML = `<b>Quick rate</b><span>${rc} rated · ${MINE.list.length} on My list · ${Math.max(0, QR.q.length - QR.i)} to go</span>`;
+  $("qrTop").innerHTML = `<b>Quick rate</b><span>${rc} rated · ${MINE.list.length} on My list · ${Math.max(0, QR.q.length - QR.i)} to go</span>${QR.hist && QR.hist.length && !document.body.classList.contains("ptr") ? `<span class="qr-undo">Back to undo</span>` : ""}`;
+  clearTimeout(QR.ht); QR.ht = setTimeout(() => { const u = document.querySelector(".qr-undo"); if (u) u.remove(); }, 6000);
   const old = st.querySelector(".qr-card:not(.gone)");
-  if (old) { old.classList.add("gone", "go-" + (dir || "l")); setTimeout(() => old.remove(), 520); }
+  if (old && dir === "back") { old.classList.add("gone", "go-under"); setTimeout(() => old.remove(), 520); }
+  else if (old) { old.classList.add("gone");
+    if (flung) { const k = 3.2; old.style.transform = `translate3d(${flung.dx * k}px,${flung.dy * k}px,0) rotate(${flung.dx / 8}deg)`; }
+    else old.classList.add("go-" + (dir || "l"));
+    setTimeout(() => old.remove(), 520); }
+  const ub = document.querySelector('.qk[data-qr="undo"]'); if (ub) ub.classList.toggle("off", !(QR.hist && QR.hist.length));
   if (!f) { st.insertAdjacentHTML("beforeend", `<div class="qr-card qr-end"><div class="qr-info"><div class="h-title">All caught up</div><div class="desc">You've gone through every film on your services. New ones show up here as they arrive.</div></div></div>`); return; }
-  const el = document.createElement("div"); el.className = "qr-card in";
+  const el = document.createElement("div"); el.className = "qr-card " + (dir === "back" ? "from-" + (from || "l") : "in");
   el.innerHTML = `<div class="qr-poster" id="qrP"></div><div class="qr-info">${f.race || (f.noms || []).length ? `<div class="eyebrow">${STATUE}${esc(oscarLine(f))}</div>` : ""}<div class="h-title">${esc(f.title)}</div>
     <div class="meta">${[f.year, runtime(f.runtime), rtHtml(f), (f.gs || f.genres || []).slice(0, 2).join(" · ")].filter(Boolean).map(m => `<span>${m}</span>`).join("")}</div>
     ${f.desc ? `<div class="desc">${esc(f.desc)}</div>` : ""}${f.director ? `<div class="credits"><b>Directed by</b> ${esc(f.director.join(", "))}</div>` : ""}
-    <div class="qr-on">On ${esc(svcsOf(f).join(", "))}</div></div>`;
+    <div class="qr-on">On ${esc(svcsOf(f).join(", "))}</div></div>
+    <div class="stamp" data-s="seen">Seen it</div><div class="stamp" data-s="no">Haven't seen</div><div class="stamp" data-s="list">My list</div><div class="stamp" data-s="hide">Not for me</div>`;
   st.appendChild(el); paint(el.querySelector(".qr-poster"), f.poster);
   const bd = $("qrBd"); bd.style.backgroundImage = ""; if (f.backdrop) paint(bd, wideSrc(f));
-  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove("in")));
+  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove("in", "from-l", "from-r", "from-u", "from-d")));
   const nx = QR.q[QR.i + 1]; if (nx) { preload(nx.poster); }
 }
-function qrAct(a) {
-  const f = QR.q[QR.i]; if (!f) { if (a === "open") return; return; }
+const QR_DIR = { seen: "r", no: "l", list: "u", hide: "d" };
+function qrAct(a, flung) {
+  if (a === "undo") return qrUndo();
+  const f = QR.q[QR.i]; if (!f) return;
   if (a === "open") { openDetail(f, null); return; }
+  const h = { id: f.id, a, rate: MINE.rate[f.id], list: MINE.list.includes(f.id) };
   if (a === "seen") { MINE.rate[f.id] = MINE.rate[f.id] || 3; store.set("rate", MINE.rate); }
-  if (a === "list" && !MINE.list.includes(f.id)) { MINE.list = [f.id, ...MINE.list]; store.set("list", MINE.list); }
+  if (a === "list" && !h.list) { MINE.list = [f.id, ...MINE.list]; store.set("list", MINE.list); }
   if (a === "no") { MINE.no.push(f.id); store.set("qrno", MINE.no); }
   if (a === "hide") { MINE.hide.push(f.id); store.set("hide", MINE.hide); }
+  QR.hist.push(h); QR.at = Date.now();
   document.querySelectorAll(".qk").forEach(b => b.classList.toggle("hit", b.dataset.qr === a)); setTimeout(() => document.querySelectorAll(".qk.hit").forEach(b => b.classList.remove("hit")), 260);
-  QR.i++; mineChanged = true; qrShow({ seen: "r", no: "l", list: "u", hide: "d" }[a]);
+  QR.i++; mineChanged = true; qrShow(QR_DIR[a], flung);
 }
-function qrOpen() { document.body.classList.add("qrmode"); S.zone = "qr"; qrQueue(); $("qrStage").innerHTML = ""; qrShow(); renderNav(); }
-// swipes on a phone
-(function () { let x0 = 0, y0 = 0, on = false;
-  addEventListener("pointerdown", e => { if (S.zone !== "qr" || !e.target.closest(".qr-card")) return; on = true; x0 = e.clientX; y0 = e.clientY; });
-  addEventListener("pointerup", e => { if (!on) return; on = false; const dx = e.clientX - x0, dy = e.clientY - y0, ax = Math.abs(dx), ay = Math.abs(dy);
-    if (Math.max(ax, ay) < 60) return; qrAct(ax > ay ? (dx > 0 ? "seen" : "no") : (dy < 0 ? "list" : "hide")); });
+// Undo (Ravi, 2026-12-05): the last card comes back and its mark comes off. On a TV, Back undoes for a few seconds after a mark.
+function qrUndo() {
+  const h = QR.hist.pop(); if (!h) return false;
+  if (h.rate === undefined) delete MINE.rate[h.id]; else MINE.rate[h.id] = h.rate; store.set("rate", MINE.rate);
+  if (!h.list) { MINE.list = MINE.list.filter(x => x !== h.id); store.set("list", MINE.list); }
+  MINE.no = MINE.no.filter(x => x !== h.id); store.set("qrno", MINE.no);
+  MINE.hide = MINE.hide.filter(x => x !== h.id); store.set("hide", MINE.hide);
+  QR.i = Math.max(0, QR.i - 1); QR.at = QR.hist.length ? Date.now() : 0; mineChanged = true;
+  qrShow("back", null, QR_DIR[h.a]); return true;
+}
+function qrOpen() { document.body.classList.add("qrmode"); S.zone = "qr"; qrQueue(); QR.hist = []; QR.at = 0; $("qrStage").innerHTML = ""; qrShow(); renderNav(); }
+// swipes on a phone: the card follows your finger and tilts, with a stamp for where it's going (like Tinder)
+(function () { let x0 = 0, y0 = 0, el = null, dx = 0, dy = 0;
+  const dirOf = () => { const ax = Math.abs(dx), ay = Math.abs(dy); return Math.max(ax, ay) < 20 ? null : ax > ay ? (dx > 0 ? "seen" : "no") : (dy < 0 ? "list" : "hide"); };
+  addEventListener("pointerdown", e => { if (S.zone !== "qr") return; const c = e.target.closest(".qr-card:not(.gone):not(.qr-end)"); if (!c) return;
+    el = c; x0 = e.clientX; y0 = e.clientY; dx = dy = 0; el.classList.add("drag"); try { el.setPointerCapture(e.pointerId); } catch (_) {} });
+  addEventListener("pointermove", e => { if (!el) return; dx = e.clientX - x0; dy = e.clientY - y0;
+    el.style.transform = `translate3d(${dx}px,${dy}px,0) rotate(${dx / 18}deg)`;
+    const d = dirOf(), k = Math.min(1, Math.max(Math.abs(dx), Math.abs(dy)) / 110);
+    el.querySelectorAll(".stamp").forEach(s => s.style.opacity = s.dataset.s === d ? k : 0); });
+  const end = () => { if (!el) return; const c = el, d = dirOf(), far = Math.max(Math.abs(dx), Math.abs(dy)) > 90; el = null; c.classList.remove("drag");
+    if (far && d) { qrAct(d, { dx, dy }); return; }
+    c.style.transform = ""; c.querySelectorAll(".stamp").forEach(s => s.style.opacity = 0);
+    if (!d && Math.abs(dx) < 8 && Math.abs(dy) < 8) qrAct("open"); };
+  addEventListener("pointerup", end); addEventListener("pointercancel", () => { if (el) { el.style.transform = ""; el.classList.remove("drag"); el = null; } });
 })();
 
 // ---------- Watch Good Movies pages ----------
@@ -1241,11 +1309,12 @@ function place(all) {
 }
 let heroT = 0, heroId = null, bdFlip = 0;
 function current() { const r = S.rows[S.row]; return r ? r.films[S.col[S.row] || 0] : null; }
+const PHONE = matchMedia("(max-aspect-ratio: 1/1), (max-width: 760px)");
 function hero() {
   clearTimeout(heroT);
   heroT = setTimeout(() => {
     const f = current(); if (!f || f.id === heroId) return; heroId = f.id; const want = f.id;
-    const ht = $("htext"), src = document.body.classList.contains("solo") ? f.backdrop : null;   // artwork only in the one-row view
+    const ht = $("htext"), src = document.body.classList.contains("solo") || (document.body.classList.contains("ptr") && PHONE.matches) ? (f.backdrop && wideSrc(f)) : null;   // artwork only in the one-row view
     ht.classList.add("out");
     const show = () => {
       if (heroId !== want) return;
@@ -1779,7 +1848,7 @@ window.tvBack = function () {
   if (S.zone === "pop") { closePop(); return true; }
   if (S.zone === "side") { if (S.group !== "home") { sidePick(0); return true; } closeSide(); return false; }
   if (S.zone === "detail" && (S.dsub === "desc" || S.dsub === "links")) { S.dsub = "acts"; focusAct(); focusLinks(); return true; }
-  if (S.zone === "qr") { openSide(); return true; }
+  if (S.zone === "qr") { if (QR.hist.length && Date.now() - QR.at < 6000) { qrUndo(); return true; } openSide(); return true; }
   if (S.zone === "svc") { closeServices(); return true; }
   if (S.zone === "trailer") { stopTrailer(); return true; }
   if (S.zone === "detail" && S.dsub === "more") { S.dsub = "acts"; $("detail").classList.remove("down"); moreFocus(); focusAct(); return true; }
