@@ -783,6 +783,9 @@ body.qrmode .hint { display: none; }
 .tile.stub { opacity: .38; filter: grayscale(.7); }
 .tile.stub.focus { opacity: .75; filter: grayscale(.3); }
 .tile.stub:not(.has-img)::after { content: attr(aria-label); position: absolute; inset: 0; display: grid; place-items: center; padding: calc(var(--s) * 1); text-align: center; font-weight: 700; color: #bdb6c4; }
+
+.navback { font: inherit; color: inherit; padding: 0; }
+body.ptr .navback { padding: calc(var(--s) * .35) calc(var(--s) * .9); border-radius: 99px; background: rgba(255,255,255,.1); color: var(--fg); font-weight: 700; }
 </style>
 </head>
 <body>
@@ -1429,9 +1432,11 @@ const NAV_ICON = {
 };
 function renderNav() {
   const cur = NAV.find(n => n[0] === S.group);
-  $("nav").innerHTML = `<button class="burger${S.zone === "nav" ? " focus" : ""}" data-burger="1" aria-label="Menu">${BURGER}</button><div class="brand">${MARK}<span>Watch <b>Good Movies</b></span></div>` +
+  const backBtn = document.body.classList.contains("ptr") && (S.genre || S.svcView);   // phones: a back arrow where the menu button was
+  $("nav").innerHTML = (backBtn ? `<button class="burger" data-back="1" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`
+    : `<button class="burger${S.zone === "nav" ? " focus" : ""}" data-burger="1" aria-label="Menu">${BURGER}</button>`) + `<div class="brand">${MARK}<span>Watch <b>Good Movies</b></span></div>` +
     `<span class="sect">${esc(S.genre ? pickTitle() : S.svcView || (cur ? cur[1] : ""))}</span>` +
-    `<span class="count">${S.genre ? `Back to ${esc((NAV.find(n => n[0] === S.group) || [, "Home"])[1])}` : S.svcView ? `${svcFilms(S.svcView).length} films · Back for all services` : `${D.all.filter(f => svcsOf(f).length).length} good films on ${S.on.length} services`}</span>`;
+    `<span class="count">${S.genre ? `<button class="navback" data-back="1">‹ Back to ${esc((NAV.find(n => n[0] === S.group) || [, "Home"])[1])}</button>` : S.svcView ? `<button class="navback" data-back="1">‹ All services</button> · ${svcFilms(S.svcView).length} films` : `${D.all.filter(f => svcsOf(f).length).length} good films on ${S.on.length} services`}</span>`;
   renderSide();
 }
 function renderSide() {
@@ -1896,6 +1901,25 @@ window.tvBack = function () {
   if (S.group !== "home") { regroup("home"); S.zone = "rows"; return true; }
   return false;
 };
+// phones and computers: the browser's Back (iPhone swipe, Android back, the back button) steps back inside the app
+// instead of leaving it (Ravi, 2026-12-05). Each deeper screen adds one history entry; Back undoes one step.
+(function () {
+  if (APP) return;   // the TV app sends its own Back
+  let pushed = false, skip = false;
+  const deep = () => !!D && (["pop", "detail", "svc", "trailer", "side", "qr"].includes(S.zone) || !!S.genre || !!S.svcView || S.group !== "home");
+  const sync = () => { if (deep() && !pushed) { history.pushState({ wgm: 1 }, ""); pushed = true; }
+    else if (!deep() && pushed) { skip = true; pushed = false; history.back(); } };   // closed with a button: drop the extra entry
+  addEventListener("popstate", () => {
+    if (skip) { skip = false; return; }
+    pushed = false;
+    if (S.zone === "side") closeSide();
+    else if (S.zone === "qr") sidePick(0);
+    else if ((S.zone === "rows" || S.zone === "grid" || S.zone === "nav") && !S.genre && !S.svcView && S.group !== "home") sidePick(0);
+    else tvBack();
+    setTimeout(sync, 50);
+  });
+  setInterval(sync, 300);
+})();
 // opened from a home screen poster: the app calls this with the film's id
 window.tvOpenFilm = function (id) { const f = BY_ID[id]; if (!f || !D) return false; if (S.zone === "svc") closeServices(); openDetail(f, null); return true; };
 
