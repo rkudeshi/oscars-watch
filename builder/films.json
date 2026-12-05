@@ -649,6 +649,68 @@
   }
  },
  "behemoth": {
+  "after": {
+   "lb": {
+    "at": "2026-12-04",
+    "avg": 3.5,
+    "reviews": [
+     {
+      "likes": 728,
+      "spoilers": false,
+      "stars": "\u2605\u2605\u00bd",
+      "text": "Kept searching for a way into this the whole time but I got shut out at every turn. The last scene works well enough but really could have soared in a less fragmented and more dramatically potent film. Really comes alive whenever Olivia Wilde is on screen at least",
+      "url": "https://letterboxd.com/schaffrillas/film/behemoth-2026/",
+      "who": "James (Schaffrillas)"
+     },
+     {
+      "likes": 419,
+      "spoilers": false,
+      "stars": "\u2605\u2605\u2605",
+      "text": "Pedro pascal conducting a symphony of his own memories sounds brilliant on paper unfortunately the execution missed a few notes",
+      "url": "https://letterboxd.com/viyaanxo/film/behemoth-2026/",
+      "who": "Viyaana"
+     },
+     {
+      "likes": 1417,
+      "spoilers": false,
+      "stars": "",
+      "text": "At the risk of burdening this highly unusual and eccentric movie with over-praise, it played like a masterpiece on second viewing.",
+      "url": "https://letterboxd.com/seanfennessey/film/behemoth-2026/1/",
+      "who": "Sean Fennessey"
+     },
+     {
+      "likes": 256,
+      "spoilers": false,
+      "stars": "",
+      "text": "a little extra pedro pascal to tide me over until doomsday, don\u2019t mind if i do",
+      "url": "https://letterboxd.com/drmuncy/film/behemoth-2026/",
+      "who": "\ud80c\udda9\u2661\ud80c\uddaa a l i \ud80c\udda9\u2661\ud80c\uddaa"
+     },
+     {
+      "likes": 226,
+      "spoilers": false,
+      "stars": "\u2605\u2605\u2605\u2605",
+      "text": "Not since he got his face crushed by an actual... dare I say... behemoth... have I wanted to jump out of my chair for a Pedro Pascal performance.\nI'm on my feet right now. \nOne of the best of 2026.",
+      "url": "https://letterboxd.com/gkketch/film/behemoth-2026/",
+      "who": "Geoff Ketchum"
+     },
+     {
+      "likes": 442,
+      "spoilers": false,
+      "stars": "\u2605\u2605\u2605\u00bd",
+      "text": "An incredibly ambitious movie that works when it has the right tools to make that ambition feel believable: from Pedro Pascal's excellent performance to the sheer grandeur of the music, all the way to its emotionally powerful finale. It doesn't work quite as well when those tools are missing, like in its attempt to bring together a grand musical metaphor and a more traditional human drama, which ends up making the wh\u2026",
+      "url": "https://letterboxd.com/jackfolla/film/behemoth-2026/",
+      "who": "JackFolla"
+     }
+    ],
+    "slug": "behemoth-2026",
+    "sp": 1
+   },
+   "stinger": {
+    "at": "2026-12-04",
+    "none": true
+   }
+  },
   "jw": "tm2893631",
   "spoiler_text": {
    "at": "2026-12-01",
@@ -3691,6 +3753,68 @@
   }
  },
  "in waves": {
+  "after": {
+   "lb": {
+    "at": "2026-12-04",
+    "avg": 3.8,
+    "reviews": [
+     {
+      "likes": 965,
+      "spoilers": false,
+      "stars": "\u2605\u2605\u2605\u2605",
+      "text": "ON VOUS MENT \"in waves\" c'est pas en r\u00e9f\u00e9rence au surf mais aux torrents de larmes qui inondent nos mirettes pendant toute la dur\u00e9e du film PRENEZ SOIN DE VOUS",
+      "url": "https://letterboxd.com/culturetbotanik/film/in-waves/",
+      "who": "Lauriane"
+     },
+     {
+      "likes": 662,
+      "spoilers": false,
+      "stars": "\u2605\u2605\u2605\u2605",
+      "text": "\u00c0 la fin ma voisine m\u2019a dit \u00ab vous avez beaucoup pleur\u00e9 madame je vous ai vu \u00bb",
+      "url": "https://letterboxd.com/lussille/film/in-waves/",
+      "who": "lussille"
+     },
+     {
+      "likes": 456,
+      "spoilers": false,
+      "stars": "\u2605\u2605\u2605",
+      "text": "\" Nos planches contraires \"",
+      "url": "https://letterboxd.com/apleinevoix75/film/in-waves/",
+      "who": "NoName"
+     },
+     {
+      "likes": 406,
+      "spoilers": false,
+      "stars": "\u2605\u2605\u2605\u2605",
+      "text": "J'ai une planche de surf dans l'oeil",
+      "url": "https://letterboxd.com/mhexi/film/in-waves/",
+      "who": "Maxime"
+     },
+     {
+      "likes": 398,
+      "spoilers": false,
+      "stars": "\u2605\u2605\u2605\u00bd",
+      "text": "Le mec trouve du taff direct apr\u00e8s son \u00e9cole d'art ? et puis quoi encore",
+      "url": "https://letterboxd.com/marwanmch/film/in-waves/",
+      "who": "MarwanMch"
+     },
+     {
+      "likes": 285,
+      "spoilers": false,
+      "stars": "\u2605\u2605\u2605\u2605",
+      "text": "\"\u00c7a aura \u00e9t\u00e9 vraiment bien\"\nFor some reason cette r\u00e9plique m'a an\u00e9antie",
+      "url": "https://letterboxd.com/immortana/film/in-waves/",
+      "who": "immortana"
+     }
+    ],
+    "slug": "in-waves",
+    "sp": 1
+   },
+   "stinger": {
+    "at": "2026-12-04",
+    "none": true
+   }
+  },
   "jw": "tm1972137",
   "title": "In Waves",
   "tmdb": "947502",
@@ -4160,6 +4284,7 @@
   },
   "jw": "tm1481689",
   "title": "Linda Perry: Let It Die Here",
+  "tmdb": "1276220",
   "yt": {
    "id": "b1pj2ZiX_mQ",
    "title": "Linda Perry: Let It Die Here - Official Trailer"
@@ -6526,6 +6651,68 @@
   }
  },
  "ray gunn": {
+  "after": {
+   "lb": {
+    "at": "2026-12-04",
+    "avg": 3.7,
+    "reviews": [
+     {
+      "likes": 1688,
+      "spoilers": false,
+      "stars": "\u2605\u2605\u2605",
+      "text": "Unmistakably from the director of Incredibles 2. I was hoping the Incredibles 1 guy was still around",
+      "url": "https://letterboxd.com/schaffrillas/film/ray-gunn/",
+      "who": "James (Schaffrillas)"
+     },
+     {
+      "likes": 1629,
+      "spoilers": false,
+      "stars": "\u2605\u2605\u2605",
+      "text": "laughed out loud when the first thing you see at the end of this (sometimes inspired, often aggravating) movie about the dehumanizing evils of corporate domination are the words \"produced by David Ellison.\"",
+      "url": "https://letterboxd.com/davidehrlich/film/ray-gunn/",
+      "who": "davidehrlich"
+     },
+     {
+      "likes": 780,
+      "spoilers": false,
+      "stars": "\u2605\u2605\u2605\u2605",
+      "text": "a silly neo-noir/sci-fi mashup that Brad Bird has obviously been working towards his entire career. brimming with so many reflections on the grimness of our world today - ai, the sharp decline in personal autonomy, the unchecked power of corporate elites. heart on sleeve type stuff, and although occasionally muddled with its parables, it\u2019s a great time. Thoroughly enjoyed.",
+      "url": "https://letterboxd.com/sethsreviews/film/ray-gunn/",
+      "who": "Sethsreviews"
+     },
+     {
+      "likes": 141,
+      "spoilers": false,
+      "stars": "",
+      "text": "I would fold instantly for Venus Nova",
+      "url": "https://letterboxd.com/latenitereviews/film/ray-gunn/",
+      "who": "LateNiteReviews"
+     },
+     {
+      "likes": 473,
+      "spoilers": false,
+      "stars": "\u2605\u2605\u2605\u00bd",
+      "text": "Fun! A little sexy! A little predictable! Between this, Wildwood, and Wild Horse Nine, I have been spending a lot of time with Tom Waits the last two weeks and I\u2019m not mad about it #TheYearofTomWaits",
+      "url": "https://letterboxd.com/stk5/film/ray-gunn/",
+      "who": "Sydney\ud83d\ude80"
+     },
+     {
+      "likes": 355,
+      "spoilers": false,
+      "stars": "",
+      "text": "30 years in the making and brad bird didn\u2019t miss",
+      "url": "https://letterboxd.com/drmuncy/film/ray-gunn/",
+      "who": "\ud80c\udda9\u2661\ud80c\uddaa a l i \ud80c\udda9\u2661\ud80c\uddaa"
+     }
+    ],
+    "slug": "ray-gunn",
+    "sp": 1
+   },
+   "stinger": {
+    "at": "2026-12-04",
+    "none": true
+   }
+  },
   "jw": "tm1527310",
   "tech": {
    "ar": [],
