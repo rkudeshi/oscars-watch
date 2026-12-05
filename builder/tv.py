@@ -832,8 +832,8 @@ def film_links(films, cache, today):
                                 "o": {"n": sorted(g["n"] | g["w"]), "w": sorted(g["w"]), "y": y} if g["n"] or g["w"] else None}
     # TMDB: collections and portraits
     key = os.environ.get("TMDB_API_KEY", "").strip()
+    auth = {"Authorization": f"Bearer {key}"} if len(key) > 40 else {}
     if key:
-        auth = {"Authorization": f"Bearer {key}"} if len(key) > 40 else {}
         tt = [t for t in ids if "tc:" + t not in cache or (today - datetime.date.fromisoformat(cache["tc:" + t]["at"])).days > 90][:2500]
 
         def one(t):
@@ -904,10 +904,33 @@ def film_links(films, cache, today):
             name = sr.get("name") or sr.get("universe")
             if name:
                 cols.setdefault("s:" + name, {"id": "s:" + name, "name": name, "films": []})["films"].append(f)
+    # every film in a TMDB collection, streaming or not, so the app can show the whole series with the missing ones
+    # dimmed (Ravi, 2026-12-05: "aren't there like 40 James Bond films?"). Cached cc:<id> for 30 days.
+    by_tmdb = {str(f.get("tmdb")): f for f in films if f.get("tmdb")}
+    if key:
+        need = [k[1:] for k in cols if k.startswith("c") and ("cc:" + k[1:] not in cache or (today - datetime.date.fromisoformat(cache["cc:" + k[1:]]["at"])).days > 30)]
+
+        def part(cid):
+            u = f"https://api.themoviedb.org/3/collection/{cid}" + ("" if auth else f"?api_key={key}")
+            try:
+                d = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"Accept": "application/json", **auth}), timeout=20))
+            except Exception:
+                return cid, None
+            return cid, [[str(x["id"]), x.get("title"), (x.get("release_date") or "")[:10], x.get("poster_path")] for x in d.get("parts") or []]
+        with ThreadPoolExecutor(max_workers=6) as ex:
+            for cid, v in ex.map(part, need):
+                if v is not None:
+                    cache["cc:" + cid] = {"at": today.isoformat(), "p": v}
     out = []
     for e in cols.values():
         fs = sorted(e["films"], key=lambda f: f.get("year") or 0)
-        if len(fs) < 2:
+        parts = (cache.get("cc:" + e["id"][1:]) or {}).get("p") if e["id"].startswith("c") else None
+        if parts:
+            parts = sorted((x for x in parts if x[2] or x[0] in by_tmdb), key=lambda x: x[2] or "9999")
+            e["parts"] = [{"id": by_tmdb[t]["id"]} if t in by_tmdb else {k: v for k, v in {"t": title, "d": d or None,
+                          "p": pp and "https://image.tmdb.org/t/p/w342" + pp}.items() if v} for t, title, d, pp in parts]
+            fs = [by_tmdb[t] for t, *_ in parts if t in by_tmdb] + [f for f in fs if str(f.get("tmdb")) not in {x[0] for x in parts}]
+        if len(fs) < (1 if len(e.get("parts") or []) >= 2 else 2):
             continue
         e["films"] = [f["id"] for f in fs]
         e["art"] = e.get("art") or next((f.get("backdrop") for f in fs if f.get("backdrop")), None)

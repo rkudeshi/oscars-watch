@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<!-- the page is already dark: tell dark-mode extensions (Dark Reader and the like) and browsers not to invert it (Ravi, 2026-12-05) -->
+<meta name="darkreader-lock">
 <title>Watch Good Movies</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Manrope:wght@400;500;700&display=swap">
@@ -719,6 +722,88 @@ body.findmode .tile.chip { height: calc(var(--s) * 2.8); }
 .opt .val { font-size: calc(var(--s) * 1.25); margin-top: calc(var(--s) * .3); }
 .seg { font-size: calc(var(--s) * .9); }
 body.qrmode .hint { display: none; }
+
+/* Quick rate: undo and Tinder-style dragging (Ravi, 2026-12-05) */
+.qk.b b { background: rgba(255,255,255,.2); font-size: calc(var(--s) * 1.1); }
+.qk.off { opacity: .35; pointer-events: none; }
+.qr-undo { margin-left: auto; color: var(--gold) !important; font-weight: 700; }
+.qr-card { touch-action: none; user-select: none; -webkit-user-select: none; }
+.qr-card.drag { transition: none; cursor: grabbing; }
+.qr-card.go-under { transform: scale(.92); opacity: 0; }
+.qr-card.from-l { transform: translate3d(-70%, 0, 0) rotate(-8deg); opacity: 0; }
+.qr-card.from-r { transform: translate3d(70%, 0, 0) rotate(8deg); opacity: 0; }
+.qr-card.from-u { transform: translate3d(0, -50%, 0); opacity: 0; }
+.qr-card.from-d { transform: translate3d(0, 50%, 0); opacity: 0; }
+.qr-card.gone { pointer-events: none; }
+.stamp { position: absolute; top: calc(var(--s) * 2); padding: calc(var(--s) * .3) calc(var(--s) * .9); border: calc(var(--s) * .25) solid; border-radius: calc(var(--s) * .5);
+  font-family: var(--display); font-weight: 800; font-size: calc(var(--s) * 2); text-transform: uppercase; letter-spacing: .04em; opacity: 0; pointer-events: none; background: rgba(0,0,0,.25); }
+.stamp[data-s="seen"] { left: calc(var(--s) * 2); color: #3fd88a; transform: rotate(-12deg); }
+.stamp[data-s="no"] { right: calc(var(--s) * 2); color: #d9d4dd; transform: rotate(12deg); }
+.stamp[data-s="list"] { left: 50%; top: auto; bottom: 38%; color: var(--gold); transform: translateX(-50%); }
+.stamp[data-s="hide"] { left: 50%; top: calc(var(--s) * 2); color: #ff6b6b; transform: translateX(-50%); }
+@media (max-aspect-ratio: 1/1), (max-width: 760px) {
+  /* a phone card: the poster fills it, the title sits on top of the picture */
+  .qr-card { display: block; border-radius: calc(var(--s) * 1.4); overflow: hidden; background: var(--panel); box-shadow: 0 calc(var(--s) * 1) calc(var(--s) * 4) rgba(0,0,0,.6); }
+  .qr-card .qr-poster { position: absolute; inset: 0; height: 100%; width: 100%; aspect-ratio: auto; border-radius: 0; box-shadow: none; }
+  .qr-card .qr-info { position: absolute; left: 0; right: 0; bottom: 0; padding: calc(var(--s) * 6) calc(var(--s) * 1.6) calc(var(--s) * 1.6); background: linear-gradient(transparent, rgba(0,0,0,.88) 38%); max-width: none; }
+  .qr-card .qr-info .h-title { font-size: calc(var(--s) * 3); }
+  .qr-card .qr-info .desc { -webkit-line-clamp: 3; font-size: calc(var(--s) * 1.1); }
+  .qr-card .qr-info .credits { display: none; }
+  .qr-card.qr-end { background: none; box-shadow: none; }
+  .qr-card.qr-end .qr-info { position: static; background: none; padding: 0; }
+  .qr-top span:not(.qr-undo) { font-size: calc(var(--s) * 1); }
+}
+/* phones: the banner at the top is a featured film with its picture, like a streaming app's home (Ravi, 2026-12-05) */
+@media (max-aspect-ratio: 1/1), (max-width: 760px) {
+  body.ptr .bd { display: block; width: 100%; height: calc(var(--s) * 52); -webkit-mask-image: linear-gradient(#000 45%, transparent); mask-image: linear-gradient(#000 45%, transparent); opacity: 0; }
+  body.ptr .bd.on { opacity: .75; }
+  body.ptr .hero-text { padding-top: calc(var(--s) * 20); }
+  body.ptr.qrmode .bd, body.ptr.findmode .bd { display: none; }
+}
+
+/* Quick rate keys in a diamond, so each one sits where its arrow or swipe points (Ravi, 2026-12-05) */
+.qr-keys { left: auto; right: calc(var(--s) * 4); bottom: calc(var(--s) * 2.4); display: grid; grid-template-columns: repeat(3, auto); grid-template-areas: ". u ." "l o r" ". d ."; gap: calc(var(--s) * .55); justify-items: center; align-items: center; }
+.qk.u { grid-area: u; } .qk.l { grid-area: l; justify-self: end; } .qk.o { grid-area: o; } .qk.r { grid-area: r; justify-self: start; } .qk.d { grid-area: d; }
+.qk { padding: calc(var(--s) * .55) calc(var(--s) * 1.05); font-size: calc(var(--s) * 1.05); }
+.qk.o { padding: calc(var(--s) * .55) calc(var(--s) * .8); }
+.qk.b { position: absolute; z-index: 3; right: calc(var(--s) * 4); top: calc(var(--s) * 6.4); }
+.qr-top { padding-right: calc(var(--s) * 9); }
+.qr-stage { right: calc(var(--s) * 4); bottom: calc(var(--s) * 2.4); }
+.qr-info { max-width: calc(var(--s) * 52); }
+@media (max-aspect-ratio: 1/1), (max-width: 760px) {
+  .qr-keys { left: 0; right: 0; margin: 0 auto; width: max-content; bottom: calc(var(--s) * 1.6); padding: 0; flex-wrap: nowrap; }
+  .qk { font-size: calc(var(--s) * 1); padding: calc(var(--s) * .5) calc(var(--s) * .8); }
+  .qk b { min-width: calc(var(--s) * 1.6); height: calc(var(--s) * 1.6); }
+  .qk.b { position: fixed; right: auto; top: auto; left: calc(var(--s) * 1.6); bottom: calc(var(--s) * 1.6); }
+  .qr-top { padding-right: 0; }
+  .qr-stage { bottom: calc(var(--s) * 13.5); right: calc(var(--s) * 2); }
+}
+
+/* collections: films you can't stream are dimmed, with a placeholder when there's no poster */
+.tile.stub { opacity: .38; filter: grayscale(.7); }
+.tile.stub.focus { opacity: .75; filter: grayscale(.3); }
+.tile.stub:not(.has-img)::after { content: attr(aria-label); position: absolute; inset: 0; display: grid; place-items: center; padding: calc(var(--s) * 1); text-align: center; font-weight: 700; color: #bdb6c4; }
+
+.navback { font: inherit; color: inherit; padding: 0; }
+body.ptr .navback { padding: calc(var(--s) * .35) calc(var(--s) * .9); border-radius: 99px; background: rgba(255,255,255,.1); color: var(--fg); font-weight: 700; }
+
+/* menu: a colour tile for each page */
+.side-item .si { flex: none; display: grid; place-items: center; width: calc(var(--s) * 2.3); height: calc(var(--s) * 2.3); border-radius: calc(var(--s) * .65);
+  background: color-mix(in srgb, var(--c) 18%, transparent); color: var(--c); transition: background .2s var(--ease), color .2s var(--ease), transform .25s var(--spring); }
+.side-item .si svg { width: 60%; height: 60%; }
+.side-item.cur .si { background: var(--c); color: #141217; }
+.side-item.focus .si { background: var(--c); color: #141217; transform: scale(1.08); }
+.side-item.cur { color: var(--fg); }
+@media (max-aspect-ratio: 1/1), (max-width: 760px) {
+  /* phones: big, easy-to-tap entries; the menu only as wide as it needs to be */
+  .side { width: min(300px, 80vw); padding: 18px 12px 24px; }
+  .side .brand { font-size: 21px; margin: 4px 0 14px 8px; }
+  .side .brand svg.wgm { width: 26px; height: 26px; }
+  .side-item { font-size: 18px; gap: 14px; padding: 9px 10px; border-radius: 12px; }
+  .side-item .si { width: 36px; height: 36px; border-radius: 10px; }
+  .side .sep { margin: 6px 10px; }
+  .side-item.cur::after { width: 7px; height: 7px; }
+}
 </style>
 </head>
 <body>
@@ -737,7 +822,8 @@ body.qrmode .hint { display: none; }
   <div class="loading" id="loading">Loading the films…</div>
   <div class="pop" id="pop"><div class="pop-box" id="popBox"></div></div>
   <section class="qr" id="qr"><div class="qr-bd" id="qrBd"></div><div class="qr-top" id="qrTop"></div><div class="qr-stage" id="qrStage"></div>
-    <div class="qr-keys"><button class="qk l" data-qr="no"><b>◀</b>Haven't seen</button><button class="qk u" data-qr="list"><b>▲</b>My list</button><button class="qk o" data-qr="open"><b>OK</b>Details</button><button class="qk d" data-qr="hide"><b>▼</b>Not for me</button><button class="qk r" data-qr="seen"><b>▶</b>Seen it</button></div></section>
+    <button class="qk b off" data-qr="undo"><b>↶</b>Undo</button>
+    <div class="qr-keys"><button class="qk u" data-qr="list"><b>▲</b>My list</button><button class="qk l" data-qr="no"><b>◀</b>Haven't seen</button><button class="qk o" data-qr="open"><b>OK</b>Details</button><button class="qk r" data-qr="seen"><b>▶</b>Seen it</button><button class="qk d" data-qr="hide"><b>▼</b>Not for me</button></div></section>
   <div class="toast" id="toast"></div>
   <div class="hint" id="hint" hidden>Arrow keys to move · Enter to open · Esc to go back</div>
 </div>
@@ -859,7 +945,7 @@ const tileHtml = (r, i, f, j) => r.kind === "chip"
   ? `<button class="tile top${awayCls(f)}" data-r="${i}" data-c="${j}" aria-label="${j + 1}. ${esc(f.title)}"><span class="num">${j + 1}</span><span class="tp"><span class="fallback">${esc(f.title)}</span>${badge(f)}</span></button>`
   : r.kind === "gen"
   ? `<button class="tile gen" data-r="${i}" data-c="${j}" style="--gc:${f.color}" aria-label="${esc(f.genre)}"><span class="gart"></span><span class="gname">${esc(f.genre)}<small>${f.n} films</small></span></button>`
-  : `<button class="tile${r.kind === "wide" ? " wide" : ""}${r.tag && r.tag(f) ? ` lv" data-lv="${esc(r.tag(f))}` : awayCls(f)}" data-r="${i}" data-c="${j}" aria-label="${esc(f.title)}"><span class="fallback">${esc(f.title)}</span>${
+  : `<button class="tile${r.kind === "wide" ? " wide" : ""}${f.stub ? " stub" : ""}${r.tag && r.tag(f) ? ` lv" data-lv="${esc(r.tag(f))}` : awayCls(f)}" data-r="${i}" data-c="${j}" aria-label="${esc(f.title)}"><span class="fallback">${esc(f.title)}</span>${
       r.kind === "wide" ? `<span class="cap">${f.logo ? logoHtml(f, "") : `<b>${esc(f.title)}</b>`}</span>` : ""}${badge(f)}</button>`;
 // a title logo: a picture, or (in the offline preview) one cell of a sheet; if the picture fails, the plain title shows
 function logoHtml(f, cls) {
@@ -930,43 +1016,73 @@ function moreRows(films) {
 }
 // ---------- Quick rate (Ravi, 2026-12-05): one film at a time, mark it fast ----------
 // ▶ Seen it (goes to Watched) · ◀ Haven't seen (asked again another time? no: it just moves on) · ▲ My list · ▼ Not for me (hidden everywhere) · OK the film page
-const QR = { q: [], i: 0, done: 0 };
+const QR = { q: [], i: 0, done: 0, hist: [], at: 0 };
 function qrQueue() {
   const skip = new Set([...MINE.no, ...MINE.hide, ...MINE.list]);
   QR.q = D.all.filter(f => svcsOf(f).length && !rated(f.id) && !skip.has(f.id)).sort((a, b) => popOf(a) - popOf(b) || loved(b) - loved(a)); QR.i = 0;
 }
-function qrShow(dir) {
+function qrShow(dir, flung, from) {
   const f = QR.q[QR.i], st = $("qrStage"), rc = Object.keys(MINE.rate).length;
-  $("qrTop").innerHTML = `<b>Quick rate</b><span>${rc} rated · ${MINE.list.length} on My list · ${Math.max(0, QR.q.length - QR.i)} to go</span>`;
+  $("qrTop").innerHTML = `<b>Quick rate</b><span>${rc} rated · ${MINE.list.length} on My list · ${Math.max(0, QR.q.length - QR.i)} to go</span>${QR.hist && QR.hist.length && !document.body.classList.contains("ptr") ? `<span class="qr-undo">Back to undo</span>` : ""}`;
+  clearTimeout(QR.ht); QR.ht = setTimeout(() => { const u = document.querySelector(".qr-undo"); if (u) u.remove(); }, 6000);
   const old = st.querySelector(".qr-card:not(.gone)");
-  if (old) { old.classList.add("gone", "go-" + (dir || "l")); setTimeout(() => old.remove(), 520); }
+  if (old && dir === "back") { old.classList.add("gone", "go-under"); setTimeout(() => old.remove(), 520); }
+  else if (old) { old.classList.add("gone");
+    if (flung) { const k = 3.2; old.style.transform = `translate3d(${flung.dx * k}px,${flung.dy * k}px,0) rotate(${flung.dx / 8}deg)`; }
+    else old.classList.add("go-" + (dir || "l"));
+    setTimeout(() => old.remove(), 520); }
+  const ub = document.querySelector('.qk[data-qr="undo"]'); if (ub) ub.classList.toggle("off", !(QR.hist && QR.hist.length));
   if (!f) { st.insertAdjacentHTML("beforeend", `<div class="qr-card qr-end"><div class="qr-info"><div class="h-title">All caught up</div><div class="desc">You've gone through every film on your services. New ones show up here as they arrive.</div></div></div>`); return; }
-  const el = document.createElement("div"); el.className = "qr-card in";
+  const el = document.createElement("div"); el.className = "qr-card " + (dir === "back" ? "from-" + (from || "l") : "in");
   el.innerHTML = `<div class="qr-poster" id="qrP"></div><div class="qr-info">${f.race || (f.noms || []).length ? `<div class="eyebrow">${STATUE}${esc(oscarLine(f))}</div>` : ""}<div class="h-title">${esc(f.title)}</div>
     <div class="meta">${[f.year, runtime(f.runtime), rtHtml(f), (f.gs || f.genres || []).slice(0, 2).join(" · ")].filter(Boolean).map(m => `<span>${m}</span>`).join("")}</div>
     ${f.desc ? `<div class="desc">${esc(f.desc)}</div>` : ""}${f.director ? `<div class="credits"><b>Directed by</b> ${esc(f.director.join(", "))}</div>` : ""}
-    <div class="qr-on">On ${esc(svcsOf(f).join(", "))}</div></div>`;
+    <div class="qr-on">On ${esc(svcsOf(f).join(", "))}</div></div>
+    <div class="stamp" data-s="seen">Seen it</div><div class="stamp" data-s="no">Haven't seen</div><div class="stamp" data-s="list">My list</div><div class="stamp" data-s="hide">Not for me</div>`;
   st.appendChild(el); paint(el.querySelector(".qr-poster"), f.poster);
   const bd = $("qrBd"); bd.style.backgroundImage = ""; if (f.backdrop) paint(bd, wideSrc(f));
-  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove("in")));
+  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove("in", "from-l", "from-r", "from-u", "from-d")));
   const nx = QR.q[QR.i + 1]; if (nx) { preload(nx.poster); }
 }
-function qrAct(a) {
-  const f = QR.q[QR.i]; if (!f) { if (a === "open") return; return; }
+const QR_DIR = { seen: "r", no: "l", list: "u", hide: "d" };
+function qrAct(a, flung) {
+  if (a === "undo") return qrUndo();
+  const f = QR.q[QR.i]; if (!f) return;
   if (a === "open") { openDetail(f, null); return; }
+  const h = { id: f.id, a, rate: MINE.rate[f.id], list: MINE.list.includes(f.id) };
   if (a === "seen") { MINE.rate[f.id] = MINE.rate[f.id] || 3; store.set("rate", MINE.rate); }
-  if (a === "list" && !MINE.list.includes(f.id)) { MINE.list = [f.id, ...MINE.list]; store.set("list", MINE.list); }
+  if (a === "list" && !h.list) { MINE.list = [f.id, ...MINE.list]; store.set("list", MINE.list); }
   if (a === "no") { MINE.no.push(f.id); store.set("qrno", MINE.no); }
   if (a === "hide") { MINE.hide.push(f.id); store.set("hide", MINE.hide); }
+  QR.hist.push(h); QR.at = Date.now();
   document.querySelectorAll(".qk").forEach(b => b.classList.toggle("hit", b.dataset.qr === a)); setTimeout(() => document.querySelectorAll(".qk.hit").forEach(b => b.classList.remove("hit")), 260);
-  QR.i++; mineChanged = true; qrShow({ seen: "r", no: "l", list: "u", hide: "d" }[a]);
+  QR.i++; mineChanged = true; qrShow(QR_DIR[a], flung);
 }
-function qrOpen() { document.body.classList.add("qrmode"); S.zone = "qr"; qrQueue(); $("qrStage").innerHTML = ""; qrShow(); renderNav(); }
-// swipes on a phone
-(function () { let x0 = 0, y0 = 0, on = false;
-  addEventListener("pointerdown", e => { if (S.zone !== "qr" || !e.target.closest(".qr-card")) return; on = true; x0 = e.clientX; y0 = e.clientY; });
-  addEventListener("pointerup", e => { if (!on) return; on = false; const dx = e.clientX - x0, dy = e.clientY - y0, ax = Math.abs(dx), ay = Math.abs(dy);
-    if (Math.max(ax, ay) < 60) return; qrAct(ax > ay ? (dx > 0 ? "seen" : "no") : (dy < 0 ? "list" : "hide")); });
+// Undo (Ravi, 2026-12-05): the last card comes back and its mark comes off. On a TV, Back undoes for a few seconds after a mark.
+function qrUndo() {
+  const h = QR.hist.pop(); if (!h) return false;
+  if (h.rate === undefined) delete MINE.rate[h.id]; else MINE.rate[h.id] = h.rate; store.set("rate", MINE.rate);
+  if (!h.list) { MINE.list = MINE.list.filter(x => x !== h.id); store.set("list", MINE.list); }
+  MINE.no = MINE.no.filter(x => x !== h.id); store.set("qrno", MINE.no);
+  MINE.hide = MINE.hide.filter(x => x !== h.id); store.set("hide", MINE.hide);
+  QR.i = Math.max(0, QR.i - 1); QR.at = QR.hist.length ? Date.now() : 0; mineChanged = true;
+  qrShow("back", null, QR_DIR[h.a]); return true;
+}
+function qrOpen() { document.body.classList.add("qrmode"); S.zone = "qr"; qrQueue(); QR.hist = []; QR.at = 0; $("qrStage").innerHTML = ""; qrShow(); renderNav(); }
+// swipes on a phone: the card follows your finger and tilts, with a stamp for where it's going (like Tinder)
+(function () { let x0 = 0, y0 = 0, el = null, dx = 0, dy = 0;
+  const dirOf = () => { const ax = Math.abs(dx), ay = Math.abs(dy); return Math.max(ax, ay) < 20 ? null : ax > ay ? (dx > 0 ? "seen" : "no") : (dy < 0 ? "list" : "hide"); };
+  addEventListener("pointerdown", e => { if (S.zone !== "qr") return; const c = e.target.closest(".qr-card:not(.gone):not(.qr-end)"); if (!c) return;
+    el = c; x0 = e.clientX; y0 = e.clientY; dx = dy = 0; el.classList.add("drag"); try { el.setPointerCapture(e.pointerId); } catch (_) {} });
+  addEventListener("pointermove", e => { if (!el) return; dx = e.clientX - x0; dy = e.clientY - y0;
+    el.style.transform = `translate3d(${dx}px,${dy}px,0) rotate(${dx / 18}deg)`;
+    const d = dirOf(), k = Math.min(1, Math.max(Math.abs(dx), Math.abs(dy)) / 110);
+    el.querySelectorAll(".stamp").forEach(s => s.style.opacity = s.dataset.s === d ? k : 0); });
+  const end = () => { if (!el) return; const c = el, d = dirOf(), far = Math.max(Math.abs(dx), Math.abs(dy)) > 90; el = null; c.classList.remove("drag");
+    if (far && d) { qrAct(d, { dx, dy }); return; }
+    c.style.transform = ""; c.querySelectorAll(".stamp").forEach(s => s.style.opacity = 0);
+    if (!d && Math.abs(dx) < 8 && Math.abs(dy) < 8) qrAct("open"); };
+  addEventListener("pointerup", end); addEventListener("pointercancel", () => { if (el) { el.style.transform = ""; el.classList.remove("drag"); el = null; } });
 })();
 
 // ---------- Watch Good Movies pages ----------
@@ -976,7 +1092,8 @@ const daysAgo = d => d ? (Date.now() - Date.parse(d + "T12:00:00")) / 864e5 : 1e
 const newOf = f => { let first = null; for (const s of svcsOf(f)) { const a = daysAgo(f.offers[s].new); if (!first || a > first.a) first = { s, a }; } return first && first.a <= 30 ? first : null; };
 const dirItem = x => { const fs = x.films.map(id => BY_ID[id]).filter(f => f && shows(f)); return { id: "d:" + x.name, dir: x.name, title: x.name, photo: x.photo, n: fs.length, films: fs,
   backdrop: (fs.find(f => f.backdrop) || {}).backdrop, wins: fs.reduce((a, f) => a + (f.wins || []).length, 0) }; };
-const colItem = c => { const fs = c.films.map(id => BY_ID[id]).filter(f => f && shows(f)); return { id: "c:" + c.id, col: c.id, title: c.name, backdrop: c.art, n: fs.length, films: fs, all: c.films.length }; };
+const stubTag = f => f.stub ? (f.d && f.d > new Date().toISOString().slice(0, 10) ? `Coming ${day(Date.parse(f.d + "T12:00:00"))}` : f.other && f.other.length ? `On ${f.other[0]}` : "Not on your services") : null;
+const colItem = c => { const fs = c.films.map(id => BY_ID[id]).filter(f => f && shows(f)); return { id: "c:" + c.id, col: c.id, title: c.name, backdrop: c.art, n: fs.length, films: fs, all: c.parts ? c.parts.length : c.films.length }; };
 const RACE_CATS = [["Best Picture", "Picture"], ["Best Director", "Director"], ["Best Actress", "Actress"], ["Best Actor", "Actor"], ["Best Supporting Actress", "Supporting Actress"],
   ["Best Supporting Actor", "Supporting Actor"], ["Best Original Screenplay", "Original Screenplay"], ["Best Adapted Screenplay", "Adapted Screenplay"],
   ["Best International Film", "International Film"], ["Best Animated Feature", "Animated Feature"], ["Best Documentary Feature", "Documentary"], ["Best Cinematography", "Cinematography"],
@@ -1075,8 +1192,21 @@ function openPick(kind, id) { S.genreBack = { row: S.row, col: { ...S.col } }; S
 function pickTitle() { const [k, ...r] = S.genre.split(":"), id = r.join(":"); if (k === "c") { const c = D.collections.find(x => x.id === id); return c ? c.name : ""; } if (k === "d") return id; return S.genre; }
 function pickRows(films) {
   const [k, ...r] = S.genre.split(":"), id = r.join(":");
-  if (k === "c") { const c = D.collections.find(x => x.id === id) || { films: [] }, fs = c.films.map(x => BY_ID[x]).filter(f => f && (shows(f) || Object.keys(f.offers).length));
-    return allRows(fs, c.name, `${fs.length} films, in order · Back to return`, true); }
+  if (k === "c") {   // the whole series in order; films you can't stream are dimmed (Ravi, 2026-12-05)
+    const c = D.collections.find(x => x.id === id) || { films: [] };
+    const all = c.parts ? c.parts.map((p, i) => { const f = p.id && BY_ID[p.id];
+        if (f && shows(f)) return f;
+        return { id: `x:${c.id}:${i}`, stub: 1, title: f ? f.title : p.t, year: f ? f.year : p.d && +p.d.slice(0, 4), d: p.d, poster: f ? f.poster : p.p, other: f && Object.keys(f.offers) }; })
+      : c.films.map(x => BY_ID[x]).filter(f => f && shows(f));
+    const on = all.filter(f => !f.stub);
+    // a series you watch in order (Star Wars, Toy Story) keeps its gaps visible; a long franchise (Bond, Marvel) puts what
+    // you can stream first and the rest in a dimmed row below (Ravi, 2026-12-05)
+    const long = all.length > 12 && on.length < all.length;
+    const rows = long ? [...allRows(on, c.name, `${on.length} of ${all.length} films on your services, in order · Back to return`, true),
+                         ...allRows(all.filter(f => f.stub), "Also in the series", "Not streaming on your services", true)]
+      : allRows(all, c.name, `${on.length} of ${all.length} films on your services, in order · Back to return`, true);
+    rows.forEach(r => { r.cls = "lvrow"; r.tag = stubTag; });
+    return rows; }
   if (k === "d") { const x = DIR[id] || { films: [] }, fs = x.films.map(i => BY_ID[i]).filter(f => f && shows(f));
     return allRows(fs, id, `${fs.length} films on your services, newest first · Back to return`, true); }
   const g = GENRES.find(x => x[0] === S.genre), fs = films.filter(g[2]).sort((a, b) => loved(b) - loved(a));
@@ -1241,11 +1371,12 @@ function place(all) {
 }
 let heroT = 0, heroId = null, bdFlip = 0;
 function current() { const r = S.rows[S.row]; return r ? r.films[S.col[S.row] || 0] : null; }
+const PHONE = matchMedia("(max-aspect-ratio: 1/1), (max-width: 760px)");
 function hero() {
   clearTimeout(heroT);
   heroT = setTimeout(() => {
     const f = current(); if (!f || f.id === heroId) return; heroId = f.id; const want = f.id;
-    const ht = $("htext"), src = document.body.classList.contains("solo") ? f.backdrop : null;   // artwork only in the one-row view
+    const ht = $("htext"), src = document.body.classList.contains("solo") || (document.body.classList.contains("ptr") && PHONE.matches) ? (f.backdrop && wideSrc(f)) : null;   // artwork only in the one-row view
     ht.classList.add("out");
     const show = () => {
       if (heroId !== want) return;
@@ -1277,6 +1408,7 @@ function solo(on) {
   b.classList.toggle("solo", on); heroId = null;
 }
 function filmHead(f, short) {
+  if (f.stub) return `<div class="eyebrow">${esc(stubTag(f))}</div><div class="h-title">${esc(f.title)}</div><div class="meta">${f.year ? `<span>${f.year}</span>` : ""}<span>Part of this series, but you can't stream it here</span></div>`;
   if (f.chip) return `<div class="eyebrow">${f.chip === "sort" ? "All films" : "Find a movie"}</div><div class="h-title">${esc(f.title)}</div><div class="meta"><span>${f.chip === "sort" ? "Choose how to sort" : `${FIND[f.chip][0]} · OK to choose`}</span></div>`;
   if (f.dir) return `<div class="eyebrow">Director</div><div class="h-title">${esc(f.title)}</div><div class="meta"><span>${f.n} film${f.n === 1 ? "" : "s"} on your services</span>${f.wins ? `<span>${f.wins} Oscar${f.wins === 1 ? "" : "s"} for these films</span>` : ""}</div>
     ${short ? `<div class="desc">${esc(f.films.slice(0, 4).map(x => x.title).join(" · "))}</div><div class="hero-acts"><button class="hbtn" data-more="1">${PLAY}See all</button></div>` : ""}`;
@@ -1305,6 +1437,9 @@ const firstOf = f => f.series && f.series.firstId && BY_ID[f.series.firstId];
 const NAV = [["home", "Home"], ["new", "New"], ["popular", "Popular"], ["leaving", "Leaving soon"], ["race", "This year's Oscars"], ["oscars", "Oscar films"],
   ["collections", "Collections"], ["directors", "Directors"], ["find", "Find a movie"], ["rate", "Quick rate"], ["service", "By service"], ["all", "All films"],
   ["list", "My list"], ["watched", "Watched"], ["services", "Settings"]];
+// each page gets its own colour tile in the menu (Ravi, 2026-12-05: "nice and interesting and engaging")
+const NAV_COLOR = { home: "#e8b84a", new: "#4fd1c5", popular: "#ff7a45", leaving: "#ff5d6c", race: "#e8b84a", oscars: "#d4a72c", collections: "#8b7cf6",
+  directors: "#5aa9ff", find: "#4ade80", rate: "#f472b6", service: "#38bdf8", all: "#a3a3ff", list: "#facc15", watched: "#34d399", services: "#9ca3af" };
 const NAV_SEP = { race: 1, collections: 1, find: 1, service: 1, list: 1, services: 1 };
 // the app's mark: a play button in a frame (Watch Good Movies, Ravi 2026-12-05); the Oscar pages keep the statuette
 const MARK = `<svg class="wgm" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="var(--gold)" d="M10 8.6v6.8l5.6-3.4z"/></svg>`;
@@ -1323,13 +1458,15 @@ const NAV_ICON = {
 };
 function renderNav() {
   const cur = NAV.find(n => n[0] === S.group);
-  $("nav").innerHTML = `<button class="burger${S.zone === "nav" ? " focus" : ""}" data-burger="1" aria-label="Menu">${BURGER}</button><div class="brand">${MARK}<span>Watch <b>Good Movies</b></span></div>` +
+  const backBtn = document.body.classList.contains("ptr") && (S.genre || S.svcView);   // phones: a back arrow where the menu button was
+  $("nav").innerHTML = (backBtn ? `<button class="burger" data-back="1" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`
+    : `<button class="burger${S.zone === "nav" ? " focus" : ""}" data-burger="1" aria-label="Menu">${BURGER}</button>`) + `<div class="brand">${MARK}<span>Watch <b>Good Movies</b></span></div>` +
     `<span class="sect">${esc(S.genre ? pickTitle() : S.svcView || (cur ? cur[1] : ""))}</span>` +
-    `<span class="count">${S.genre ? `Back to ${esc((NAV.find(n => n[0] === S.group) || [, "Home"])[1])}` : S.svcView ? `${svcFilms(S.svcView).length} films · Back for all services` : `${D.all.filter(f => svcsOf(f).length).length} good films on ${S.on.length} services`}</span>`;
+    `<span class="count">${S.genre ? `<button class="navback" data-back="1">‹ Back to ${esc((NAV.find(n => n[0] === S.group) || [, "Home"])[1])}</button>` : S.svcView ? `<button class="navback" data-back="1">‹ All services</button> · ${svcFilms(S.svcView).length} films` : `${D.all.filter(f => svcsOf(f).length).length} good films on ${S.on.length} services`}</span>`;
   renderSide();
 }
 function renderSide() {
-  $("side").innerHTML = `<div class="brand">${MARK}<span>Watch <b>Good Movies</b></span></div>` + NAV.map(([k, l], i) => `${NAV_SEP[k] ? `<div class="sep"></div>` : ""}<button class="side-item${k === S.group ? " cur" : ""}${S.zone === "side" && i === S.side ? " focus" : ""}" data-side="${i}">${NAV_ICON[k] || ""}<span>${l}</span></button>`).join("") +
+  $("side").innerHTML = `<div class="brand">${MARK}<span>Watch <b>Good Movies</b></span></div>` + NAV.map(([k, l], i) => `${NAV_SEP[k] ? `<div class="sep"></div>` : ""}<button class="side-item${k === S.group ? " cur" : ""}${S.zone === "side" && i === S.side ? " focus" : ""}" data-side="${i}"><i class="si" style="--c:${NAV_COLOR[k] || "#9a93a3"}">${NAV_ICON[k] || ""}</i><span>${l}</span></button>`).join("") +
     `<div class="shint">▲ ▼ to choose · ▶ or Back to close</div>`;
 }
 function navFocus() { const b = document.querySelector(".burger"); if (b) b.classList.toggle("focus", S.zone === "nav"); }
@@ -1743,7 +1880,7 @@ function move(dx, dy) {
   if (dx) { const r = S.rows[S.row]; if (r) S.col[S.row] = Math.max(0, Math.min(r.films.length - 1, (S.col[S.row] || 0) + dx)); }
   place();
 }
-function openItem(f, tile) { if (!f) return; if (f.chip) chipPick(f); else if (f.genre) openGenre(f.genre); else if (f.col) openPick("c", f.col); else if (f.dir) openPick("d", f.dir); else openDetail(f, tile); }
+function openItem(f, tile) { if (!f) return; if (f.stub) { toast(`${f.title} isn't streaming on your services right now`); return; } if (f.chip) chipPick(f); else if (f.genre) openGenre(f.genre); else if (f.col) openPick("c", f.col); else if (f.dir) openPick("d", f.dir); else openDetail(f, tile); }
 // a genre opens as a grid like All films; Back returns to the same spot on Home
 function openGenre(g) { openPick("g", g); }
 function openGenreOld(g) { S.genreBack = { row: S.row, col: { ...S.col } }; S.genre = g; S.row = 0; S.col = {}; heroId = null; S.zone = "rows"; solo(false); $("rowsIn").classList.add("leave"); setTimeout(buildRows, 170); }
@@ -1779,7 +1916,7 @@ window.tvBack = function () {
   if (S.zone === "pop") { closePop(); return true; }
   if (S.zone === "side") { if (S.group !== "home") { sidePick(0); return true; } closeSide(); return false; }
   if (S.zone === "detail" && (S.dsub === "desc" || S.dsub === "links")) { S.dsub = "acts"; focusAct(); focusLinks(); return true; }
-  if (S.zone === "qr") { openSide(); return true; }
+  if (S.zone === "qr") { if (QR.hist.length && Date.now() - QR.at < 6000) { qrUndo(); return true; } openSide(); return true; }
   if (S.zone === "svc") { closeServices(); return true; }
   if (S.zone === "trailer") { stopTrailer(); return true; }
   if (S.zone === "detail" && S.dsub === "more") { S.dsub = "acts"; $("detail").classList.remove("down"); moreFocus(); focusAct(); return true; }
@@ -1790,6 +1927,25 @@ window.tvBack = function () {
   if (S.group !== "home") { regroup("home"); S.zone = "rows"; return true; }
   return false;
 };
+// phones and computers: the browser's Back (iPhone swipe, Android back, the back button) steps back inside the app
+// instead of leaving it (Ravi, 2026-12-05). Each deeper screen adds one history entry; Back undoes one step.
+(function () {
+  if (APP) return;   // the TV app sends its own Back
+  let pushed = false, skip = false;
+  const deep = () => !!D && (["pop", "detail", "svc", "trailer", "side", "qr"].includes(S.zone) || !!S.genre || !!S.svcView || S.group !== "home");
+  const sync = () => { if (deep() && !pushed) { history.pushState({ wgm: 1 }, ""); pushed = true; }
+    else if (!deep() && pushed) { skip = true; pushed = false; history.back(); } };   // closed with a button: drop the extra entry
+  addEventListener("popstate", () => {
+    if (skip) { skip = false; return; }
+    pushed = false;
+    if (S.zone === "side") closeSide();
+    else if (S.zone === "qr") sidePick(0);
+    else if ((S.zone === "rows" || S.zone === "grid" || S.zone === "nav") && !S.genre && !S.svcView && S.group !== "home") sidePick(0);
+    else tvBack();
+    setTimeout(sync, 50);
+  });
+  setInterval(sync, 300);
+})();
 // opened from a home screen poster: the app calls this with the film's id
 window.tvOpenFilm = function (id) { const f = BY_ID[id]; if (!f || !D) return false; if (S.zone === "svc") closeServices(); openDetail(f, null); return true; };
 
