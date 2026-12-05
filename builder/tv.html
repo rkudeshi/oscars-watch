@@ -972,7 +972,8 @@ function qrOpen() { document.body.classList.add("qrmode"); S.zone = "qr"; qrQueu
 // ---------- Watch Good Movies pages ----------
 const popOf = f => f.pop || 9e9;
 const daysAgo = d => d ? (Date.now() - Date.parse(d + "T12:00:00")) / 864e5 : 1e9;
-const newOf = f => { let best = null; for (const s of svcsOf(f)) { const a = daysAgo(f.offers[s].new); if (a <= 30 && (!best || a < best.a)) best = { s, a }; } return best; };
+// new to you: it arrived in the last 30 days and wasn't already on another of your services
+const newOf = f => { let first = null; for (const s of svcsOf(f)) { const a = daysAgo(f.offers[s].new); if (!first || a > first.a) first = { s, a }; } return first && first.a <= 30 ? first : null; };
 const dirItem = x => { const fs = x.films.map(id => BY_ID[id]).filter(f => f && shows(f)); return { id: "d:" + x.name, dir: x.name, title: x.name, photo: x.photo, n: fs.length, films: fs,
   backdrop: (fs.find(f => f.backdrop) || {}).backdrop, wins: fs.reduce((a, f) => a + (f.wins || []).length, 0) }; };
 const colItem = c => { const fs = c.films.map(id => BY_ID[id]).filter(f => f && shows(f)); return { id: "c:" + c.id, col: c.id, title: c.name, backdrop: c.art, n: fs.length, films: fs, all: c.films.length }; };
@@ -1011,11 +1012,11 @@ const HUBS = {
     const rows = [], fs = all.filter(f => f.pop).sort((a, b) => a.pop - b.pop);
     if (fs.length >= 5) rows.push({ title: "Top 10 this week", sub: "The most watched good films on your services", films: fs.slice(0, 10), fixed: true, kind: "top" });
     if (fs.length > 10) rows.push({ title: "Also popular", sub: "Ranked by what people are watching", films: fs.slice(10, 60), fixed: true });
-    for (const s of S.on) { const x = fs.filter(f => f.offers[s]); if (x.length >= 4) rows.push({ title: `Popular on ${s}`, sub: "", films: x.slice(0, 40), fixed: true }); }
     const old = fs.filter(f => f.year && f.year <= NOW_Y - 20); if (old.length >= 4) rows.push({ title: "Popular classics", sub: "Older films people are watching now", films: old.slice(0, 40), fixed: true, kind: "wide" });
     // what everyone's watching that critics liked less (60-79%), kept to this one row (Ravi, 2026-12-05)
     const mx = (D.mixed || []).filter(shows).sort((a, b) => a.pop - b.pop);
     if (mx.length >= 3) rows.push({ title: "Popular, mixed reviews", sub: "People are watching these, but critics were split · 60 to 79% on Rotten Tomatoes", films: mx.slice(0, 40), fixed: true, cls: "lvrow", tag: f => `${f.rt}% on Rotten Tomatoes` });
+    for (const s of S.on) { const x = fs.filter(f => f.offers[s]); if (x.length >= 4) rows.push({ title: `Popular on ${s}`, sub: "", films: x.slice(0, 40), fixed: true }); }
     return rows;
   },
   leaving(all) {   // its own page (Ravi and his dad, 2026-12-05: "my last chance to watch")
