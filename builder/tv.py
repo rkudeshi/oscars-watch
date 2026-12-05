@@ -834,7 +834,7 @@ def film_links(films, cache, today):
     key = os.environ.get("TMDB_API_KEY", "").strip()
     if key:
         auth = {"Authorization": f"Bearer {key}"} if len(key) > 40 else {}
-        tt = [t for t in ids if "tc:" + t not in cache or (today - datetime.date.fromisoformat(cache["tc:" + t]["at"])).days > 90][:400]
+        tt = [t for t in ids if "tc:" + t not in cache or (today - datetime.date.fromisoformat(cache["tc:" + t]["at"])).days > 90][:2500]
 
         def one(t):
             u = f"https://api.themoviedb.org/3/movie/{t}?append_to_response=credits" + ("" if auth else f"&api_key={key}")
@@ -888,7 +888,9 @@ def film_links(films, cache, today):
                                     "art": c.get("backdrop_path") and "https://image.tmdb.org/t/p/w1280" + c["backdrop_path"],
                                     "poster": c.get("poster_path") and "https://image.tmdb.org/t/p/w500" + c["poster_path"], "films": []})
             e["films"].append(f)
-    if not cols:
+    # Wikidata's series fill in films TMDB hasn't answered for yet (or every film, without the key)
+    if True:
+        inc = {f["id"] for e in cols.values() for f in e["films"]}
         try:
             import series
             found = series.lookup(f.get("tmdb") for f in films)
@@ -896,6 +898,8 @@ def film_links(films, cache, today):
             found = {}
             print("tv: series for collections skipped:", e, file=sys.stderr)
         for f in films:
+            if f["id"] in inc or "tc:" + str(f.get("tmdb") or "") in cache:
+                continue
             sr = found.get(f.get("tmdb")) or {}
             name = sr.get("name") or sr.get("universe")
             if name:
