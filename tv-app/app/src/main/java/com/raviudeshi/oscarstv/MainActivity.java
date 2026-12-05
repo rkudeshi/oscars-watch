@@ -58,7 +58,7 @@ public class MainActivity extends Activity {
             public void onReceivedError(WebView v, WebResourceRequest req, WebResourceError err) {
                 if (req.isForMainFrame()) {
                     v.loadData("<body style='background:#0b0a0d;color:#f4f1ea;font:28px sans-serif;display:grid;place-items:center;height:90vh;margin:0'>"
-                            + "<div style='text-align:center'>Can't reach Oscars Watch.<br><small style='color:#a59fae'>Check the internet connection, then press OK to try again.</small></div>"
+                            + "<div style='text-align:center'>Can't reach Watch Good Movies.<br><small style='color:#a59fae'>Check the internet connection, then press OK to try again.</small></div>"
                             + "<script>document.onkeydown=e=>{if(e.key==='Enter')location.href='" + SITE + "'}</script></body>", "text/html", "utf-8");
                 }
             }
