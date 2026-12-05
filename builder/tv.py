@@ -40,7 +40,7 @@ PKG = {t: name for name, ts in SERVICES for t in ts}
 
 FIELDS = """id content(country:US,language:"en"){title originalReleaseYear posterUrl backdrops{backdropUrl} shortDescription
  runtime ageCertification genres{shortName} externalIds{tmdbId} credits{role name} scoring{tomatoMeter certifiedFresh}}
- offers(country:US,platform:WEB){monetizationType package{technicalName} standardWebURL deeplinkURL(platform:ANDROID_TV)}"""
+ offers(country:US,platform:WEB){monetizationType package{technicalName} standardWebURL deeplinkURL(platform:ANDROID_TV) availableTo}"""
 GENRE = {"act": "Action", "ani": "Animation", "cmy": "Comedy", "crm": "Crime", "doc": "Documentary", "drm": "Drama",
          "fnt": "Fantasy", "hst": "History", "hrr": "Horror", "fml": "Family", "msc": "Music", "trl": "Thriller",
          "rma": "Romance", "scf": "Sci-Fi", "spt": "Sport", "war": "War", "wsn": "Western", "rly": "Reality", "eur": "European"}
@@ -89,6 +89,51 @@ def find_jw(title, tmdb, year):
         if norm(n["content"].get("title")) == norm(title):
             return n["id"]
     return None
+
+
+# More movies (Ravi, 2026-12-05): popular, well-reviewed feature films on the family's services that aren't Oscar
+# films, for their own tab in the TV app. Tomatometer 80%+, enough IMDb votes that a tiny 100% can't sneak in, no
+# documentaries, no shorts or hour-long specials.
+MORE_RT, MORE_VOTES, MORE_MIN_RUNTIME, MORE_MAX = 80, 10000, 70, 900
+POOL_Q = """query P($f:TitleFilter,$s:PopularTitlesSorting!,$a:String,$n:Int!){popularTitles(country:US,first:$n,after:$a,sortBy:$s,filter:$f){
+ pageInfo{endCursor hasNextPage} edges{node{id content(country:US,language:"en"){runtime genres{shortName} scoring{tomatoMeter imdbVotes}}}}}}"""
+
+
+def more_pool():
+    """{jw id: {"pop": popularity rank (lower is more popular), "v": IMDb votes}}: JustWatch's most popular films across
+    all the services (this week's), plus each service's own most popular and best-rated ones, so older films and cult
+    classics come along too. Asked weekly with the streaming links."""
+    pk = {p["technicalName"]: p["shortName"] for p in ((post('{packages(country:US,platform:WEB){shortName technicalName}}').get("data") or {}).get("packages") or [])}
+    if not pk:
+        return {}
+    pool = {}
+
+    def run(pkgs, sort, pages, base, votes=MORE_VOTES, n=100):
+        f = {"objectTypes": ["MOVIE"], "packages": pkgs, "excludeGenres": ["doc", "rly"],
+             "tomatoMeter": {"min": MORE_RT}, "imdbVotes": {"min": votes}}
+        after, i = None, 0
+        for _ in range(pages):
+            d = ((post(POOL_Q, {"f": f, "s": sort, "a": after, "n": n}).get("data") or {}).get("popularTitles")) or {}
+            for e in d.get("edges") or []:
+                nd, i = e["node"], i + 1
+                c = nd.get("content") or {}
+                if (c.get("runtime") or 0) < MORE_MIN_RUNTIME or any(g.get("shortName") == "doc" for g in c.get("genres") or []):
+                    continue
+                old = pool.get(nd["id"])
+                if not old or old["pop"] > base + i:
+                    pool[nd["id"]] = {"pop": base + i, "v": int((c.get("scoring") or {}).get("imdbVotes") or 0)}
+            after = (d.get("pageInfo") or {}).get("endCursor")
+            if not (d.get("pageInfo") or {}).get("hasNextPage"):
+                break
+    allp = [pk[t] for _, ts in SERVICES for t in ts if t in pk]
+    run(allp, "POPULAR", 5, 0)                       # this week's most popular, across every service
+    for _, ts in SERVICES:
+        mine = [pk[t] for t in ts if t in pk]
+        if mine:
+            run(mine, "POPULAR", 1, 1000)            # each service's own popular films
+            run(mine, "IMDB_SCORE", 1, 3000, votes=50000, n=60)   # and its best-loved older ones
+    print(f"tv: more movies pool {len(pool)} films", file=sys.stderr)
+    return pool
 
 
 def nodes(ids):
@@ -642,20 +687,28 @@ def main():
                 if jid is not False:
                     item["jw"] = jid
                     cache[item["id"]] = jid
-    ids = {f["jw"] for f in films if f.get("jw")}
+    pool = saved.get("more") or {}
+    if (weekly or not pool) and not a.quick:
+        fresh = more_pool()
+        if len(fresh) >= 0.8 * len(pool):   # a bad JustWatch day keeps last week's list
+            pool = fresh
+    oscar_jw = {f["jw"] for f in films if f.get("jw")}
+    more = [{"id": "m-" + j, "jw": j, "title": "", "more": p} for j, p in pool.items() if j not in oscar_jw]
+    ids = oscar_jw | {m["jw"] for m in more}
     if weekly:
         info = nodes(ids)
         if info and len(info) >= 0.8 * len(saved.get("nodes") or {}):   # a bad JustWatch day (or no answer at all) keeps last week's answers
-            saved = {"at": today.isoformat(), "nodes": info}
+            saved = {"at": today.isoformat(), "nodes": info, "more": pool}
         else:
             info = dict(saved.get("nodes") or {}, **info)
-            saved["nodes"] = info
+            saved["nodes"], saved["more"] = info, pool
     else:
         info = saved.get("nodes") or {}
         new = ids - set(info)
         if new and not a.quick:
             info.update(nodes(new))
             saved["nodes"] = info
+        saved["more"] = pool
     print(f"tv: {'weekly JustWatch refresh' if weekly else 'streaming links from ' + saved.get('at', '?')}, {len(info)} films", file=sys.stderr)
     with gzip.open(NODES, "wt") as z:
         json.dump(saved, z, separators=(",", ":"))
@@ -664,10 +717,11 @@ def main():
     json.dump(cache, open(CACHE, "w"), indent=0, sort_keys=True)
     pics = cast_photos(str(((info[f["jw"]].get("content") or {}).get("externalIds") or {}).get("tmdbId") or "")
                        for f in films if f["oscar"] in PHOTO_YEARS and info.get(f.get("jw")))
-    yt = trailers(films, info, cache, today) if not a.quick else {f["id"]: (cache.get("yt:" + f["id"]) or {}).get("v") for f in films}
+    yt = trailers(films + more, info, cache, today) if not a.quick else {f["id"]: (cache.get("yt:" + f["id"]) or {}).get("v") for f in films + more}
     json.dump(cache, open(CACHE, "w"), indent=0, sort_keys=True)
-    out = []
-    for f in films:
+    out, more_out = [], []
+    oscar_tmdb = {str(((info.get(f.get("jw")) or {}).get("content") or {}).get("externalIds", {}).get("tmdbId") or "") for f in films} - {""}
+    for f in films + more:
         n = info.get(f.get("jw"))
         if not n:
             continue
@@ -678,7 +732,7 @@ def main():
                 continue
             prev = offers.get(svc)
             if not prev or (not prev.get("tv") and o.get("deeplinkURL")):
-                offers[svc] = {"tv": o.get("deeplinkURL"), "web": o.get("standardWebURL")}
+                offers[svc] = {k: v for k, v in {"tv": o.get("deeplinkURL"), "web": o.get("standardWebURL"), "end": o.get("availableTo")}.items() if v}
         if not offers:
             continue
         c = n.get("content") or {}
@@ -686,6 +740,22 @@ def main():
         bd = (c.get("backdrops") or [{}])[0].get("backdropUrl") if c.get("backdrops") else None
         sc = c.get("scoring") or {}
         rt = cache.get("rt:" + f["jw"]) or {}
+        if f.get("more"):
+            m = f["more"]
+            tm = str((c.get("externalIds") or {}).get("tmdbId") or "")
+            if tm in oscar_tmdb or (sc.get("tomatoMeter") or 0) < MORE_RT or any(g["shortName"] == "doc" for g in c.get("genres") or []) \
+                    or (c.get("runtime") or 0) < MORE_MIN_RUNTIME:
+                continue
+            more_out.append({k: v for k, v in {
+                "id": f["id"], "more": 1, "pop": m["pop"], "votes": m["v"], "title": c.get("title"), "year": c.get("originalReleaseYear"),
+                "kind": "feature", "poster": img(c.get("posterUrl"), "s718"), "backdrop": img(bd, "s1920"),
+                "desc": c.get("shortDescription"), "runtime": c.get("runtime"), "rating": c.get("ageCertification"),
+                "rt": sc.get("tomatoMeter"), "fresh": sc.get("certifiedFresh") or None,
+                "genres": [GENRE.get(g["shortName"], g["shortName"]) for g in (c.get("genres") or [])][:3],
+                "director": [x["name"] for x in cr if x.get("role") == "DIRECTOR"][:2], "cast": cast_list(cr, None),
+                "offers": offers, "yt": yt.get(f["id"]), "tmdb": tm or None,
+            }.items() if v not in (None, [], {})})
+            continue
         cats = [r["cat"] for r in f.get("race", [])] or f.get("noms", [])
         kind = "short" if all("Short" in x for x in cats) else "doc" if "Best Documentary Feature" in cats else "feature"
         if kind == "short" and (c.get("runtime") or 0) > 45:
@@ -711,19 +781,24 @@ def main():
         doc = last
     else:
         json.dump(doc, open(last_path, "w"), separators=(",", ":"))
-    add_series(doc["films"])
-    strict_genres(doc["films"], cache, today)
-    poster_picks(doc["films"])
-    logos = title_logos(doc["films"], cache, today)
-    bds = framed_backdrops(doc["films"], cache, today)
+    more_out.sort(key=lambda m: m["pop"])
+    doc["more"] = more_out[:MORE_MAX] if len(more_out) >= 0.8 * len((last or {}).get("more") or []) else last["more"]
+    if doc is not last:
+        json.dump(doc, open(last_path, "w"), separators=(",", ":"))
+    both = doc["films"] + doc["more"]
+    add_series(both)
+    strict_genres(both, cache, today)
+    poster_picks(both)
+    logos = title_logos(both, cache, today, budget=300)
+    bds = framed_backdrops(both, cache, today, budget=300)
     json.dump(cache, open(CACHE, "w"), indent=0, sort_keys=True)
-    for f in doc["films"]:
+    for f in both:
         if logos.get(f.get("tmdb")):
             f["logo"] = logos[f["tmdb"]]
-    for f in doc["films"]:
+    for f in both:
         if bds.get(f.get("tmdb")):
             f["backdrop"] = bds[f["tmdb"]]
-    subject_x(doc["films"], cache)
+    subject_x(both, cache, budget=600)
     json.dump(cache, open(CACHE, "w"), indent=0, sort_keys=True)
     doc["channels"] = channels(doc["films"], doc["year"])
     json.dump(doc, open(os.path.join(a.site, "tv", "tv.json"), "w"), separators=(",", ":"))
@@ -738,6 +813,7 @@ def main():
     for x in out:
         for s in x["offers"]:
             by[s] = by.get(s, 0) + 1
+    print(f"tv: {len(doc['more'])} more movies", file=sys.stderr)
     print(f"tv: {len(out)} films streaming ({sum(1 for x in out if x['oscar'] == cur_year)} from {cur_year}); " +
           ", ".join(f"{s} {by.get(s, 0)}" for s, _ in SERVICES), file=sys.stderr)
 

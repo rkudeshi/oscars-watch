@@ -568,7 +568,7 @@ let D = null, BY_ID = {};
 const MINE = { rate: store.get("rate", {}), list: store.get("list", []) };
 const rated = id => MINE.rate[id] || 0;
 let OTHERS0 = store.get("others", false);
-const S = { others: OTHERS0, seen: store.get("seen", "show"), oldOpen: false, group: ({ home: 1, service: 1, year: 1, all: 1, watched: 1 })[store.get("group2", "home")] ? store.get("group2", "home") : "home", on: store.get("services2", DEFAULT_ON), svcView: null, gi: 0, zone: "rows", nav: 0, row: 0, col: {}, rows: [],
+const S = { others: OTHERS0, seen: store.get("seen", "show"), oldOpen: false, group: ({ home: 1, more: 1, service: 1, year: 1, all: 1, watched: 1 })[store.get("group2", "home")] ? store.get("group2", "home") : "home", on: store.get("services2", DEFAULT_ON), svcView: null, gi: 0, zone: "rows", nav: 0, row: 0, col: {}, rows: [],
             detail: null, dfocus: 0, svcFocus: 0 };
 
 // ---------- images: plain URLs, or "sprite:file|x|y|w|h|W|H" for the offline preview ----------
@@ -655,7 +655,7 @@ function homeRows(films, mine) {
   const rows = [], past = films.filter(f => !f.race);
   const race = films.filter(f => f.race).sort(byRank);
   if (race.length) rows.push({ title: `${D.year} Oscar contenders`, sub: "This year's race, streaming now", films: race, fixed: true });
-  if (mine) { const l = MINE.list.map(id => BY_ID[id]).filter(f => f && films.includes(f));
+  if (mine) { const l = MINE.list.map(id => BY_ID[id]).filter(f => f && (films.includes(f) || (f.more && shows(f))));
     if (l.length) rows.push({ title: "My list", sub: `${l.length} to watch`, films: l, fixed: true }); }
   const bp = past.filter(f => (f.wins || []).includes("Best Picture")).sort((a, b) => b.oscar - a.oscar);
   if (bp.length) rows.push({ title: "Best Picture winners", sub: `${bp.length} film${bp.length === 1 ? "" : "s"}`, films: bp, fixed: true, kind: "wide" });
@@ -671,6 +671,34 @@ function homeRows(films, mine) {
     const w = fs.filter(won).length;
     if (fs.length) rows.push({ title, sub: `${label} · ${fs.length} film${fs.length === 1 ? "" : "s"}`, films: fs, group: f => won(f) ? 0 : 1, kind: WIDE_CATS.includes(title) ? "wide" : "" });
   }
+  return rows;
+}
+// More movies (Ravi, 2026-12-05): popular, well-reviewed feature films that aren't Oscar films. Rows: popular now,
+// critics' favorites, one per service, genres, cult classics, leaving soon.
+const MORE_GENRES = [["Thrillers", "Thriller"], ["Comedies", "Comedy"], ["Action", "Action"], ["Dramedies", "Dramedy"], ["Sci-fi", "Sci-Fi"],
+  ["Crime", "Crime"], ["Dark comedies", "Dark comedy"], ["Romance", "Romance"], ["Horror", "Horror"], ["Family", "Family"],
+  ["Animation", "Animation"], ["Fantasy", "Fantasy"], ["War", "War"], ["Dramas", "Drama"]];
+const ROW_MAX = 40, NOW_Y = new Date().getFullYear();
+const loved = f => (f.rt || 0) * 1.2 + Math.log10((f.votes || 0) + 10) * 18 - Math.log10((f.pop || 0) + 10) * 14;   // well liked, widely seen, popular now
+const leaving = f => { const t = Date.now(), ends = svcsOf(f).map(s => f.offers[s].end).filter(Boolean).map(e => Date.parse(e + "T23:59:59"));
+  const e = Math.min(...ends); return ends.length && e > t && e - t < 31 * 864e5 ? e : 0; };
+function moreRows(films) {
+  const rows = [], used = new Map(), top = (fs, n = ROW_MAX) => fs.slice(0, n);
+  // keep each row fresh: a film already near the front of an earlier row moves back
+  const fresh = fs => { const a = fs.filter(f => (used.get(f.id) || 0) < 2), b = fs.filter(f => (used.get(f.id) || 0) >= 2);
+    const out = [...a, ...b]; out.slice(0, 8).forEach(f => used.set(f.id, (used.get(f.id) || 0) + 1)); return out; };
+  const add = (title, sub, fs, extra) => { fs = top(fresh(fs)); if (fs.length >= 4) rows.push(Object.assign({ title, sub, films: fs, fixed: true }, extra)); };
+  const pop = [...films].sort((a, b) => a.pop - b.pop);
+  add("Popular right now", "What people are watching this week · all 80%+ on Rotten Tomatoes", pop.slice(0, 30));
+  const lv = films.filter(leaving).sort((a, b) => leaving(a) - leaving(b));
+  if (lv.length >= 3) rows.push({ title: "Leaving soon", sub: "Catch these before they leave your services", films: top(lv), fixed: true });
+  add("Critics' favorites", "95% or higher on Rotten Tomatoes", films.filter(f => f.rt >= 95).sort((a, b) => loved(b) - loved(a)));
+  const byLove = [...films].sort((a, b) => loved(b) - loved(a));
+  add("Cult classics", `Older favorites that still have a following`, films.filter(f => f.year && f.year <= NOW_Y - 20 && (f.votes || 0) >= 80000).sort((a, b) => (b.votes || 0) - (a.votes || 0)), { kind: "wide" });
+  for (const [title, g] of MORE_GENRES) add(title, `${films.filter(f => has(f, g)).length} films`, byLove.filter(f => has(f, g)));
+  for (const s of S.on) add(`Great on ${s}`, `Popular and well reviewed`, byLove.filter(f => f.offers[s]));
+  const rest = films.filter(f => !rows.some(r => r.films.includes(f))).sort((a, b) => loved(b) - loved(a));
+  if (rest.length >= 4) rows.push({ title: "Even more", sub: "Everything else on your services", films: top(rest, 60), fixed: true });
   return rows;
 }
 // a new mix each day (same all day, so things don't jump around), strong films still lean to the front
@@ -706,7 +734,7 @@ function perRow() {
   tr.remove(); return Math.max(1, Math.floor((vis + g) / (w + g)));
 }
 function allRows(films, title, sub) {
-  const fs = [...films].sort((a, b) => b.oscar - a.oscar || byRank(a, b)), n = document.body.classList.contains("ptr") ? fs.length : perRow(), rows = [];
+  const fs = [...films].sort((a, b) => (b.oscar || 0) - (a.oscar || 0) || (a.more ? (a.pop || 0) - (b.pop || 0) : byRank(a, b))), n = document.body.classList.contains("ptr") ? fs.length : perRow(), rows = [];
   for (let i = 0; i < fs.length; i += n) rows.push({ title: i ? "" : title || "All films", sub: i ? "" : sub || `${fs.length} films · newest Oscars first`, films: fs.slice(i, i + n), fixed: true });
   return rows;
 }
@@ -721,10 +749,11 @@ function buildRows(keep) {
     rows = allRows(fs, S.genre, `${fs.length} films · newest Oscars first · Back for Home`); }
   else if (S.group === "all" && !S.svcView) rows = allRows(films);
   else if (S.group === "watched" && !S.svcView) {   // everything you've rated or marked seen, on any service (Ravi, 2026-12-03)
-    const ws = D.films.filter(f => rated(f.id));
+    const ws = [...D.films, ...D.more].filter(f => rated(f.id));
     rows = ws.length ? allRows(ws, "Watched", `${ws.length} ${ws.length === 1 ? "film" : "films"} you've rated or seen · newest Oscars first`) : []; }
+  else if (S.group === "more" && !S.svcView) rows = moreRows(D.more.filter(shows));
   else if (S.group !== "year") rows = homeRows(films, !S.svcView);
-  if (grid) {}
+  if (grid || (S.group === "more" && !S.svcView)) {}
   else if (S.svcView) rows.unshift({ title: `Everything on ${S.svcView}`, sub: `${films.length} Oscar films`, films: [...films].sort(byRank), fixed: true });
   else {
     const years = [...new Set(films.map(f => f.oscar))].sort((a, b) => b - a);
@@ -734,7 +763,7 @@ function buildRows(keep) {
     }
   }
   const was = keep && S.rows[S.row] ? { t: S.rows[S.row].title, id: current() && current().id, row: S.row, col: S.col[S.row] || 0, cols: Object.fromEntries(S.rows.map((r, i) => [r.title, (r.films[S.col[i] || 0] || {}).id])) } : null;
-  S.rows = grid ? rows : mix(rows);
+  S.rows = grid || S.group === "more" ? rows : mix(rows);
   if (was) {   // same film stays focused after My list or thumbs change the rows
     S.col = {}; rows.forEach((r, i) => { const j = r.films.findIndex(f => f.id === was.cols[r.title]); if (j > 0) S.col[i] = j; });
     const i = rows.findIndex(r => r.title === was.t); if (i >= 0) S.row = i;
@@ -747,7 +776,7 @@ function buildRows(keep) {
   S.row = Math.min(S.row, Math.max(0, rows.length - 1));
   $("rowsIn").innerHTML = rows.map((r, i) => `<div class="row" data-r="${i}" style="--i:${Math.min(i, 6)}">${r.title ? `<div class="row-h">${esc(r.title)} <small>${esc(r.sub)}</small>${udHint(i, rows.length)}</div>` : ""}<button class="rarr l" data-rarr="-1" aria-label="Scroll left">‹</button><button class="rarr r" data-rarr="1" aria-label="Scroll right">›</button><div class="track">${
     r.films.map((f, j) => tileHtml(r, i, f, j)).join("")}</div></div>`).join("")
-    || `<div class="empty">${S.group === "watched" ? "Nothing here yet. On a film's page, choose Rate, then Like it, Love it or Seen it, and it shows up here." : D.films.length ? "Nothing here. Turn on a service under Settings." : "The film list didn't load today. Try Refresh app under Settings in a little while."}</div>`;
+    || `<div class="empty">${S.group === "more" && !S.svcView ? (D.more.length ? "Nothing here. Turn on a service under Settings." : "More movies will show up after tonight's update.") : S.group === "watched" ? "Nothing here yet. On a film's page, choose Rate, then Like it, Love it or Seen it, and it shows up here." : D.films.length ? "Nothing here. Turn on a service under Settings." : "The film list didn't load today. Try Refresh app under Settings in a little while."}</div>`;
   M = null; applied = {}; focusEl = null;
   const ri = $("rowsIn"); ri.classList.remove("leave", "enter");
   if (!keep) { void ri.offsetWidth; ri.classList.add("enter"); clearTimeout(enterT); enterT = setTimeout(() => ri.classList.remove("enter"), 1400); }
@@ -864,7 +893,9 @@ function filmHead(f, short) {
     ${short ? `<div class="hero-acts"><button class="hbtn" data-more="1">${PLAY}See all</button></div>` : ""}`;
   const meta = [f.year, runtime(f.runtime), f.rating ? `<span class="tag">${esc(f.rating)}</span>` : "", rtHtml(f), (f.gs || f.genres || []).slice(0, 3).join(" · ")].filter(Boolean);
   if (f.offers && awayOf(f)) meta.push(`<span class="awaynote">Not on your services · on ${esc(Object.keys(f.offers).slice(0, 2).join(", "))}</span>`);
-  return `<div class="eyebrow">${STATUE}${esc(oscarLine(f))}</div><div class="h-title${f.title.length > 34 ? " long" : ""}">${esc(f.title)}</div><div class="meta">${meta.map(m => `<span>${m}</span>`).join("")}</div>
+  const eb = f.more ? `<div class="eyebrow">${f.pop <= 60 ? "Popular this week" : f.year && f.year <= NOW_Y - 20 ? "A classic" : "More movies"}${f.rt >= 95 ? " · A critics' favorite" : ""}</div>` : `<div class="eyebrow">${STATUE}${esc(oscarLine(f))}</div>`;
+  const lv = f.offers && leaving(f); if (lv) meta.push(`<span class="awaynote">Leaving ${new Date(lv).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span>`);
+  return `${eb}<div class="h-title${f.title.length > 34 ? " long" : ""}">${esc(f.title)}</div><div class="meta">${meta.map(m => `<span>${m}</span>`).join("")}</div>
     ${short ? "" : seriesHtml(f)}${short && f.desc ? `<div class="desc">${esc(f.desc)}</div>` : ""}${short ? `<div class="hero-acts"><button class="hbtn" data-more="1">${PLAY}More info</button></div>` : ""}`;
 }
 // sequels and series (from Wikidata): "Sequel · Film 2 of 3 in The Godfather series", then where it starts; big
@@ -874,14 +905,14 @@ function seriesHtml(f) {
   const sub = [x.first ? `Starts with ${esc(x.first)}${x.firstYear ? ` (${x.firstYear})` : ""}` : "", x.line && x.uline ? esc(x.uline) : ""].filter(Boolean).join(" · ");
   return `<div class="series">${x.n > 1 ? `<span class="seq">Sequel</span>` : ""}<span>${esc(x.line || x.uline)}</span>${sub ? `<i>${sub}</i>` : ""}</div>`;
 }
-const firstOf = f => f.series && f.series.firstId && D.films.find(x => x.id === f.series.firstId);
+const firstOf = f => f.series && f.series.firstId && BY_ID[f.series.firstId];
 
 // ---------- nav ----------
-const NAV = [["home", "Home"], ["service", "By service"], ["year", "By Oscar year"], ["all", "All films"], ["watched", "Watched"], ["services", "Settings"]];
+const NAV = [["home", "Home"], ["more", "More movies"], ["service", "By service"], ["year", "By Oscar year"], ["all", "All films"], ["watched", "Watched"], ["services", "Settings"]];
 function renderNav() {
   $("nav").innerHTML = `<span class="nav-pill" id="pill"></span><div class="brand">${STATUE}<span>Oscars <b>Watch</b></span></div>` +
     NAV.map(([k, l], i) => `<button class="nav-item${k === S.group ? " cur" : ""}" data-nav="${i}">${l}</button>`).join("") +
-    `<span class="count">${S.genre ? `${esc(S.genre)} · Back for Home` : S.svcView ? `${esc(S.svcView)} · ${svcFilms(S.svcView).length} films · Back for all services` : `${new Set(D.films.filter(f => svcsOf(f).length).map(f => f.title)).size} films on ${S.on.length} services`}</span>`;
+    `<span class="count">${S.genre ? `${esc(S.genre)} · Back for Home` : S.svcView ? `${esc(S.svcView)} · ${svcFilms(S.svcView).length} films · Back for all services` : S.group === "more" ? `${D.more.filter(f => svcsOf(f).length).length} more movies on ${S.on.length} services` : `${new Set(D.films.filter(f => svcsOf(f).length).map(f => f.title)).size} films on ${S.on.length} services`}</span>`;
   navFocus();
 }
 function navFocus() {
@@ -900,7 +931,8 @@ function openDetail(f, from) {
   $("dbd").style.backgroundImage = "";
   const acts = actsHtml(f);
   let aw = "";
-  if (f.race) aw = `<div class="sec-h">Chance of a nomination · Gold Derby</div><div class="awards">${f.race.slice(0, 8).map(r =>
+  if (f.more) aw = "";
+  else if (f.race) aw = `<div class="sec-h">Chance of a nomination · Gold Derby</div><div class="awards">${f.race.slice(0, 8).map(r =>
       `<div><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(SHORT[r.cat] || r.cat)}</span><span class="bar"><i style="width:${r.nom}%"></i></span><span class="pct">${r.nom}%</span></div>`).join("")}</div>`;
   else { const w = f.wins || [], rest = (f.noms || []).filter(c => !w.includes(c));
     const room = Math.max(2, 8 - w.length), more = rest.length - room;   // long lists end in "+N more" so the page fits a TV
@@ -1341,7 +1373,7 @@ addEventListener("resize", () => { clearTimeout(rsT); rsT = setTimeout(() => { M
 
 // ---------- start ----------
 fetch("tv.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
-  D = d; D.films.forEach(f => BY_ID[f.id] = f);
+  D = d; D.more = D.more || []; D.films.forEach(f => BY_ID[f.id] = f); D.more.forEach(f => BY_ID[f.id] = f);
   D.services.sort(byOrder); if (D.free) D.free.sort(byOrder);
   S.on = S.on.filter(s => D.services.includes(s));
   $("loading").remove();
