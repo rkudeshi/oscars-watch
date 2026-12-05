@@ -27,7 +27,7 @@
     </queries>
 
     <application
-        android:label="Oscars Watch"
+        android:label="Watch Good Movies"
         android:icon="@mipmap/ic_launcher"
         android:banner="@drawable/banner"
         android:theme="@style/AppTheme"
