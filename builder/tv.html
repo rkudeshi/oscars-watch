@@ -903,33 +903,25 @@ body.nfx:not(.ptr) .row.cur .ninfo { display: block; padding: calc(var(--s) * .6
 .ninfo .ndesc { color: var(--muted); font-size: calc(var(--s) * 1.1); line-height: 1.45; }
 @keyframes ninfo { from { opacity: 0; transform: translateY(calc(var(--s) * -.5)); } }
 
-/* welcome, take two (Ravi, 2026-12-05): full screen, a wall of posters, the real logo, little text */
-/* a box over the app, so it's clearly a quick hello and the app is right behind it (Ravi, 2026-12-05) */
-.pop-box.welbox { position: relative; width: min(calc(var(--s) * 104), 94vw); max-height: 92vh; padding: calc(var(--s) * 4.4) 0 calc(var(--s) * 4); overflow: hidden; background: #0b0a0d; box-shadow: 0 calc(var(--s) * 2) calc(var(--s) * 10) rgba(0,0,0,.8); border: 1px solid rgba(255,255,255,.1); display: grid; place-items: center; }
-.wel-wall { position: absolute; inset: -30% -10%; display: grid; grid-template-columns: repeat(10, 1fr); gap: calc(var(--s) * .8); transform: rotate(-8deg); opacity: .32; }
-.wel-wall span { aspect-ratio: 2 / 3; border-radius: calc(var(--s) * .5); background: #1b1920 center / cover no-repeat; }
-.welbox::before { content: ""; position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse 65% 75% at 50% 50%, rgba(11,10,13,.95) 35%, rgba(11,10,13,.6) 80%, rgba(11,10,13,.35)); }
-.wel-c { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 calc(var(--s) * 3); }
-.wel-brand { font-size: calc(var(--s) * 3.6); margin: 0; gap: calc(var(--s) * 1); }
-.wel-brand svg.wgm { width: calc(var(--s) * 4.2); height: calc(var(--s) * 4.2); }
-.wel-tag { margin-top: calc(var(--s) * 1); font-size: calc(var(--s) * 1.5); color: var(--muted); }
-.wel-items { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(var(--s) * 1.2); margin-top: calc(var(--s) * 2.8); width: 100%; }
-.wel-i { display: flex; flex-direction: column; align-items: center; gap: calc(var(--s) * .45); padding: calc(var(--s) * 1.6) calc(var(--s) * 1); border-radius: calc(var(--s) * 1); background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); }
-.wel-i i { display: grid; place-items: center; width: calc(var(--s) * 3); height: calc(var(--s) * 3); color: var(--gold); margin-bottom: calc(var(--s) * .4); }
-.wel-i i svg { width: 100%; height: 100%; }
-.wel-i b { font-size: calc(var(--s) * 1.25); color: var(--fg); }
-.wel-i span { font-size: calc(var(--s) * 1); color: var(--muted); line-height: 1.35; }
-.welbox .wel-btns { justify-content: center; margin-top: calc(var(--s) * 2.8); }
-.welbox .wel-btns .act { font-size: calc(var(--s) * 1.3); padding: calc(var(--s) * .9) calc(var(--s) * 2); }
+/* welcome, take three (Ravi, 2026-12-05): a small box, the app stays visible behind it */
+#pop:has(.welbox) { background: rgba(5,4,7,.45); }
+.pop-box.welbox { width: min(calc(var(--s) * 50), 92vw); padding: calc(var(--s) * 2.6) calc(var(--s) * 2.8); background: #141218; border: 1px solid rgba(255,255,255,.1); }
+.wel-c { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
+.wel-brand { font-size: calc(var(--s) * 2.2); margin: 0; gap: calc(var(--s) * .6); white-space: nowrap; }
+.wel-brand svg.wgm { width: calc(var(--s) * 2.6); height: calc(var(--s) * 2.6); }
+.wel-tag { margin-top: calc(var(--s) * .6); font-size: calc(var(--s) * 1.1); color: var(--muted); }
+.wel-ul { list-style: none; margin: calc(var(--s) * 1.6) 0 0; padding: 0; display: grid; gap: calc(var(--s) * .8); }
+.wel-ul li { display: flex; align-items: center; gap: calc(var(--s) * .9); font-size: calc(var(--s) * 1.05); color: var(--muted); line-height: 1.35; }
+.wel-ul li b { color: var(--fg); font-weight: 700; }
+.wel-ul i { flex: none; display: grid; place-items: center; width: calc(var(--s) * 1.7); height: calc(var(--s) * 1.7); color: var(--gold); }
+.wel-ul i svg { width: 100%; height: 100%; }
+.welbox .wel-btns { margin-top: calc(var(--s) * 2); }
+.welbox .wel-btns .act { font-size: calc(var(--s) * 1.05); }
 @media (max-aspect-ratio: 1/1), (max-width: 760px) {
-  .wel-brand { font-size: 25px; white-space: nowrap; } .wel-brand svg.wgm { width: 30px; height: 30px; }
-  .wel-tag { font-size: 16px; }
-  .wel-items { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; width: 100%; }
-  .wel-c { padding: 0 14px; }
-  .pop-box.welbox { width: 94vw; padding: 26px 0 22px; overflow-y: auto; }
-  .wel-i { padding: 14px 8px; } .wel-i b { font-size: 15px; } .wel-i span { font-size: 13px; } .wel-i i { width: 30px; height: 30px; }
-  .welbox .wel-btns .act { font-size: 16px; padding: 12px 18px; }
-  .wel-wall { grid-template-columns: repeat(5, 1fr); }
+  .pop-box.welbox { padding: 20px 18px; }
+  .wel-brand { font-size: 21px; } .wel-brand svg.wgm { width: 26px; height: 26px; }
+  .wel-tag { font-size: 14px; } .wel-ul li { font-size: 14px; } .wel-ul i { width: 20px; height: 20px; }
+  .welbox .wel-btns .act { font-size: 15px; padding: 10px 14px; }
 }
 </style>
 </head>
@@ -1984,16 +1976,14 @@ function openPop(html, vids) { POP.vids = vids || null; POP.i = 0; POP.from = S.
   $("pop").classList.add("open"); S.zone = "pop"; if (vids) { b.querySelectorAll(".vth[data-t]").forEach(el => paint(el, el.dataset.t)); vidFocus(); } }
 function closePop() { $("pop").classList.remove("open"); POP.vids = null; if (POP.welcome) { POP.welcome = false; store.set("welcome1", 1); S.zone = "rows"; place(); return; } S.zone = "detail"; focusAct(); }
 // a welcome the first time the app opens (Ravi, 2026-12-05)
-function welcome() {   // a poster wall, the real logo, four short lines and two buttons (Ravi, 2026-12-05: less text, more welcoming)
-  const wall = D.all.filter(f => f.poster && f.pop).sort((a, b) => a.pop - b.pop).slice(0, 40);
-  const items = [[RT.fresh, "Only good movies", "80%+ on Rotten Tomatoes or up for an Oscar"], [STATUE, "This year's Oscars", "The race, streaming now"],
-    [NAV_ICON.rate, "Quick rate", "Mark what you've already seen"], [NAV_ICON.service, "Just your services", "Pick the ones you have"]];
-  openPop(`<div class="wel-wall">${wall.map(f => `<span data-p="${esc(f.poster)}"></span>`).join("")}</div>
-    <div class="wel-c"><div class="brand wel-brand">${MARK}<span>Watch <b>Good Movies</b></span></div>
-    <div class="wel-tag">Good movies on your streaming services, all in one place</div>
-    <div class="wel-items">${items.map(([ic, t, d]) => `<div class="wel-i"><i>${ic}</i><b>${t}</b><span>${d}</span></div>`).join("")}</div>
+function welcome() {   // a small hello over the app, so the app itself stays in view (Ravi, 2026-12-05)
+  const items = [[RT.fresh, "<b>Only good movies:</b> 80%+ on Rotten Tomatoes, or up for an Oscar"], [STATUE, "<b>This year's Oscars:</b> the race, streaming now"],
+    [NAV_ICON.rate, "<b>Quick rate:</b> mark what you've already seen"], [NAV_ICON.service, "<b>Just your services:</b> pick the ones you have"]];
+  openPop(`<div class="wel-c"><div class="brand wel-brand">${MARK}<span>Watch <b>Good Movies</b></span></div>
+    <div class="wel-tag">Good movies on your streaming services, all in one place.</div>
+    <ul class="wel-ul">${items.map(([ic, t]) => `<li><i>${ic}</i><span>${t}</span></li>`).join("")}</ul>
     <div class="wel-btns"><button class="act focus" data-wel="start">${PLAY}Start watching</button><button class="act" data-wel="svc">Pick my services</button></div></div>`);
-  $("popBox").classList.add("welbox"); $("popBox").querySelectorAll(".wel-wall span").forEach(el => paint(el, el.dataset.p));
+  $("popBox").classList.add("welbox");
   POP.welcome = true; POP.wi = 0;
 }
 function welFocus() { document.querySelectorAll("[data-wel]").forEach((b, i) => b.classList.toggle("focus", i === POP.wi)); }
