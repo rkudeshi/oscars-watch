@@ -634,6 +634,8 @@ body.ptr .side-item.cur.focus { color: var(--fg); }
 .wel-list li { position: relative; padding-left: calc(var(--s) * 1.6); font-size: calc(var(--s) * 1.15); line-height: 1.45; color: var(--muted); }
 .wel-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: calc(var(--s) * .5); height: calc(var(--s) * .5); border-radius: 50%; background: var(--gold); }
 .wel-list b { color: var(--fg); }
+.wel-btns { display: flex; gap: calc(var(--s) * 1); margin-top: calc(var(--s) * 2); flex-wrap: wrap; }
+body.ptr .wel-btns .act.focus { background: var(--fg); color: var(--bg); }
 .qk.tuthint { box-shadow: 0 0 0 calc(var(--s) * .25) var(--gold); animation: tutpulse 1.6s ease-in-out infinite; }
 @media (max-aspect-ratio: 1/1), (max-width: 760px) { .qr-tut .qr-info { padding: 0 20px; box-sizing: border-box; max-width: 100%; } }
 @keyframes shake { 20%, 60% { translate: calc(var(--s) * -.8) 0; } 40%, 80% { translate: calc(var(--s) * .8) 0; } }
@@ -1234,13 +1236,16 @@ const HUBS = {
     for (const [title, gg] of MORE_GENRES) add(title, "", byLove.filter(f => has(f, gg)));
     return rows;
   },
-  picks(all) {   // Ravi's Letterboxd 4.5 and 5 star films that are streaming (tv.json pk; Ravi, 2026-12-05)
-    const rows = [], fs = all.filter(f => f.pk).sort((a, b) => b.pk - a.pk || (a.pop || 1e9) - (b.pop || 1e9));
-    const add = (title, sub, x, extra) => { if (x.length >= 3) rows.push(Object.assign({ title, sub, films: x.slice(0, 60), fixed: true }, extra)); };
-    add("Ravi's five-star favorites", "The very best, streaming now", fs.filter(f => f.pk >= 5));
-    add("Four and a half stars", "Close behind", fs.filter(f => f.pk < 5));
-    add("Recent favorites", "From the last few years", fs.filter(f => f.year >= NOW_Y - 4));
+  picks(all) {   // everything Ravi rated 4.5 or 5 stars on Letterboxd that's streaming (tv.json pk, pkd; Ravi, 2026-12-05)
+    const pool = all.concat((D.mixed || []).concat(D.po || []).filter(shows)), seen = new Set();
+    const fs = pool.filter(f => f.pk && !seen.has(f.id) && seen.add(f.id)).sort((a, b) => (a.pop || 1e9) - (b.pop || 1e9) || b.pk - a.pk);
+    const rows = [], add = (title, sub, x, extra) => { if (x.length >= 3) rows.push(Object.assign({ title, sub, films: x.slice(0, 60), fixed: true }, extra)); };
+    add("Ravi watched lately", "Movies he saw recently and loved", [...fs].filter(f => f.pkd).sort((a, b) => b.pkd.localeCompare(a.pkd)).slice(0, 24));
+    add("All-time favorites", "Five stars from Ravi", fs.filter(f => f.pk >= 5));
+    add("Oscar favorites", "Ravi's picks that the Oscars loved too", fs.filter(f => (f.noms || []).length).sort((a, b) => (b.wins || []).length - (a.wins || []).length || (b.noms || []).length - (a.noms || []).length));
     for (const [title, g] of MORE_GENRES) add(title, "", fs.filter(f => has(f, g)));
+    add("Older gems", "Before 1995", fs.filter(f => f.year && f.year < 1995));
+    add("Everything Ravi loves", `${fs.length} films, 4½ or 5 stars on Letterboxd`, fs, {});
     return rows;
   },
   new(all) {
@@ -1851,11 +1856,11 @@ function actsHtml(f) {
     ...(firstOf(f) ? [`<button class="act" data-first="1">↩ Start with film 1</button>`] : []),
     `<button class="act${inList ? " sel" : ""}" data-mylist="1">${inList ? "✓ In My list" : "+ My list"}</button>`,
     ...(S.rateOpen ? [`<span class="rate-wrap"><span class="rate-btn">${THUMB_O}Rate</span><span class="rate-menu">`,
-        `<button class="act${r === 1 ? " sel" : ""}" data-rate="1"><span class="ri">${THUMB}</span>Like it</button>`,
         `<button class="act${r === 2 ? " sel" : ""}" data-rate="2"><span class="ri two">${THUMB}${THUMB}</span>Love it</button>`,
+        `<button class="act${r === 1 ? " sel" : ""}" data-rate="1"><span class="ri">${THUMB}</span>Like it</button>`,
         `<button class="act${r === 3 ? " sel" : ""}" data-rate="3"><span class="ri">✓</span>Seen it</button>`,
-        `<button class="act${hid ? " sel" : ""}" data-rate="hide"><span class="ri down">${THUMB}</span>Not for me</button>`,
-        ...(r || hid ? [`<button class="act" data-rate="0"><span class="ri"></span>Not rated</button>`] : []), `</span></span>`]
+        `<button class="act${!r && !hid ? " sel" : ""}" data-rate="0"><span class="ri">–</span>No rating</button>`,
+        `<button class="act${hid ? " sel" : ""}" data-rate="hide"><span class="ri down">${THUMB}</span>Not for me</button>`, `</span></span>`]
       : [`<button class="act${r ? " sel" : ""}" data-rate="open" aria-label="Rate this">${r === 2 ? `<span class="two">${THUMB}${THUMB}</span>Loved it` : r === 1 ? `${THUMB}Liked it` : r === 3 ? "✓ Seen it" : hid ? `<span class="down">${THUMB}</span>Not for me` : `${THUMB_O}Rate`}</button>`])].join("");
 }
 let mineChanged = false;
@@ -1863,13 +1868,13 @@ function mine(a) {   // My list and thumbs: saved on this TV only
   const f = S.detail; if (!f) return;
   if (a.dataset.mylist) { const had = MINE.list.includes(f.id); MINE.list = had ? MINE.list.filter(x => x !== f.id) : [f.id, ...MINE.list];
     store.set("list", MINE.list); if (!had) logMark(f.id, "list"); toast(had ? "Removed from My list" : "Added to My list"); }
-  else if (a.dataset.rate === "open") { S.rateOpen = true; $("acts").innerHTML = actsHtml(f); S.dfocus = rateIdx() + ({ 2: 1, 3: 2 }[rated(f.id)] || 0); focusAct(); return; }
+  else if (a.dataset.rate === "open") { S.rateOpen = true; $("acts").innerHTML = actsHtml(f); S.dfocus = rateIdx() + (MINE.hide.includes(f.id) ? 4 : ({ 2: 0, 1: 1, 3: 2 }[rated(f.id)] ?? 0)); focusAct(); return; }
   else if (a.dataset.rate === "hide") {   // thumbs down: hidden everywhere, like Not for me in Quick rate
     if (!MINE.hide.includes(f.id)) { MINE.hide.push(f.id); store.set("hide", MINE.hide); logMark(f.id, "hide"); }
     toast("Not for me. It won't show up in your rows."); S.rateOpen = false; $("acts").innerHTML = actsHtml(f); S.dfocus = rateIdx(); }
   else { const v = +a.dataset.rate; if (v) MINE.rate[f.id] = v; else delete MINE.rate[f.id]; store.set("rate", MINE.rate);
     if (MINE.hide.includes(f.id)) { MINE.hide = MINE.hide.filter(x => x !== f.id); store.set("hide", MINE.hide); } if (v) logMark(f.id, v === 2 ? "love" : v === 1 ? "like" : "seen");
-    toast(v === 2 ? "Loved it" : v === 1 ? "Liked it" : v === 3 ? "Marked as seen" : "Rating cleared"); S.rateOpen = false; $("acts").innerHTML = actsHtml(f); S.dfocus = rateIdx(); }
+    toast(v === 2 ? "Loved it" : v === 1 ? "Liked it" : v === 3 ? "Marked as seen" : "No rating"); S.rateOpen = false; $("acts").innerHTML = actsHtml(f); S.dfocus = rateIdx(); }
   mineChanged = true; $("acts").innerHTML = actsHtml(f); focusAct();
 }
 function watchIdx() { return [...document.querySelectorAll("#dwrap .act")].findIndex(b => b.dataset.watch || b.closest(".rate-menu.watch")); }
@@ -1903,9 +1908,12 @@ function welcome() {
       <li><b>Open the Menu</b> to browse what's new, popular and leaving streaming soon, plus collections, great directors and Ravi's picks.</li>
       <li><b>Don't miss This year's Oscars:</b> the films in this year's race that you can stream right now.</li>
       <li><b>Quick rate</b> lets you mark lots of movies you've already seen, fast, so the app can set them aside.</li>
-    </ul><div class="pop-h">${ptr ? "Tap anywhere to start" : "Press OK to start"}</div></div>`);
-  POP.welcome = true;
+      <li><b>Just your services.</b> Pick the streaming services you have in Settings, and the app shows only what you can watch.</li>
+    </ul><div class="wel-btns"><button class="act focus" data-wel="start">Start watching</button><button class="act" data-wel="svc">Pick my services</button></div></div>`);
+  POP.welcome = true; POP.wi = 0;
 }
+function welFocus() { document.querySelectorAll("[data-wel]").forEach((b, i) => b.classList.toggle("focus", i === POP.wi)); }
+function welGo(svc) { closePop(); if (svc) openServices(); }
 function openFull() { const f = S.detail; if (!f || !f.desc) return;
   openPop(`<div class="pop-t">${esc(f.title)}</div><div class="pop-x">${esc(f.desc)}</div>${castBlock(f)}<div class="pop-h">${document.body.classList.contains("ptr") ? "Tap outside to close" : "Press Back to close"}</div>`); }
 // Trailer: with more than one video, choose from trailers, teasers and featurettes (Ravi, 2026-12-05)
@@ -1967,6 +1975,7 @@ function move(dx, dy) {
     else if (dx > 0) closeSide();
     return;
   }
+  if (S.zone === "pop" && POP.welcome) { if (dx) { POP.wi = dx > 0 ? 1 : 0; welFocus(); } return; }
   if (S.zone === "pop") { const b = $("popBox"); if (POP.vids) { if (dx) { POP.i = Math.max(0, Math.min(POP.vids.length - 1, POP.i + dx)); vidFocus(); } } else if (dy) b.scrollBy({ top: dy * b.clientHeight * .4, behavior: "smooth" }); return; }
   if (S.zone === "svc") {
     // two blocks of up to 8 (paid, then free); up and down keep the column
@@ -2037,6 +2046,7 @@ function select() {
   if (S.zone === "rows") openItem(current());
   else if (S.zone === "nav") openSide();
   else if (S.zone === "side") sidePick(S.side);
+  else if (S.zone === "pop" && POP.welcome) welGo(POP.wi === 1);
   else if (S.zone === "pop") { if (POP.vids) { const v = POP.vids[POP.i]; closePop(); if (v) { paused = false; playTrailer(S.detail, v.v); } } else closePop(); }
   else if (S.zone === "detail" && S.dsub === "desc") openFull();
   else if (S.zone === "detail" && S.dsub === "links") { const a = document.querySelectorAll("#dwrap .lnk")[S.lfocus]; if (a) goLink(a.dataset.lnk); }
@@ -2119,6 +2129,7 @@ let wokeAt = 0;
 document.addEventListener("pointerdown", e => { if (wake()) { wokeAt = performance.now(); e.preventDefault(); } }, true);
 document.addEventListener("click", e => {
   if (performance.now() - wokeAt < 600) return;
+  const wb = e.target.closest("[data-wel]"); if (wb) { welGo(wb.dataset.wel === "svc"); return; }
   const t = e.target.closest("[data-pclose],[data-sim],[data-rarr],[data-back],[data-more],.tile,[data-nav],[data-burger],[data-side],[data-sclose],[data-vid],[data-full],[data-lnk],[data-unhide],[data-qr],.pop,[data-svc-i],[data-done],[data-refresh],[data-clips],[data-others],[data-seen],[data-oldlist],[data-old],[data-g],.act"); if (!t) return;
   if (t.dataset.unhide) { MINE.hide = []; MINE.no = []; store.set("hide", []); store.set("qrno", []); renderServices(); return; }
   if (t.dataset.lnk) { goLink(t.dataset.lnk); return; }
@@ -2128,7 +2139,7 @@ document.addEventListener("click", e => {
   if (t.dataset.sclose) { closeSide(); return; }
   if (t.dataset.vid != null) { const v = POP.vids && POP.vids[+t.dataset.vid]; closePop(); if (v) { paused = false; playTrailer(S.detail, v.v); } return; }
   if (t.dataset.full) { openFull(); return; }
-  if (t.classList.contains("pop")) { if (e.target === t || POP.welcome) closePop(); return; }
+  if (t.classList.contains("pop")) { const w = e.target.closest("[data-wel]"); if (w) { welGo(w.dataset.wel === "svc"); return; } if (e.target === t) closePop(); return; }
   if (t.dataset.g != null) { openSvc(+t.dataset.g); $("app").scrollTop = 0; return; }
   if (t.dataset.pclose) { stopTrailer(); return; }
   if (t.dataset.trailer) { openVids(); return; }
@@ -2174,7 +2185,7 @@ addEventListener("resize", () => { clearTimeout(rsT); rsT = setTimeout(() => { M
 
 // ---------- start ----------
 fetch("tv.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
-  D = d; D.more = D.more || []; D.films.forEach(f => BY_ID[f.id] = f); D.more.forEach(f => BY_ID[f.id] = f); D.mixed = D.more.filter(f => f.mx); D.more = D.more.filter(f => !f.mx); D.all = D.films.concat(D.more);
+  D = d; D.more = D.more || []; D.films.forEach(f => BY_ID[f.id] = f); D.more.forEach(f => BY_ID[f.id] = f); D.po = D.more.filter(f => f.po); D.more = D.more.filter(f => !f.po); D.mixed = D.more.filter(f => f.mx); D.more = D.more.filter(f => !f.mx); D.all = D.films.concat(D.more);
   D.directors = D.directors || []; D.collections = D.collections || [];
   D.collections.forEach(c => c.films.forEach(id => { if (!COL_OF[id]) COL_OF[id] = c; })); D.directors.forEach(x => DIR[x.name] = x);
   D.services.sort(byOrder); if (D.free) D.free.sort(byOrder);
