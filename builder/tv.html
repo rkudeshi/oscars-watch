@@ -348,7 +348,7 @@ body.gridmode .hero, body.gridmode .rows { visibility: hidden; }
 .mlogo { flex: none; display: inline-grid; place-items: center; width: calc(var(--s) * 1.9); height: calc(var(--s) * 1.9); border-radius: calc(var(--s) * .38); overflow: hidden;
   box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
 .mlogo svg { width: 70%; height: 70%; }
-.act.one .mlogo { margin: calc(var(--s) * -.3) calc(var(--s) * .2) calc(var(--s) * -.3) calc(var(--s) * -.5); }
+.act.one .mlogo { margin: calc(var(--s) * -.3) calc(var(--s) * -.4) calc(var(--s) * -.3) 0; }
 .mlogo .wm { font-size: calc(var(--s) * .42); font-weight: 800; color: #fff; letter-spacing: -.02em; }
 .act .mlogo svg { width: 70%; height: 70%; }
 .rate-menu.watch .act { gap: calc(var(--s) * .8); padding-left: calc(var(--s) * 1); }
@@ -529,7 +529,7 @@ body.ptr .sbox.focus::after { opacity: 0; }
 .burger.focus { background: var(--fg); color: var(--bg); transform: scale(1.1); }
 .nav .brand { margin-right: 0; }
 .nav .sect { font-weight: 700; font-size: calc(var(--s) * 1.3); color: var(--fg); padding-left: calc(var(--s) * 1.4); border-left: 1px solid rgba(255,255,255,.22); white-space: nowrap; }
-.side { position: fixed; z-index: 60; top: 0; bottom: 0; left: 0; width: calc(var(--s) * 27); padding: calc(var(--s) * 2.4) calc(var(--s) * 1.8);
+.side { position: fixed; z-index: 60; top: 0; bottom: 0; left: 0; width: calc(var(--s) * 31); padding: calc(var(--s) * 2.4) calc(var(--s) * 1.8);
   background: linear-gradient(90deg, #0d0c10 70%, rgba(13,12,16,.94)); box-shadow: calc(var(--s) * 2) 0 calc(var(--s) * 6) rgba(0,0,0,.6);
   transform: translate3d(-104%,0,0); transition: transform .42s cubic-bezier(.2,.85,.2,1); display: flex; flex-direction: column; gap: calc(var(--s) * .35); overflow-y: auto; }
 .side.open { transform: none; }
@@ -618,8 +618,15 @@ body.ptr .side-item.cur.focus { color: var(--fg); }
 }
 
 /* ---------- Watch Good Movies (2026-12-05) ---------- */
+/* TV: the menu button says Menu; the sidebar reads big and bold, and the focused page stays readable (Ravi, 2026-12-05) */
+body:not(.ptr) .burger { width: auto; border-radius: calc(var(--s) * 1.6); padding: 0 calc(var(--s) * 1.4) 0 calc(var(--s) * 1.1); display: flex; gap: calc(var(--s) * .6); }
+body:not(.ptr) .burger svg { width: calc(var(--s) * 1.5); height: calc(var(--s) * 1.5); }
+.burger .blabel { font-weight: 800; font-size: calc(var(--s) * 1.25); }
+body.ptr .burger .blabel { display: none; }
 .brand svg.wgm { width: calc(var(--s) * 2); height: calc(var(--s) * 2); color: var(--fg); flex: none; }
-.side-item { padding: calc(var(--s) * .42) calc(var(--s) * 1.1); font-size: calc(var(--s) * 1.15); }
+.side-item { padding: calc(var(--s) * .42) calc(var(--s) * 1.1); font-size: calc(var(--s) * 1.5); font-weight: 800; }
+.side-item.focus, .side-item.cur.focus { color: #141217; }
+.side-item.focus::after { background: #141217; }
 .side { overflow-y: auto; scrollbar-width: none; }
 .side .shint { display: none; }
 .side-item svg { width: calc(var(--s) * 1.45); height: calc(var(--s) * 1.45); }
@@ -627,7 +634,7 @@ body.ptr .side-item.cur.focus { color: var(--fg); }
 .side .brand { margin-bottom: calc(var(--s) * 1.2); }
 /* the sidebar pushes the page over instead of covering it */
 #hero, #nav, #rows, #grid, #qr { transition: transform .42s cubic-bezier(.2,.85,.2,1); }
-body.sideopen #hero, body.sideopen #nav, body.sideopen #rows, body.sideopen #grid, body.sideopen #qr { transform: translate3d(calc(var(--s) * 24), 0, 0); }
+body.sideopen #hero, body.sideopen #nav, body.sideopen #rows, body.sideopen #grid, body.sideopen #qr { transform: translate3d(calc(var(--s) * 28), 0, 0); }
 .side-scrim { background: rgba(0,0,0,.35); }
 body.ptr.sideopen #hero, body.ptr.sideopen #rows { transform: none; }
 /* chips (Find a movie, sorting) */
@@ -1105,8 +1112,8 @@ const HUBS = {
     add("Popular right now", "What people are watching this week · all 80%+ on Rotten Tomatoes", all.filter(f => f.pop).sort((a, b) => a.pop - b.pop).slice(0, 30));
     const race = all.filter(f => f.race).sort(byRank); if (race.length) rows.push({ title: `${D.year} Oscar contenders`, sub: "This year's race, streaming now", films: race, fixed: true });
     const l = MINE.list.map(id => BY_ID[id]).filter(f => f && shows(f)); if (l.length) rows.push({ title: "My list", sub: `${l.length} to watch`, films: l, fixed: true });
-    add("New on your services", "Arrived in the last month", all.filter(newOf).sort((a, b) => newOf(a).a - newOf(b).a || loved(b) - loved(a)), { cls: "lvrow", tag: f => { const n = newOf(f); return n && `${n.s} · ${n.a < 1 ? "today" : n.a < 2 ? "yesterday" : Math.floor(n.a) + " days ago"}`; } });
-    add("Leaving soon", "Your last chance on these", all.filter(f => leavingOf(f)).sort((a, b) => leavingOf(a).t - leavingOf(b).t), { cls: "lvrow", tag: lvTag });
+    add("New on streaming", "Good films that just arrived on your services", all.filter(newOf).sort((a, b) => newOf(a).a - newOf(b).a || loved(b) - loved(a)), { cls: "lvrow", tag: f => { const n = newOf(f); return n && n.s; } });
+    add("Leaving streaming soon", "Your last chance on these", all.filter(f => leavingOf(f)).sort((a, b) => leavingOf(a).t - leavingOf(b).t), { cls: "lvrow", tag: lvTag });
     add("Critics' favorites", "95% or higher on Rotten Tomatoes", byLove.filter(f => f.rt >= 95));
     const cols = D.collections.map(colItem).filter(x => x.n >= 2).slice(0, 20); if (cols.length) rows.push({ title: "Collections", sub: "Series and franchises, in order", films: cols, fixed: true, kind: "wide" });
     const dirs = D.directors.map(dirItem).filter(x => x.n >= 3).slice(0, 20); if (dirs.length) rows.push({ title: "Great directors", sub: "Their films on your services", films: dirs, fixed: true, kind: "dir" });
@@ -1118,11 +1125,11 @@ const HUBS = {
   },
   new(all) {
     const rows = [], fs = all.filter(newOf).sort((a, b) => newOf(a).a - newOf(b).a || loved(b) - loved(a));
-    const tag = f => { const n = newOf(f); return n && `${n.s} · ${n.a < 1 ? "today" : n.a < 2 ? "yesterday" : Math.floor(n.a) + " days ago"}`; };
+    const tag = f => { const n = newOf(f); return n && n.s; };   // just the service; how many days ago doesn't matter (Ravi, 2026-12-05)
     const add = (title, sub, x) => { if (x.length) rows.push({ title, sub, films: x.slice(0, 60), fixed: true, cls: "lvrow", tag }); };
-    add("New this week", "Good films that arrived on your services in the last 7 days", fs.filter(f => newOf(f).a <= 7));
-    add("Earlier this month", "Arrived 8 to 30 days ago", fs.filter(f => newOf(f).a > 7).sort((a, b) => loved(b) - loved(a)));
-    for (const s of S.on) add(`New on ${s}`, "In the last month", fs.filter(f => f.offers[s] && daysAgo(f.offers[s].new) <= 30));
+    add("Just arrived", "Good films new on your services", fs.filter(f => newOf(f).a <= 7));
+    add("Also new", "More good films that arrived recently", fs.filter(f => newOf(f).a > 7).sort((a, b) => loved(b) - loved(a)));
+    for (const s of S.on) add(`New on ${s}`, "", fs.filter(f => f.offers[s] && daysAgo(f.offers[s].new) <= 30));
     return rows;
   },
   popular(all) {
@@ -1434,7 +1441,7 @@ const firstOf = f => f.series && f.series.firstId && BY_ID[f.series.firstId];
 
 // ---------- nav ----------
 // Watch Good Movies (Ravi, 2026-12-05): one pool of good films, with the Oscars as two of its pages
-const NAV = [["home", "Home"], ["new", "New"], ["popular", "Popular"], ["leaving", "Leaving soon"], ["race", "This year's Oscars"], ["oscars", "Oscar films"],
+const NAV = [["home", "Home"], ["new", "New on streaming"], ["popular", "Popular on streaming"], ["leaving", "Leaving streaming soon"], ["race", "This year's Oscars"], ["oscars", "Oscar films"],
   ["collections", "Collections"], ["directors", "Directors"], ["find", "Find a movie"], ["rate", "Quick rate"], ["service", "By service"], ["all", "All films"],
   ["list", "My list"], ["watched", "Watched"], ["services", "Settings"]];
 // each page gets its own colour tile in the menu (Ravi, 2026-12-05: "nice and interesting and engaging")
@@ -1460,7 +1467,7 @@ function renderNav() {
   const cur = NAV.find(n => n[0] === S.group);
   const backBtn = document.body.classList.contains("ptr") && (S.genre || S.svcView);   // phones: a back arrow where the menu button was
   $("nav").innerHTML = (backBtn ? `<button class="burger" data-back="1" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`
-    : `<button class="burger${S.zone === "nav" ? " focus" : ""}" data-burger="1" aria-label="Menu">${BURGER}</button>`) + `<div class="brand">${MARK}<span>Watch <b>Good Movies</b></span></div>` +
+    : `<button class="burger${S.zone === "nav" ? " focus" : ""}" data-burger="1" aria-label="Menu">${BURGER}<span class="blabel">Menu</span></button>`) + `<div class="brand">${MARK}<span>Watch <b>Good Movies</b></span></div>` +
     `<span class="sect">${esc(S.genre ? pickTitle() : S.svcView || (cur ? cur[1] : ""))}</span>` +
     `<span class="count">${S.genre ? `<button class="navback" data-back="1">‹ Back to ${esc((NAV.find(n => n[0] === S.group) || [, "Home"])[1])}</button>` : S.svcView ? `<button class="navback" data-back="1">‹ All services</button> · ${svcFilms(S.svcView).length} films` : `${D.all.filter(f => svcsOf(f).length).length} good films on ${S.on.length} services`}</span>`;
   renderSide();
@@ -1711,7 +1718,7 @@ const mlogo = s => { const ic = ICONS[s] || ["var(--panel)", `<b class="wm">${es
 function actsHtml(f) {
   const on = svcsOf(f), off = Object.keys(f.offers).filter(s => !on.includes(s)), r = rated(f.id), inList = MINE.list.includes(f.id);
   // at most two service buttons; three or more fold into one "Watch on N services" menu (Ravi, 2026-12-03)
-  const svcBtn = s => `<a class="act one" href="${esc(f.offers[s].web || "#")}" target="_blank" rel="noopener" data-svc="${esc(s)}">${mlogo(s)}Watch on ${esc(s)}</a>`;
+  const svcBtn = s => `<a class="act one" href="${esc(f.offers[s].web || "#")}" target="_blank" rel="noopener" data-svc="${esc(s)}">Watch on ${esc(s)}<span class="mlogos">${mlogo(s)}</span></a>`;
   const watch = on.length <= 1 ? on.map(svcBtn) : S.watchOpen
     ? [`<span class="rate-wrap"><span class="rate-btn">Watch on<span class="mlogos">${on.map(mlogo).join("")}</span></span><span class="rate-menu watch">`,
        ...on.map(s => `<a class="act" href="${esc(f.offers[s].web || "#")}" target="_blank" rel="noopener" data-svc="${esc(s)}">${mlogo(s)}${esc(s)}</a>`), `</span></span>`]
