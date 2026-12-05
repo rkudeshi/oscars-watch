@@ -6,7 +6,7 @@ eight paid services, with posters, backdrops and each service's Android TV deep 
 Usage: python3 tv.py --site ../site      (reads site/index.html from public.py, writes site/tv/tv.json)
 Keeps JustWatch ids for past films in tv_cache.json next to this file, so daily runs only look up new films.
 """
-import argparse, datetime, glob, gzip, io, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
+import argparse, datetime, glob, gzip, io, json, os, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -961,6 +961,26 @@ def add_series(films):
                                          "firstId": by_tmdb.get(s["first"]["tmdb"]) if s.get("n", 1) > 1 else None}.items() if v}
 
 
+def add_picks(films):
+    """Ravi's picks: his Letterboxd 4.5 and 5 star films (builder/picks.json), matched by title and year (Ravi, 2026-12-05)."""
+    path = os.path.join(HERE, "picks.json")
+    if not os.path.exists(path):
+        return
+    def key(t):
+        t = unicodedata.normalize("NFKD", t or "").encode("ascii", "ignore").decode().lower().replace("&", "and")
+        return re.sub(r"[^a-z0-9]", "", t)
+    by = {}
+    for f in films:
+        by.setdefault(key(f.get("title")), []).append(f)
+    n = 0
+    for title, year, stars in json.load(open(path))["films"]:
+        for f in by.get(key(title), []):
+            if abs((f.get("year") or 0) - year) <= 1:
+                f["pk"] = stars; n += 1
+                break
+    print(f"tv: {n} of Ravi's picks are in the app", file=sys.stderr)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--site", required=True, help="site folder from public.py (reads index.html, writes tv/tv.json)")
@@ -1120,6 +1140,7 @@ def main():
     if doc is not last:
         json.dump(doc, open(last_path, "w"), separators=(",", ":"))
     both = doc["films"] + doc["more"]
+    add_picks(both)
     add_series(both)
     strict_genres(both, cache, today)
     imdb_plots(both, cache, today)

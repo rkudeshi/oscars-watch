@@ -625,6 +625,15 @@ body.ptr .side-item.cur.focus { color: var(--fg); }
 .qr-tut .tut-try, .qr-tut .tut-go { margin-top: calc(var(--s) * 1.4); color: var(--gold); font-weight: 700; font-size: calc(var(--s) * 1.1); }
 @keyframes tutpulse { 50% { transform: scale(1.12); box-shadow: 0 0 0 calc(var(--s) * .6) rgba(232,184,74,.25); } }
 .qr-card.shake { animation: shake .4s; }
+.ri.down svg, .act .down svg { transform: rotate(180deg); }
+.act .down { display: inline-flex; }
+.wel { text-align: left; }
+.wel-mark svg { width: calc(var(--s) * 3.2); height: calc(var(--s) * 3.2); color: var(--gold); margin-bottom: calc(var(--s) * 1); }
+.wel .pop-t { font-size: calc(var(--s) * 2.4); }
+.wel-list { margin: calc(var(--s) * 1.4) 0 0; padding: 0; list-style: none; display: grid; gap: calc(var(--s) * 1); }
+.wel-list li { position: relative; padding-left: calc(var(--s) * 1.6); font-size: calc(var(--s) * 1.15); line-height: 1.45; color: var(--muted); }
+.wel-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: calc(var(--s) * .5); height: calc(var(--s) * .5); border-radius: 50%; background: var(--gold); }
+.wel-list b { color: var(--fg); }
 .qk.tuthint { box-shadow: 0 0 0 calc(var(--s) * .25) var(--gold); animation: tutpulse 1.6s ease-in-out infinite; }
 @media (max-aspect-ratio: 1/1), (max-width: 760px) { .qr-tut .qr-info { padding: 0 20px; box-sizing: border-box; max-width: 100%; } }
 @keyframes shake { 20%, 60% { translate: calc(var(--s) * -.8) 0; } 40%, 80% { translate: calc(var(--s) * .8) 0; } }
@@ -804,12 +813,11 @@ body.qrmode .hint { display: none; }
 .navback { font: inherit; color: inherit; padding: 0; }
 body.ptr .navback { padding: calc(var(--s) * .35) calc(var(--s) * .9); border-radius: 99px; background: rgba(255,255,255,.1); color: var(--fg); font-weight: 700; }
 
-/* menu: a colour tile for each page */
-.side-item .si { flex: none; display: grid; place-items: center; width: calc(var(--s) * 2.3); height: calc(var(--s) * 2.3); border-radius: calc(var(--s) * .65);
-  background: color-mix(in srgb, var(--c) 18%, transparent); color: var(--c); transition: background .2s var(--ease), color .2s var(--ease), transform .25s var(--spring); }
-.side-item .si svg { width: 60%; height: 60%; }
-.side-item.cur .si { background: var(--c); color: #141217; }
-.side-item.focus .si { background: var(--c); color: #141217; transform: scale(1.08); }
+/* menu: a coloured icon for each page, no tile behind it (Ravi, 2026-12-05); soft lines between the sections */
+.side-item .si { flex: none; display: grid; place-items: center; width: calc(var(--s) * 2); height: calc(var(--s) * 2); color: var(--c); transition: color .2s var(--ease), transform .25s var(--spring); }
+.side-item .si svg { width: 100%; height: 100%; stroke-width: 2.2; }
+.side-item.focus .si { color: #141217; transform: scale(1.08); }
+.side .sep { height: 1px; background: rgba(255,255,255,.13); margin: calc(var(--s) * .55) calc(var(--s) * 1.2); flex: none; }
 .side-item.cur { color: var(--fg); }
 @media (max-aspect-ratio: 1/1), (max-width: 760px) {
   /* phones: big, easy-to-tap entries; the menu only as wide as it needs to be */
@@ -817,9 +825,47 @@ body.ptr .navback { padding: calc(var(--s) * .35) calc(var(--s) * .9); border-ra
   .side .brand { font-size: 21px; margin: 4px 0 14px 8px; }
   .side .brand svg.wgm { width: 26px; height: 26px; }
   .side-item { font-size: 18px; gap: 14px; padding: 9px 10px; border-radius: 12px; }
-  .side-item .si { width: 36px; height: 36px; border-radius: 10px; }
-  .side .sep { margin: 6px 10px; }
+  .side-item .si { width: 26px; height: 26px; }
+  .side .sep { margin: 8px 10px; }
   .side-item.cur::after { width: 7px; height: 7px; }
+}
+
+/* Quick rate controls as one round pad, like a remote's ring: arrows on the ring, OK in the middle, labels outside (Ravi, 2026-12-05) */
+.qr .qr-keys { display: block; position: absolute; left: auto; right: calc(var(--s) * 12); bottom: calc(var(--s) * 4.2); width: calc(var(--s) * 12.5); height: calc(var(--s) * 12.5); margin: 0; padding: 0; gap: 0; }
+.qr .qr-keys::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 50% 35%, rgba(255,255,255,.12), rgba(255,255,255,.05)); border: 1px solid rgba(255,255,255,.16); box-shadow: 0 calc(var(--s) * 1) calc(var(--s) * 3) rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08); }
+.qr .qr-keys::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background: linear-gradient(45deg, transparent calc(50% - 1px), rgba(255,255,255,.1) 50%, transparent calc(50% + 1px)), linear-gradient(-45deg, transparent calc(50% - 1px), rgba(255,255,255,.1) 50%, transparent calc(50% + 1px)); }
+.qr .qr-keys .qk { position: absolute; z-index: 1; display: block; padding: 0; background: none; border: 0; border-radius: 0; font-size: calc(var(--s) * 1.05); color: #e9e4ee; transform: none; box-shadow: none; animation: none; }
+.qr .qr-keys .qk b { position: absolute; display: grid; place-items: center; width: calc(var(--s) * 3.2); height: calc(var(--s) * 3.2); min-width: 0; padding: 0; border-radius: 50%; background: none; transition: transform .2s var(--spring), background .2s, color .2s; }
+.qr .qr-keys .qk b svg { width: 62%; height: 62%; }
+.qr .qr-keys .qk span { position: absolute; white-space: nowrap; font-weight: 700; transition: color .2s, transform .2s var(--spring); }
+.qr .qr-keys .qk.u, .qr .qr-keys .qk.d { left: 50%; width: 0; height: 0; }
+.qr .qr-keys .qk.u { top: 0; } .qr .qr-keys .qk.d { bottom: 0; top: auto; }
+.qr .qr-keys .qk.l, .qr .qr-keys .qk.r { top: 50%; width: 0; height: 0; }
+.qr .qr-keys .qk.l { left: 0; } .qr .qr-keys .qk.r { right: 0; left: auto; }
+.qr .qr-keys .qk.u b { left: calc(var(--s) * -1.6); top: calc(var(--s) * .3); color: #e8b84a; }
+.qr .qr-keys .qk.d b { left: calc(var(--s) * -1.6); bottom: calc(var(--s) * .3); color: #f07272; transform: rotate(180deg); }
+.qr .qr-keys .qk.l b { top: calc(var(--s) * -1.6); left: calc(var(--s) * .3); color: #b9b3c2; transform: rotate(-90deg); }
+.qr .qr-keys .qk.r b { top: calc(var(--s) * -1.6); right: calc(var(--s) * .3); color: #4ade80; transform: rotate(90deg); }
+.qr .qr-keys .qk.u span { bottom: calc(var(--s) * .7); left: 0; transform: translateX(-50%); }
+.qr .qr-keys .qk.d span { top: calc(var(--s) * .7); left: 0; transform: translateX(-50%); }
+.qr .qr-keys .qk.l span { right: calc(var(--s) * 1); top: 0; transform: translateY(-50%); }
+.qr .qr-keys .qk.r span { left: calc(var(--s) * 1); top: 0; transform: translateY(-50%); }
+.qr .qr-keys .qk.o { left: 50%; top: 50%; width: calc(var(--s) * 4.6); height: calc(var(--s) * 4.6); margin: calc(var(--s) * -2.3) 0 0 calc(var(--s) * -2.3); border-radius: 50%;
+  background: #1b1920; border: 1px solid rgba(255,255,255,.16); box-shadow: 0 calc(var(--s) * .3) calc(var(--s) * 1) rgba(0,0,0,.5); display: grid; place-items: center; align-content: center; }
+.qr .qr-keys .qk.o b { position: static; width: auto; height: auto; font-size: calc(var(--s) * 1.15); font-weight: 800; color: var(--fg); }
+.qr .qr-keys .qk.o span { position: static; font-size: calc(var(--s) * .72); font-weight: 600; color: var(--muted); }
+.qr .qr-keys .qk.hit b { background: rgba(255,255,255,.14); scale: 1.18; }
+.qr .qr-keys .qk.hit span { color: #fff; }
+.qr .qr-keys .qk.o.hit { background: #2a2731; }
+.qr .qr-keys .qk.tuthint b { background: rgba(232,184,74,.22); animation: padpulse 1.6s ease-in-out infinite; }
+@keyframes padpulse { 50% { scale: 1.18; box-shadow: 0 0 0 calc(var(--s) * .5) rgba(232,184,74,.2); } }
+.qr .qr-keys .qk.tuthint span { color: var(--gold); }
+body.ptr .qr .qr-keys .qk:hover b { background: rgba(255,255,255,.1); }
+@media (max-aspect-ratio: 1/1), (max-width: 760px) {
+  .qr .qr-keys { left: 50%; right: auto; margin-left: calc(var(--s) * -6.5); bottom: calc(var(--s) * 4); width: calc(var(--s) * 13); height: calc(var(--s) * 13); }
+  .qr .qr-keys .qk { font-size: 15px; }
+  .qr-stage { bottom: calc(var(--s) * 20) !important; }
 }
 </style>
 </head>
@@ -840,7 +886,7 @@ body.ptr .navback { padding: calc(var(--s) * .35) calc(var(--s) * .9); border-ra
   <div class="pop" id="pop"><div class="pop-box" id="popBox"></div></div>
   <section class="qr" id="qr"><div class="qr-bd" id="qrBd"></div><div class="qr-top" id="qrTop"></div><div class="qr-stage" id="qrStage"></div>
     <button class="qk b off" data-qr="undo"><b>↶</b>Undo</button>
-    <div class="qr-keys"><button class="qk u" data-qr="list"><b>▲</b>My list</button><button class="qk l" data-qr="no"><b>◀</b>Haven't seen</button><button class="qk o" data-qr="open"><b>OK</b>Details</button><button class="qk r" data-qr="seen"><b>▶</b>Seen it</button><button class="qk d" data-qr="hide"><b>▼</b>Not for me</button></div></section>
+    <div class="qr-keys"><button class="qk u" data-qr="list"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></b><span>My list</span></button><button class="qk l" data-qr="no"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></b><span>Haven't seen</span></button><button class="qk o" data-qr="open"><b>OK</b><span>Details</span></button><button class="qk r" data-qr="seen"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></b><span>Seen it</span></button><button class="qk d" data-qr="hide"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></b><span>Not for me</span></button></div></section>
   <div class="toast" id="toast"></div>
   <div class="hint" id="hint" hidden>Arrow keys to move · Enter to open · Esc to go back</div>
 </div>
@@ -1188,6 +1234,15 @@ const HUBS = {
     for (const [title, gg] of MORE_GENRES) add(title, "", byLove.filter(f => has(f, gg)));
     return rows;
   },
+  picks(all) {   // Ravi's Letterboxd 4.5 and 5 star films that are streaming (tv.json pk; Ravi, 2026-12-05)
+    const rows = [], fs = all.filter(f => f.pk).sort((a, b) => b.pk - a.pk || (a.pop || 1e9) - (b.pop || 1e9));
+    const add = (title, sub, x, extra) => { if (x.length >= 3) rows.push(Object.assign({ title, sub, films: x.slice(0, 60), fixed: true }, extra)); };
+    add("Ravi's five-star favorites", "The very best, streaming now", fs.filter(f => f.pk >= 5));
+    add("Four and a half stars", "Close behind", fs.filter(f => f.pk < 5));
+    add("Recent favorites", "From the last few years", fs.filter(f => f.year >= NOW_Y - 4));
+    for (const [title, g] of MORE_GENRES) add(title, "", fs.filter(f => has(f, g)));
+    return rows;
+  },
   new(all) {
     const rows = [], fs = all.filter(newOf).sort((a, b) => newOf(a).a - newOf(b).a || loved(b) - loved(a));
     const tag = f => { const n = newOf(f); return n && n.s; };   // just the service; how many days ago doesn't matter (Ravi, 2026-12-05)
@@ -1508,17 +1563,18 @@ const firstOf = f => f.series && f.series.firstId && BY_ID[f.series.firstId];
 // ---------- nav ----------
 // Watch Good Movies (Ravi, 2026-12-05): one pool of good films, with the Oscars as two of its pages
 const NAV = [["home", "Home"], ["new", "New on streaming"], ["popular", "Popular on streaming"], ["leaving", "Leaving streaming soon"], ["race", "This year's Oscars"], ["oscars", "Oscar films"],
-  ["collections", "Collections"], ["directors", "Directors"], ["find", "Find a movie"], ["rate", "Quick rate"], ["rated", "Recently rated"], ["service", "By service"], ["all", "All films"],
+  ["collections", "Collections"], ["directors", "Directors"], ["picks", "Ravi's picks"], ["find", "Find a movie"], ["rate", "Quick rate"], ["rated", "Recently rated"], ["service", "By service"], ["all", "All films"],
   ["list", "My list"], ["watched", "Watched"], ["services", "Settings"]];
 // each page gets its own colour tile in the menu (Ravi, 2026-12-05: "nice and interesting and engaging")
 const NAV_COLOR = { home: "#e8b84a", new: "#4fd1c5", popular: "#ff7a45", leaving: "#ff5d6c", race: "#e8b84a", oscars: "#d4a72c", collections: "#8b7cf6",
-  directors: "#5aa9ff", find: "#4ade80", rate: "#f472b6", rated: "#fb923c", service: "#38bdf8", all: "#a3a3ff", list: "#facc15", watched: "#34d399", services: "#9ca3af" };
+  directors: "#5aa9ff", find: "#4ade80", rate: "#f472b6", rated: "#fb923c", picks: "#f5c542", service: "#38bdf8", all: "#a3a3ff", list: "#facc15", watched: "#34d399", services: "#9ca3af" };
 const NAV_SEP = { race: 1, collections: 1, find: 1, service: 1, list: 1, services: 1 };
 // the app's mark: a play button in a frame (Watch Good Movies, Ravi 2026-12-05); the Oscar pages keep the statuette
 const MARK = `<svg class="wgm" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="var(--gold)" d="M10 8.6v6.8l5.6-3.4z"/></svg>`;
 const BURGER = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M3 6h18M3 12h18M3 18h18"/></svg>`;
 const ic = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="${d}"/></svg>`;
 const NAV_ICON = {
+  picks: ic("M12 3.5l2.5 5.3 5.8.7-4.3 4 1.1 5.7L12 16.4l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"),
   rated: ic("M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5M12 8v4.5l3 2"),
   home: ic("M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8"), more: ic("M12 3.5l2.5 5.3 5.8.7-4.3 4 1.1 5.7L12 16.4l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"),
   service: ic("M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"), year: ic("M4 6h16v14H4zM4 10h16M8 3.5v4M16 3.5v4"),
@@ -1783,7 +1839,7 @@ function pauseTrailer() { const fr = $("ytf"); if (!fr) return; paused = !paused
 // a service's logo as a small tile: on the "Watch on" button, so you see where it streams before opening the menu (Ravi, 2026-12-03)
 const mlogo = s => { const ic = ICONS[s] || ["var(--panel)", `<b class="wm">${esc(s.slice(0, 1))}</b>`]; return `<span class="mlogo" style="background:${ic[0]}" title="${esc(s)}">${ic[1]}</span>`; };
 function actsHtml(f) {
-  const on = svcsOf(f), off = Object.keys(f.offers).filter(s => !on.includes(s)), r = rated(f.id), inList = MINE.list.includes(f.id);
+  const on = svcsOf(f), off = Object.keys(f.offers).filter(s => !on.includes(s)), r = rated(f.id), inList = MINE.list.includes(f.id), hid = MINE.hide.includes(f.id);
   // at most two service buttons; three or more fold into one "Watch on N services" menu (Ravi, 2026-12-03)
   const svcBtn = s => `<a class="act one" href="${esc(f.offers[s].web || "#")}" target="_blank" rel="noopener" data-svc="${esc(s)}">Watch on ${esc(s)}<span class="mlogos">${mlogo(s)}</span></a>`;
   const watch = on.length <= 1 ? on.map(svcBtn) : S.watchOpen
@@ -1798,8 +1854,9 @@ function actsHtml(f) {
         `<button class="act${r === 1 ? " sel" : ""}" data-rate="1"><span class="ri">${THUMB}</span>Like it</button>`,
         `<button class="act${r === 2 ? " sel" : ""}" data-rate="2"><span class="ri two">${THUMB}${THUMB}</span>Love it</button>`,
         `<button class="act${r === 3 ? " sel" : ""}" data-rate="3"><span class="ri">✓</span>Seen it</button>`,
-        ...(r ? [`<button class="act" data-rate="0"><span class="ri"></span>Not rated</button>`] : []), `</span></span>`]
-      : [`<button class="act${r ? " sel" : ""}" data-rate="open" aria-label="Rate this">${r === 2 ? `<span class="two">${THUMB}${THUMB}</span>Loved it` : r === 1 ? `${THUMB}Liked it` : r === 3 ? "✓ Seen it" : `${THUMB_O}Rate`}</button>`])].join("");
+        `<button class="act${hid ? " sel" : ""}" data-rate="hide"><span class="ri down">${THUMB}</span>Not for me</button>`,
+        ...(r || hid ? [`<button class="act" data-rate="0"><span class="ri"></span>Not rated</button>`] : []), `</span></span>`]
+      : [`<button class="act${r ? " sel" : ""}" data-rate="open" aria-label="Rate this">${r === 2 ? `<span class="two">${THUMB}${THUMB}</span>Loved it` : r === 1 ? `${THUMB}Liked it` : r === 3 ? "✓ Seen it" : hid ? `<span class="down">${THUMB}</span>Not for me` : `${THUMB_O}Rate`}</button>`])].join("");
 }
 let mineChanged = false;
 function mine(a) {   // My list and thumbs: saved on this TV only
@@ -1807,7 +1864,11 @@ function mine(a) {   // My list and thumbs: saved on this TV only
   if (a.dataset.mylist) { const had = MINE.list.includes(f.id); MINE.list = had ? MINE.list.filter(x => x !== f.id) : [f.id, ...MINE.list];
     store.set("list", MINE.list); if (!had) logMark(f.id, "list"); toast(had ? "Removed from My list" : "Added to My list"); }
   else if (a.dataset.rate === "open") { S.rateOpen = true; $("acts").innerHTML = actsHtml(f); S.dfocus = rateIdx() + ({ 2: 1, 3: 2 }[rated(f.id)] || 0); focusAct(); return; }
-  else { const v = +a.dataset.rate; if (v) MINE.rate[f.id] = v; else delete MINE.rate[f.id]; store.set("rate", MINE.rate); if (v) logMark(f.id, v === 2 ? "love" : v === 1 ? "like" : "seen");
+  else if (a.dataset.rate === "hide") {   // thumbs down: hidden everywhere, like Not for me in Quick rate
+    if (!MINE.hide.includes(f.id)) { MINE.hide.push(f.id); store.set("hide", MINE.hide); logMark(f.id, "hide"); }
+    toast("Not for me. It won't show up in your rows."); S.rateOpen = false; $("acts").innerHTML = actsHtml(f); S.dfocus = rateIdx(); }
+  else { const v = +a.dataset.rate; if (v) MINE.rate[f.id] = v; else delete MINE.rate[f.id]; store.set("rate", MINE.rate);
+    if (MINE.hide.includes(f.id)) { MINE.hide = MINE.hide.filter(x => x !== f.id); store.set("hide", MINE.hide); } if (v) logMark(f.id, v === 2 ? "love" : v === 1 ? "like" : "seen");
     toast(v === 2 ? "Loved it" : v === 1 ? "Liked it" : v === 3 ? "Marked as seen" : "Rating cleared"); S.rateOpen = false; $("acts").innerHTML = actsHtml(f); S.dfocus = rateIdx(); }
   mineChanged = true; $("acts").innerHTML = actsHtml(f); focusAct();
 }
@@ -1831,7 +1892,20 @@ function focusAct() { document.querySelectorAll("#dwrap .act").forEach((a, i) =>
 const POP = { vids: null, i: 0 };
 function openPop(html, vids) { POP.vids = vids || null; POP.i = 0; POP.from = S.zone; const b = $("popBox"); b.className = "pop-box" + (vids ? " vids" : ""); b.innerHTML = html; b.scrollTop = 0;
   $("pop").classList.add("open"); S.zone = "pop"; if (vids) { b.querySelectorAll(".vth[data-t]").forEach(el => paint(el, el.dataset.t)); vidFocus(); } }
-function closePop() { $("pop").classList.remove("open"); S.zone = "detail"; POP.vids = null; focusAct(); }
+function closePop() { $("pop").classList.remove("open"); POP.vids = null; if (POP.welcome) { POP.welcome = false; store.set("welcome1", 1); S.zone = "rows"; place(); return; } S.zone = "detail"; focusAct(); }
+// a welcome the first time the app opens (Ravi, 2026-12-05)
+function welcome() {
+  const ptr = document.body.classList.contains("ptr");
+  openPop(`<div class="wel"><div class="wel-mark">${MARK}</div><div class="pop-t">Welcome to Watch Good Movies</div>
+    <div class="pop-x">This app helps you find good movies on your streaming services.</div>
+    <ul class="wel-list">
+      <li><b>Only good movies.</b> Almost everything here has 80% or more on Rotten Tomatoes, or was nominated for an Oscar.</li>
+      <li><b>Open the Menu</b> to browse what's new, popular and leaving streaming soon, plus collections, great directors and Ravi's picks.</li>
+      <li><b>Don't miss This year's Oscars:</b> the films in this year's race that you can stream right now.</li>
+      <li><b>Quick rate</b> lets you mark lots of movies you've already seen, fast, so the app can set them aside.</li>
+    </ul><div class="pop-h">${ptr ? "Tap anywhere to start" : "Press OK to start"}</div></div>`);
+  POP.welcome = true;
+}
 function openFull() { const f = S.detail; if (!f || !f.desc) return;
   openPop(`<div class="pop-t">${esc(f.title)}</div><div class="pop-x">${esc(f.desc)}</div>${castBlock(f)}<div class="pop-h">${document.body.classList.contains("ptr") ? "Tap outside to close" : "Press Back to close"}</div>`); }
 // Trailer: with more than one video, choose from trailers, teasers and featurettes (Ravi, 2026-12-05)
@@ -2054,7 +2128,7 @@ document.addEventListener("click", e => {
   if (t.dataset.sclose) { closeSide(); return; }
   if (t.dataset.vid != null) { const v = POP.vids && POP.vids[+t.dataset.vid]; closePop(); if (v) { paused = false; playTrailer(S.detail, v.v); } return; }
   if (t.dataset.full) { openFull(); return; }
-  if (t.classList.contains("pop")) { if (e.target === t) closePop(); return; }
+  if (t.classList.contains("pop")) { if (e.target === t || POP.welcome) closePop(); return; }
   if (t.dataset.g != null) { openSvc(+t.dataset.g); $("app").scrollTop = 0; return; }
   if (t.dataset.pclose) { stopTrailer(); return; }
   if (t.dataset.trailer) { openVids(); return; }
@@ -2111,7 +2185,8 @@ fetch("tv.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
   const want = new URLSearchParams(location.search).get("film"); if (want) tvOpenFilm(want);
   const back = +new URLSearchParams(location.search).get("old");   // back from an older version: straight to the list
   document.body.classList.toggle("others", !!S.others);
-  // no Settings on first open any more (Ravi, 2026-12-05): straight into the app
+  // no Settings on first open any more (Ravi, 2026-12-05): straight into the app, with a welcome the first time
+  if (!want && !back && !store.get("welcome1", 0)) welcome();
   if (back) { openServices(); S.oldOpen = true; S.svcFocus = D.services.length + 5 + back; renderServices(); setTimeout(() => { const fb = $("svcBox").querySelector(".focus"); if (fb) fb.scrollIntoView({ block: "center" }); }, 50); }
   if (APP && APP.ready) APP.ready();
 }).catch(() => { $("loading").textContent = "Couldn't load the films. Check the internet connection and try again."; });
