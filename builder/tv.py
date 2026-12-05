@@ -39,7 +39,7 @@ FREE = ["Kanopy", "Hoopla", "YouTube", "Roku Channel", "Tubi", "Pluto TV", "Plex
 PKG = {t: name for name, ts in SERVICES for t in ts}
 
 FIELDS = """id content(country:US,language:"en"){title originalReleaseYear posterUrl backdrops{backdropUrl} shortDescription
- runtime ageCertification genres{shortName} externalIds{tmdbId} credits{role name} scoring{tomatoMeter certifiedFresh}}
+ runtime ageCertification genres{shortName} externalIds{tmdbId imdbId} credits{role name} scoring{tomatoMeter certifiedFresh}}
  offers(country:US,platform:WEB){monetizationType package{technicalName} standardWebURL deeplinkURL(platform:ANDROID_TV) availableTo}"""
 GENRE = {"act": "Action", "ani": "Animation", "cmy": "Comedy", "crm": "Crime", "doc": "Documentary", "drm": "Drama",
          "fnt": "Fantasy", "hst": "History", "hrr": "Horror", "fml": "Family", "msc": "Music", "trl": "Thriller",
@@ -612,6 +612,107 @@ def strict_genres(films, cache, today):
         f["gs"] = gs or [g for g in jw if not ("Animation" in jw and g == "Comedy")]
 
 
+IMDB = "https://caching.graphql.imdb.com/"
+
+
+def imdb_plots(films, cache, today):
+    """Spoiler-free loglines (Ravi, 2026-12-05: JustWatch's descriptions, from TMDB, can give away half the film):
+    IMDb's one-line plot outline for each film, 100 per request, cached as plot:<imdb id> for 60 days. Films IMDb
+    has no outline for keep the old description."""
+    ids = sorted({f["imdb"] for f in films if f.get("imdb")})
+    todo = [i for i in ids if "plot:" + i not in cache or (today - datetime.date.fromisoformat(cache["plot:" + i]["at"])).days > 60]
+    for k in range(0, len(todo), 100):
+        part = todo[k:k + 100]
+        q = "query P($ids:[ID!]!){titles(ids:$ids){id plot{plotText{plainText}}}}"
+        try:
+            req = urllib.request.Request(IMDB, data=json.dumps({"query": q, "variables": {"ids": part}}).encode(),
+                                         headers={"content-type": "application/json", "x-imdb-client-name": "imdb-web-next-localized", "user-agent": "Mozilla/5.0"})
+            got = {t["id"]: (((t.get("plot") or {}).get("plotText") or {}).get("plainText")) for t in (json.load(urllib.request.urlopen(req, timeout=40)).get("data") or {}).get("titles") or [] if t}
+        except Exception as e:
+            print("tv: imdb plots failed:", e, file=sys.stderr)
+            break
+        for i in part:
+            cache["plot:" + i] = {"v": got.get(i), "at": today.isoformat()}
+    n = 0
+    for f in films:
+        v = (cache.get("plot:" + (f.get("imdb") or "")) or {}).get("v")
+        if v and len(v) > 25:
+            f["desc"], n = v.strip(), n + 1
+    print(f"tv: IMDb loglines for {n} of {len(films)} films ({len(todo)} looked up)", file=sys.stderr)
+
+
+VID_ORDER = ["Trailer", "Teaser", "Featurette", "Behind the Scenes", "Clip", "Bloopers"]
+
+
+def film_videos(films, cache, today, budget=250):
+    """A film's other videos for the Trailer button (Ravi, 2026-12-05): trailers, teasers, featurettes, behind the
+    scenes. TMDB's list of each film's YouTube videos when TMDB_API_KEY is set (official ones first, 8 at most); without
+    a key, a YouTube search stands in. Cached as vids:<tmdb> for 30 days; search results are replaced once TMDB can answer."""
+    key = os.environ.get("TMDB_API_KEY", "").strip()
+    auth = {"Authorization": f"Bearer {key}"} if len(key) > 40 else {}
+    by = {f["tmdb"]: f for f in films if f.get("tmdb")}
+    old = lambda t: (today - datetime.date.fromisoformat(cache["vids:" + t]["at"])).days > 30
+    todo = [t for t in by if "vids:" + t not in cache or old(t) or (key and cache["vids:" + t].get("src") == "yt")]
+    todo.sort(key=lambda t: (by[t].get("pop") or 0) if by[t].get("more") else -1)   # Oscar films, then the most popular
+    todo = todo[:budget]
+
+    def tmdb(t):
+        u = f"https://api.themoviedb.org/3/movie/{t}/videos?language=en-US" + ("" if auth else f"&api_key={key}")
+        try:
+            d = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"Accept": "application/json", **auth}), timeout=20))
+        except Exception:
+            return t, False
+        vs = [v for v in d.get("results") or [] if v.get("site") == "YouTube" and v.get("type") in VID_ORDER and v.get("key")]
+        vs.sort(key=lambda v: (VID_ORDER.index(v["type"]), not v.get("official"), v.get("published_at") or ""))
+        return t, [{"k": v["type"], "n": (v.get("name") or v["type"])[:70], "v": v["key"]} for v in vs[:8]]
+
+    def search(t):
+        f = by[t]
+        out, seen = [], set()
+        for extra in ("official trailer", "featurette behind the scenes"):
+            u = "https://www.youtube.com/results?search_query=" + urllib.parse.quote(f"{f['title']} {f.get('year') or ''} {extra}")
+            try:
+                h = urllib.request.urlopen(urllib.request.Request(u, headers={"user-agent": "Mozilla/5.0", "accept-language": "en-US"}), timeout=20).read().decode("utf-8", "replace")
+            except Exception:
+                return t, False
+            for vid, name in re.findall(r'"videoRenderer":\{"videoId":"([\w-]{11})".*?"title":\{"runs":\[\{"text":"(.*?)"', h)[:8]:
+                try:
+                    name = json.loads('"' + name + '"') if "\\" in name else name
+                except Exception:
+                    continue
+                n = norm(name)
+                kind = next((k for k, w in (("Teaser", "teaser"), ("Trailer", "trailer"), ("Featurette", "featurette"), ("Behind the Scenes", "behind the scenes"),
+                                            ("Behind the Scenes", "making of"), ("Clip", "clip")) if w in n), None)
+                if not kind or vid in seen or not trailer_for(name, f["title"], f.get("year")) or re.search(r"\b(reaction|review|explained|ending|recap)\b", n):
+                    continue
+                seen.add(vid)
+                out.append({"k": kind, "n": name[:70], "v": vid})
+            time.sleep(0.3)
+        # the studio's own uploads read cleanest: no dubbed or subtitled versions, no re-uploads with cast lists, at most
+        # two trailers and one teaser
+        foreign = r"\b(hindi|tamil|telugu|italiano|ufficiale|espa\u00f1ol|subtitulado|doblado|latino|deutsch|fran\u00e7ais|vf|vostfr|legendado|dublado|castellano|zee)\b"
+        out = [v for v in out if not re.search(foreign, v["n"].lower())]
+        out.sort(key=lambda v: (VID_ORDER.index(v["k"]), "official" not in v["n"].lower(), len(v["n"])))
+        keep, per = [], {}
+        for v in out:
+            per[v["k"]] = per.get(v["k"], 0) + 1
+            if per[v["k"]] <= {"Trailer": 2, "Teaser": 1}.get(v["k"], 2):
+                keep.append(v)
+        return t, keep[:6]
+    with ThreadPoolExecutor(max_workers=4 if key else 2) as ex:
+        for t, v in ex.map(tmdb if key else search, todo):
+            if v is not False:
+                cache["vids:" + t] = {"v": v, "at": today.isoformat(), **({} if key else {"src": "yt"})}
+    if todo:
+        print(f"tv: videos looked up for {len(todo)} films", file=sys.stderr)
+    for t, f in by.items():
+        vs = (cache.get("vids:" + t) or {}).get("v") or []
+        if f.get("yt") and not any(v["v"] == f["yt"] for v in vs):
+            vs = [{"k": "Trailer", "n": "Main trailer", "v": f["yt"]}] + vs
+        if len(vs) > 1:
+            f["vids"] = vs[:8]
+
+
 def add_series(films):
     """Sequels and series (series.py, from Wikidata): "Film 2 of 3 in The Godfather series", "Part of the Marvel
     Cinematic Universe", and the first film's id when it is in the app too, for a "Start with" button."""
@@ -636,6 +737,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--site", required=True, help="site folder from public.py (reads index.html, writes tv/tv.json)")
     ap.add_argument("--quick", action="store_true", help="no JustWatch calls: reuse the saved streaming links (used when only the app changed)")
+    ap.add_argument("--weekly", action="store_true", help="ask JustWatch for everything again today")
     a = ap.parse_args()
     h = open(os.path.join(a.site, "index.html")).read()
     i = h.index("const DATA = ") + len("const DATA = ")
@@ -645,7 +747,7 @@ def main():
 
     today = datetime.date.today()
     saved = json.load(gzip.open(NODES, "rt")) if os.path.exists(NODES) else {}
-    weekly = (today - datetime.date.fromisoformat(saved.get("at", "2000-01-01"))).days >= JW_EVERY and not (a.quick and saved)
+    weekly = (today - datetime.date.fromisoformat(saved.get("at", "2000-01-01"))).days >= JW_EVERY and not (a.quick and saved) or a.weekly
     films = []   # {id, key, oscar, title, jw, noms, wins, best?, tmdb?}
     # this year's race
     best, noms = {}, {}
@@ -753,7 +855,7 @@ def main():
                 "rt": sc.get("tomatoMeter"), "fresh": sc.get("certifiedFresh") or None,
                 "genres": [GENRE.get(g["shortName"], g["shortName"]) for g in (c.get("genres") or [])][:3],
                 "director": [x["name"] for x in cr if x.get("role") == "DIRECTOR"][:2], "cast": cast_list(cr, None),
-                "offers": offers, "yt": yt.get(f["id"]), "tmdb": tm or None,
+                "offers": offers, "yt": yt.get(f["id"]), "tmdb": tm or None, "imdb": (c.get("externalIds") or {}).get("imdbId"),
             }.items() if v not in (None, [], {})})
             continue
         cats = [r["cat"] for r in f.get("race", [])] or f.get("noms", [])
@@ -769,7 +871,7 @@ def main():
             "genres": [GENRE.get(g["shortName"], g["shortName"]) for g in (c.get("genres") or [])][:3],
             "director": [x["name"] for x in cr if x.get("role") == "DIRECTOR"][:2],
             "cast": cast_list(cr, pics.get(str((c.get("externalIds") or {}).get("tmdbId") or ""), {}) if f["oscar"] in PHOTO_YEARS else None),
-            "offers": offers, "yt": yt.get(f["id"]), "tmdb": str((c.get("externalIds") or {}).get("tmdbId") or "") or None,
+            "offers": offers, "yt": yt.get(f["id"]), "tmdb": str((c.get("externalIds") or {}).get("tmdbId") or "") or None, "imdb": (c.get("externalIds") or {}).get("imdbId"),
         }.items() if v not in (None, [], {})})
     os.makedirs(os.path.join(a.site, "tv"), exist_ok=True)
     doc = {"updated": data.get("updated"), "year": cur_year, "services": [s for s, _ in SERVICES], "free": FREE, "films": out}
@@ -788,6 +890,9 @@ def main():
     both = doc["films"] + doc["more"]
     add_series(both)
     strict_genres(both, cache, today)
+    imdb_plots(both, cache, today)
+    film_videos(both, cache, today)
+    json.dump(cache, open(CACHE, "w"), indent=0, sort_keys=True)
     poster_picks(both)
     logos = title_logos(both, cache, today, budget=300)
     bds = framed_backdrops(both, cache, today, budget=300)

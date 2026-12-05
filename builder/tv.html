@@ -342,6 +342,7 @@ body.gridmode .hero, body.gridmode .rows { visibility: hidden; }
 .mlogo { flex: none; display: inline-grid; place-items: center; width: calc(var(--s) * 1.9); height: calc(var(--s) * 1.9); border-radius: calc(var(--s) * .38); overflow: hidden;
   box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
 .mlogo svg { width: 70%; height: 70%; }
+.act.one .mlogo { margin: calc(var(--s) * -.3) calc(var(--s) * .2) calc(var(--s) * -.3) calc(var(--s) * -.5); }
 .mlogo .wm { font-size: calc(var(--s) * .42); font-weight: 800; color: #fff; letter-spacing: -.02em; }
 .act .mlogo svg { width: 70%; height: 70%; }
 .rate-menu.watch .act { gap: calc(var(--s) * .8); padding-left: calc(var(--s) * 1); }
@@ -512,6 +513,103 @@ body.ptr .sbox.focus::after { opacity: 0; }
   body.ptr .grid { margin: 0; padding-top: calc(var(--s) * 12); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+
+/* ---------- round 15 (Ravi, 2026-12-05) ---------- */
+/* the top bar is now a menu button, the brand and where you are; the sections live in a sidebar like Netflix's */
+.nav { gap: calc(var(--s) * 1.4); }
+.burger { flex: none; width: calc(var(--s) * 3.2); height: calc(var(--s) * 3.2); border-radius: 50%; display: grid; place-items: center; color: var(--fg);
+  background: rgba(255,255,255,.09); transition: background .2s var(--ease), color .2s var(--ease), transform .25s var(--spring); }
+.burger svg { width: 46%; height: 46%; }
+.burger.focus { background: var(--fg); color: var(--bg); transform: scale(1.1); }
+.nav .brand { margin-right: 0; }
+.nav .sect { font-weight: 700; font-size: calc(var(--s) * 1.3); color: var(--fg); padding-left: calc(var(--s) * 1.4); border-left: 1px solid rgba(255,255,255,.22); white-space: nowrap; }
+.side { position: fixed; z-index: 60; top: 0; bottom: 0; left: 0; width: calc(var(--s) * 27); padding: calc(var(--s) * 2.4) calc(var(--s) * 1.8);
+  background: linear-gradient(90deg, #0d0c10 70%, rgba(13,12,16,.94)); box-shadow: calc(var(--s) * 2) 0 calc(var(--s) * 6) rgba(0,0,0,.6);
+  transform: translate3d(-104%,0,0); transition: transform .42s cubic-bezier(.2,.85,.2,1); display: flex; flex-direction: column; gap: calc(var(--s) * .35); overflow-y: auto; }
+.side.open { transform: none; }
+.side-scrim { position: fixed; inset: 0; z-index: 59; background: rgba(0,0,0,.55); opacity: 0; pointer-events: none; transition: opacity .35s var(--ease); }
+.side.open + .side-scrim { opacity: 1; pointer-events: auto; }
+.side .brand { margin: 0 0 calc(var(--s) * 2.2) calc(var(--s) * 1.1); }
+.side-item { display: flex; align-items: center; gap: calc(var(--s) * 1.2); width: 100%; text-align: left; font-weight: 700; font-size: calc(var(--s) * 1.45); color: var(--muted);
+  padding: calc(var(--s) * .85) calc(var(--s) * 1.2); border-radius: calc(var(--s) * .7); transition: background .18s var(--ease), color .18s var(--ease), transform .25s var(--spring); }
+.side-item svg { flex: none; width: calc(var(--s) * 1.7); height: calc(var(--s) * 1.7); }
+.side-item.cur { color: var(--fg); }
+.side-item.cur::after { content: ""; width: calc(var(--s) * .45); height: calc(var(--s) * .45); border-radius: 50%; background: var(--gold); margin-left: auto; }
+.side-item.focus { background: var(--fg); color: var(--bg); transform: translateX(calc(var(--s) * .3)); }
+.side .sep { height: 1px; background: rgba(255,255,255,.1); margin: calc(var(--s) * .9) calc(var(--s) * 1.2); }
+.side .shint { margin-top: auto; color: var(--muted); font-size: calc(var(--s) * .95); padding: 0 calc(var(--s) * 1.2); }
+body.ptr .side .shint { display: none; }
+body.ptr .side-item:hover { color: var(--fg); background: rgba(255,255,255,.1); }
+/* Settings: the viewing switches are big cards now, not small buttons at the bottom */
+.opts { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(var(--s) * 1); margin: calc(var(--s) * .6) 0 calc(var(--s) * .4); }
+.opt { text-align: left; padding: calc(var(--s) * 1.1) calc(var(--s) * 1.2); border-radius: calc(var(--s) * .8); background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1);
+  display: flex; flex-direction: column; gap: calc(var(--s) * .3); transition: transform .25s var(--spring), background .2s var(--ease); }
+.opt b { font-size: calc(var(--s) * 1.15); }
+.opt .val { font-family: var(--display); font-weight: 700; font-size: calc(var(--s) * 1.5); color: var(--gold); }
+.opt small { color: var(--muted); font-size: calc(var(--s) * .92); line-height: 1.4; }
+.opt.focus { background: var(--fg); color: var(--bg); transform: scale(1.04); }
+.opt.focus .val { color: #8a5a00; }
+.opt.focus small { color: #4a4650; }
+/* Leaving soon: the service and the date under the poster */
+.tile.lv::before { content: attr(data-lv); position: absolute; left: 0; right: 0; top: 100%; margin-top: calc(var(--s) * .25); font-size: calc(var(--s) * .78); font-weight: 700;
+  color: #e6b94c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+.row.lvrow { padding-bottom: calc(var(--s) * 2.6); }
+/* the description on a film page: Up selects it, OK opens all of it */
+.logline { border-radius: calc(var(--s) * .5); transition: box-shadow .2s var(--ease), background .2s var(--ease); }
+.logline.focus { background: rgba(255,255,255,.08); box-shadow: 0 0 0 calc(var(--s) * .9) rgba(255,255,255,.08), 0 0 0 calc(var(--s) * 1.02) var(--fg); }
+.readmore { display: none; margin-top: calc(var(--s) * .35); font-size: calc(var(--s) * .95); color: var(--muted); font-weight: 600; }
+.clamped + .readmore { display: block; }
+.pop { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; background: rgba(5,4,7,.78); opacity: 0; pointer-events: none; transition: opacity .3s var(--ease); }
+.pop.open { opacity: 1; pointer-events: auto; }
+.pop-box { width: min(calc(var(--s) * 80), 90vw); max-height: 80vh; overflow-y: auto; padding: calc(var(--s) * 2.6) calc(var(--s) * 3); border-radius: calc(var(--s) * 1.2);
+  background: #17151b; box-shadow: 0 calc(var(--s) * 2) calc(var(--s) * 8) rgba(0,0,0,.7); transform: translateY(calc(var(--s) * 1.5)) scale(.98); transition: transform .4s var(--spring); }
+.pop.open .pop-box { transform: none; }
+.pop-t { font-family: var(--display); font-weight: 800; font-size: calc(var(--s) * 2); margin-bottom: calc(var(--s) * 1); }
+.pop-x { font-size: calc(var(--s) * 1.45); line-height: 1.6; color: #ece7f0; }
+.pop-h { margin-top: calc(var(--s) * 1.6); color: var(--muted); font-size: calc(var(--s) * 1); }
+/* a film's videos: trailers, teasers, featurettes */
+.pop-box.vids { width: min(calc(var(--s) * 104), 94vw); }
+.vlist { display: flex; gap: calc(var(--s) * 1.2); overflow: visible; transition: transform .35s var(--ease); }
+.vwrap { overflow: hidden; margin: 0 calc(var(--s) * -1); padding: calc(var(--s) * 1) calc(var(--s) * 1); }
+.vid { display: block; flex: none; width: calc(var(--s) * 22); text-align: left; transition: transform .28s var(--spring); }
+.vid .vth { display: block; position: relative; width: 100%; aspect-ratio: 16/9; border-radius: calc(var(--s) * .6); background: #222 center / cover no-repeat; box-shadow: 0 0 0 0 var(--fg); transition: box-shadow .2s var(--ease); }
+.vid .vth::after { content: ""; position: absolute; left: 50%; top: 50%; width: calc(var(--s) * 2.6); height: calc(var(--s) * 2.6); margin: calc(var(--s) * -1.3); border-radius: 50%;
+  background: rgba(0,0,0,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 55% no-repeat; }
+.vid .vk { display: block; margin-top: calc(var(--s) * .6); font-size: calc(var(--s) * .85); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+.vid .vn { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: calc(var(--s) * 1.1); font-weight: 600; line-height: 1.35; }
+.vid.focus { transform: scale(1.05); }
+.vid.focus .vth { box-shadow: 0 0 0 calc(var(--s) * .3) var(--fg); }
+@media (max-aspect-ratio: 1/1), (max-width: 760px) {
+  .nav .brand { width: auto; }
+  .nav .sect { font-size: calc(var(--s) * 1.15); padding-left: calc(var(--s) * .9); }
+  .nav { flex-wrap: nowrap; }
+  .side { width: min(calc(var(--s) * 30), 82vw); }
+  .opts { grid-template-columns: 1fr 1fr; }
+  .vid { width: calc(var(--s) * 20); }
+  .vlist { overflow-x: auto; }
+}
+
+/* row headings stand out more, and the next row only just peeks in (Ravi, 2026-12-05: headings were hard to notice,
+   and about a third of the next row's posters showed) */
+.rows { top: 37.5%; }
+.row { padding-bottom: calc(var(--s) * 2.7); }
+.row-h { font-size: calc(var(--s) * 1.8); font-weight: 700; color: #fff; letter-spacing: -.005em; margin-bottom: calc(var(--s) * .85); text-shadow: 0 1px calc(var(--s) * .8) rgba(0,0,0,.5); }
+.row-h small { font-size: calc(var(--s) * 1.08); }
+.row-h::before { content: ""; align-self: center; flex: none; width: calc(var(--s) * .32); height: calc(var(--s) * 1.5); border-radius: 99px; background: rgba(255,255,255,.22); margin-right: calc(var(--s) * -.1); transition: background .25s var(--ease); }
+.row.cur .row-h::before { background: var(--gold); }
+body.others .row, .row.lvrow { padding-bottom: calc(var(--s) * 3.4); }
+body.allmode .row { padding-bottom: calc(var(--s) * .4); }
+@media (max-aspect-ratio: 1/1), (max-width: 760px) { .row { padding-bottom: calc(var(--s) * 1.6); } .row-h { font-size: calc(var(--s) * 1.6); } }
+
+body.ptr .hero-text { padding-top: calc(var(--s) * 6.5); }
+body.ptr .side-item.focus { background: none; color: var(--muted); transform: none; }
+body.ptr .side-item.cur.focus { color: var(--fg); }
+@media (max-aspect-ratio: 1/1), (max-width: 760px) {
+  body.ptr .hero-text { padding-top: calc(var(--s) * 5.5); }
+  .row-h { flex-wrap: wrap; row-gap: calc(var(--s) * .2); }
+  .row-h::before { display: none; }
+  .row-h small { flex-basis: 100%; }
+}
 </style>
 </head>
 <body>
@@ -521,12 +619,14 @@ body.ptr .sbox.focus::after { opacity: 0; }
     <div class="hero-text" id="htext"></div>
   </div>
   <nav class="nav" id="nav"></nav>
+  <aside class="side" id="side" aria-label="Menu"></aside><div class="side-scrim" data-sclose="1"></div>
   <div class="rows" id="rows"><div class="rows-inner" id="rowsIn"></div></div>
   <div class="grid" id="grid"><div class="grid-in" id="gridIn"></div></div>
   <section class="detail" id="detail" aria-modal="true"><div class="dbd" id="dbd"></div><div class="xwin" id="xwin"><div></div></div><div class="dclip" id="dclip"></div><button class="dback" data-back="1">‹ Back</button><div class="dpage" id="dpage"><div class="dwrap" id="dwrap"></div><div class="cstrip" id="cstrip"></div><div class="more" id="more"></div></div></section>
   <section class="player" id="player"><div class="pframe" id="pframe"></div><button class="pclose" data-pclose="1">✕ Close trailer</button><div class="phint">Back to close · OK to pause</div></section>
   <section class="svc-page" id="svcPage"><div class="svc-box" id="svcBox"></div></section>
   <div class="loading" id="loading">Loading the films…</div>
+  <div class="pop" id="pop"><div class="pop-box" id="popBox"></div></div>
   <div class="toast" id="toast"></div>
   <div class="hint" id="hint" hidden>Arrow keys to move · Enter to open · Esc to go back</div>
 </div>
@@ -621,7 +721,11 @@ const GENRES = [
   ["Fantasy", "#5b3f7a", f => has(f, "Fantasy")], ["Music", "#7a2f63", f => has(f, "Music")], ["Romance", "#8a3a4f", f => has(f, "Romance")],
   ["War", "#4f5a3a", f => has(f, "War")], ["Family", "#2f6b4f", f => has(f, "Family")], ["Horror", "#4a1f1f", f => has(f, "Horror")], ["Sports", "#2f5a8a", f => has(f, "Sport")],
 ];
-const wideSrc = f => f.backdrop ? f.backdrop.replace("/s1920/", "/s1440/").replace("/w1280/", "/w780/").replace("/original/", "/w1280/") : f.poster;
+// sharper pictures on sharp screens (Ravi, 2026-12-05): a 4K TV, a Retina laptop or a phone gets bigger copies of the
+// artwork, title logos and posters; a 1080p TV keeps the lighter ones so scrolling stays smooth
+const PXW = innerWidth * (window.devicePixelRatio || 1), HI = PXW >= 2400;
+const hiSrc = u => !HI || !u ? u : u.replace("image.tmdb.org/t/p/w500/", "image.tmdb.org/t/p/original/").replace("image.tmdb.org/t/p/w780/", "image.tmdb.org/t/p/original/");
+const wideSrc = f => !f.backdrop ? hiSrc(f.poster) : HI ? f.backdrop.replace("/w1280/", "/original/") : f.backdrop.replace("/s1920/", "/s1440/").replace("/w1280/", "/w780/").replace("/original/", "/w1280/");
 function genreRow(films) {
   const items = [], used = new Set();
   for (const [g, c, test] of GENRES) {
@@ -638,12 +742,12 @@ const tileHtml = (r, i, f, j) => r.kind === "top"
   ? `<button class="tile top${awayCls(f)}" data-r="${i}" data-c="${j}" aria-label="${j + 1}. ${esc(f.title)}"><span class="num">${j + 1}</span><span class="tp"><span class="fallback">${esc(f.title)}</span>${badge(f)}</span></button>`
   : r.kind === "gen"
   ? `<button class="tile gen" data-r="${i}" data-c="${j}" style="--gc:${f.color}" aria-label="${esc(f.genre)}"><span class="gart"></span><span class="gname">${esc(f.genre)}<small>${f.n} films</small></span></button>`
-  : `<button class="tile${r.kind === "wide" ? " wide" : ""}${awayCls(f)}" data-r="${i}" data-c="${j}" aria-label="${esc(f.title)}"><span class="fallback">${esc(f.title)}</span>${
+  : `<button class="tile${r.kind === "wide" ? " wide" : ""}${r.lv && leavingOf(f) ? ` lv" data-lv="${esc(leavingOf(f).s)} · ${day(leavingOf(f).t)}` : awayCls(f)}" data-r="${i}" data-c="${j}" aria-label="${esc(f.title)}"><span class="fallback">${esc(f.title)}</span>${
       r.kind === "wide" ? `<span class="cap">${f.logo ? logoHtml(f, "") : `<b>${esc(f.title)}</b>`}</span>` : ""}${badge(f)}</button>`;
 // a title logo: a picture, or (in the offline preview) one cell of a sheet; if the picture fails, the plain title shows
 function logoHtml(f, cls) {
   if (f.logo.startsWith("sprite:")) { const p = f.logo.split("|"); return `<span class="${cls} lsp" role="img" aria-label="${esc(f.title)}" style="--ar:${(+p[3] / +p[4]).toFixed(3)}"></span>`; }
-  return `<img${cls ? ` class="${cls}"` : ""} src="${esc(f.logo)}" alt="${esc(f.title)}" onerror="const b=document.createElement('b');b.textContent=this.alt;this.replaceWith(b)">`;
+  return `<img${cls ? ` class="${cls}"` : ""} src="${esc(hiSrc(f.logo))}" alt="${esc(f.title)}" onerror="const b=document.createElement('b');b.textContent=this.alt;this.replaceWith(b)">`;
 }
 function paintTile(t, r, f) {
   if (r.kind === "top") { const p = t.querySelector(".tp"); if (p) paint(p, f.poster); return; }
@@ -680,8 +784,12 @@ const MORE_GENRES = [["Thrillers", "Thriller"], ["Comedies", "Comedy"], ["Action
   ["Animation", "Animation"], ["Fantasy", "Fantasy"], ["War", "War"], ["Dramas", "Drama"]];
 const ROW_MAX = 40, NOW_Y = new Date().getFullYear();
 const loved = f => (f.rt || 0) * 1.2 + Math.log10((f.votes || 0) + 10) * 18 - Math.log10((f.pop || 0) + 10) * 14;   // well liked, widely seen, popular now
-const leaving = f => { const t = Date.now(), ends = svcsOf(f).map(s => f.offers[s].end).filter(Boolean).map(e => Date.parse(e + "T23:59:59"));
-  const e = Math.min(...ends); return ends.length && e > t && e - t < 31 * 864e5 ? e : 0; };
+// which of your services a film leaves soonest, and when (Ravi's dad, 2026-12-05: "leaving Dec 10" didn't say from where)
+const leavingOf = f => { const t = Date.now(); let best = null;
+  for (const s of svcsOf(f)) { const e = f.offers[s].end && Date.parse(f.offers[s].end + "T23:59:59"); if (e && e > t && e - t < 31 * 864e5 && (!best || e < best.t)) best = { s, t: e }; }
+  if (best) best.stays = svcsOf(f).filter(s => !f.offers[s].end || Date.parse(f.offers[s].end) - t > 31 * 864e5); return best; };
+const leaving = f => { const l = leavingOf(f); return l && !l.stays.length ? l.t : 0; };   // the row: only films leaving all your services
+const day = t => new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric" });
 function moreRows(films) {
   const rows = [], used = new Map(), top = (fs, n = ROW_MAX) => fs.slice(0, n);
   // keep each row fresh: a film already near the front of an earlier row moves back
@@ -691,7 +799,7 @@ function moreRows(films) {
   const pop = [...films].sort((a, b) => a.pop - b.pop);
   add("Popular right now", "What people are watching this week · all 80%+ on Rotten Tomatoes", pop.slice(0, 30));
   const lv = films.filter(leaving).sort((a, b) => leaving(a) - leaving(b));
-  if (lv.length >= 3) rows.push({ title: "Leaving soon", sub: "Catch these before they leave your services", films: top(lv), fixed: true });
+  if (lv.length >= 3) rows.push({ title: "Leaving soon", sub: "Catch these before they leave your services", films: top(lv), fixed: true, cls: "lvrow", lv: true });
   add("Critics' favorites", "95% or higher on Rotten Tomatoes", films.filter(f => f.rt >= 95).sort((a, b) => loved(b) - loved(a)));
   const byLove = [...films].sort((a, b) => loved(b) - loved(a));
   add("Cult classics", `Older favorites that still have a following`, films.filter(f => f.year && f.year <= NOW_Y - 20 && (f.votes || 0) >= 80000).sort((a, b) => (b.votes || 0) - (a.votes || 0)), { kind: "wide" });
@@ -774,7 +882,7 @@ function buildRows(keep) {
     else if (!was.t && rows[was.row]) { S.row = was.row; S.col[was.row] = Math.min(was.col, rows[was.row].films.length - 1); }   // it was hidden (watched): stay put
   }
   S.row = Math.min(S.row, Math.max(0, rows.length - 1));
-  $("rowsIn").innerHTML = rows.map((r, i) => `<div class="row" data-r="${i}" style="--i:${Math.min(i, 6)}">${r.title ? `<div class="row-h">${esc(r.title)} <small>${esc(r.sub)}</small>${udHint(i, rows.length)}</div>` : ""}<button class="rarr l" data-rarr="-1" aria-label="Scroll left">‹</button><button class="rarr r" data-rarr="1" aria-label="Scroll right">›</button><div class="track">${
+  $("rowsIn").innerHTML = rows.map((r, i) => `<div class="row${r.cls ? " " + r.cls : ""}" data-r="${i}" style="--i:${Math.min(i, 6)}">${r.title ? `<div class="row-h">${esc(r.title)} <small>${esc(r.sub)}</small>${udHint(i, rows.length)}</div>` : ""}<button class="rarr l" data-rarr="-1" aria-label="Scroll left">‹</button><button class="rarr r" data-rarr="1" aria-label="Scroll right">›</button><div class="track">${
     r.films.map((f, j) => tileHtml(r, i, f, j)).join("")}</div></div>`).join("")
     || `<div class="empty">${S.group === "more" && !S.svcView ? (D.more.length ? "Nothing here. Turn on a service under Settings." : "More movies will show up after tonight's update.") : S.group === "watched" ? "Nothing here yet. On a film's page, choose Rate, then Like it, Love it or Seen it, and it shows up here." : D.films.length ? "Nothing here. Turn on a service under Settings." : "The film list didn't load today. Try Refresh app under Settings in a little while."}</div>`;
   M = null; applied = {}; focusEl = null;
@@ -894,7 +1002,7 @@ function filmHead(f, short) {
   const meta = [f.year, runtime(f.runtime), f.rating ? `<span class="tag">${esc(f.rating)}</span>` : "", rtHtml(f), (f.gs || f.genres || []).slice(0, 3).join(" · ")].filter(Boolean);
   if (f.offers && awayOf(f)) meta.push(`<span class="awaynote">Not on your services · on ${esc(Object.keys(f.offers).slice(0, 2).join(", "))}</span>`);
   const eb = f.more ? `<div class="eyebrow">${f.pop <= 60 ? "Popular this week" : f.year && f.year <= NOW_Y - 20 ? "A classic" : "More movies"}${f.rt >= 95 ? " · A critics' favorite" : ""}</div>` : `<div class="eyebrow">${STATUE}${esc(oscarLine(f))}</div>`;
-  const lv = f.offers && leaving(f); if (lv) meta.push(`<span class="awaynote">Leaving ${new Date(lv).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span>`);
+  const lv = f.offers && leavingOf(f); if (lv) meta.push(`<span class="awaynote">Leaving ${esc(lv.s)} ${day(lv.t)}${lv.stays.length ? ` · stays on ${esc(lv.stays[0])}` : ""}</span>`);
   return `${eb}<div class="h-title${f.title.length > 34 ? " long" : ""}">${esc(f.title)}</div><div class="meta">${meta.map(m => `<span>${m}</span>`).join("")}</div>
     ${short ? "" : seriesHtml(f)}${short && f.desc ? `<div class="desc">${esc(f.desc)}</div>` : ""}${short ? `<div class="hero-acts"><button class="hbtn" data-more="1">${PLAY}More info</button></div>` : ""}`;
 }
@@ -909,19 +1017,44 @@ const firstOf = f => f.series && f.series.firstId && BY_ID[f.series.firstId];
 
 // ---------- nav ----------
 const NAV = [["home", "Home"], ["more", "More movies"], ["service", "By service"], ["year", "By Oscar year"], ["all", "All films"], ["watched", "Watched"], ["services", "Settings"]];
+const BURGER = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M3 6h18M3 12h18M3 18h18"/></svg>`;
+const ic = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="${d}"/></svg>`;
+const NAV_ICON = {
+  home: ic("M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8"), more: ic("M12 3.5l2.5 5.3 5.8.7-4.3 4 1.1 5.7L12 16.4l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"),
+  service: ic("M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"), year: ic("M4 6h16v14H4zM4 10h16M8 3.5v4M16 3.5v4"),
+  all: ic("M4 5h4v4H4zM10 5h4v4h-4zM16 5h4v4h-4zM4 11h4v4H4zM10 11h4v4h-4zM16 11h4v4h-4zM4 17h4v2H4zM10 17h4v2h-4z"),
+  watched: ic("M4.5 12.5l4.5 4.5L19.5 6.5"), services: ic("M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM19.4 13.5l1.6 1.2-1.8 3.1-1.9-.7a7.3 7.3 0 0 1-2.1 1.2l-.3 2H9.1l-.3-2a7.3 7.3 0 0 1-2.1-1.2l-1.9.7-1.8-3.1 1.6-1.2a7.4 7.4 0 0 1 0-3l-1.6-1.2 1.8-3.1 1.9.7a7.3 7.3 0 0 1 2.1-1.2l.3-2h3.8l.3 2a7.3 7.3 0 0 1 2.1 1.2l1.9-.7 1.8 3.1-1.6 1.2a7.4 7.4 0 0 1 0 3z"),
+};
 function renderNav() {
-  $("nav").innerHTML = `<span class="nav-pill" id="pill"></span><div class="brand">${STATUE}<span>Oscars <b>Watch</b></span></div>` +
-    NAV.map(([k, l], i) => `<button class="nav-item${k === S.group ? " cur" : ""}" data-nav="${i}">${l}</button>`).join("") +
+  const cur = NAV.find(n => n[0] === S.group);
+  $("nav").innerHTML = `<button class="burger${S.zone === "nav" ? " focus" : ""}" data-burger="1" aria-label="Menu">${BURGER}</button><div class="brand">${STATUE}<span>Oscars <b>Watch</b></span></div>` +
+    `<span class="sect">${esc(S.genre || S.svcView || (cur ? cur[1] : ""))}</span>` +
     `<span class="count">${S.genre ? `${esc(S.genre)} · Back for Home` : S.svcView ? `${esc(S.svcView)} · ${svcFilms(S.svcView).length} films · Back for all services` : S.group === "more" ? `${D.more.filter(f => svcsOf(f).length).length} more movies on ${S.on.length} services` : `${new Set(D.films.filter(f => svcsOf(f).length).map(f => f.title)).size} films on ${S.on.length} services`}</span>`;
-  navFocus();
+  renderSide();
 }
-function navFocus() {
-  const items = document.querySelectorAll(".nav-item"), pill = $("pill"); if (!pill) return;
-  items.forEach((b, i) => b.classList.toggle("focus", S.zone === "nav" && i === S.nav));
-  const b = items[S.nav];
-  if (S.zone === "nav" && b) { pill.style.width = b.offsetWidth + "px"; pill.style.height = b.offsetHeight + "px";
-    pill.style.transform = `translate3d(${b.offsetLeft}px,${b.offsetTop}px,0)`; pill.style.opacity = 1; }
-  else pill.style.opacity = 0;
+function renderSide() {
+  $("side").innerHTML = `<div class="brand">${STATUE}<span>Oscars <b>Watch</b></span></div>` + NAV.map(([k, l], i) => `${k === "services" ? `<div class="sep"></div>` : ""}<button class="side-item${k === S.group ? " cur" : ""}${S.zone === "side" && i === S.side ? " focus" : ""}" data-side="${i}">${NAV_ICON[k] || ""}<span>${l}</span></button>`).join("") +
+    `<div class="shint">▲ ▼ to choose · ▶ or Back to close</div>`;
+}
+function navFocus() { const b = document.querySelector(".burger"); if (b) b.classList.toggle("focus", S.zone === "nav"); }
+// the sidebar (Ravi, 2026-12-05: the row of sections across the top had become too much). Opens from the menu button,
+// with Left from the first film in a row, or with Back.
+function openSide() {
+  if (S.zone === "side") return;
+  S.sideFrom = S.zone; S.zone = "side"; S.side = Math.max(0, NAV.findIndex(n => n[0] === S.group));
+  solo(false); renderSide(); $("side").classList.add("open"); navFocus();
+  document.querySelectorAll(".row.cur").forEach(r => r.classList.remove("cur")); if (S.group === "service" && !S.svcView) renderGrid();
+}
+function closeSide() {
+  $("side").classList.remove("open"); S.zone = S.sideFrom === "nav" ? "nav" : S.group === "service" && !S.svcView ? "grid" : "rows";
+  if (S.zone === "grid") renderGrid(); else place(); navFocus(); renderSide();
+}
+function sidePick(i) {
+  const k = NAV[i][0]; $("side").classList.remove("open");
+  if (k === "services") { S.zone = "rows"; renderSide(); openServices(); return; }
+  S.zone = k === "service" ? "grid" : "rows";
+  if (k !== S.group || S.svcView || S.genre) regroup(k); else { renderSide(); if (S.zone === "grid") renderGrid(); else place(); }
+  navFocus();
 }
 
 // ---------- detail ----------
@@ -941,7 +1074,7 @@ function openDetail(f, from) {
   const side = "", strip = "";   // names only (in the credits), no photos
   d.classList.toggle("cast", !!strip); $("cstrip").innerHTML = strip;
   $("dwrap").innerHTML = `<div class="dside"><div class="dposter" id="dposter"></div>${side}</div><div class="dmain">${filmHead(f, false)}
-    ${f.desc ? `<div class="desc logline">${esc(f.desc)}</div>` : ""}${castBlock(f)}
+    ${f.desc ? `<div class="desc logline" data-full="1">${esc(f.desc)}</div><div class="readmore">${document.body.classList.contains("ptr") ? "Tap to read it all" : "▲ Up, then OK, to read it all"}</div>` : ""}${castBlock(f)}
     <div class="acts" id="acts">${acts}</div>
     ${on.length ? "" : `<div class="note">Not on any of your services. Turn one on under Settings.</div>`}
     ${off.length ? `<div class="also">${on.length ? "Also on" : "On"} ${esc(off.join(", "))} · not in your services</div>` : ""}
@@ -958,11 +1091,12 @@ function openDetail(f, from) {
   const ht = d.querySelector(".dmain .h-title");
   if (full && f.logo && ht) {
     if (f.logo.startsWith("sprite:")) { const sp = document.createElement("span"); sp.innerHTML = logoHtml(f, "tlogo"); const el = sp.firstChild; ht.replaceWith(el); requestAnimationFrame(() => paint(el, f.logo)); }
-    else { const im = new Image(); im.className = "tlogo"; im.alt = f.title; im.onerror = () => im.replaceWith(ht); im.src = f.logo; ht.replaceWith(im); } }
+    else { const im = new Image(); im.className = "tlogo"; im.alt = f.title; im.onerror = () => im.replaceWith(ht); im.src = hiSrc(f.logo); ht.replaceWith(im); } }
   const dp = $("dposter"); paint(dp, String(f.poster || "").replace("/s592/", "/s718/"));
   d.querySelectorAll(".face[data-p]").forEach(el => paint(el, el.dataset.p));
   d.classList.remove("open"); void d.offsetWidth; d.classList.add("open");
   S.dsub = "acts"; S.mfocus = 0; d.classList.remove("down");
+  requestAnimationFrame(() => { const l = d.querySelector(".logline"); if (l) l.classList.toggle("clamped", l.scrollHeight > l.clientHeight + 2); });
   const sim = []; S.sim = sim;   // "More like this" is gone (Ravi, 2026-12-02: it wasn't good enough)
   $("more").innerHTML = sim.length ? `<div class="sec-h">More like this</div><div class="track" id="mtrack">${sim.map((x, j) => `<button class="tile" data-sim="${j}" aria-label="${esc(x.title)}"><span class="fallback">${esc(x.title)}</span>${badge(x)}</button>`).join("")}</div>` : "";
   d.querySelector(".more-hint")?.remove();
@@ -1072,9 +1206,9 @@ function moreFocus() {
 }
 // ---------- trailer ----------
 let playing = false;
-function playTrailer(f) {
-  if (!f || !f.yt) return; clipStop();
-  const src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(f.yt)}?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1&iv_load_policy=3&origin=${encodeURIComponent(location.origin)}`;
+function playTrailer(f, vid) {
+  vid = vid || (f && f.yt); if (!f || !vid) return; clipStop();
+  const src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1&iv_load_policy=3&origin=${encodeURIComponent(location.origin)}`;
   $("pframe").innerHTML = `<iframe id="ytf" src="${src}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Trailer for ${esc(f.title)}"></iframe>`;
   const p = $("player"); p.querySelector(".phint").style.animation = "none"; void p.offsetWidth; p.querySelector(".phint").style.animation = "";
   p.classList.add("open"); playing = true; S.zone = "trailer";
@@ -1095,7 +1229,7 @@ let paused = false;
 // playing (and past YouTube's opening title), and back to the picture when it ends or can't play.
 // earlier looks, kept as they were (Ravi, 2026-12-03); folders next to this page
 const OLD = [["1 · First version", "v1/"], ["2 · Cast photos", "v2/"], ["3 · Service logos", "v3/"], ["4 · One row at a time", "v4/"],
-  ["5 · Years and ratings", "v5/"], ["6 · Smoother scrolling", "v6/"], ["7 · Bigger posters", "v7/"], ["8 · Rows peeking", "v8/"], ["9 · Full-screen artwork", "v9/"]];
+  ["5 · Years and ratings", "v5/"], ["6 · Smoother scrolling", "v6/"], ["7 · Bigger posters", "v7/"], ["8 · Rows peeking", "v8/"], ["9 · Full-screen artwork", "v9/"], ["10 · More movies, top bar", "v10/"]];
 const CLIPS = { on: store.get("clips", true), t: 0, t2: 0, t3: 0, film: null, log: [] };
 const clipLog = x => { CLIPS.log.push(x); if (CLIPS.log.length > 8) CLIPS.log.shift(); };
 function clipStart(f) {
@@ -1142,13 +1276,13 @@ const mlogo = s => { const ic = ICONS[s] || ["var(--panel)", `<b class="wm">${es
 function actsHtml(f) {
   const on = svcsOf(f), off = Object.keys(f.offers).filter(s => !on.includes(s)), r = rated(f.id), inList = MINE.list.includes(f.id);
   // at most two service buttons; three or more fold into one "Watch on N services" menu (Ravi, 2026-12-03)
-  const svcBtn = s => `<a class="act" href="${esc(f.offers[s].web || "#")}" target="_blank" rel="noopener" data-svc="${esc(s)}">${PLAY}Open in ${esc(s)}</a>`;
-  const watch = on.length <= 2 ? on.map(svcBtn) : S.watchOpen
+  const svcBtn = s => `<a class="act one" href="${esc(f.offers[s].web || "#")}" target="_blank" rel="noopener" data-svc="${esc(s)}">${mlogo(s)}Watch on ${esc(s)}</a>`;
+  const watch = on.length <= 1 ? on.map(svcBtn) : S.watchOpen
     ? [`<span class="rate-wrap"><span class="rate-btn">Watch on<span class="mlogos">${on.map(mlogo).join("")}</span></span><span class="rate-menu watch">`,
        ...on.map(s => `<a class="act" href="${esc(f.offers[s].web || "#")}" target="_blank" rel="noopener" data-svc="${esc(s)}">${mlogo(s)}${esc(s)}</a>`), `</span></span>`]
     : [`<button class="act" data-watch="open" aria-label="Watch on ${on.length} services">Watch on<span class="mlogos">${on.map(mlogo).join("")}</span></button>`];
   return [...watch,
-    ...(f.yt ? [`<button class="act" data-trailer="1">${PLAY}Trailer</button>`] : []),
+    ...(f.yt || (f.vids || []).length ? [`<button class="act" data-trailer="1">${PLAY}${vidsOf(f).length > 1 ? `Trailers & more` : "Trailer"}</button>`] : []),
     ...(firstOf(f) ? [`<button class="act" data-first="1">↩ Start with film 1</button>`] : []),
     `<button class="act${inList ? " sel" : ""}" data-mylist="1">${inList ? "✓ In My list" : "+ My list"}</button>`,
     ...(S.rateOpen ? [`<span class="rate-wrap"><span class="rate-btn">${THUMB_O}Rate</span><span class="rate-menu">`,
@@ -1174,7 +1308,24 @@ function rateIdx() { return [...document.querySelectorAll("#dwrap .act")].findIn
 function closeRate() { if (!(S.rateOpen || S.watchOpen) || !S.detail) return false; const w = S.watchOpen; S.rateOpen = S.watchOpen = false;
   $("acts").innerHTML = actsHtml(S.detail); S.dfocus = w ? watchIdx() : rateIdx(); focusAct(); return true;
 }
-function focusAct() { document.querySelectorAll("#dwrap .act").forEach((a, i) => a.classList.toggle("focus", S.dsub !== "more" && i === S.dfocus)); }
+function focusAct() { document.querySelectorAll("#dwrap .act").forEach((a, i) => a.classList.toggle("focus", S.dsub === "acts" && i === S.dfocus));
+  const l = document.querySelector("#dwrap .logline"); if (l) l.classList.toggle("focus", S.dsub === "desc"); }
+// pop-ups over the film page: the whole description, or the film's videos
+const POP = { vids: null, i: 0 };
+function openPop(html, vids) { POP.vids = vids || null; POP.i = 0; POP.from = S.zone; const b = $("popBox"); b.className = "pop-box" + (vids ? " vids" : ""); b.innerHTML = html; b.scrollTop = 0;
+  $("pop").classList.add("open"); S.zone = "pop"; if (vids) { b.querySelectorAll(".vth[data-t]").forEach(el => paint(el, el.dataset.t)); vidFocus(); } }
+function closePop() { $("pop").classList.remove("open"); S.zone = "detail"; POP.vids = null; focusAct(); }
+function openFull() { const f = S.detail; if (!f || !f.desc) return;
+  openPop(`<div class="pop-t">${esc(f.title)}</div><div class="pop-x">${esc(f.desc)}</div>${castBlock(f)}<div class="pop-h">${document.body.classList.contains("ptr") ? "Tap outside to close" : "Press Back to close"}</div>`); }
+// Trailer: with more than one video, choose from trailers, teasers and featurettes (Ravi, 2026-12-05)
+const VKIND = { Trailer: "Trailer", Teaser: "Teaser", Featurette: "Featurette", "Behind the Scenes": "Behind the scenes", Clip: "Clip", Bloopers: "Bloopers" };
+function openVids() { const f = S.detail, vs = vidsOf(f); if (vs.length < 2) { paused = false; playTrailer(f); return; }
+  openPop(`<div class="pop-t">Videos · ${esc(f.title)}</div><div class="vwrap"><div class="vlist" id="vlist">${vs.map((v, j) =>
+    `<button class="vid" data-vid="${j}"><span class="vth" data-t="https://i.ytimg.com/vi/${encodeURIComponent(v.v)}/mqdefault.jpg"></span><span class="vk">${esc(VKIND[v.k] || v.k)}</span><span class="vn">${esc(v.n)}</span></button>`).join("")}</div></div>
+    <div class="pop-h">${document.body.classList.contains("ptr") ? "Tap one to play it" : "◀ ▶ to choose · OK to play · Back to close"}</div>`, vs); }
+const vidsOf = f => { const vs = (f.vids || []).filter(v => v.v); if (f.yt && !vs.some(v => v.v === f.yt)) vs.unshift({ k: "Trailer", n: "Main trailer", v: f.yt }); return vs; };
+function vidFocus() { const l = $("vlist"); if (!l) return; [...l.children].forEach((b, j) => b.classList.toggle("focus", j === POP.i && !document.body.classList.contains("ptr")));
+  const t = l.children[0], step = t ? t.offsetWidth + (parseFloat(getComputedStyle(l).columnGap) || 0) : 0; if (!document.body.classList.contains("ptr")) l.style.transform = `translate3d(${-Math.max(0, POP.i - 2) * step}px,0,0)`; }
 function closeDetail() { clipStop(); const back = S.zone === "detail" && !document.body.classList.contains("ptr") ? focusEl : null; fly(back, $("dposter"), true);
   $("detail").classList.remove("open"); S.detail = null; S.zone = "rows"; place();
   if (mineChanged) { mineChanged = false; setTimeout(() => { if (S.zone === "rows") buildRows(true); }, 460); } }
@@ -1197,10 +1348,15 @@ function renderServices() {
   const logo = s => { const ic = ICONS[s]; return ic ? `<span class="logo" style="background:${ic[0]}">${ic[1]}<span class="ck">✓</span></span>` : `<span class="logo" style="background:var(--panel)"><b class="wm">${esc(s)}</b><span class="ck">✓</span></span>`; };
   const btn = (s, i) => `<button class="svc${S.on.includes(s) ? " on" : ""}${S.svcFocus === i ? " focus" : ""}" data-svc-i="${i}" aria-pressed="${S.on.includes(s)}">${logo(s)}<span class="n">${esc(s)}</span><span class="c">${S.on.includes(s) ? cnt(s) + " films" : "Off"}</span></button>`;
   const paidN = n - free.length;
-  $("svcBox").innerHTML = `<h2>${S.first ? "Welcome to Oscars Watch" : "Settings"}</h2>${S.first ? `<p class="first">First, pick the streaming services you have. Then choose whether to also see films on services you don't have (they show dimmed, with the service named underneath). Press Done when you're set. You can change these any time in Settings.</p>` : ""}<div class="svc-h">Your streaming services</div><p>Oscars Watch helps you find great Oscar-winning and Oscar-nominated films. It doesn't host or play any movies: choosing one opens it in that service's own app, with your own account. Pick the services you have, and the app only shows films you can watch.</p><div class="svc-grid"><div class="svc-sub">Paid</div>${
+  $("svcBox").innerHTML = `<h2>Settings</h2><div class="svc-h">Your streaming services</div><p>Oscars Watch helps you find great Oscar-winning and Oscar-nominated films. It doesn't host or play any movies: choosing one opens it in that service's own app, with your own account. Pick the services you have, and the app only shows films you can watch.</p><div class="svc-grid"><div class="svc-sub">Paid</div>${
     order.slice(0, paidN).map((s, i) => btn(s, i)).join("")}${free.length ? `<div class="svc-sub">Free${free.some(s => /Kanopy|Hoopla/.test(s)) ? " · Kanopy and Hoopla need a library card" : ""}</div>` + order.slice(paidN).map((s, i) => btn(s, paidN + i)).join("") : ""}
   </div><div class="svc-acts"><button class="done${S.svcFocus === n ? " focus" : ""}" data-done="1">Done</button></div>
-  <div class="svc-foot"><button class="done${S.svcFocus === n + 1 ? " focus" : ""}" data-refresh="1">↻ Refresh app</button><button class="done${S.svcFocus === n + 2 ? " focus" : ""}" data-clips="1">Background clips: ${CLIPS.on ? "On" : "Off"}</button><button class="done${S.svcFocus === n + 3 ? " focus" : ""}" data-others="1">Films on other services: ${S.others ? "Shown" : "Hidden"}</button><button class="done${S.svcFocus === n + 4 ? " focus" : ""}" data-seen="1">Watched films: ${{ show: "Shown", dim: "Dimmed", hide: "Hidden" }[S.seen]}</button><span class="note">Loads the newest films and app design. ${esc(updatedText())} Background clips play a silent trailer behind a film's title after a few seconds. Films on other services shows films on services you don't have too, dimmed, with the service named under the poster. Watched films (ones you've rated or marked seen) can be dimmed or hidden so the rest stand out; they're always under Watched.${CLIPS.log.length ? ` Last clip: ${esc(CLIPS.log.join(", "))}.` : ""}</span></div>
+  <div class="svc-h" style="margin-top:calc(var(--s)*2.4)">Viewing options</div><div class="opts">
+    <button class="opt${S.svcFocus === n + 1 ? " focus" : ""}" data-others="1"><b>Films on other services</b><span class="val">${S.others ? "Shown" : "Hidden"}</span><small>Also show films on services you don't have, dimmed, with the service named under the poster.</small></button>
+    <button class="opt${S.svcFocus === n + 2 ? " focus" : ""}" data-seen="1"><b>Watched films</b><span class="val">${{ show: "Shown", dim: "Dimmed", hide: "Hidden" }[S.seen]}</span><small>Films you've rated or marked seen. Dim or hide them so the rest stand out. They're always under Watched.</small></button>
+    <button class="opt${S.svcFocus === n + 3 ? " focus" : ""}" data-clips="1"><b>Background clips</b><span class="val">${CLIPS.on ? "On" : "Off"}</span><small>A silent trailer plays behind a film's title after a few seconds.</small></button>
+    <button class="opt${S.svcFocus === n + 4 ? " focus" : ""}" data-refresh="1"><b>Refresh app</b><span class="val">↻ Refresh</span><small>Loads the newest films and design. ${esc(updatedText())}${CLIPS.log.length ? ` Last clip: ${esc(CLIPS.log.join(", "))}.` : ""}</small></button>
+  </div>
   <div class="svc-foot"><button class="done${S.svcFocus === n + 5 ? " focus" : ""}" data-oldlist="1">Older versions of this app ${S.oldOpen ? "▴" : "▾"}</button>${S.oldOpen ? OLD.map(([l], j) => `<button class="done small${S.svcFocus === n + 6 + j ? " focus" : ""}" data-old="${j}">${esc(l)}</button>`).join("") + `<span class="note">Each earlier look, with today's films. Press Back on its home screen to come back here.</span>` : ""}</div>`;
   const fb = $("svcBox").querySelector(".focus"); if (fb && !document.body.classList.contains("ptr")) fb.scrollIntoView({ block: "nearest", behavior: "smooth" });   // the lower rows stay in view
 }
@@ -1209,10 +1365,16 @@ function toggleSvc(i) {
   store.set("services2", S.on); tellApp(); renderServices();
 }
 function tellApp() { try { if (APP && APP.setServices) APP.setServices(JSON.stringify(S.on)); } catch (e) {} }
-function closeServices() { if (S.first) { S.first = false; store.set("setup1", 1); } $("svcPage").classList.remove("open"); S.zone = "nav"; S.nav = NAV.findIndex(n => n[0] === "services"); S.col = {}; S.row = 0; heroId = null; buildRows(); }
+function closeServices() { if (S.first) { S.first = false; store.set("setup1", 1); } $("svcPage").classList.remove("open"); S.zone = "rows"; S.col = {}; S.row = 0; heroId = null; buildRows(); }
 
 // ---------- remote / keyboard ----------
 function move(dx, dy) {
+  if (S.zone === "side") {
+    if (dy) { S.side = Math.max(0, Math.min(NAV.length - 1, S.side + dy)); renderSide(); }
+    else if (dx > 0) closeSide();
+    return;
+  }
+  if (S.zone === "pop") { const b = $("popBox"); if (POP.vids) { if (dx) { POP.i = Math.max(0, Math.min(POP.vids.length - 1, POP.i + dx)); vidFocus(); } } else if (dy) b.scrollBy({ top: dy * b.clientHeight * .4, behavior: "smooth" }); return; }
   if (S.zone === "svc") {
     // two blocks of up to 8 (paid, then free); up and down keep the column
     const n = D.services.length, paidN = n - (D.free || []).length, cols = matchMedia("(max-aspect-ratio:1/1),(max-width:760px)").matches ? 4 : 8; let i = S.svcFocus;
@@ -1231,6 +1393,7 @@ function move(dx, dy) {
     const pos = k => k < paidN ? [Math.floor(k / cols), k % cols] : [Math.ceil(paidN / cols) + Math.floor((k - paidN) / cols), (k - paidN) % cols];
     const at = (r, c) => { const pr = Math.ceil(paidN / cols); if (r < pr) return Math.min(paidN - 1, r * cols + c); return Math.min(n - 1, paidN + (r - pr) * cols + c); };
     const [r, c] = pos(i);
+    if (dx < 0 && c === 0) { openSide(); return; }
     if (dx) i = Math.max(0, Math.min(n - 1, i + dx));
     if (dy > 0 && r < pos(n - 1)[0]) i = at(r + 1, c);
     if (dy < 0) { if (r === 0) { S.zone = "nav"; S.nav = NAV.findIndex(x => x[0] === "service"); renderGrid(); navFocus(); return; } i = at(r - 1, c); }
@@ -1249,10 +1412,12 @@ function move(dx, dy) {
       if (dy) { S.dfocus = Math.max(i0, Math.min(i0 + items.length - 1, S.dfocus + dy)); focusAct(); } else if (dx) closeRate();
       return;
     }
+    if (S.dsub === "desc") { if (dy > 0) { S.dsub = "acts"; focusAct(); } return; }
+    if (dy < 0) { const l = d.querySelector(".logline.clamped"); if (l) { S.dsub = "desc"; focusAct(); l.scrollIntoView({ block: "nearest", behavior: "smooth" }); } return; }
     if (dy > 0 && S.sim && S.sim.length) { S.dsub = "more"; d.classList.add("down"); focusAct(); moreFocus(); return; }
     const n = document.querySelectorAll("#dwrap .act").length; if (dx) S.dfocus = Math.max(0, Math.min(n - 1, S.dfocus + dx)); focusAct(); return; }
   if (S.zone === "nav") {
-    if (dx) S.nav = Math.max(0, Math.min(NAV.length - 1, S.nav + dx));
+    if (dx < 0) { openSide(); return; }
     if (dy > 0 && S.group === "service" && !S.svcView) { S.zone = "grid"; navFocus(); renderGrid(); return; }
     if (dy > 0 && S.rows.length) { S.zone = "rows"; navFocus(); place(); return; }
     navFocus(); return;
@@ -1262,6 +1427,7 @@ function move(dx, dy) {
     const from = S.row; S.row = Math.max(0, Math.min(S.rows.length - 1, S.row + dy));
     if ((S.group === "all" || S.group === "watched" || S.genre) && !S.svcView && S.row !== from) S.col[S.row] = Math.min(S.col[from] || 0, S.rows[S.row].films.length - 1);
   }
+  if (dx < 0 && !dy && !(S.col[S.row] || 0) && !document.body.classList.contains("ptr")) { openSide(); return; }
   if (dy) solo(false); if (dx) solo(true);
   if (dx) { const r = S.rows[S.row]; if (r) S.col[S.row] = Math.max(0, Math.min(r.films.length - 1, (S.col[S.row] || 0) + dx)); }
   place();
@@ -1272,13 +1438,16 @@ function openGenre(g) { S.genreBack = { row: S.row, col: { ...S.col } }; S.genre
 function closeGenre() { const b = S.genreBack || { row: 0, col: {} }; S.genre = null; S.row = b.row; S.col = b.col; heroId = null; S.zone = "rows"; buildRows(); }
 function select() {
   if (S.zone === "rows") openItem(current());
-  else if (S.zone === "nav") { const k = NAV[S.nav][0]; if (k === "services") openServices(); else if (k !== S.group || S.svcView || S.genre) regroup(k); }
+  else if (S.zone === "nav") openSide();
+  else if (S.zone === "side") sidePick(S.side);
+  else if (S.zone === "pop") { if (POP.vids) { const v = POP.vids[POP.i]; closePop(); if (v) { paused = false; playTrailer(S.detail, v.v); } } else closePop(); }
+  else if (S.zone === "detail" && S.dsub === "desc") openFull();
   else if (S.zone === "grid") openSvc(S.gi);
   else if (S.zone === "trailer") pauseTrailer();
   else if (S.zone === "detail" && S.dsub === "more") { const x = S.sim[S.mfocus]; if (x) openDetail(x, null); }
   else if (S.zone === "detail") { const a = document.querySelectorAll("#dwrap .act")[S.dfocus];
-    if (a && S.detail) { if (a.dataset.trailer) { paused = false; playTrailer(S.detail); } else if (a.dataset.first) openDetail(firstOf(S.detail), null); else if (a.dataset.watch) openWatch(); else if (a.dataset.mylist || a.dataset.rate) mine(a); else if (!launch(S.detail, a.dataset.svc)) a.click(); } }
-  else if (S.zone === "svc") { if (S.svcFocus === D.services.length) closeServices(); else if (S.svcFocus === D.services.length + 2) toggleClips(); else if (S.svcFocus === D.services.length + 3) toggleOthers(); else if (S.svcFocus === D.services.length + 4) cycleSeen(); else if (S.svcFocus === D.services.length + 5) toggleOldList(); else if (S.svcFocus >= D.services.length + 6) openOld(S.svcFocus - D.services.length - 6); else if (S.svcFocus > D.services.length) refresh(); else toggleSvc(S.svcFocus); }
+    if (a && S.detail) { if (a.dataset.trailer) openVids(); else if (a.dataset.first) openDetail(firstOf(S.detail), null); else if (a.dataset.watch) openWatch(); else if (a.dataset.mylist || a.dataset.rate) mine(a); else if (!launch(S.detail, a.dataset.svc)) a.click(); } }
+  else if (S.zone === "svc") { if (S.svcFocus === D.services.length) closeServices(); else if (S.svcFocus === D.services.length + 3) toggleClips(); else if (S.svcFocus === D.services.length + 1) toggleOthers(); else if (S.svcFocus === D.services.length + 2) cycleSeen(); else if (S.svcFocus === D.services.length + 5) toggleOldList(); else if (S.svcFocus >= D.services.length + 6) openOld(S.svcFocus - D.services.length - 6); else if (S.svcFocus > D.services.length) refresh(); else toggleSvc(S.svcFocus); }
 }
 // back: returns true when the page handled it (the TV app closes itself otherwise)
 // Refresh: loads the newest page and films (the TV app also clears its cache)
@@ -1293,13 +1462,16 @@ function refresh() {
 }
 window.tvBack = function () {
   if (wake()) return true;
+  if (S.zone === "pop") { closePop(); return true; }
+  if (S.zone === "side") { if (S.group !== "home") { sidePick(0); return true; } closeSide(); return false; }
+  if (S.zone === "detail" && S.dsub === "desc") { S.dsub = "acts"; focusAct(); return true; }
   if (S.zone === "svc") { closeServices(); return true; }
   if (S.zone === "trailer") { stopTrailer(); return true; }
   if (S.zone === "detail" && S.dsub === "more") { S.dsub = "acts"; $("detail").classList.remove("down"); moreFocus(); focusAct(); return true; }
   if (S.zone === "detail") { if (!closeRate()) closeDetail(); return true; }
   if (S.genre && (S.zone === "rows" || S.zone === "nav")) { closeGenre(); return true; }
   if (S.svcView && (S.zone === "rows" || S.zone === "nav")) { S.svcView = null; S.zone = "grid"; heroId = null; buildRows(); return true; }
-  if (S.zone === "rows" || S.zone === "grid") { S.zone = "nav"; S.nav = Math.max(0, NAV.findIndex(n => n[0] === S.group)); navFocus(); if (S.group === "service" && !S.svcView) renderGrid(); else place(); return true; }
+  if (S.zone === "rows" || S.zone === "grid" || S.zone === "nav") { openSide(); return true; }
   if (S.group !== "home") { regroup("home"); S.zone = "rows"; return true; }
   return false;
 };
@@ -1327,19 +1499,25 @@ let wokeAt = 0;
 document.addEventListener("pointerdown", e => { if (wake()) { wokeAt = performance.now(); e.preventDefault(); } }, true);
 document.addEventListener("click", e => {
   if (performance.now() - wokeAt < 600) return;
-  const t = e.target.closest("[data-pclose],[data-sim],[data-rarr],[data-back],[data-more],.tile,[data-nav],[data-svc-i],[data-done],[data-refresh],[data-clips],[data-others],[data-seen],[data-oldlist],[data-old],[data-g],.act"); if (!t) return;
+  const t = e.target.closest("[data-pclose],[data-sim],[data-rarr],[data-back],[data-more],.tile,[data-nav],[data-burger],[data-side],[data-sclose],[data-vid],[data-full],.pop,[data-svc-i],[data-done],[data-refresh],[data-clips],[data-others],[data-seen],[data-oldlist],[data-old],[data-g],.act"); if (!t) return;
+  if (t.dataset.burger) { if (S.zone === "side") closeSide(); else openSide(); return; }
+  if (t.dataset.side != null) { S.side = +t.dataset.side; sidePick(S.side); return; }
+  if (t.dataset.sclose) { closeSide(); return; }
+  if (t.dataset.vid != null) { const v = POP.vids && POP.vids[+t.dataset.vid]; closePop(); if (v) { paused = false; playTrailer(S.detail, v.v); } return; }
+  if (t.dataset.full) { openFull(); return; }
+  if (t.classList.contains("pop")) { if (e.target === t) closePop(); return; }
   if (t.dataset.g != null) { openSvc(+t.dataset.g); $("app").scrollTop = 0; return; }
   if (t.dataset.pclose) { stopTrailer(); return; }
-  if (t.dataset.trailer) { paused = false; playTrailer(S.detail); return; }
+  if (t.dataset.trailer) { openVids(); return; }
   if (t.dataset.first) { openDetail(firstOf(S.detail), null); return; }
   if (t.dataset.watch) { S.dfocus = [...document.querySelectorAll("#dwrap .act")].indexOf(t); openWatch(); return; }
   if (t.dataset.sim != null) { const x = S.sim[+t.dataset.sim]; if (x) { openDetail(x, null); $("detail").scrollTop = 0; } return; }
   if (t.dataset.mylist || t.dataset.rate) { const i = [...document.querySelectorAll("#dwrap .act")].indexOf(t); S.dfocus = i; mine(t); return; }
   if (t.dataset.refresh) { refresh(); return; }
   if (t.dataset.old != null) { openOld(+t.dataset.old); return; }
-  if (t.dataset.clips) { S.svcFocus = D.services.length + 2; toggleClips(); return; }
-  if (t.dataset.others) { S.svcFocus = D.services.length + 3; toggleOthers(); return; }
-  if (t.dataset.seen) { S.svcFocus = D.services.length + 4; cycleSeen(); return; }
+  if (t.dataset.clips) { S.svcFocus = D.services.length + 3; toggleClips(); return; }
+  if (t.dataset.others) { S.svcFocus = D.services.length + 1; toggleOthers(); return; }
+  if (t.dataset.seen) { S.svcFocus = D.services.length + 2; cycleSeen(); return; }
   if (t.dataset.oldlist) { S.svcFocus = D.services.length + 5; toggleOldList(); return; }
   if (t.dataset.rarr) { const tr = t.parentElement.querySelector(".track"); tr.scrollBy({ left: +t.dataset.rarr * tr.clientWidth * .8 }); return; }
   if (t.dataset.back) { tvBack(); return; }
@@ -1382,7 +1560,7 @@ fetch("tv.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
   const want = new URLSearchParams(location.search).get("film"); if (want) tvOpenFilm(want);
   const back = +new URLSearchParams(location.search).get("old");   // back from an older version: straight to the list
   document.body.classList.toggle("others", !!S.others);
-  if (!back && !want && !store.get("setup1", 0)) { S.first = true; openServices(); }   // first time: which services do you have?
+  // no Settings on first open any more (Ravi, 2026-12-05): straight into the app
   if (back) { openServices(); S.oldOpen = true; S.svcFocus = D.services.length + 5 + back; renderServices(); setTimeout(() => { const fb = $("svcBox").querySelector(".focus"); if (fb) fb.scrollIntoView({ block: "center" }); }, 50); }
   if (APP && APP.ready) APP.ready();
 }).catch(() => { $("loading").textContent = "Couldn't load the films. Check the internet connection and try again."; });
