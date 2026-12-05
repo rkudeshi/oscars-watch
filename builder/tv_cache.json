@@ -7240,13 +7240,33 @@
 "at": "2026-12-05",
 "v": "/u6NZLraa4QjN1I64pgSKoC5jr8u.jpg"
 },
+"bd:968": {
+"at": "2026-12-05",
+"v": "/ahqTRP5mPOm3fMO8WjXbHlaF4Mo.jpg"
+},
+"bd:974036": {
+"at": "2026-12-05",
+"v": "/rNu70PPLUuciW4prGjxi1JTbxGN.jpg"
+},
 "bd:974586": {
 "at": "2026-12-03",
 "v": "/kzMTDK89P0rxLJfEXoF6B6QWJAy.jpg"
 },
+"bd:974635": {
+"at": "2026-12-05",
+"v": "/xY5zQOFXwE9G33GJejRMNWYs8SK.jpg"
+},
 "bd:974950": {
 "at": "2026-12-03",
 "v": "/t6fxsZkwpjJfU3XlkFtE9JcNmz3.jpg"
+},
+"bd:975773": {
+"at": "2026-12-05",
+"v": "/oEYboETrh5I3YAA0owZPOAOaePT.jpg"
+},
+"bd:97630": {
+"at": "2026-12-05",
+"v": "/zAugRwCIziWzJcwU7hsoLKrEpVD.jpg"
 },
 "bd:976573": {
 "at": "2026-12-03",
@@ -7256,9 +7276,77 @@
 "at": "2026-12-03",
 "v": "/dDdmbg3Vb80OK7Flh0uipJLyslr.jpg"
 },
+"bd:9772": {
+"at": "2026-12-05",
+"v": "/8JIPjSvx1LdtQZTpr3VR2hagU84.jpg"
+},
+"bd:977223": {
+"at": "2026-12-05",
+"v": "/kzi2aUrZSbmwmmtNlnO8JCI3yy.jpg"
+},
 "bd:977326": {
 "at": "2026-12-03",
 "v": "/wenh8IgtsRd8RsmIwOoe1djlKyK.jpg"
+},
+"bd:9779": {
+"at": "2026-12-05",
+"v": "/mPgx9jXZrnLR9z2mSoKs1DespY8.jpg"
+},
+"bd:98": {
+"at": "2026-12-05",
+"v": "/u1CC2m4owXbAbQfGzXNMcbnUv6G.jpg"
+},
+"bd:980026": {
+"at": "2026-12-05",
+"v": "/q0FMQghiH5JieONC1UCTQuUukQW.jpg"
+},
+"bd:980431": {
+"at": "2026-12-05",
+"v": "/ezbrL1dMymKQZw7mDEWa2ZTzN7d.jpg"
+},
+"bd:980489": {
+"at": "2026-12-05",
+"v": "/ftzAvrQqMMBkBllnlPdcwGfwauz.jpg"
+},
+"bd:9806": {
+"at": "2026-12-05",
+"v": "/se5Hxz7PArQZOG3Nx2bpfOhLhtV.jpg"
+},
+"bd:982": {
+"at": "2026-12-05",
+"v": "/8dkS0a0XT7wGH2jnNjZJMMK7a2.jpg"
+},
+"bd:9820": {
+"at": "2026-12-05",
+"v": "/xM2VT1WercFN05S8uJbd8OwoxXl.jpg"
+},
+"bd:983": {
+"at": "2026-12-05",
+"v": "/6OGi62yYmB27TfXpS4j8pu5Bu7E.jpg"
+},
+"bd:984": {
+"at": "2026-12-05",
+"v": "/qlSEyROn26xUKtbi3IKVtNDOY49.jpg"
+},
+"bd:9846": {
+"at": "2026-12-05",
+"v": "/1asVOmgViSEn4yi0EylEdtlL5H9.jpg"
+},
+"bd:985939": {
+"at": "2026-12-05",
+"v": "/hT3OqvzMqCQuJsUjZnQwA5NuxgK.jpg"
+},
+"bd:986056": {
+"at": "2026-12-05",
+"v": "/jYCyTdPfgT01IOJWDnnetr9RDX6.jpg"
+},
+"bd:986070": {
+"at": "2026-12-05",
+"v": "/osnvZffaZymubHiBkOsIFd8Y3Re.jpg"
+},
+"bd:9871": {
+"at": "2026-12-05",
+"v": "/7GAgYVK29A4NADWhPbqC9c44X7P.jpg"
 },
 "bd:989662": {
 "at": "2026-12-03",
@@ -7268,9 +7356,21 @@
 "at": "2026-12-03",
 "v": null
 },
+"bd:9912": {
+"at": "2026-12-05",
+"v": "/k63u1PAW8aL7hy1Rwtn0d0oy4rn.jpg"
+},
 "bd:991708": {
 "at": "2026-12-03",
 "v": "/jrPYoSeBF0hahXfTcHAop6h5PTa.jpg"
+},
+"bd:994108": {
+"at": "2026-12-05",
+"v": "/8yjHiSuSEhzR916LcIecuQ8tETG.jpg"
+},
+"bd:995": {
+"at": "2026-12-05",
+"v": "/hNIvGXaQmdW7hKNDYsGp3NDMR5f.jpg"
 },
 "bd:995133": {
 "at": "2026-12-03",
@@ -7315,6 +7415,7 @@
 "bx:1XyIHrP7X7rn3UBkNy9hPb9vCUf.jpg": 0.474,
 "bx:1YRtgjLb5xxUb2rsNRnr54Oc0B2.jpg": 0.539,
 "bx:1a9mUh4cvU9USonQbAc0nMvd3y9.jpg": 0.532,
+"bx:1asVOmgViSEn4yi0EylEdtlL5H9.jpg": 0.59,
 "bx:1ckbtyGJjv12Is45DNM2MapV20p.jpg": 0.491,
 "bx:1ddf2Kq1hC7SgV02E3pyLAC26lq.jpg": 0.669,
 "bx:1eM6Ey1FzpgJigrxRiSYtntSWq7.jpg": 0.335,
@@ -7554,6 +7655,7 @@
 "bx:6HxLdksqf9XohiX8IekNvOlx3XV.jpg": 0.716,
 "bx:6JmcxU4Scb8ffjvj9vammMzc30z.jpg": 0.765,
 "bx:6KrodMTWn9hNZBhrwOYd8snqtVp.jpg": 0.637,
+"bx:6OGi62yYmB27TfXpS4j8pu5Bu7E.jpg": 0.724,
 "bx:6OTRuxpwUUGbmCX3MKP25dOmo59.jpg": 0.491,
 "bx:6PYEI1f2nQ0y0kThts3Z5eUadpB.jpg": 0.39,
 "bx:6RV2o8PBCEyw9ylOWViV1CtULIF.jpg": 0.348,
@@ -7594,6 +7696,7 @@
 "bx:7CENyUim29IEsaJhUxIGymCRvPu.jpg": 0.296,
 "bx:7CEmp1rB62gNYA9BDmYCdGZiU6o.jpg": 0.69,
 "bx:7CMEq379F9gQYOYxQOz4SWax5WW.jpg": 0.543,
+"bx:7GAgYVK29A4NADWhPbqC9c44X7P.jpg": 0.685,
 "bx:7JNzw1tSZZEgsBw6lu0VfO2X2Ef.jpg": 0.794,
 "bx:7MdbvcfkFj6Ft5wNITCKI3c7EEA.jpg": 0.704,
 "bx:7N7CtZftqEvgojR3QloukU0oWPg.jpg": 0.504,
@@ -7648,6 +7751,7 @@
 "bx:8FbbcmwmpGd7brfiC7f7lWFNGdi.jpg": 0.732,
 "bx:8G8cPVvPjv7N1hckz7BThANZ1Xq.jpg": 0.577,
 "bx:8J26Cw50hW11dBJSKycQayOa2RZ.jpg": 0.752,
+"bx:8JIPjSvx1LdtQZTpr3VR2hagU84.jpg": 0.709,
 "bx:8JaU1ez5TSrRSmncB0Xh2YQavXP.jpg": 0.49,
 "bx:8KbWuuthHkS7U1wntWCrgo36igG.jpg": 0.506,
 "bx:8MRDdTrh0O6iG60d4UoepxVI0lj.jpg": 0.561,
@@ -7664,6 +7768,7 @@
 "bx:8XyX5Us7uzwQdXtAdnhCB9Gquek.jpg": 0.051,
 "bx:8aYAfAPolsRFrHbP1rafeSgg2Ew.jpg": 0.396,
 "bx:8cV7zcFvazfEY8uStId95FHXcwk.jpg": 0.508,
+"bx:8dkS0a0XT7wGH2jnNjZJMMK7a2.jpg": 0.472,
 "bx:8e6wpVNmlP2rIwJ1iGCYjicQz7T.jpg": 0.769,
 "bx:8eqrTjeswE5yWsAHu3qPRQYJxCO.jpg": 0.537,
 "bx:8hSx5b4YfD2dzvGtrE6mdXF0xrZ.jpg": 0.681,
@@ -7680,6 +7785,7 @@
 "bx:8v9UL4hL4WDC58IrKb9bkBz0kIQ.jpg": 0.816,
 "bx:8xCL0U7CaDltwYI9327BU401IMp.jpg": 0.546,
 "bx:8yZGPxCT5NubBSdfw4OalHTFzA9.jpg": 0.608,
+"bx:8yjHiSuSEhzR916LcIecuQ8tETG.jpg": 0.466,
 "bx:9-to-5.jpg": 0.469,
 "bx:91BAmpop4AJ5Pf7E0zuQiHdSV4Q.jpg": 0.654,
 "bx:91FflXHL6roOdE7sUoMwlCehIuF.jpg": 0.279,
@@ -7839,6 +7945,7 @@
 "bx:after-yang.jpg": 0.655,
 "bx:ag66gJCiZ06q1GSJuQlhGLi3Udx.jpg": 0.503,
 "bx:aguirre-the-wrath-of-god.jpg": 0.532,
+"bx:ahqTRP5mPOm3fMO8WjXbHlaF4Mo.jpg": 0.535,
 "bx:aiA3MaEdWhystOJyw3pGkdXws9Y.jpg": 0.644,
 "bx:air-force-one-avion-presidentiel.jpg": 0.185,
 "bx:airplane.jpg": 0.687,
@@ -8315,6 +8422,7 @@
 "bx:eye-in-the-sky-2016.jpg": 0.74,
 "bx:eye-of-the-needle.jpg": 0.533,
 "bx:ezbNGXMsv25ah4TXMCFyP6ZBrXO.jpg": 0.571,
+"bx:ezbrL1dMymKQZw7mDEWa2ZTzN7d.jpg": 0.447,
 "bx:f082quUW2kAtZXFZVGEfhwacZoG.jpg": 0.541,
 "bx:f0u2qTo9sJyBJWrgdXsvmuGRYPu.jpg": 0.556,
 "bx:f12isH9OPcqxtoLBsFzmH07qIUq.jpg": 0.587,
@@ -8392,6 +8500,7 @@
 "bx:from-russia-with-love.jpg": 0.505,
 "bx:frozen-2013.jpg": 0.445,
 "bx:ftvncjpmiaMseqrr0ITlQrC2gm2.jpg": 0.522,
+"bx:ftzAvrQqMMBkBllnlPdcwGfwauz.jpg": 0.703,
 "bx:furiosa.jpg": 0.104,
 "bx:fwsPb0h0dRKxgLdBb9DlIkXZw0v.jpg": 0.568,
 "bx:fyra-brollop-och-en-begravning.jpg": 0.162,
@@ -8493,9 +8602,11 @@
 "bx:hJXxDoCwchAuJ4K3gwtno2chgr8.jpg": 0.895,
 "bx:hL5bSZV4RnVwqySojf069cra0jb.jpg": 0.585,
 "bx:hM2ThTLbimAMW3RarRoMjzVUUQx.jpg": 0.717,
+"bx:hNIvGXaQmdW7hKNDYsGp3NDMR5f.jpg": 0.78,
 "bx:hNynNfFmU6ZGMrezzBuD9RjlfY5.jpg": 0.453,
 "bx:hO1oTBGNxO5fBKVEuWnSpICJH7c.jpg": 0.788,
 "bx:hSnSV1qcIiWIxxrolnlWd2dBApz.jpg": 0.377,
+"bx:hT3OqvzMqCQuJsUjZnQwA5NuxgK.jpg": 0.51,
 "bx:hTCr9dDf0EcBGZSUaY0YCeBjBr5.jpg": 0.628,
 "bx:hTZnTsthzFM7JFGsvmFAB1o7QGT.jpg": 0.774,
 "bx:hV4akPPOYqyNPJKLFfzn0aX9iga.jpg": 0.704,
@@ -8662,6 +8773,7 @@
 "bx:jQxihfcczcT7MB0HD4A1vNWxuer.jpg": 0.518,
 "bx:jTOeWjamUKGxWVUO1TMZXqQUarw.jpg": 0.799,
 "bx:jXDanAOPM6gmypt72WlkZwrPuK0.jpg": 0.837,
+"bx:jYCyTdPfgT01IOJWDnnetr9RDX6.jpg": 0.551,
 "bx:jZNR5onRZijwyGr5iWbs3J9QcYr.jpg": 0.526,
 "bx:jab-we-met.jpg": 0.493,
 "bx:jackie-brown.jpg": 0.527,
@@ -8714,6 +8826,7 @@
 "bx:k49RhOmaKfoybjR3vBSaOJrIGmc.jpg": 0.725,
 "bx:k4HIk81b03lLeNo7I0dHxD3VPKD.jpg": 0.869,
 "bx:k5MTAtE9CCi5TWA84qaFMYv3ajB.jpg": 0.439,
+"bx:k63u1PAW8aL7hy1Rwtn0d0oy4rn.jpg": 0.75,
 "bx:k7hQxYCNJANhcU9cdVFJ2crHZkm.jpg": 0.639,
 "bx:k9XS3yEKnGm1HunSQcIni9voy0J.jpg": 0.744,
 "bx:k9e79dcsw9rHNGMWPyGS24pLxsO.jpg": 0.556,
@@ -8781,6 +8894,7 @@
 "bx:kxKvPSdHDC1NLk1Hc5yPqLxgLUX.jpg": 0.601,
 "bx:kzMTDK89P0rxLJfEXoF6B6QWJAy.jpg": 0.924,
 "bx:kzeBfhXMRWiykBsqoL3UbfaM0S.jpg": 0.651,
+"bx:kzi2aUrZSbmwmmtNlnO8JCI3yy.jpg": 0.666,
 "bx:l-a-confidential.jpg": 0.442,
 "bx:l0fNAHLOFReQJsxCOmGWvJDnimn.jpg": 0.871,
 "bx:l1Z9PLy8AXiqlZmFEgiGWeSFdSX.jpg": 0.565,
@@ -8899,6 +9013,7 @@
 "bx:mLVoCT51QPi6bbscxjPT2aNjStW.jpg": 0.654,
 "bx:mM4WeXqJd2tu1gCF5GYyAZf2Npl.jpg": 0.471,
 "bx:mNQtUJv1F3u0uSKILFrGjIHqkxx.jpg": 0.584,
+"bx:mPgx9jXZrnLR9z2mSoKs1DespY8.jpg": 0.683,
 "bx:mPtPJzBkwksUoMEKpkZqxBrlKpZ.jpg": 0.624,
 "bx:mPzJOUWOpQd0hy9p1UnBebfG1jZ.jpg": 0.721,
 "bx:mQ7PY0W01PBUxg6I5yEa0gLeRLy.jpg": 0.509,
@@ -9080,6 +9195,7 @@
 "bx:o99XVRvTHZpbnU0zuX5QjuFyzno.jpg": 0.423,
 "bx:oAr5bgf49vxga9etWoQpAeRMvhp.jpg": 0.383,
 "bx:oCKG9IV80Cf68uF4vIqY21YSpCa.jpg": 0.581,
+"bx:oEYboETrh5I3YAA0owZPOAOaePT.jpg": 0.829,
 "bx:oGzToOBTRdXVOrHj8r0VgK3d2sU.jpg": 0.698,
 "bx:oHDTOpVLn6qb950LY0z25xQkPs5.jpg": 0.676,
 "bx:oITW2w0Ma7rQFLfSmF1E2xtgexA.jpg": 0.494,
@@ -9125,6 +9241,7 @@
 "bx:orXMq2jZy8wFmePv7zXS2Kor7Ug.jpg": 0.491,
 "bx:ordinary-angels.jpg": 0.432,
 "bx:orq7v7J0Esq9TWpKitCXPbevOdW.jpg": 0.716,
+"bx:osnvZffaZymubHiBkOsIFd8Y3Re.jpg": 0.49,
 "bx:osrCL96kbVPcpe56Jsp1IIFTfpm.jpg": 0.509,
 "bx:osytHgkv86CTFKxo46l9P7ACEjm.jpg": 0.6,
 "bx:ot3eZ9XfOF42a3zFWluMPWkfCHB.jpg": 0.531,
@@ -9212,6 +9329,7 @@
 "bx:pxkQAIhC7LXN5s5B23lnvCMgva5.jpg": 0.501,
 "bx:pzyqgAg8N1jCHWPW8l3LoU4eWEA.jpg": 0.378,
 "bx:q00H8EqULYSK74lgevMkhmGGLHn.jpg": 0.635,
+"bx:q0FMQghiH5JieONC1UCTQuUukQW.jpg": 0.628,
 "bx:q0jT2jIPQNeW9wh94ywbHfKMITu.jpg": 0.473,
 "bx:q2vz5DeLbegD2teJU29Gtb4t2sO.jpg": 0.591,
 "bx:q38D8ZR4KotAhyedhM5MVXDWw5G.jpg": 0.472,
@@ -9254,6 +9372,7 @@
 "bx:qfolWOmAU3aczEVxVBaBXUwf0EU.jpg": 0.483,
 "bx:qfu2SwxfXZfCSp5GGXl2eMeI3GR.jpg": 0.494,
 "bx:qggO1mPZFv6fuzyYOw69M7HPtny.jpg": 0.277,
+"bx:qlSEyROn26xUKtbi3IKVtNDOY49.jpg": 0.485,
 "bx:qmy3lk8YY9tBFfwMoPavUEM59u5.jpg": 0.51,
 "bx:qnTdOizsXBzYu3uIbfhHSfE29TE.jpg": 0.501,
 "bx:qnVm19Vu2Sc14LoEj82pmqAYr3p.jpg": 0.615,
@@ -9293,6 +9412,7 @@
 "bx:rLchzndbDRy41J9X363pMePbV5x.jpg": 0.667,
 "bx:rM3C9s0b9oiOQDdrfLSOoE0sjWl.jpg": 0.838,
 "bx:rNqfOqFYpSCeSq2YC5pY8F80Yz4.jpg": 0.873,
+"bx:rNu70PPLUuciW4prGjxi1JTbxGN.jpg": 0.537,
 "bx:rPCvRf72tkMCao9mRT99DYJUZLE.jpg": 0.462,
 "bx:rQEhJmR9SJ2yJUKjD8RDTagVBHy.jpg": 0.204,
 "bx:rQaHA74pevnGsxcKGaoZVGWe9TC.jpg": 0.569,
@@ -9403,6 +9523,7 @@
 "bx:scrooged.jpg": 0.709,
 "bx:sdL37sfUBth7mdkAolI83bXAl7L.jpg": 0.594,
 "bx:sdc7nQEDmZBJq3ItRDhGkTgG2US.jpg": 0.66,
+"bx:se5Hxz7PArQZOG3Nx2bpfOhLhtV.jpg": 0.771,
 "bx:se7en.jpg": 0.389,
 "bx:seOhwRXVDGJilTipevwsMNGbXTh.jpg": 0.583,
 "bx:sea-fever.jpg": 0.525,
@@ -9857,6 +9978,7 @@
 "bx:ty0kleGR55QXAtpmbjnBCRC5UPO.jpg": 0.611,
 "bx:tyNqJUWqqb0tjhqXYH4uwRwsp6A.jpg": 0.662,
 "bx:tyU4yzGyMccgFhAkb8ggKrQXZPu.jpg": 0.512,
+"bx:u1CC2m4owXbAbQfGzXNMcbnUv6G.jpg": 0.494,
 "bx:u2J7HxrT9QtzIy37S5q3RdrzxXD.jpg": 0.522,
 "bx:u2bZhH3nTf0So0UIC1QxAqBvC07.jpg": 0.845,
 "bx:u32yFebglvsz34MwwvDLsFg0aHi.jpg": 0.557,
@@ -10056,6 +10178,7 @@
 "bx:xGqyBJFTxL2CKRBUShX15y6aoed.jpg": 0.59,
 "bx:xHLpOLsBUU0GrzCLb5ExC9Q3C0U.jpg": 0.479,
 "bx:xI3tJp7u5YHfBLNrepfqKWUA2IV.jpg": 0.457,
+"bx:xM2VT1WercFN05S8uJbd8OwoxXl.jpg": 0.549,
 "bx:xMJvffWIaW9MtlY9aIXKViUNeIO.jpg": 0.652,
 "bx:xO207tJKUJFv5UtMglKQeEwkg8A.jpg": 0.882,
 "bx:xRyINp9KfMLVjRiO5nCsoRDdvvF.jpg": 0.54,
@@ -10063,6 +10186,7 @@
 "bx:xU2C64VWhYJMBDrjEsFPbVTWAjN.jpg": 0.579,
 "bx:xVGfB2mNb3uicxBclmPaerejVM8.jpg": 0.792,
 "bx:xXBnM6uSTk6qqCf0SRZKXcga9Ba.jpg": 0.494,
+"bx:xY5zQOFXwE9G33GJejRMNWYs8SK.jpg": 0.607,
 "bx:xaorunhTOUftbpVPpgPVDjjES0.jpg": 0.502,
 "bx:xbpSvvbd064qT7NAVWMeL7zsl4J.jpg": 0.547,
 "bx:xcaX6BZ1JUPSVMH2gBkWIckLLaA.jpg": 0.753,
@@ -10134,6 +10258,7 @@
 "bx:z9dSEBLTA3t1QcIeD1OleyTtd9r.jpg": 0.622,
 "bx:z9ft5HYHzWcasR6SGcgeluxTznB.jpg": 0.515,
 "bx:z9y41Biv1isRtErpt7Ecv01ru0W.jpg": 0.803,
+"bx:zAugRwCIziWzJcwU7hsoLKrEpVD.jpg": 0.545,
 "bx:zBM5BMt82CcuRI0gtu9IrlKGyo2.jpg": 0.224,
 "bx:zDk9q66EpQoPQEVlcy3I4i41gFt.jpg": 0.716,
 "bx:zENT3sNfL2HONYS99sFEYlE6R28.jpg": 0.688,
@@ -23673,13 +23798,33 @@ null
 "at": "2026-12-05",
 "v": "https://image.tmdb.org/t/p/w500/hwzODCshSo2CrbejoK3PoeiPfk.png"
 },
+"logo:968": {
+"at": "2026-12-05",
+"v": "https://image.tmdb.org/t/p/w500/ebsXpMNX5eFySdEXUpJye0is7Xb.png"
+},
+"logo:974036": {
+"at": "2026-12-05",
+"v": "https://image.tmdb.org/t/p/w500/4RoH6458UkjmCNH8SicnmSjBoB5.png"
+},
 "logo:974586": {
 "at": "2026-12-03",
 "v": "https://image.tmdb.org/t/p/w500/rLtXcCBaXXaSJ0eLUTTQWRJXac2.png"
 },
+"logo:974635": {
+"at": "2026-12-05",
+"v": "https://image.tmdb.org/t/p/w500/AfgFS0ULYK5wAKZKX8zatxlNB5X.png"
+},
 "logo:974950": {
 "at": "2026-12-03",
 "v": "https://image.tmdb.org/t/p/w500/okWLFUeEfYak5iSXeqHL8472Uju.png"
+},
+"logo:975773": {
+"at": "2026-12-05",
+"v": "https://image.tmdb.org/t/p/w500/8ARXogjOqcwPHhQhemL1tUPt7uJ.png"
+},
+"logo:97630": {
+"at": "2026-12-05",
+"v": "https://image.tmdb.org/t/p/w500/1y6WEDyB6PCKK9uO32OgPaZPj0G.png"
 },
 "logo:976573": {
 "at": "2026-12-03",
@@ -23689,9 +23834,77 @@ null
 "at": "2026-12-03",
 "v": "https://image.tmdb.org/t/p/w500/7vHg0dnHuyM1dNu9TQ0hz719ngx.png"
 },
+"logo:9772": {
+"at": "2026-12-05",
+"v": "https://image.tmdb.org/t/p/w500/eZ8lhYTmmUAihIpXlD1zfOtVpbq.png"
+},
+"logo:977223": {
+"at": "2026-12-05",
+"v": "https://image.tmdb.org/t/p/w500/6VXHtFEp44DgNUX2zbYpZHCvJc7.png"
+},
 "logo:977326": {
 "at": "2026-12-03",
 "v": "https://image.tmdb.org/t/p/w500/sRgTic2zpz4SIAYtK7kQEDcuhRT.png"
+},
+"logo:9779": {
+"at": "2026-12-05",
+"v": "https://image.tmdb.org/t/p/w500/rUOUkVHV1uo1D7Uea10JzyaohBE.png"
+},
+"logo:98": {
+"at": "2026-12-05",
+"v": "https://image.tmdb.org/t/p/w500/liF6t2gp6C5JTCvfF3biCCqFDx9.png"
+},
+"logo:980026": {
+"at": "2026-12-05",
+"v": "https://image.tmdb.org/t/p/w500/hnHvrbdOs8bvVLUaSAscUl3x2Mj.png"
+},
+"logo:980431": {
+"at": "2026-12-05",
+"v": "https://image.tmdb.org/t/p/w500/vVzGZ7ghSF1tkeuJP1bMFd3pMdY.png"
+},
+"logo:980489": {
+"at": "2026-12-05",
+"v": "https://image.tmdb.org/t/p/w500/taQ9BjH8k1OZPM3hViIM9KoI9FN.png"
+},
+"logo:9806": {
+"at": "2026-12-05",
+"v": "https://image.tmdb.org/t/p/w500/3HPRaJU7yuBsG13wFrW3Znxo5R0.png"
+},
+"logo:982": {
+"at": "2026-12-05",
+"v": "https://image.tmdb.org/t/p/w500/dmEvql5uVH9n1C6RxGwHewQFSfZ.png"
+},
+"logo:9820": {
+"at": "2026-12-05",
+"v": "https://image.tmdb.org/t/p/w500/nBsNn8scFtTCEmWJY84ofBJzI6T.png"
+},
+"logo:983": {
+"at": "2026-12-05",
+"v": "https://image.tmdb.org/t/p/w500/8M59ghXlCHnPsfkvdwnemQX7qgn.png"
+},
+"logo:984": {
+"at": "2026-12-05",
+"v": "https://image.tmdb.org/t/p/w500/3epj1NtnNWDHsK0ZiZvDNq60Yna.png"
+},
+"logo:9846": {
+"at": "2026-12-05",
+"v": "https://image.tmdb.org/t/p/w500/5y8i3R2EpSh4lCfxQQQgmRhImfZ.png"
+},
+"logo:985939": {
+"at": "2026-12-05",
+"v": "https://image.tmdb.org/t/p/w500/7T1lFtSgGUqnCbafpKApZTdDCnT.png"
+},
+"logo:986056": {
+"at": "2026-12-05",
+"v": "https://image.tmdb.org/t/p/w500/majLMXfIqGaoQS3K66aKrNld0Vg.png"
+},
+"logo:986070": {
+"at": "2026-12-05",
+"v": "https://image.tmdb.org/t/p/w500/lEZTdl36SoOtVXBokBsIO2RKHWw.png"
+},
+"logo:9871": {
+"at": "2026-12-05",
+"v": "https://image.tmdb.org/t/p/w500/ej7y5jq3jPP7uYCyJYspazHP3RY.png"
 },
 "logo:989662": {
 "at": "2026-12-03",
@@ -23701,9 +23914,21 @@ null
 "at": "2026-12-03",
 "v": null
 },
+"logo:9912": {
+"at": "2026-12-05",
+"v": "https://image.tmdb.org/t/p/w500/1i1ufCSWN4dx0mPunuprOVo9lsp.png"
+},
 "logo:991708": {
 "at": "2026-12-03",
 "v": "https://image.tmdb.org/t/p/w500/wiLCjMGMEWFOPNlC7x4q2FtZ9AG.png"
+},
+"logo:994108": {
+"at": "2026-12-05",
+"v": "https://image.tmdb.org/t/p/w500/q3EdCOG99ejxlQGt5XZrH5vh3jQ.png"
+},
+"logo:995": {
+"at": "2026-12-05",
+"v": "https://image.tmdb.org/t/p/w500/3sRSaXQsW6JdTVS1OiGBW2HYEdN.png"
 },
 "logo:995133": {
 "at": "2026-12-03",
@@ -53975,6 +54200,21 @@ null
 }
 ]
 },
+"vids:10122": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Flight Of The Navigator",
+"v": "XnB7rIL2fy8"
+},
+{
+"k": "Trailer",
+"n": "Flight of the Navigator (1986) - HD Trailer",
+"v": "gVebPEYiq2o"
+}
+]
+},
 "vids:101299": {
 "at": "2026-12-05",
 "v": [
@@ -54170,6 +54410,51 @@ null
 }
 ]
 },
+"vids:1016084": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "cXL_HDzBQsM"
+},
+{
+"k": "Teaser",
+"n": "Teaser",
+"v": "XSDuSQ7Rw_0"
+},
+{
+"k": "Teaser",
+"n": "Jay Quote 27",
+"v": "-quYd4ydQ_w"
+},
+{
+"k": "Teaser",
+"n": "Story 30",
+"v": "wvlE-zwygRo"
+},
+{
+"k": "Teaser",
+"n": "BB 15",
+"v": "o7DzVi3_vlc"
+},
+{
+"k": "Teaser",
+"n": "Tips 33",
+"v": "SxJ-CpWXuyI"
+},
+{
+"k": "Teaser",
+"n": "Waterloo",
+"v": "_9jFInMyL6Y"
+},
+{
+"k": "Teaser",
+"n": "Get Tickets Now",
+"v": "F1xuurX8GcY"
+}
+]
+},
 "vids:10191": {
 "at": "2026-12-05",
 "v": [
@@ -54295,6 +54580,16 @@ null
 }
 ]
 },
+"vids:10223": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Original Trailer",
+"v": "Li8aZUd6O9A"
+}
+]
+},
 "vids:1022787": {
 "at": "2026-12-05",
 "v": [
@@ -54402,6 +54697,21 @@ null
 "k": "Featurette",
 "n": "Costume Commentary - Notes on a Seam",
 "v": "cD-MF32q3Z0"
+}
+]
+},
+"vids:1027073": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "lWwhYRxhngc"
+},
+{
+"k": "Clip",
+"n": "Extended Preview",
+"v": "3ggDnpcgagE"
 }
 ]
 },
@@ -54750,6 +55060,51 @@ null
 }
 ]
 },
+"vids:103663": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official US Trailer",
+"v": "0KwzEQPMppI"
+},
+{
+"k": "Trailer",
+"n": "Official UK Trailer",
+"v": "BSVDnUgJVYY"
+},
+{
+"k": "Featurette",
+"n": "Academy Conversations: The Hunt",
+"v": "UJJnC7YEBv8"
+},
+{
+"k": "Featurette",
+"n": "Mark Kermode reviews Thomas Vinterberg's The Hunt",
+"v": "9WJfPzvUjRc"
+},
+{
+"k": "Clip",
+"n": "Why Would She Lie?",
+"v": "JMdWxwfYGl8"
+},
+{
+"k": "Clip",
+"n": "You're Not Welcome",
+"v": "dAM0d9a6ddE"
+},
+{
+"k": "Clip",
+"n": "I can see it",
+"v": "nhFNknxNubE"
+},
+{
+"k": "Clip",
+"n": "Accusation",
+"v": "ARgugHmUs-4"
+}
+]
+},
 "vids:1038263": {
 "at": "2026-12-05",
 "v": [
@@ -54950,6 +55305,61 @@ null
 }
 ]
 },
+"vids:1047020": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "cm6QQdKSm6Y"
+},
+{
+"k": "Trailer",
+"n": "Official UK Trailer",
+"v": "-ZrZWuLBh54"
+},
+{
+"k": "Featurette",
+"n": "Film Independent Q&A",
+"v": "kLqMaE_bLWQ"
+},
+{
+"k": "Featurette",
+"n": "Unboxing",
+"v": "QMOw9qn1KFY"
+},
+{
+"k": "Featurette",
+"n": "How Francis Galluppi blocks a scene",
+"v": "jx_LanZpFZA"
+},
+{
+"k": "Featurette",
+"n": "How make a film in a single room and it not feel like a stage play?",
+"v": "yOm_o09EO34"
+},
+{
+"k": "Featurette",
+"n": "We had one take for everything!",
+"v": "PeMs9yo60uQ"
+},
+{
+"k": "Featurette",
+"n": "Patton Oswalt on THE LAST STOP IN YUMA COUNTY",
+"v": "XU5Q33Dyo6w"
+}
+]
+},
+"vids:10493": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Trailer",
+"v": "SkqZd3h3f2U"
+}
+]
+},
 "vids:10494": {
 "at": "2026-12-05",
 "v": [
@@ -55000,6 +55410,96 @@ null
 }
 ]
 },
+"vids:1051891": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "RFAFsDEM0j4"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer #2",
+"v": "uY93F2EAHD8"
+},
+{
+"k": "Teaser",
+"n": "In Theaters June 21",
+"v": "Su8xQ-5NN1I"
+},
+{
+"k": "Teaser",
+"n": "thelmamovie.com",
+"v": "kcILIEA2EYQ"
+},
+{
+"k": "Teaser",
+"n": "Certified Fresh",
+"v": "iue5yxnB3jw"
+},
+{
+"k": "Teaser",
+"n": "Cutdown 30''",
+"v": "jL890fWCZ1Y"
+},
+{
+"k": "Featurette",
+"n": "Meet the Artist 2024: Josh Margolin on \u201cThelma\"",
+"v": "GMs6A3KTS8Y"
+},
+{
+"k": "Featurette",
+"n": "Academy Conversations: 'Thelma' with filmmakers",
+"v": "PKmNfIvObBk"
+}
+]
+},
+"vids:1052280": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "RJBNi0CjX5I"
+},
+{
+"k": "Featurette",
+"n": "Meet the Artist 2024: Greg Jardin on \"It\u2019s What\u2019s Inside\"",
+"v": "gl6NoQgkffs"
+},
+{
+"k": "Featurette",
+"n": "Greg Jardin, Brittany O\u2019Grady, James Morosini, and more on It's What's",
+"v": "ytxzrxGYo7U"
+},
+{
+"k": "Featurette",
+"n": "The Cast of IT'S WHAT'S INSIDE Plays Heads Up",
+"v": "OGQp8yrwX-8"
+},
+{
+"k": "Featurette",
+"n": "Making the Film with Producers Colman and Ra\u00fal Domingo",
+"v": "PVb2HwA8bG0"
+},
+{
+"k": "Featurette",
+"n": "Behind the Scenes with the Cast of IT'S WHAT'S INSIDE",
+"v": "8QbggaOF5qI"
+},
+{
+"k": "Featurette",
+"n": "Gavin Leatherwood, David Thompson & Greg Jardin React to Suitcase Scen",
+"v": "E46uEDHjOLU"
+},
+{
+"k": "Featurette",
+"n": "The Biggest Easter Eggs from It's What's Inside",
+"v": "Sq3A74d0Vug"
+}
+]
+},
 "vids:10536": {
 "at": "2026-12-05",
 "v": [
@@ -55012,6 +55512,71 @@ null
 "k": "Trailer",
 "n": "ITALIAN JOB Trailer [1969]",
 "v": "E41MDJjE87s"
+}
+]
+},
+"vids:10539": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "James and the Giant Peach (1996) Trailer (VHS Capture)",
+"v": "iqrGesf2xbg"
+},
+{
+"k": "Trailer",
+"n": "James and the Giant Peach - 2010 Special Edition Blu-ray Trailer",
+"v": "7OKQVzOO-DM"
+},
+{
+"k": "Featurette",
+"n": "James and the Giant Peach \u2013 Look at the Making of the Film (1997) Prom",
+"v": "XU6e0ZrUZ60"
+}
+]
+},
+"vids:10545": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "The Hunchback of Notre Dame - 1996 Theatrical Trailer (35mm 4K)",
+"v": "HUGraD-rxjk"
+},
+{
+"k": "Teaser",
+"n": "The Hunchback of Notre Dame - Sneak Peek #1 (February 28, 1996)",
+"v": "oLVTR52fULA"
+},
+{
+"k": "Teaser",
+"n": "The Hunchback of Notre Dame - Sneak Peek #2 (April 24, 1996)",
+"v": "jAD5KhW5IkA"
+},
+{
+"k": "Teaser",
+"n": "The Hunchback of Notre Dame - 1997 VHS Trailer",
+"v": "LOJ6QZ83kaM"
+},
+{
+"k": "Teaser",
+"n": "The Hunchback of Notre Dame - 1995 Teaser Trailer",
+"v": "qrRBKoUKQk4"
+},
+{
+"k": "Teaser",
+"n": "The Hunchback of Notre Dame - 2002 DVD/VHS Trailer",
+"v": "eA-i31Oblp8"
+},
+{
+"k": "Featurette",
+"n": "Can you believe The Hunchback of Notre Dame is 30 years old?",
+"v": "ZfbUrMhDX5M"
+},
+{
+"k": "Clip",
+"n": "The Hunchback of Notre Dame",
+"v": "H4chVzr6RLg"
 }
 ]
 },
@@ -55765,6 +56330,41 @@ null
 }
 ]
 },
+"vids:1082195": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "pPZaOB4ea-0"
+},
+{
+"k": "Featurette",
+"n": "AFI Fest Conversation: THE ORDER",
+"v": "itTeSFTRRE4"
+},
+{
+"k": "Featurette",
+"n": "Jude Law Gets Inside the Mind of a Domestic Terrorist | The Order Q&A",
+"v": "ho_kxpTfNTE"
+},
+{
+"k": "Featurette",
+"n": "'The Order' With Jude Law, Nicholas Hoult, Jurnee Smollett, And More |",
+"v": "frpxk8iNnJs"
+},
+{
+"k": "Clip",
+"n": "\"Declaration of War\"",
+"v": "t8DyxnnVcJQ"
+},
+{
+"k": "Clip",
+"n": "Terry Confronts Bob",
+"v": "aUAcf233rxw"
+}
+]
+},
 "vids:10830": {
 "at": "2026-12-05",
 "v": [
@@ -56000,6 +56600,16 @@ null
 }
 ]
 },
+"vids:10873": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Shadow of The Vampire (2000) Official Trailer",
+"v": "_B15iesNMa8"
+}
+]
+},
 "vids:10874": {
 "at": "2026-12-05",
 "v": [
@@ -56090,6 +56700,51 @@ null
 }
 ]
 },
+"vids:109445": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "TbQm5doF_Uc"
+},
+{
+"k": "Teaser",
+"n": "First Look Trailer",
+"v": "-WdC4DaYIeQ"
+},
+{
+"k": "Teaser",
+"n": "Teaser Trailer",
+"v": "S1x76DoACB8"
+},
+{
+"k": "Teaser",
+"n": "Sleigh Ride",
+"v": "54sCS1LS4zw"
+},
+{
+"k": "Teaser",
+"n": "\"Whole World\" Extended TV Spot",
+"v": "5NkeRPYYgkw"
+},
+{
+"k": "Teaser",
+"n": "Snowball Fight",
+"v": "ssVnSg2jwUw"
+},
+{
+"k": "Featurette",
+"n": "Frozen | Animated Film BAFTA Winner in 2014",
+"v": "P2E8XhWyXOY"
+},
+{
+"k": "Featurette",
+"n": "\"Let It Go\" from \"Frozen\" winning Best Original Song",
+"v": "gbeSPgiVXGU"
+}
+]
+},
 "vids:11": {
 "at": "2026-12-05",
 "v": [
@@ -56177,6 +56832,21 @@ null
 "k": "Clip",
 "n": "Albert's Backstage Breakdown Scene",
 "v": "sSmnWFZDlbA"
+}
+]
+},
+"vids:11007": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "\ud83c\udfa5 CHEAPER BY THE DOZEN (2003) | Full Movie Trailer | Full HD | 1080p",
+"v": "csiX-mSqkGc"
+},
+{
+"k": "Clip",
+"n": "A CHAOTIC Baker Family Breakfast",
+"v": "cngwfxIUIMQ"
 }
 ]
 },
@@ -56315,6 +56985,26 @@ null
 }
 ]
 },
+"vids:1102493": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "Nqwn5Y_Y4xs"
+},
+{
+"k": "Trailer",
+"n": "Official International Trailer",
+"v": "PBJ3zgH4pGM"
+},
+{
+"k": "Featurette",
+"n": "Cillian Murphy\u2019s Oscar Followup? Producing \u2018Small Things Like These\u2019",
+"v": "PEnXKBFxBd8"
+}
+]
+},
 "vids:11033": {
 "at": "2026-12-05",
 "v": [
@@ -56347,6 +57037,51 @@ null
 "k": "Clip",
 "n": "Subway",
 "v": "9cxVqKbiYjY"
+}
+]
+},
+"vids:1106739": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "EhkkBFhW-MM"
+},
+{
+"k": "Trailer",
+"n": "Official Vertical Trailer",
+"v": "tKmdHIBq9u0"
+},
+{
+"k": "Trailer",
+"n": "Official Max Trailer",
+"v": "czYUXo0R0oA"
+},
+{
+"k": "Behind the Scenes",
+"n": "Featurette",
+"v": "VR-g9SkpAjU"
+},
+{
+"k": "Clip",
+"n": "Extended Movie Preview",
+"v": "tzRq3lcOiMU"
+},
+{
+"k": "Clip",
+"n": "Movie Clip - Facts of the Case",
+"v": "rzu2178BM5w"
+},
+{
+"k": "Clip",
+"n": "Movie Clip - You Are Dismissed",
+"v": "rN4UFgBwHn0"
+},
+{
+"k": "Clip",
+"n": "Justin & The Jury Weigh The Evidence Of The Case",
+"v": "u27zXeynusU"
 }
 ]
 },
@@ -56392,6 +57127,36 @@ null
 "k": "Clip",
 "n": "Asami's Audition",
 "v": "aSaH6Yzq98c"
+}
+]
+},
+"vids:11176": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "The Muppet Movie (1979) Trailer HD 1080p",
+"v": "qDfXXaqfc2k"
+},
+{
+"k": "Teaser",
+"n": "45th Anniversary Spot",
+"v": "PQj4fkTCnlM"
+},
+{
+"k": "Teaser",
+"n": "The Muppet Movie (1979) Teaser",
+"v": "CtAedgR3NTk"
+},
+{
+"k": "Featurette",
+"n": "James Frawley on THE MUPPET MOVIE",
+"v": "iw6VZjap2lY"
+},
+{
+"k": "Clip",
+"n": "Kermit at High Noon",
+"v": "CS7UlNH1Xc8"
 }
 ]
 },
@@ -56441,6 +57206,91 @@ null
 "k": "Teaser",
 "n": "Aloha :30",
 "v": "-evO0_dYj60"
+}
+]
+},
+"vids:11216": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Cinema Paradiso Official 25th Anniversary trailer from Arrow Films",
+"v": "stLekU5BnbI"
+},
+{
+"k": "Trailer",
+"n": "Cinema Paradiso Official Trailer",
+"v": "JMyVSD6OvO8"
+}
+]
+},
+"vids:1122099": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "HTi-e20yVNs"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer 2",
+"v": "GjbVZWVWzPU"
+},
+{
+"k": "Featurette",
+"n": "The Ballad of Wallis Island Does SXSW",
+"v": "4KLYXSx3jiU"
+},
+{
+"k": "Behind the Scenes",
+"n": "Striking the Right Note: Director James Griffiths on Balancing Humor i",
+"v": "F5Qzo6I40LU"
+},
+{
+"k": "Clip",
+"n": "\"There Goes The Sun\" Official Clip",
+"v": "w0nolU34ZRE"
+},
+{
+"k": "Clip",
+"n": "\"Give Me Your Love To Me\" Official Clip",
+"v": "vROBmwwcyIg"
+},
+{
+"k": "Clip",
+"n": "\"Our Love\" Official Clip",
+"v": "WZxI9dn3PjA"
+},
+{
+"k": "Clip",
+"n": "\"The Venue\" Official Clip",
+"v": "L_za8GzVv2U"
+}
+]
+},
+"vids:11235": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Local Hero - Trailer",
+"v": "4TLRaiBK688"
+},
+{
+"k": "Trailer",
+"n": "Local Hero (1983) ORIGINAL TRAILER [HD 1080p]",
+"v": "VCFhg6Q6gXU"
+},
+{
+"k": "Featurette",
+"n": "Jenny Seagrove and Denis Lawson on Local Hero | BFI",
+"v": "CacpxAbBOLo"
+},
+{
+"k": "Behind the Scenes",
+"n": "The Making of Local Hero",
+"v": "JEm6AsTY0WI"
 }
 ]
 },
@@ -56506,6 +57356,91 @@ null
 "k": "Featurette",
 "n": "Elle Fanning on what she wants people to feel after seeing Sentimental",
 "v": "wZnxSGUbesE"
+}
+]
+},
+"vids:11257": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Trailer",
+"v": "DgZkCc3xFl4"
+},
+{
+"k": "Trailer",
+"n": "Official AGFA Theatrical Trailer",
+"v": "PW6W3EsfZaE"
+},
+{
+"k": "Featurette",
+"n": "A Room with a View Wins Costume Design: 1987 Oscars",
+"v": "V7Xcyr8DYzY"
+},
+{
+"k": "Featurette",
+"n": "Helena Bonham Carter kisses and tells about A ROOM WITH A VIEW",
+"v": "Uh-ha9zciyc"
+},
+{
+"k": "Featurette",
+"n": "Why Helena Bonham Carter Wore Five Petticoats in 'A Room with a View'!",
+"v": "IBbhGqvwljk"
+},
+{
+"k": "Featurette",
+"n": "Brian Trenchard-Smith on A ROOM WITH A VIEW",
+"v": "FGSJLa2dKjs"
+}
+]
+},
+"vids:1126934": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "JiljqpKZNpw"
+}
+]
+},
+"vids:1128655": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "A7Bo6cyfWho"
+},
+{
+"k": "Trailer",
+"n": "Official UK Trailer",
+"v": "OrFaYoTbdqc"
+},
+{
+"k": "Featurette",
+"n": "Don't be afraid to get a little surreal.",
+"v": "WeROlu0oz3E"
+},
+{
+"k": "Behind the Scenes",
+"n": "Behind The Scenes - Eat The Rat",
+"v": "avKh21IJ8ag"
+},
+{
+"k": "Clip",
+"n": "Official Clip",
+"v": "_d_zS0Q-kZU"
+},
+{
+"k": "Clip",
+"n": "Official Clip - Can I Borrow Your Phone?",
+"v": "Bt-nVjVZf0U"
+},
+{
+"k": "Clip",
+"n": "Julian McMahon",
+"v": "R748h7fGw9k"
 }
 ]
 },
@@ -56686,6 +57621,51 @@ null
 "k": "Featurette",
 "n": "The Santa Clause | All the Facts | Disney+ Deets",
 "v": "pMvEjO8bKZ4"
+}
+]
+},
+"vids:1140498": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Teaser Trailer",
+"v": "TE5v3U79i6s"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "x4jx0Xgc_Pc"
+},
+{
+"k": "Trailer",
+"n": "Hulu Trailer",
+"v": "dr14-Ebwcns"
+},
+{
+"k": "Teaser",
+"n": "Mobile Teaser Trailer",
+"v": "G6W8D67cs_4"
+},
+{
+"k": "Teaser",
+"n": "Mobile Trailer",
+"v": "JQTcHza5SOA"
+},
+{
+"k": "Teaser",
+"n": "Get Tickets Now",
+"v": "DvkUrRL93Ms"
+},
+{
+"k": "Teaser",
+"n": "Team Call It",
+"v": "Yo4dvDnZTb4"
+},
+{
+"k": "Teaser",
+"n": "Now Playing",
+"v": "cl0IqFAFhcU"
 }
 ]
 },
@@ -56919,6 +57899,21 @@ null
 }
 ]
 },
+"vids:11533": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Jason and the Argonauts (1963) ORIGINAL TRAILER [HD 1080p]",
+"v": "WbWmMsyqf6k"
+},
+{
+"k": "Featurette",
+"n": "Ernest Dickerson on JASON AND THE ARGONAUTS",
+"v": "YSfZop4IroM"
+}
+]
+},
 "vids:11542": {
 "at": "2026-12-05",
 "v": [
@@ -57049,6 +58044,16 @@ null
 }
 ]
 },
+"vids:11598": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "the Kentucky Fried Movie trailer 720p",
+"v": "wbhLuxJvr6o"
+}
+]
+},
 "vids:1160360": {
 "at": "2026-12-05",
 "v": [
@@ -57114,6 +58119,41 @@ null
 }
 ]
 },
+"vids:11644": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "BLOW OUT (1981) Trailer",
+"v": "rDve1A5EAvk"
+},
+{
+"k": "Trailer",
+"n": "Blow Out Official Trailer #2 - John Travolta Movie (1981) HD",
+"v": "dgWfyFgEsO8"
+},
+{
+"k": "Clip",
+"n": "Three Reasons: Blow Out",
+"v": "egvlvWvpzRE"
+}
+]
+},
+"vids:11646": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Gallipoli - Trailer",
+"v": "CT1JHKpSHXA"
+},
+{
+"k": "Trailer",
+"n": "Gallipoli (1981) ORIGINAL TRAILER",
+"v": "ngu6HDmFKZ4"
+}
+]
+},
 "vids:11663": {
 "at": "2026-12-05",
 "v": [
@@ -57133,6 +58173,16 @@ null
 "at": "2026-12-05",
 "v": []
 },
+"vids:11699": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "R0zPHEAphTM"
+}
+]
+},
 "vids:117": {
 "at": "2026-12-05",
 "v": [
@@ -57140,6 +58190,51 @@ null
 "k": "Trailer",
 "n": "Trailer",
 "v": "YbzkK06MJjE"
+}
+]
+},
+"vids:11704": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "W4xHs01SUA4"
+},
+{
+"k": "Trailer",
+"n": "Masters of Cinema Trailer",
+"v": "2s8wJ7Q1VCQ"
+},
+{
+"k": "Trailer",
+"n": "Original 1982 Trailer",
+"v": "q8skJYBxvNk"
+},
+{
+"k": "Featurette",
+"n": "Masters of Cinema Unboxing Video",
+"v": "rxzOfzq0Dy0"
+},
+{
+"k": "Featurette",
+"n": "A WAY TO GO HOME: An Interview with director Don Bluth Excerpt",
+"v": "Muq3FMvC1Js"
+},
+{
+"k": "Clip",
+"n": "Mrs. Brisby Meets Nicodemus",
+"v": "bma2-FSjkUo"
+},
+{
+"k": "Clip",
+"n": "Escaping The Cat",
+"v": "yBLULeWseXY"
+},
+{
+"k": "Clip",
+"n": "The Mice Save Their Home",
+"v": "s7WTkbZTNKw"
 }
 ]
 },
@@ -57233,6 +58328,51 @@ null
 }
 ]
 },
+"vids:11770": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer [Dubbed]",
+"v": "KEWUDWYDdYs"
+},
+{
+"k": "Clip",
+"n": "'I'm Here to Play Soccer'",
+"v": "28MUdlcqtH4"
+},
+{
+"k": "Clip",
+"n": "'Fusion'",
+"v": "OpN9nR-oIIQ"
+},
+{
+"k": "Clip",
+"n": "'Test Game'",
+"v": "mqyu8iabIIE"
+},
+{
+"k": "Clip",
+"n": "'To the Finals'",
+"v": "3-xVglD_dkk"
+},
+{
+"k": "Clip",
+"n": "'Sing Sings a Song'",
+"v": "LWqh1UmHdek"
+},
+{
+"k": "Clip",
+"n": "'To the Top'",
+"v": "JZvuBExHFog"
+},
+{
+"k": "Clip",
+"n": "'The Team'",
+"v": "WBlJuKDxgHc"
+}
+]
+},
 "vids:11772": {
 "at": "2026-12-05",
 "v": [
@@ -57293,6 +58433,51 @@ null
 }
 ]
 },
+"vids:11782": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Original Trailer",
+"v": "J_HPNU5oJMI"
+},
+{
+"k": "Trailer",
+"n": "New Official Trailer",
+"v": "KrQpH1ZhSf8"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer [Subtitled]",
+"v": "N_XBwks_MB8"
+},
+{
+"k": "Trailer",
+"n": "Original Trailer",
+"v": "_fcwFheTLdE"
+},
+{
+"k": "Teaser",
+"n": "Deluxe Edition 4K UHD",
+"v": "EF42unwGhyY"
+},
+{
+"k": "Featurette",
+"n": "John Carpenter Recommends. . .",
+"v": "rPyZ8npr6AA"
+},
+{
+"k": "Featurette",
+"n": "John Woo Almost Killed Chow Yun-Fat with Dynamite",
+"v": "WRdcr1-5oOk"
+},
+{
+"k": "Featurette",
+"n": "Did they save all the babies?",
+"v": "rYG7vdh8A9Y"
+}
+]
+},
 "vids:1178556": {
 "at": "2026-12-05",
 "v": [
@@ -57305,6 +58490,86 @@ null
 "k": "Featurette",
 "n": "'I'm Not a Robot' Best Live Action Short Film Press Room Speech | 97th",
 "v": "LYohfpJFXnI"
+}
+]
+},
+"vids:118": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Trailer",
+"v": "p6JAQ2aoXm0"
+},
+{
+"k": "Trailer",
+"n": "Charlie and the Chocolate Factory (2005) 35mm film trailer 2A, scope 4",
+"v": "mitOwvo5O60"
+},
+{
+"k": "Teaser",
+"n": "Teaser Trailer",
+"v": "OZ0b0dKViEE"
+},
+{
+"k": "Teaser",
+"n": "Charlie and the Chocolate Factory (2005) Theatrical Trailer [4K] [FTD-",
+"v": "tSqI6YFMBsE"
+},
+{
+"k": "Behind the Scenes",
+"n": "The Vision Of Willy Wonka's Past",
+"v": "XqV1ZA0-zEE"
+},
+{
+"k": "Clip",
+"n": "Full Movie Preview",
+"v": "wcdBCanllNA"
+}
+]
+},
+"vids:1180629": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official UK & IRE Trailer",
+"v": "2sCxDw8v5cY"
+},
+{
+"k": "Trailer",
+"n": "Official US Trailer",
+"v": "FFYfp-hKxZQ"
+},
+{
+"k": "Teaser",
+"n": "Michael Fassbender honors his Irish roots alongside the band KNEECAP",
+"v": "0ZA8Yyr4sag"
+},
+{
+"k": "Teaser",
+"n": "Official Red Band Trailer",
+"v": "Z6etTWnO8Wk"
+},
+{
+"k": "Teaser",
+"n": "Trailer Cutdown",
+"v": "U4qHRyLPuqI"
+},
+{
+"k": "Teaser",
+"n": "In Irish Cinemas August 8th",
+"v": "uEJGNOrsA8M"
+},
+{
+"k": "Teaser",
+"n": "In Irish Cinemas August 8th",
+"v": "JK-MIOMO2yk"
+},
+{
+"k": "Teaser",
+"n": "In Cinemas Across Ireland August 8th",
+"v": "htrNZq0T47A"
 }
 ]
 },
@@ -57533,6 +58798,51 @@ null
 }
 ]
 },
+"vids:11880": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "vb3PmPP6puM"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer #2",
+"v": "E08zwlGeJiA"
+},
+{
+"k": "Trailer",
+"n": "UK Re-Release Trailer",
+"v": "PQ6nNs0Wl7s"
+},
+{
+"k": "Featurette",
+"n": "Dog Soldiers (2002) Director Neil Marshall Talks Werewolf Transformati",
+"v": "5O3cz-pDWHQ"
+},
+{
+"k": "Featurette",
+"n": "Director Neil Marshall on Dog Soldiers | Film4",
+"v": "ex89uMpe0-M"
+},
+{
+"k": "Clip",
+"n": "Dog Soldiers (1/3) Werewolf Takes The Bait (2002) HD",
+"v": "TsIsPCc8_aw"
+},
+{
+"k": "Clip",
+"n": "Dog Soldiers (2/3) Bloody Werewolf Attack (2002) HD",
+"v": "--JDQ0hsXbM"
+},
+{
+"k": "Clip",
+"n": "Dog Soldiers (3/3) Terrifying Transformation (2002) HD",
+"v": "HxOcBGMmODc"
+}
+]
+},
 "vids:11881": {
 "at": "2026-12-05",
 "v": [
@@ -57640,6 +58950,51 @@ null
 "k": "Featurette",
 "n": "'The Only Girl in the Orchestra' Wins Best Documentary Short Film | 97",
 "v": "Gpjv9sAnUnM"
+}
+]
+},
+"vids:1195506": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "-PyOIlJEdqA"
+},
+{
+"k": "Trailer",
+"n": "This won\u2019t hurt a bit.",
+"v": "CWJN653tTQc"
+},
+{
+"k": "Trailer",
+"n": "Mad About the Girl - New Trailer",
+"v": "T8XqQ65RNWQ"
+},
+{
+"k": "Trailer",
+"n": "Final Trailer",
+"v": "99BLnkAlC1M"
+},
+{
+"k": "Teaser",
+"n": "Big Game Spot",
+"v": "hKBxN5Fllhg"
+},
+{
+"k": "Teaser",
+"n": "Heartache is one thing he CAN feel",
+"v": "wkOz2rnDY1g"
+},
+{
+"k": "Teaser",
+"n": "If he wanted to, he would",
+"v": "bLEd_QiXETg"
+},
+{
+"k": "Teaser",
+"n": "He's not Wolverine. He's Novocaine.",
+"v": "qL191Xj9OVc"
 }
 ]
 },
@@ -57878,6 +59233,81 @@ null
 }
 ]
 },
+"vids:1205515": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "Rc0jgWoZo9w"
+},
+{
+"k": "Trailer",
+"n": "Trailer",
+"v": "ju8sMjH_hfo"
+},
+{
+"k": "Trailer",
+"n": "Official UK + Ireland Streaming Trailer",
+"v": "oDfxLAGPRrE"
+},
+{
+"k": "Teaser",
+"n": "Official UK Trailer #2",
+"v": "i2pfFROzJ7k"
+},
+{
+"k": "Featurette",
+"n": "Eva Victor\u2019s Directorial Debut In A24\u2019s \u2018Sorry, Baby\u2019 Is A Powerful, P",
+"v": "0gleDF3lH54"
+},
+{
+"k": "Featurette",
+"n": "Eva Victor, Naomi Ackie & Lucas Hedges Grill Hot Dogs",
+"v": "4S9E_IPvPYk"
+},
+{
+"k": "Featurette",
+"n": "Eva Victor & Naomi Ackie Rank On-Screen Besties",
+"v": "t2zO6EoEFlM"
+},
+{
+"k": "Featurette",
+"n": "Interview with Director Eva Victor",
+"v": "SHaGlwADfpI"
+}
+]
+},
+"vids:1205656": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "DXGL49DpjJo"
+},
+{
+"k": "Teaser",
+"n": "HALLOWEEN DOUBLE FEATURE (What Happened Spot)",
+"v": "oaBh3mwLg6I"
+},
+{
+"k": "Teaser",
+"n": "HALLOWEEN DOUBLE FEATURE (Mother)",
+"v": "b8lzKwiPWSM"
+},
+{
+"k": "Teaser",
+"n": "HALLOWEEN DOUBLE FEATURE (Woods)",
+"v": "rHdAv2F4TEk"
+},
+{
+"k": "Teaser",
+"n": "Halloween Double Feature (Who is Alice)",
+"v": "StwUOlUlpJQ"
+}
+]
+},
 "vids:1208348": {
 "at": "2026-12-05",
 "v": [
@@ -58038,6 +59468,16 @@ null
 }
 ]
 },
+"vids:1213": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "The Talented Mr. Ripley - Trailer",
+"v": "Ylc5ToQoLg0"
+}
+]
+},
 "vids:1214499": {
 "at": "2026-12-05",
 "v": [
@@ -58088,6 +59528,51 @@ null
 }
 ]
 },
+"vids:122": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Original Theatrical Trailer",
+"v": "KOQSQaGgJxs"
+},
+{
+"k": "Trailer",
+"n": "4K Trailer",
+"v": "zckJCxYxn1g"
+},
+{
+"k": "Trailer",
+"n": "Trailer",
+"v": "y2rYRu8UW8M"
+},
+{
+"k": "Teaser",
+"n": "20th Anniversary Spot",
+"v": "YCWux4oUHBs"
+},
+{
+"k": "Behind the Scenes",
+"n": "Colorful Costume Design",
+"v": "6RnajZ3ryII"
+},
+{
+"k": "Behind the Scenes",
+"n": "Making The Return of the King",
+"v": "_STFfLk7CtU"
+},
+{
+"k": "Clip",
+"n": "10 Minute Preview",
+"v": "c9mAnooWJR8"
+},
+{
+"k": "Clip",
+"n": "You Bow to No One",
+"v": "aT3hPyEQOc4"
+}
+]
+},
 "vids:1220564": {
 "at": "2026-12-05",
 "v": [
@@ -58130,6 +59615,51 @@ null
 "k": "Teaser",
 "n": "\u2605\u2605\u2605\u2605\u2605 across the board. [Subtitled]",
 "v": "o3OsEAkS0Wg"
+}
+]
+},
+"vids:1223601": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "VmStqCXIgio"
+},
+{
+"k": "Teaser",
+"n": "F*%k Around and Find Out where you\u2019re seeing SISU: Road to Revenge.",
+"v": "-59pizlYbWk"
+},
+{
+"k": "Teaser",
+"n": "Get Tickets Now",
+"v": "F0CXmeRn7C0"
+},
+{
+"k": "Teaser",
+"n": "Destroyed",
+"v": "_tzkoasf7NQ"
+},
+{
+"k": "Teaser",
+"n": "They lit a fire in him. Nothing can put it out.",
+"v": "-muaKaZNAkM"
+},
+{
+"k": "Teaser",
+"n": "The one week countdown is officially on.",
+"v": "pUxFiov8xXA"
+},
+{
+"k": "Teaser",
+"n": "SISU will make you \ud83e\udee8",
+"v": "ALt398oyPwo"
+},
+{
+"k": "Teaser",
+"n": "Not your average commander.",
+"v": "Lz43rCdqYmg"
 }
 ]
 },
@@ -58220,6 +59750,16 @@ null
 "k": "Teaser",
 "n": "Trailer Tomorrow",
 "v": "dsPcVOUmNKs"
+}
+]
+},
+"vids:12289": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Red Cliff Official HD Trailer John Woo Film",
+"v": "pd0bqLQrtdE"
 }
 ]
 },
@@ -58708,6 +60248,131 @@ null
 }
 ]
 },
+"vids:1245347": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "pxseQQkGvb8"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "sSRkl8zh8TI"
+},
+{
+"k": "Trailer",
+"n": "Official Australian Trailer",
+"v": "dTVJeEb69e0"
+},
+{
+"k": "Featurette",
+"n": "\u201cI was actually afraid of this\u201d Dylan O\u2019Brien & James Sweeney on 'Twin",
+"v": "0rT1y-JI6qs"
+},
+{
+"k": "Featurette",
+"n": "Dylan O\u2019Brien On Trust & Relationships - Twinless Q&A",
+"v": "pkK8i2wN2aM"
+},
+{
+"k": "Featurette",
+"n": "Dylan O'Brien and James Sweeney's New Dark Comedy 'Twinless' Examines ",
+"v": "mWVCT4_eTdA"
+}
+]
+},
+"vids:1245993": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "6mIvD-GN-p4"
+},
+{
+"k": "Teaser",
+"n": "Mobile Trailer",
+"v": "iW5Xgk-mStc"
+},
+{
+"k": "Teaser",
+"n": "Trailer Out Now",
+"v": "BzoBXIC4bfc"
+},
+{
+"k": "Teaser",
+"n": "Don't Show Up Unannounced",
+"v": "fdQcGyIgSis"
+},
+{
+"k": "Teaser",
+"n": "In Cinemas Sept 10",
+"v": "o7rjxrOROHo"
+},
+{
+"k": "Teaser",
+"n": "In Cinemas Sept 10",
+"v": "4snYYOH3mQ4"
+},
+{
+"k": "Teaser",
+"n": "In Cinemas Sept 10",
+"v": "ypFejWwcNPw"
+},
+{
+"k": "Teaser",
+"n": "In Cinemas Sept 10",
+"v": "6GmxRm1StHM"
+}
+]
+},
+"vids:1249213": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "bs_nFwh5eJw"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer 2",
+"v": "tZoNPCc-2Vw"
+},
+{
+"k": "Teaser",
+"n": "15 Drop Is Review Vertical",
+"v": "iax24I09UWg"
+},
+{
+"k": "Teaser",
+"n": "30 ConnectSuspect",
+"v": "mZoL_BPMdWQ"
+},
+{
+"k": "Teaser",
+"n": "Exclusively in theaters Friday",
+"v": "Dc7Odmh5M1g"
+},
+{
+"k": "Teaser",
+"n": "Watch at Home Now",
+"v": "1JY1WKFnA54"
+},
+{
+"k": "Featurette",
+"n": "Drop Is Featurette",
+"v": "8_EyibQsRRc"
+},
+{
+"k": "Featurette",
+"n": "Meghann Fahy and Brandon Sklenar Talk Movie Nights & Favorite Genres! ",
+"v": "kn9eWekbqcY"
+}
+]
+},
 "vids:12501": {
 "at": "2026-12-05",
 "v": [
@@ -58730,6 +60395,46 @@ null
 "k": "Clip",
 "n": "Late Night Fist Fight",
 "v": "uyMNnrsKxAU"
+}
+]
+},
+"vids:12528": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "rhuheuyD9Zs"
+},
+{
+"k": "Trailer",
+"n": "Vinegar Syndrome Promo Trailer",
+"v": "SbjrFYzVnDw"
+},
+{
+"k": "Teaser",
+"n": "Southern Comfort 1981 TV trailer",
+"v": "LId8nrxpIv8"
+},
+{
+"k": "Featurette",
+"n": "\"Winding Through: SOUTHERN COMFORT\" from the Vinegar Syndrome Film Arc",
+"v": "eG4w4A13jXY"
+},
+{
+"k": "Featurette",
+"n": "Josh Olson on SOUTHERN COMFORT",
+"v": "eBa1nudbYds"
+},
+{
+"k": "Clip",
+"n": "Welcome to Louisiana",
+"v": "xOnYk70oTlc"
+},
+{
+"k": "Clip",
+"n": "Hunting Dogs Attack",
+"v": "eSe9i0R4ss8"
 }
 ]
 },
@@ -58915,6 +60620,46 @@ null
 "k": "Featurette",
 "n": "Danny Boyle & Kurt Loder Discuss the Sci-Fi Genre",
 "v": "Ztvq324vm7I"
+}
+]
+},
+"vids:1272149": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "7sSNobjiep4"
+},
+{
+"k": "Teaser",
+"n": "Watch Now",
+"v": "KFBg5Vkqh0I"
+},
+{
+"k": "Featurette",
+"n": "Celebrate Bridget Jones season with the official BRIDGET JONES: MAD AB",
+"v": "9gzV-BSPOe4"
+},
+{
+"k": "Featurette",
+"n": "Interview with Ren\u00e9e Zellweger, Chiwetel Ejiofor, Leo Woodall",
+"v": "-exoD0MA-lk"
+},
+{
+"k": "Featurette",
+"n": "Olivia Dean - It Isn\u2019t Perfect But It Might Be",
+"v": "d0n2g70zf64"
+},
+{
+"k": "Behind the Scenes",
+"n": "Sustainability",
+"v": "6QV9BPkIga0"
+},
+{
+"k": "Clip",
+"n": "\u201cLet Me Get You Out Of Those Wet Clothes\u201d",
+"v": "p7x0-zFsag8"
 }
 ]
 },
@@ -59113,6 +60858,51 @@ null
 }
 ]
 },
+"vids:1280672": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "-5xzjw_0d_0"
+},
+{
+"k": "Teaser",
+"n": "y\u2019all are gonna have a time with this one!",
+"v": "rj3ybqOwA0w"
+},
+{
+"k": "Teaser",
+"n": "exactly what you need after One Of Them Days",
+"v": "8ug9-7tfW3U"
+},
+{
+"k": "Teaser",
+"n": "She a real bad b***h",
+"v": "ZGwz4h50nkg"
+},
+{
+"k": "Teaser",
+"n": "It's certified fressshhhh",
+"v": "HMTmDsWkgfs"
+},
+{
+"k": "Teaser",
+"n": "One of Them Days is EXPLOSIVE in cinemas March 7.",
+"v": "hrurDK4-Hx0"
+},
+{
+"k": "Teaser",
+"n": "One Of Them Days is in UK cinemas NOW!",
+"v": "dTMv9b38v2Q"
+},
+{
+"k": "Teaser",
+"n": "SZA is Alyssa",
+"v": "W0ZFkibrq0U"
+}
+]
+},
 "vids:1284120": {
 "at": "2026-12-05",
 "v": [
@@ -59165,6 +60955,31 @@ null
 "k": "Trailer",
 "n": "Instruments of a Beating Heart | An Oscar-Nominated Op-Doc",
 "v": "DRW0auOiqm4"
+}
+]
+},
+"vids:1285965": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "WR2btzjmmuc"
+},
+{
+"k": "Teaser",
+"n": "Official Teaser",
+"v": "lA7Jm6GdLOU"
+},
+{
+"k": "Teaser",
+"n": "Australian Spot",
+"v": "QglGnsd6R0s"
+},
+{
+"k": "Featurette",
+"n": "Hassie Harrison & Nick Leopard Discuss How 'Dangerous Animals' Shows H",
+"v": "TgzurDM2B0M"
 }
 ]
 },
@@ -59355,6 +61170,51 @@ null
 "k": "Teaser",
 "n": "In Cinemas 27 March",
 "v": "ovm9lMfa8ek"
+}
+]
+},
+"vids:1297842": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Teaser Trailer",
+"v": "5r-7eWDBc40"
+},
+{
+"k": "Trailer",
+"n": "New Trailer",
+"v": "ggZA2oi8S5s"
+},
+{
+"k": "Trailer",
+"n": "International Trailer",
+"v": "kmY-rYS7yng"
+},
+{
+"k": "Teaser",
+"n": "New Trailer Teaser",
+"v": "7AcVpgNOO1k"
+},
+{
+"k": "Teaser",
+"n": "Happy New Year!",
+"v": "Ozjdqn63cg8"
+},
+{
+"k": "Teaser",
+"n": "One month until you meet your favourite underdog.",
+"v": "CnBlvCfzGb8"
+},
+{
+"k": "Teaser",
+"n": "In Cinemas February 11",
+"v": "5dn4NbwwqeA"
+},
+{
+"k": "Teaser",
+"n": "In Cinemas February 11",
+"v": "lMBHf2iPebc"
 }
 ]
 },
@@ -60172,6 +62032,61 @@ null
 }
 ]
 },
+"vids:13373": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Millions 2005 Trailer HD | Alex Etel | James Nesbitt | Daisy Donovan",
+"v": "QHcQF8LNvfE"
+}
+]
+},
+"vids:1337562": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Redband Trailer",
+"v": "VrdSQSLD63Q"
+},
+{
+"k": "Featurette",
+"n": "How Well Do Michael Angelo Covino & Kyle Marvin Know Dakota Johnson?",
+"v": "74I_n9X0wWI"
+},
+{
+"k": "Featurette",
+"n": "A Romantic Break-Up Comedy - Splitsville Q&A",
+"v": "SAjD2ZaNERk"
+},
+{
+"k": "Clip",
+"n": "Official Clip - Ashley Wants a Divorce",
+"v": "pl4r3iBOb_s"
+},
+{
+"k": "Clip",
+"n": "Official Clip - Goldfish",
+"v": "51Gt4hDfjiU"
+},
+{
+"k": "Clip",
+"n": "Official Clip - We Are Not Monogamous",
+"v": "lzc2u4BBVYk"
+},
+{
+"k": "Clip",
+"n": "Official Clip - I Chose You",
+"v": "-dbFcYzEBJg"
+},
+{
+"k": "Clip",
+"n": "Official Clip - The Mentalist",
+"v": "O69_pNApYQM"
+}
+]
+},
 "vids:1337997": {
 "at": "2026-12-05",
 "v": [
@@ -60292,6 +62207,51 @@ null
 }
 ]
 },
+"vids:13446": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Original Theatrical Trailer",
+"v": "d9Z0DV33gAY"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "PCJ2gzSeTdE"
+},
+{
+"k": "Featurette",
+"n": "My Favourite LOVE Film - Colin Farrell on \"Withnail and I\" | BFI",
+"v": "0ATYtmPVtjo"
+},
+{
+"k": "Featurette",
+"n": "30 years on: star Richard E Grant and director Bruce Robinson discuss ",
+"v": "WxcGoEz0IOk"
+},
+{
+"k": "Featurette",
+"n": "4K UHD Unboxing",
+"v": "74qAdZDalPI"
+},
+{
+"k": "Featurette",
+"n": "Which film inspired Peep Show?",
+"v": "P2_B1hfW00M"
+},
+{
+"k": "Featurette",
+"n": "Richard E. Grant and Bruce Robinson on WITHNAIL AND I",
+"v": "K0X6FHiqerI"
+},
+{
+"k": "Featurette",
+"n": "We \u2764\ufe0f WITHNAIL AND I | Criterion Closet Picks Edition",
+"v": "F_dtSMb7lPo"
+}
+]
+},
 "vids:13466": {
 "at": "2026-12-05",
 "v": [
@@ -60299,6 +62259,51 @@ null
 "k": "Trailer",
 "n": "October Sky trailer",
 "v": "4cmMukCFyd8"
+}
+]
+},
+"vids:13475": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "\"Buckle Up\" IMAX\u00ae Trailer",
+"v": "nRbI7X_-cGY"
+},
+{
+"k": "Trailer",
+"n": "Trailer",
+"v": "iGAHnZ555nI"
+},
+{
+"k": "Trailer",
+"n": "Star Trek (2009) Trailer - \"The Wait Is Over\"",
+"v": "pFVvigZ5wQY"
+},
+{
+"k": "Teaser",
+"n": "Star Trek (2009) Teaser",
+"v": "tmUh7zI1M08"
+},
+{
+"k": "Featurette",
+"n": "IMAX Message from Star Trek Director J.J. Abrams",
+"v": "O9Fp6_CgBKo"
+},
+{
+"k": "Featurette",
+"n": "Star Trek Wins Best Makeup: 82nd Oscars (2010)",
+"v": "A87InzywZOY"
+},
+{
+"k": "Featurette",
+"n": "JJ Abrams on Star Trek | Film4 Interview",
+"v": "7Q0s8p2bRPM"
+},
+{
+"k": "Featurette",
+"n": "Chris Hemsworth Was Almost BROKE \u2014 One Call Saved His Career!",
+"v": "IaAIvZSEb-o"
 }
 ]
 },
@@ -60317,6 +62322,16 @@ null
 }
 ]
 },
+"vids:13497": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Drumline Trailer",
+"v": "PSki9bBcQh4"
+}
+]
+},
 "vids:13550": {
 "at": "2026-12-05",
 "v": [
@@ -60329,6 +62344,21 @@ null
 "k": "Teaser",
 "n": "TV Spot",
 "v": "_5Z0iekx0T0"
+}
+]
+},
+"vids:13562": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "My Man Godfrey - Trailer",
+"v": "6zkZd9GkxWc"
+},
+{
+"k": "Featurette",
+"n": "Michael Lehmann on MY MAN GODFREY",
+"v": "ImP-PLcqjcc"
 }
 ]
 },
@@ -60469,6 +62499,21 @@ null
 "k": "Clip",
 "n": "Why Won't Branch Sing?",
 "v": "5j1GgeZoHPo"
+}
+]
+},
+"vids:13681": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Places in the Heart (1984) Original Trailer [FHD]",
+"v": "PzCPWZbsN2E"
+},
+{
+"k": "Featurette",
+"n": "Sally Field On the Family in PLACES IN THE HEART",
+"v": "RQUtUpX1jqM"
 }
 ]
 },
@@ -60644,6 +62689,51 @@ null
 "k": "Trailer",
 "n": "Official Trailer",
 "v": "p4rC1468JuQ"
+}
+]
+},
+"vids:1376434": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "First Look",
+"v": "eWzPKrNoSyM"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "fbddYji1F8s"
+},
+{
+"k": "Featurette",
+"n": "A Killer Vision",
+"v": "QX7EhM6Cr-w"
+},
+{
+"k": "Featurette",
+"n": "Hunter vs. Warrior",
+"v": "gTt5oI-a6yE"
+},
+{
+"k": "Featurette",
+"n": "Animating the Predator Killer of Killers EPIC \u201cOner\u201d",
+"v": "ueqMzjDgEOg"
+},
+{
+"k": "Featurette",
+"n": "Crafting an EPIC Underwater Battle",
+"v": "7lAEZl9pJEk"
+},
+{
+"k": "Featurette",
+"n": "Animating for an R-Rated Film",
+"v": "IVuVZ7Myvd4"
+},
+{
+"k": "Featurette",
+"n": "Animating WWII Mayhem",
+"v": "_cgbtCZzBx8"
 }
 ]
 },
@@ -60917,6 +63007,26 @@ null
 }
 ]
 },
+"vids:1398": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Janus Films Trailer",
+"v": "JCuwthnCRpg"
+},
+{
+"k": "Featurette",
+"n": "Geoff Dyer on STALKER",
+"v": "RfT2P9krPm4"
+},
+{
+"k": "Featurette",
+"n": "Mark Kermode reviews Stalker (1979) | BFI Player",
+"v": "2nCE6r-htRQ"
+}
+]
+},
 "vids:1400780": {
 "at": "2026-12-05",
 "v": [
@@ -60977,6 +63087,16 @@ null
 }
 ]
 },
+"vids:14008": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Cadet Kelly",
+"v": "8mIug513ot0"
+}
+]
+},
 "vids:1401281": {
 "at": "2026-12-05",
 "v": [
@@ -61019,6 +63139,41 @@ null
 "k": "Teaser",
 "n": "A Miraculous Person",
 "v": "bRTPo6z0wZw"
+}
+]
+},
+"vids:140300": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer #1",
+"v": "10r9ozshGVE"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer #2",
+"v": "fGPPfZIvtCw"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer #3",
+"v": "yqN7nHM1YTA"
+},
+{
+"k": "Featurette",
+"n": "The Extended Preview Collection",
+"v": "au-PFBYY6fE"
+},
+{
+"k": "Clip",
+"n": "Po Meets His Dad Extended Preview",
+"v": "N1Hv9w0L7qc"
+},
+{
+"k": "Clip",
+"n": "Po Is The Dragon Warrior - Extended Preview",
+"v": "n6gP5CJwxdo"
 }
 ]
 },
@@ -61287,6 +63442,21 @@ null
 }
 ]
 },
+"vids:14295": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Trailer",
+"v": "55MVAFsS7iM"
+},
+{
+"k": "Featurette",
+"n": "Laura Linney and Mark Ruffalo's Instant Connection",
+"v": "87YKkfwrGO0"
+}
+]
+},
 "vids:1430077": {
 "at": "2026-12-05",
 "v": [
@@ -61358,6 +63528,51 @@ null
 "k": "Behind the Scenes",
 "n": "Director Sam Davis On The Making Of The Short Film",
 "v": "_ErcInxrA6w"
+}
+]
+},
+"vids:1443": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Trailer",
+"v": "8kDcCGlaBwY"
+},
+{
+"k": "Featurette",
+"n": "The Lost Behind The Scenes Photos From \u2018The Virgin Suicides\u2019",
+"v": "WMDD13pzH5I"
+},
+{
+"k": "Featurette",
+"n": "Kirsten Dunst Opens Up About the Film That Changed Her",
+"v": "Yq1EG_D-uA8"
+},
+{
+"k": "Featurette",
+"n": "Sofia Coppola\u2019s Risky Move That Launched Her Career",
+"v": "BZCicL_uT-8"
+},
+{
+"k": "Featurette",
+"n": "The Air Album That Defined \u2018The Virgin Suicides\u2019",
+"v": "MR79ek1SC2w"
+},
+{
+"k": "Featurette",
+"n": "Kirsten Dunst on Her Breakout Role and Acting Process",
+"v": "PEUKld6_FVc"
+},
+{
+"k": "Clip",
+"n": "Trip and Lux First Kiss",
+"v": "3IzkgVtAnuY"
+},
+{
+"k": "Clip",
+"n": "Prom Clip",
+"v": "Rd7VYLpDkqw"
 }
 ]
 },
@@ -61441,6 +63656,51 @@ null
 }
 ]
 },
+"vids:146015": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Festival Trailer",
+"v": "xWhikLYeSQ0"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "_klCoDTHKGg"
+},
+{
+"k": "Trailer",
+"n": "Official US Trailer",
+"v": "mzw0wEcsfxE"
+},
+{
+"k": "Teaser",
+"n": "Little Man",
+"v": "FraVFzkBqTM"
+},
+{
+"k": "Teaser",
+"n": "2 Snakes",
+"v": "MgpeaZc7IH8"
+},
+{
+"k": "Teaser",
+"n": "Grinnin'",
+"v": "RO8ImfG8ABo"
+},
+{
+"k": "Featurette",
+"n": "Richard Ayoade on The Double",
+"v": "e7VwdrJekn0"
+},
+{
+"k": "Featurette",
+"n": "Scoring The Double",
+"v": "pEDBPSsQ98c"
+}
+]
+},
 "vids:146233": {
 "at": "2026-12-05",
 "v": [
@@ -61486,6 +63746,20 @@ null
 }
 ]
 },
+"vids:14635": {
+"at": "2026-12-05",
+"v": []
+},
+"vids:14694": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Snow Walker",
+"v": "XNHLc79HF6o"
+}
+]
+},
 "vids:1470465": {
 "at": "2026-12-05",
 "v": [
@@ -61493,6 +63767,16 @@ null
 "k": "Trailer",
 "n": "Official Trailer",
 "v": "v_hafSoyz_8"
+}
+]
+},
+"vids:14756": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "\u300a\u8449\u554f\u300b\u6b63\u5f0f\u9810\u544a\u7247 [\u5b98\u65b9\u9ad8\u54c1\u8cea\u7248\u672c]",
+"v": "3IUR6P5VwGo"
 }
 ]
 },
@@ -61527,6 +63811,56 @@ null
 "k": "Clip",
 "n": "First Clip [Subtitled]",
 "v": "vaZx7nNsLC8"
+}
+]
+},
+"vids:14811": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Fiddler on the Roof 1979 re-release TV trailer",
+"v": "yYmOYzxcCE4"
+},
+{
+"k": "Trailer",
+"n": "Fiddler On The Roof - Trailer",
+"v": "QegNUOg2ajE"
+},
+{
+"k": "Trailer",
+"n": "Fiddler on the Roof (1971) Trailer",
+"v": "1Aq5H3PX9xM"
+},
+{
+"k": "Trailer",
+"n": "Fiddler on the Roof (1971) Re-Release Trailer",
+"v": "2EIHYqVFguw"
+},
+{
+"k": "Teaser",
+"n": "Fiddler on the Roof (1971) \"Reserve Your Seat\" Teaser",
+"v": "ZcT7iNb05MM"
+},
+{
+"k": "Teaser",
+"n": "Fiddler on the Roof (1971) \"Will Rogers\" Teaser",
+"v": "UieGzlgX70s"
+}
+]
+},
+"vids:148265": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Theatrical Trailer",
+"v": "x-1ZoU1xB4I"
+},
+{
+"k": "Trailer",
+"n": "Trailer",
+"v": "b-XZtmVhN4U"
 }
 ]
 },
@@ -61802,6 +64136,51 @@ null
 "k": "Teaser",
 "n": "NBC Sunday and Tuesday promos December 1986",
 "v": "LuBu4eDXWg8"
+}
+]
+},
+"vids:15144": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Original Trailer",
+"v": "FDQu9IiPbOM"
+},
+{
+"k": "Trailer",
+"n": "trailer for sixteen candles",
+"v": "WcKqtzj8LAg"
+},
+{
+"k": "Trailer",
+"n": "Sixteen Candles 1984 TV trailer",
+"v": "lFy8UL3y3hw"
+},
+{
+"k": "Featurette",
+"n": "The Making of Sixteen Candles' Shermer, Illinois | Bonus Feature Spotl",
+"v": "b6syo7lu0DQ"
+},
+{
+"k": "Featurette",
+"n": "Superdawg & 16 Candles with John Hughes NBC local coverage",
+"v": "pnF4IyCSNS4"
+},
+{
+"k": "Featurette",
+"n": "Adam Rifkin on 16 CANDLES",
+"v": "rFpppW7JAXs"
+},
+{
+"k": "Clip",
+"n": "Clip",
+"v": "Wp6r0CD7R8g"
+},
+{
+"k": "Clip",
+"n": "The Outrageous Wedding",
+"v": "w0v7TcHIhtc"
 }
 ]
 },
@@ -62520,6 +64899,46 @@ null
 }
 ]
 },
+"vids:16391": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Black Narcissus | Original Trailer [HD] | Coolidge Corner Theatre",
+"v": "o7HQnwnUl1I"
+},
+{
+"k": "Trailer",
+"n": "Black Narcissus (Modern Trailer)",
+"v": "xpIMTC9ZBns"
+},
+{
+"k": "Trailer",
+"n": "Black Narcissus \u2263 1947 \u2263 Trailer",
+"v": "VUsuxSsoQjA"
+},
+{
+"k": "Featurette",
+"n": "Mark Kermode reviews Black Narcissus (1947) | BFI Player",
+"v": "X0mWJlNzM4c"
+},
+{
+"k": "Featurette",
+"n": "Observations on Film Art: BLACK NARCISSUS",
+"v": "7SZNO74B5y0"
+},
+{
+"k": "Featurette",
+"n": "Michael Powell & Martin Scorsese: The First Director\u2019s Commentary",
+"v": "EJxOg3Axqo0"
+},
+{
+"k": "Featurette",
+"n": "Neil LaBute on BLACK NARCISSUS",
+"v": "1uZLKXrhZkM"
+}
+]
+},
 "vids:1648": {
 "at": "2026-12-05",
 "v": [
@@ -62535,9 +64954,64 @@ null
 }
 ]
 },
+"vids:16538": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "I Love You, Man - Trailer",
+"v": "um5DuTLzw-I"
+},
+{
+"k": "Trailer",
+"n": "I Love You, Man (2009) second trailer",
+"v": "E3PdRtuUwIs"
+}
+]
+},
 "vids:1657434": {
 "at": "2026-12-05",
 "v": []
+},
+"vids:166428": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "HOW TO TRAIN YOUR DRAGON: THE HIDDEN WORLD |  Official Trailer",
+"v": "qNGLuCijKZ0"
+},
+{
+"k": "Trailer",
+"n": "HOW TO TRAIN YOUR DRAGON: THE HIDDEN WORLD | Official Trailer",
+"v": "SkcucKDrbOI"
+},
+{
+"k": "Trailer",
+"n": "HOW TO TRAIN YOUR DRAGON: THE HIDDEN WORLD | Official Trailer 2",
+"v": "qLTDtbYmdWM"
+},
+{
+"k": "Trailer",
+"n": "How To Train Your Dragon: The Hidden World | Trailer | Own it 5/7 on D",
+"v": "5DEdq57E5ls"
+},
+{
+"k": "Behind the Scenes",
+"n": "HOW TO TRAIN YOUR DRAGON: THE HIDDEN WORLD | Kit Harington Auditions w",
+"v": "GL9sgRLdR_E"
+},
+{
+"k": "Clip",
+"n": "HOW TO TRAIN YOUR DRAGON: THE HIDDEN WORLD | NYCC Exclusive Clip",
+"v": "xmjVHXAMhWM"
+},
+{
+"k": "Clip",
+"n": "Unleash The Dragons Extended Preview",
+"v": "Rokcx3qFsww"
+}
+]
 },
 "vids:1669": {
 "at": "2026-12-05",
@@ -62581,6 +65055,51 @@ null
 "k": "Clip",
 "n": "Attack on Tokyo clip",
 "v": "EjNYWCH-fJw"
+}
+]
+},
+"vids:168259": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "Skpu5HaVkOc"
+},
+{
+"k": "Trailer",
+"n": "Official Super Bowl Spot",
+"v": "4vYQby_hDDU"
+},
+{
+"k": "Trailer",
+"n": "Official Theatrical Trailer",
+"v": "yISKeT6sDOg"
+},
+{
+"k": "Trailer",
+"n": "Legacy Trailer",
+"v": "B3Ms2yFvus0"
+},
+{
+"k": "Featurette",
+"n": "The Road to Furious 7",
+"v": "gq4_NLjA5nQ"
+},
+{
+"k": "Featurette",
+"n": "The Road to Furious 7 - Cars",
+"v": "H76h-pwt0eQ"
+},
+{
+"k": "Featurette",
+"n": "The Road to Furious 7 - Locations",
+"v": "nlHTDN_qmGo"
+},
+{
+"k": "Featurette",
+"n": "The Road to Furious 7 - Fights",
+"v": "0SnI1hOPLKw"
 }
 ]
 },
@@ -62631,6 +65150,51 @@ null
 "k": "Trailer",
 "n": "Finding Vivian Maier - Official Movie Trailer",
 "v": "2o2nBhQ67Zc"
+}
+]
+},
+"vids:169813": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "Cook_OOKWlw"
+},
+{
+"k": "Trailer",
+"n": "Official International Trailer",
+"v": "LfwabBAwzJU"
+},
+{
+"k": "Teaser",
+"n": "Rap Teaser",
+"v": "ecgT8IPtF-8"
+},
+{
+"k": "Featurette",
+"n": "Academy Conversations: Short Term 12",
+"v": "WwQYdlNJdQA"
+},
+{
+"k": "Featurette",
+"n": "The Short Term 12 Project Intro",
+"v": "HZ_zOForB5M"
+},
+{
+"k": "Featurette",
+"n": "Q&A: Short Term 12",
+"v": "auNvuuAb0ZU"
+},
+{
+"k": "Featurette",
+"n": "Brie Larson and Destin Cretton on Short Term 12",
+"v": "3nH_ME-P_18"
+},
+{
+"k": "Featurette",
+"n": "Mark Kermode reviews Short Term 12",
+"v": "jWSfl1sAB_s"
 }
 ]
 },
@@ -62721,6 +65285,51 @@ null
 "k": "Teaser",
 "n": "All Kinds of Families: Original Theatrical Teaser",
 "v": "eJApnCBDwTI"
+}
+]
+},
+"vids:1725": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "60th Anniversary\u00a0Official Trailer",
+"v": "7CfPT9N9ZM0"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "HpKbrpPiExA"
+},
+{
+"k": "Featurette",
+"n": "Rita Moreno winning Best Supporting Actress | 34th Oscars (1962)",
+"v": "ZaOy0eb0Tbs"
+},
+{
+"k": "Featurette",
+"n": "Actress Rita Moreno on Breaking All the Rules in WEST SIDE STORY",
+"v": "_K7g0_lklLE"
+},
+{
+"k": "Featurette",
+"n": "George Chakiris winning Best Supporting Actor",
+"v": "sGgoVihR7xs"
+},
+{
+"k": "Featurette",
+"n": "\"West Side Story\" winning Best Picture",
+"v": "YMYHr7WrkkQ"
+},
+{
+"k": "Featurette",
+"n": "Music Oscars\u00ae for \"West Side Story\" and \"Breakfast at Tiffany's\"",
+"v": "kKlyYADurmM"
+},
+{
+"k": "Featurette",
+"n": "La Dolce Vita and West Side Story Win Costume Design: 1962 Oscars",
+"v": "9ntan4GSOpI"
 }
 ]
 },
@@ -62869,6 +65478,41 @@ null
 }
 ]
 },
+"vids:177677": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Mission: Impossible Rogue Nation Trailer",
+"v": "gOW_azQbOjw"
+},
+{
+"k": "Trailer",
+"n": "Mission: Impossible Rogue Nation Trailer 2",
+"v": "F-qBD17wwrQ"
+},
+{
+"k": "Clip",
+"n": "Ethan Hangs Onto Plane Full Scene",
+"v": "wkGHHAS34yw"
+}
+]
+},
+"vids:17809": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Fist Of Legend - Cine Asia Official Trailer",
+"v": "zfZXiw-lgMs"
+},
+{
+"k": "Trailer",
+"n": "Fist of Legend (Jing wu ying xiong) Trailer",
+"v": "m4QTnENUl-4"
+}
+]
+},
 "vids:180": {
 "at": "2026-12-05",
 "v": [
@@ -62886,6 +65530,41 @@ null
 "k": "Trailer",
 "n": "Trailer #3",
 "v": "3JNsNp2DVSE"
+}
+]
+},
+"vids:18129": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "The Grifters (1990) Official Trailer - John Cusack, Annette Bening Mov",
+"v": "Y-aSj4uiR90"
+},
+{
+"k": "Clip",
+"n": "Eating Alone",
+"v": "kFKQKLBjt6g"
+},
+{
+"k": "Clip",
+"n": "The Oranges",
+"v": "P-E0TMK55mQ"
+},
+{
+"k": "Clip",
+"n": "\u2018I Am in School\u2019",
+"v": "EDKxDo3GynU"
+},
+{
+"k": "Clip",
+"n": "Train Tricks",
+"v": "rzkI5Sy2sP8"
+},
+{
+"k": "Clip",
+"n": "\u2018A Gut Feeling\u2019",
+"v": "NwfzWxQgukI"
 }
 ]
 },
@@ -63139,6 +65818,36 @@ null
 }
 ]
 },
+"vids:187017": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Red Band Trailer",
+"v": "06rvPK8ydZo"
+},
+{
+"k": "Trailer",
+"n": "Official Green Band Trailer",
+"v": "i3_gKCX4Cik"
+},
+{
+"k": "Trailer",
+"n": "Official Green Band Trailer (Alternate Ending)",
+"v": "H75QBaIBhB0"
+},
+{
+"k": "Trailer",
+"n": "Final Red Band Trailer",
+"v": "qP755JkDxyM"
+},
+{
+"k": "Featurette",
+"n": "The #22JumpStreetIRL Dublin Q&A with Jonah Hill and Channing Tatum",
+"v": "8VXj3Q0e608"
+}
+]
+},
 "vids:188166": {
 "at": "2026-12-05",
 "v": [
@@ -63219,6 +65928,51 @@ null
 }
 ]
 },
+"vids:18887": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Darby O'Gill and the Little People 1977 re-release TV trailer",
+"v": "0LOpdPUM6Ec"
+},
+{
+"k": "Behind the Scenes",
+"n": "Little People Big Effects",
+"v": "47b9c94RPMM"
+},
+{
+"k": "Behind the Scenes",
+"n": "DARBY O'GILL AND THE LITTLE PEOPLE (1959) Dubbing Comparison",
+"v": "8eyshCYWrn4"
+},
+{
+"k": "Behind the Scenes",
+"n": "Darby O'Gill and the Little People (1959) HD VIDEO MASTER COMPARISON",
+"v": "_K3_imN4x98"
+},
+{
+"k": "Behind the Scenes",
+"n": "Darby O\u2019Gill and the Little People (1959) 4 Video Releases Comparison",
+"v": "XoGaXJhEHAw"
+},
+{
+"k": "Clip",
+"n": "Darby O'Gill and the Little People - WTF fiddle scene",
+"v": "uIT_ov0lOXo"
+},
+{
+"k": "Clip",
+"n": "Pretty Irish Girl - Darby O'Gill and The Little People OST",
+"v": "x59Ks8psxxA"
+},
+{
+"k": "Clip",
+"n": "Darby O'gill And The Little People - soundtrack ~ music by Oliver Wall",
+"v": "WV5VDjaKKgk"
+}
+]
+},
 "vids:188927": {
 "at": "2026-12-05",
 "v": [
@@ -63261,6 +66015,51 @@ null
 "k": "Featurette",
 "n": "Star Trek Beyond (2016) - \"Captain Kirk\" Featurette - Paramount Pictur",
 "v": "QSYLhl57pqM"
+}
+]
+},
+"vids:1891": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Trailer",
+"v": "JNwNXF9Y6kY"
+},
+{
+"k": "Trailer",
+"n": "Theatrical Trailer #2",
+"v": "4_46P3Dzvvw"
+},
+{
+"k": "Trailer",
+"n": "The Empire Strikes Back - Star Wars: The Digital Movie Collection",
+"v": "vU6L3jXt2r8"
+},
+{
+"k": "Trailer",
+"n": "Empire Strikes Back (1980) Original Scope Theatrical Trailer [FTD-0160",
+"v": "e0QkbuRaEDc"
+},
+{
+"k": "Teaser",
+"n": "Teaser Trailer",
+"v": "omcxaMEGha0"
+},
+{
+"k": "Teaser",
+"n": "The Empire Strikes Back 1980 TV trailer #2",
+"v": "RtqDPxErX8Q"
+},
+{
+"k": "Teaser",
+"n": "The Empire Strikes Back 1981 re-release TV trailer",
+"v": "53giwyPSDnM"
+},
+{
+"k": "Teaser",
+"n": "The Empire Strikes Back 1981 re-release TV trailer #2",
+"v": "KwYa7UpoWtM"
 }
 ]
 },
@@ -63504,6 +66303,21 @@ null
 }
 ]
 },
+"vids:199": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Star Trek VIII: First Contact - Trailer",
+"v": "YQ1eiEvefKI"
+},
+{
+"k": "Trailer",
+"n": "Star Trek: First Contact (1996) Original Trailer [FHD]",
+"v": "NEz4Guub9_U"
+}
+]
+},
 "vids:19908": {
 "at": "2026-12-05",
 "v": [
@@ -63561,6 +66375,16 @@ null
 "k": "Featurette",
 "n": "500 DAYS OF SUMMER:  Joe & Zooey on Los Angeles",
 "v": "4Ef9t0b1M5E"
+}
+]
+},
+"vids:199575": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "QaoF6byFQFU"
 }
 ]
 },
@@ -63624,6 +66448,41 @@ null
 }
 ]
 },
+"vids:2011": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official US Trailer [Subtitled]",
+"v": "3PXHeKuBzPY"
+},
+{
+"k": "Trailer",
+"n": "UK Trailer [Dubbed]",
+"v": "NZ22VyjJ6n8"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer [Dubbed]",
+"v": "pr-ffssDVgI"
+},
+{
+"k": "Featurette",
+"n": "STUDIOCANAL PRESENTS: THE PODCAST - Persepolis",
+"v": "5uaYtMb0lvs"
+},
+{
+"k": "Clip",
+"n": "From Girl To Woman",
+"v": "2zncsnYFGGQ"
+},
+{
+"k": "Clip",
+"n": "Dress Code Clip",
+"v": "lKGJyCy3dW4"
+}
+]
+},
 "vids:20126": {
 "at": "2026-12-05",
 "v": [
@@ -63666,6 +66525,21 @@ null
 "k": "Featurette",
 "n": "The Arrow Video Story",
 "v": "fJruKVnmKTY"
+}
+]
+},
+"vids:20246": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Trailer for The Stranger",
+"v": "ZbiLI6gfAiw"
+},
+{
+"k": "Featurette",
+"n": "Joe Dante on The Stranger",
+"v": "LV6skmsgSaI"
 }
 ]
 },
@@ -63779,6 +66653,26 @@ null
 }
 ]
 },
+"vids:203819": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Tracks (2014) Official Trailer",
+"v": "RyDCfuYTX_U"
+},
+{
+"k": "Trailer",
+"n": "Official UK Trailer",
+"v": "LnlT8jjIY1U"
+},
+{
+"k": "Clip",
+"n": "LFF (2013) Tracks CLIP - Mia Wasikowska Movie HD",
+"v": "HiEVQ4qb-cQ"
+}
+]
+},
 "vids:2039": {
 "at": "2026-12-05",
 "v": [
@@ -63876,6 +66770,26 @@ null
 "k": "Featurette",
 "n": "London Film Festival Premiere - Interviews",
 "v": "Cht3FF2P_1E"
+}
+]
+},
+"vids:2056": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "The Station Agent | Official Trailer (HD) - Peter Dinklage, Michelle W",
+"v": "031TV29V3e0"
+},
+{
+"k": "Clip",
+"n": "The Station Agent | 'Right of Way' (HD) - Peter Dinklage, Patricia Cla",
+"v": "7YPYq6INsFo"
+},
+{
+"k": "Clip",
+"n": "The Station Agent | 'Your Own Size' (HD) - Peter Dinklage, Patricia Cl",
+"v": "y9qD07tX8-E"
 }
 ]
 },
@@ -64134,6 +67048,21 @@ null
 }
 ]
 },
+"vids:21168": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "The Reflecting Skin (1990) | Trailer | Viggo Mortensen | Lindsay Dunca",
+"v": "rvmHOGhHBQM"
+},
+{
+"k": "Clip",
+"n": "Caught Spying | The Reflecting Skin",
+"v": "ey-xKo8jrzY"
+}
+]
+},
 "vids:2118": {
 "at": "2026-12-05",
 "v": [
@@ -64156,6 +67085,51 @@ null
 "k": "Featurette",
 "n": "\"L.A. Confidential\" winning Best Adapted Screenplay",
 "v": "j8decbkMhFU"
+}
+]
+},
+"vids:212778": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "5xlHJAEaf-s"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer #2",
+"v": "GO4gFillQOc"
+},
+{
+"k": "Teaser",
+"n": "Chef | \"Friday\" TV Spots | Open Road Films",
+"v": "vwHD6zLxtxk"
+},
+{
+"k": "Teaser",
+"n": "Chef (2014) - TV Spot",
+"v": "jbsebO_vdTY"
+},
+{
+"k": "Teaser",
+"n": "Chef - Trailer - NOW on Blu-ray, DVD & Digital HD",
+"v": "c0F-dzCw4NI"
+},
+{
+"k": "Featurette",
+"n": "Academy Conversations: Chef",
+"v": "9GKRRG7Lk_c"
+},
+{
+"k": "Clip",
+"n": "\"First Fridays Setup\"",
+"v": "SrTEoYEhhF8"
+},
+{
+"k": "Clip",
+"n": "\"I Can Pick Him Up\"",
+"v": "YQsEyzkBfCU"
 }
 ]
 },
@@ -64271,6 +67245,51 @@ null
 "k": "Clip",
 "n": "Two Days, One Night | Clip \"Laundry\" | Sundance Selects",
 "v": "mHdki3kzeBg"
+}
+]
+},
+"vids:222935": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "9ItBvH5J6ss"
+},
+{
+"k": "Trailer",
+"n": "Extended Trailer",
+"v": "C99rqP-lMjM"
+},
+{
+"k": "Trailer",
+"n": "Annotated Footnotes Trailer",
+"v": "3Ixw15DE-xY"
+},
+{
+"k": "Teaser",
+"n": "Teaser",
+"v": "BJl1ZPUMvhA"
+},
+{
+"k": "Teaser",
+"n": "The Night Before Our Stars",
+"v": "02PMLqiwYe0"
+},
+{
+"k": "Featurette",
+"n": "John Green | #TFIOS Hangout",
+"v": "IwuJ-sxsfeg"
+},
+{
+"k": "Featurette",
+"n": "#Amsterdam",
+"v": "PhVS1Ka1SVg"
+},
+{
+"k": "Featurette",
+"n": "Grouplove -- Let Me In | Official Music Video",
+"v": "CvqyxgZMDXI"
 }
 ]
 },
@@ -64484,6 +67503,51 @@ null
 }
 ]
 },
+"vids:2323": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Theatrical Trailer",
+"v": "-jUOGhUqGdk"
+},
+{
+"k": "Teaser",
+"n": "30th Anniversary Spot",
+"v": "7w-ucjRNatA"
+},
+{
+"k": "Featurette",
+"n": "Ray Liotta On FIELD OF DREAMS",
+"v": "-GThmRCFe2M"
+},
+{
+"k": "Featurette",
+"n": "James Earl Jones on FIELD OF DREAMS | AFI Movie Club",
+"v": "r7835oesBLo"
+},
+{
+"k": "Featurette",
+"n": "Bob Costas Introduces FIELD OF DREAMS | AFI Movie Club",
+"v": "sgAZNjODDO8"
+},
+{
+"k": "Featurette",
+"n": "Billy Crystal On FIELD OF DREAMS",
+"v": "rLp4xIYyIDU"
+},
+{
+"k": "Clip",
+"n": "\"If You Build It, He Will Come\"",
+"v": "NOPTByHw5RA"
+},
+{
+"k": "Clip",
+"n": "The First Game",
+"v": "MELFuYpwsts"
+}
+]
+},
 "vids:235": {
 "at": "2026-12-05",
 "v": [
@@ -64591,6 +67655,101 @@ null
 "k": "Clip",
 "n": "Dragged Out of Bed by a Demon - Full Scene",
 "v": "wIQKIAomUuc"
+}
+]
+},
+"vids:2383": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "1988 The Bear Official Trailer 1 TriStar Pictures",
+"v": "S0tX2wKi6O0"
+},
+{
+"k": "Featurette",
+"n": "CTV Special Movie bumper The Bear 1992",
+"v": "E6N3Ow-DLWY"
+}
+]
+},
+"vids:239": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "4K Restoration Official Trailer",
+"v": "vvgWJ4VRwrg"
+},
+{
+"k": "Trailer",
+"n": "Trailer",
+"v": "97TYs2YXbJw"
+},
+{
+"k": "Featurette",
+"n": "Tony Curtis On SOME LIKE IT HOT",
+"v": "11KNazI7DuI"
+},
+{
+"k": "Featurette",
+"n": "Some Like It Hot and Ben-Hur Win Costume Design: 1960 Oscars",
+"v": "uyhGiyKVQZ0"
+},
+{
+"k": "Featurette",
+"n": "Helen Mirren & Taylor Hackford Announce SOME LIKE IT HOT for AFI Movie",
+"v": "vV4JAR5ioWw"
+},
+{
+"k": "Featurette",
+"n": "Jack Lemmon on making SOME LIKE IT HOT",
+"v": "7UX5l9xH8kY"
+},
+{
+"k": "Featurette",
+"n": "Billy Wilder on SOME LIKE IT HOT",
+"v": "-lU5JRHA1Og"
+},
+{
+"k": "Featurette",
+"n": "Reuniting Marilyn Monroe\u2019s \u2018Some Like It Hot\u2019 Dresses",
+"v": "8q3R_Uptj_c"
+}
+]
+},
+"vids:240": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Trailer",
+"v": "9O1Iy9od7-A"
+},
+{
+"k": "Trailer",
+"n": "50th Anniversary Franchise Trailer",
+"v": "7pfqivkYUlE"
+},
+{
+"k": "Featurette",
+"n": "Al Pacino & Robert De Niro Praise Francis Ford Coppola: \"You Changed M",
+"v": "F1b6iSedYgQ"
+},
+{
+"k": "Featurette",
+"n": "Quentin Tarantino on The Godfather Part II",
+"v": "XsB5DCfmHeM"
+},
+{
+"k": "Clip",
+"n": "\"I Know It Was You, Fredo\" - Full Scene",
+"v": "qEtuz1ktxeA"
+},
+{
+"k": "Clip",
+"n": "The Sit-Down: Vito\u2019s First Power Move (Subtitled)",
+"v": "FUqe7Hviii4"
 }
 ]
 },
@@ -64969,6 +68128,46 @@ null
 }
 ]
 },
+"vids:247": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "c0Odg-GY40w"
+},
+{
+"k": "Featurette",
+"n": "Three Reasons: The Killing",
+"v": "3mgmyuYcCUE"
+},
+{
+"k": "Featurette",
+"n": "Michael Lehmann on THE KILLING",
+"v": "AQGFXUvPM_k"
+},
+{
+"k": "Clip",
+"n": "Planning The Heist",
+"v": "-aQVBY_OELg"
+},
+{
+"k": "Clip",
+"n": "Bar Fight Scene",
+"v": "DliqKK9ic-U"
+},
+{
+"k": "Clip",
+"n": "Racetrack Robbery Scene",
+"v": "6yHQlP-OwgQ"
+},
+{
+"k": "Clip",
+"n": "Planning the Heist",
+"v": "ZSdPVK4jbns"
+}
+]
+},
 "vids:24739": {
 "at": "2026-12-05",
 "v": [
@@ -65034,6 +68233,51 @@ null
 }
 ]
 },
+"vids:249688": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "9Jl6qBNfQC4"
+},
+{
+"k": "Featurette",
+"n": "The Art of the Interview",
+"v": "53_kChaacXk"
+},
+{
+"k": "Featurette",
+"n": "Academy Conversations: The End of the Tour",
+"v": "1968z5I_wGA"
+},
+{
+"k": "Featurette",
+"n": "Danny Elfman",
+"v": "Kj79LrVzrEM"
+},
+{
+"k": "Featurette",
+"n": "The Origins",
+"v": "vz3ViSC-IIU"
+},
+{
+"k": "Featurette",
+"n": "AFS Presents: THE END OF THE TOUR Q&A with James Ponsoldt and Heather ",
+"v": "kTlNo82po2E"
+},
+{
+"k": "Featurette",
+"n": "Characters",
+"v": "1ERiXvVnHDU"
+},
+{
+"k": "Featurette",
+"n": "Adaptation",
+"v": "0FlWOfWZdzY"
+}
+]
+},
 "vids:2501": {
 "at": "2026-12-05",
 "v": [
@@ -65056,6 +68300,86 @@ null
 "k": "Clip",
 "n": "Bourne vs. Sniper",
 "v": "4Wy3EHus2W4"
+}
+]
+},
+"vids:2502": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "The Bourne Supremacy - Trailer",
+"v": "ofMkaGkyAPw"
+},
+{
+"k": "Trailer",
+"n": "The Bourne Supremacy (2004) Teaser (VHS Capture)",
+"v": "zsrdBGr8NIk"
+},
+{
+"k": "Clip",
+"n": "Bourne Fights Jarda - Extended Preview",
+"v": "11b_7sy9dZM"
+},
+{
+"k": "Clip",
+"n": "Jason Bourne's Hotel Escape",
+"v": "g5O4YfV63u8"
+},
+{
+"k": "Clip",
+"n": "Jason Bourne Fights his Former CIA Associate",
+"v": "PnYvsDzAHtA"
+}
+]
+},
+"vids:2503": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Trailer #1",
+"v": "ZT2ZxjUjSo0"
+},
+{
+"k": "Trailer",
+"n": "Trailer #2",
+"v": "ohkW_xbPl9A"
+},
+{
+"k": "Clip",
+"n": "The Chase is On - Extended Preview",
+"v": "Rg7tPYNkK5Q"
+},
+{
+"k": "Clip",
+"n": "Jumping from buildings - Movie Clip",
+"v": "uGBB27R2DLI"
+},
+{
+"k": "Clip",
+"n": "It's Jason Bourne",
+"v": "5R6bBNnZgDE"
+},
+{
+"k": "Clip",
+"n": "Matt Damon Escapes Near Death - Extended Preview",
+"v": "QgYvZ82aLdU"
+}
+]
+},
+"vids:250538": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "XvvaesOIIVY"
+},
+{
+"k": "Teaser",
+"n": "Official Teaser",
+"v": "kgiOichWBJU"
 }
 ]
 },
@@ -65116,6 +68440,61 @@ null
 "k": "Featurette",
 "n": "Oompa Loompas Take Manhattan!",
 "v": "HHHsPMcAFlw"
+}
+]
+},
+"vids:252512": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Teaser Trailer",
+"v": "NRUcm9Qw9io"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "lNEKFG0eAKE"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer 2",
+"v": "LfFGwbr0AKI"
+},
+{
+"k": "Teaser",
+"n": "While We're Young - TV Spot (2015)",
+"v": "3p5h9k_BUgY"
+},
+{
+"k": "Teaser",
+"n": "While We're Young - TV Spot",
+"v": "13XrUBQvo0M"
+},
+{
+"k": "Featurette",
+"n": "While We're Young - Noah Baumbach Interview",
+"v": "nHAwdpZLDIs"
+},
+{
+"k": "Featurette",
+"n": "While We're Young - Ben Stiller interview - In cinemas April 3",
+"v": "nBn_ECUDUXg"
+},
+{
+"k": "Featurette",
+"n": "Noah Baumbach Q&A",
+"v": "8sXpJ0Dog4I"
+}
+]
+},
+"vids:25284": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "The Last Seduction (1994) ORIGINAL TRAILER [HD 1080p]",
+"v": "wBAZQ029TBQ"
 }
 ]
 },
@@ -65254,6 +68633,51 @@ null
 }
 ]
 },
+"vids:258230": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "A MONSTER CALLS - TEASER TRAILER [HD]",
+"v": "uW_GNKVuZ1c"
+},
+{
+"k": "Trailer",
+"n": "A MONSTER CALLS - OFFICIAL UK TEASER TRAILER 2 [HD]",
+"v": "oaGOEUVl-U8"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "WMgm20Di9Wg"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "8q-7trUd8Vw"
+},
+{
+"k": "Behind the Scenes",
+"n": "'Making of A Monster Calls' Featurette",
+"v": "R6Xg_zl7Jhw"
+},
+{
+"k": "Behind the Scenes",
+"n": "'The Story Behind the Story' Featurette",
+"v": "R28irt57Uq8"
+},
+{
+"k": "Behind the Scenes",
+"n": "'Creating a Monster' Featurette",
+"v": "1E-bYpOT1po"
+},
+{
+"k": "Clip",
+"n": "The Monster Shows Up",
+"v": "TPOB-j7kh1M"
+}
+]
+},
 "vids:258480": {
 "at": "2026-12-05",
 "v": [
@@ -65341,6 +68765,41 @@ null
 "k": "Behind the Scenes",
 "n": "Creatures: Occamy",
 "v": "DM7lOtwH4yM"
+}
+]
+},
+"vids:25983": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official HD Trailer",
+"v": "z9vJF61_NLU"
+},
+{
+"k": "Trailer",
+"n": "The House of the Devil (2009) Official Trailer",
+"v": "qNvSIzYJcCQ"
+},
+{
+"k": "Featurette",
+"n": "Featurette",
+"v": "IukolWJK6Zw"
+}
+]
+},
+"vids:260": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Three Reasons: The 39 Steps",
+"v": "EjPwRiJ1Yxw"
+},
+{
+"k": "Teaser",
+"n": "The 39 Steps (1935)  - Alfred Hitchcock - Trailer",
+"v": "hUIL0Z1c9bc"
 }
 ]
 },
@@ -65536,6 +68995,51 @@ null
 "k": "Trailer",
 "n": "Virunga Movie - Official Trailer",
 "v": "PUFCtFtV3mE"
+}
+]
+},
+"vids:2640": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Trailer",
+"v": "7EsMeYlzwCU"
+},
+{
+"k": "Trailer",
+"n": "Early \"Lethal Attraction\" Trailer",
+"v": "4Z87JRcieIE"
+},
+{
+"k": "Trailer",
+"n": "30th Anniversary Restoration Trailer",
+"v": "eiiZLsUqmQ8"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "WE3_uwJC4NQ"
+},
+{
+"k": "Featurette",
+"n": "In conversation with... Heathers director Michael Lehmann and actor Li",
+"v": "dGN2y4Fc_8U"
+},
+{
+"k": "Featurette",
+"n": "The Arrow Video Story",
+"v": "Rc-nfjM4oK4"
+},
+{
+"k": "Featurette",
+"n": "Q&A with Michael Lehmann and Lisanne Falk",
+"v": "rKTBi-qg9Fc"
+},
+{
+"k": "Featurette",
+"n": "Mark Kermode reviews Heathers (1989) | BFI Player",
+"v": "zvLQfCbAuJc"
 }
 ]
 },
@@ -66664,6 +70168,31 @@ null
 }
 ]
 },
+"vids:287": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "qnWSvSrb1-I"
+},
+{
+"k": "Clip",
+"n": "Meet Crash Davis",
+"v": "golSHKBOMmo"
+},
+{
+"k": "Clip",
+"n": "Crash and Annie's Date",
+"v": "LwqEtY2VKxw"
+},
+{
+"k": "Clip",
+"n": "Pitching Lesson",
+"v": "24bOfsalEps"
+}
+]
+},
 "vids:287628": {
 "at": "2026-12-05",
 "v": [
@@ -66779,6 +70308,31 @@ null
 }
 ]
 },
+"vids:28942": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Trailer",
+"v": "m-8iJ1rsiKA"
+},
+{
+"k": "Featurette",
+"n": "Mark Kermode reviews The Brood (1979)",
+"v": "ZJTbFwMUt84"
+},
+{
+"k": "Featurette",
+"n": "Grady Hendrix on THE BROOD | Criterion Channel Spotlight",
+"v": "zNWoNSqO54I"
+},
+{
+"k": "Featurette",
+"n": "Bill Hader on David Cronenberg\u2019s THE BROOD | Adventures in Moviegoing",
+"v": "26mTvXfQQGQ"
+}
+]
+},
 "vids:290098": {
 "at": "2026-12-05",
 "v": [
@@ -66866,6 +70420,16 @@ null
 "k": "Featurette",
 "n": "The Nice Guys - UK Press Conference (Full Version)",
 "v": "LdOiBuBUFDA"
+}
+]
+},
+"vids:291264": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "The Family Fang Official Trailer #1 (2016) - Nicole Kidman, Jason Bate",
+"v": "J-jWH0tIrak"
 }
 ]
 },
@@ -67034,6 +70598,51 @@ null
 }
 ]
 },
+"vids:293660": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Red Band Trailer",
+"v": "FyKWUTwSYAs"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "ONHBaC-pfsk"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer 2",
+"v": "9vN6DHB6bJc"
+},
+{
+"k": "Teaser",
+"n": "Trailer Trailer",
+"v": "QPZHBjyUGhQ"
+},
+{
+"k": "Teaser",
+"n": "New TV Spot. Is that a helicarrier?",
+"v": "veFy7zZ12U8"
+},
+{
+"k": "Teaser",
+"n": "\ud83d\udc80\ud83d\udca9L TV Spot 2",
+"v": "egAcyNK8xb4"
+},
+{
+"k": "Teaser",
+"n": "Shameless Bachelor-bating TV Spot",
+"v": "uemknsiBeXA"
+},
+{
+"k": "Teaser",
+"n": "IMAX\u00ae TV Spot",
+"v": "UhyvJ2Ujdjc"
+}
+]
+},
 "vids:294016": {
 "at": "2026-12-05",
 "v": [
@@ -67079,6 +70688,16 @@ null
 }
 ]
 },
+"vids:294963": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "4KNWbfRDEv8"
+}
+]
+},
 "vids:295693": {
 "at": "2026-12-05",
 "v": [
@@ -67111,6 +70730,51 @@ null
 "k": "Clip",
 "n": "Everything Changed That Day - Extended Preview",
 "v": "Ppc5MrsMT8c"
+}
+]
+},
+"vids:295699": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "q58EeFx1R3c"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer 2",
+"v": "WyuCY_UT7KY"
+},
+{
+"k": "Trailer",
+"n": "Official UK Trailer 2",
+"v": "WeQvknh_fAk"
+},
+{
+"k": "Trailer",
+"n": "Trailer",
+"v": "-Hu41h3TAQk"
+},
+{
+"k": "Trailer",
+"n": "Red Band Trailer",
+"v": "8WAulKwKHbY"
+},
+{
+"k": "Teaser",
+"n": "\"Tomato Review\" TV Spot",
+"v": "XAIaVFyOUR4"
+},
+{
+"k": "Teaser",
+"n": "\"Cruise Back Review\" TV Spot",
+"v": "ys9nT358LDA"
+},
+{
+"k": "Teaser",
+"n": "\"And Then Some\" TV Spot",
+"v": "0qgGqtxCy-g"
 }
 ]
 },
@@ -67491,6 +71155,16 @@ null
 "k": "Trailer",
 "n": "Boogaloo & Graham film Trailer: Curacao IFFR 2016",
 "v": "Y-2RLPWYvFc"
+}
+]
+},
+"vids:3084": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Wuthering Heights Official Trailer #1 - David Niven Movie (1939) HD",
+"v": "XmuMd4FnnYo"
 }
 ]
 },
@@ -68329,6 +72003,21 @@ null
 }
 ]
 },
+"vids:323929": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "wnX_lLuENfI"
+},
+{
+"k": "Featurette",
+"n": "Krisha wins the John Cassavetes Award at the 2016 Film Independent Spi",
+"v": "oUNa2V6Y4lI"
+}
+]
+},
 "vids:324552": {
 "at": "2026-12-05",
 "v": [
@@ -68734,6 +72423,26 @@ null
 }
 ]
 },
+"vids:333352": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Eye in the Sky Official North American Trailer (2015) - Aaron Paul, He",
+"v": "hOqeoj669xg"
+},
+{
+"k": "Trailer",
+"n": "Eye in the Sky Official Trailer (2016) - Helen Mirren, Aaron Paul, Ala",
+"v": "jGOdNUGLfRI"
+},
+{
+"k": "Bloopers",
+"n": "[Broken link] EYE IN THE SKY - INTERNATIONAL TRAILER [HD]",
+"v": "-dzQqRXq7U0"
+}
+]
+},
 "vids:333371": {
 "at": "2026-12-05",
 "v": [
@@ -68866,6 +72575,91 @@ null
 "k": "Featurette",
 "n": "Lion: Nicole Kidman and Dev Patel reunite for LFF premiere of family d",
 "v": "fxP66s2kFy8"
+}
+]
+},
+"vids:335": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Trailer",
+"v": "Yw-Av9BpC-w"
+},
+{
+"k": "Featurette",
+"n": "John Landis on Once Upon a Time in the West",
+"v": "Ar3sHQB_rbU"
+},
+{
+"k": "Clip",
+"n": "Epic Final Duel",
+"v": "CPuHpKxo0A0"
+}
+]
+},
+"vids:33518": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "4_f3-h4tGFQ"
+},
+{
+"k": "Featurette",
+"n": "Bonus Clip: Bryan Cranston Talks Assisting On Special Effects",
+"v": "LBVuq6hTAWg"
+},
+{
+"k": "Featurette",
+"n": "Karyn Kusama on ALLIGATOR",
+"v": "1qGbN_QzgbI"
+}
+]
+},
+"vids:335796": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Ouija: Origin of Evil - Official Trailer (HD)",
+"v": "MJIcZGEjjwo"
+},
+{
+"k": "Trailer",
+"n": "Ouija: Origin of Evil Trailer 1 (Universal Pictures)",
+"v": "nDyOftZyVeA"
+},
+{
+"k": "Trailer",
+"n": "Ouija: Origin of Evil - Trailer 2 (HD)",
+"v": "uVXGLbhozK8"
+},
+{
+"k": "Teaser",
+"n": "Ouija: Origin of Evil - In Theaters October 21 (TV Spot 2) (HD)",
+"v": "Rg13uQrIG08"
+},
+{
+"k": "Teaser",
+"n": "Ouija: Origin of Evil - In Theaters October 21 (TV Spot 4) (HD)",
+"v": "xGe-06MxlhQ"
+},
+{
+"k": "Featurette",
+"n": "Ouija: Origin of Evil - Playlist Live Prank (HD)",
+"v": "_Dhn-v51oOE"
+},
+{
+"k": "Featurette",
+"n": "Ouija: Origin Of Evil - The Family - Own it Now on Digital HD & 1/17 o",
+"v": "dJmrn0Qlgg8"
+},
+{
+"k": "Clip",
+"n": "Ouija: Origin of Evil | Slingshot Prank Gone Wrong | Own it Now on Dig",
+"v": "wHr6hdx_0V4"
 }
 ]
 },
@@ -69184,6 +72978,51 @@ null
 }
 ]
 },
+"vids:339405": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "grpEVD0TU8U"
+},
+{
+"k": "Trailer",
+"n": "UK Trailer",
+"v": "Nwo_V3SiQHY"
+},
+{
+"k": "Teaser",
+"n": "UK Promo",
+"v": "ikt1Mjcn6eo"
+},
+{
+"k": "Featurette",
+"n": "Meet the Artist '16: Antonio Campos",
+"v": "wSdwQFcuvaI"
+},
+{
+"k": "Clip",
+"n": "\"Fresh flowers\"",
+"v": "9wW364Mln44"
+},
+{
+"k": "Clip",
+"n": "\u201cSorry to interrupt\u201d",
+"v": "TwKzLEiVBVM"
+},
+{
+"k": "Clip",
+"n": "\u201cYou do weather\u201d",
+"v": "jxyKCkPVSHQ"
+},
+{
+"k": "Clip",
+"n": "\u201cLevel with me\u201d",
+"v": "1u-oud8QwYE"
+}
+]
+},
 "vids:339877": {
 "at": "2026-12-05",
 "v": [
@@ -69271,6 +73110,51 @@ null
 "k": "Featurette",
 "n": "Colossal's Anne Hathaway and Jason Sudekis: Their Superpowers (WonderC",
 "v": "nzizFwUyPtk"
+}
+]
+},
+"vids:340485": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "y1SpWZm1PLc"
+},
+{
+"k": "Featurette",
+"n": "Rebel Youth",
+"v": "-z6wu0ug398"
+},
+{
+"k": "Featurette",
+"n": "On the Road",
+"v": "4NfHs2IJmVc"
+},
+{
+"k": "Clip",
+"n": "Krystal's Motel",
+"v": "JiXkJnzygKU"
+},
+{
+"k": "Clip",
+"n": "We Found Love",
+"v": "vo6BVhjt7ao"
+},
+{
+"k": "Clip",
+"n": "Nighttime",
+"v": "RQ5SU2c3XKo"
+},
+{
+"k": "Clip",
+"n": "Dream Baby Dream",
+"v": "BObWZaagnio"
+},
+{
+"k": "Clip",
+"n": "Jake's Five Steps",
+"v": "0IIbfK9Cz0g"
 }
 ]
 },
@@ -69663,6 +73547,21 @@ null
 }
 ]
 },
+"vids:35": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "#TBT Trailer",
+"v": "XPG0MqIcby8"
+},
+{
+"k": "Trailer",
+"n": "The Simpsons Movie (2007) Trailer #1 | Dan Castellaneta, Julie Kavner,",
+"v": "HVDieI6Dp2s"
+}
+]
+},
 "vids:351339": {
 "at": "2026-12-05",
 "v": [
@@ -69750,6 +73649,16 @@ null
 "k": "Trailer",
 "n": "Winter On Fire: Ukraine's Fight for Freedom | Trailer [HD] | Netflix",
 "v": "RibAQHeDia8"
+}
+]
+},
+"vids:35552": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Adele Blanc-Sec (Trailer with English subtitles)",
+"v": "a6djPGS3RCA"
 }
 ]
 },
@@ -69940,6 +73849,51 @@ null
 "k": "Teaser",
 "n": "Streaming December 22",
 "v": "dN0p_CcTif0"
+}
+]
+},
+"vids:363088": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "8_rTIAOohas"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer #2",
+"v": "UUkn-enk2RU"
+},
+{
+"k": "Teaser",
+"n": "Now you see her, now you don't.",
+"v": "XxRXimrUhd0"
+},
+{
+"k": "Featurette",
+"n": "\u201cIt\u2019s Takes Two\u201d Featurette",
+"v": "V-WgObMS-fA"
+},
+{
+"k": "Featurette",
+"n": "Who is The Wasp? Featurette",
+"v": "tn9uHjqeqFQ"
+},
+{
+"k": "Featurette",
+"n": "\u201cPowers\u201d Featurette",
+"v": "BnZVmKOQY4w"
+},
+{
+"k": "Clip",
+"n": "\"Scenic Tour\" Film Clip",
+"v": "LCtZYio-5kA"
+},
+{
+"k": "Clip",
+"n": "Ghost Car Chase Scene - Official Clip",
+"v": "lTt9QB2oWww"
 }
 ]
 },
@@ -70148,6 +74102,41 @@ null
 "k": "Teaser",
 "n": "NBA All-Star Game TV Spot",
 "v": "uI13bxfdrMc"
+}
+]
+},
+"vids:37135": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Tarzan (1999) Promo 2 (VHS Capture)",
+"v": "eO4VQKz6_eo"
+},
+{
+"k": "Trailer",
+"n": "Tarzan - Sneak Peek #1 (February 2, 1999)",
+"v": "LEH4AmQ8J1U"
+},
+{
+"k": "Trailer",
+"n": "Tarzan - Trailer #3",
+"v": "hjadsNwxJAc"
+},
+{
+"k": "Trailer",
+"n": "Tarzan - Trailer #2",
+"v": "FV9GYz1g4GY"
+},
+{
+"k": "Trailer",
+"n": "Tarzan - 2005 Special Edition DVD Trailer",
+"v": "OAw3mojccj4"
+},
+{
+"k": "Trailer",
+"n": "Tarzan - Theatrical Trailer #1 (35mm 4K)",
+"v": "JYOMf4SS2oA"
 }
 ]
 },
@@ -70396,6 +74385,41 @@ null
 }
 ]
 },
+"vids:37686": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Trailer",
+"v": "US1E9i6BpUw"
+},
+{
+"k": "Teaser",
+"n": "IMAX\u00ae TV Spot",
+"v": "YhG-o0yBjnk"
+},
+{
+"k": "Teaser",
+"n": "Teaser Trailer",
+"v": "AQiid5Vffwk"
+},
+{
+"k": "Featurette",
+"n": "J.J. Abrams and the Super 8 boys interview",
+"v": "AuAAlmoh2ks"
+},
+{
+"k": "Behind the Scenes",
+"n": "Super 8 Score: Behind The Scenes with Michael Giacchino, J.J. Abrams a",
+"v": "TvWywyLDnNs"
+},
+{
+"k": "Clip",
+"n": "The Creature Abducts Alice",
+"v": "CroeZS17vdY"
+}
+]
+},
 "vids:376867": {
 "at": "2026-12-05",
 "v": [
@@ -70496,6 +74520,26 @@ null
 }
 ]
 },
+"vids:37735": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Trailer",
+"v": "KNbPnqyvItk"
+},
+{
+"k": "Clip",
+"n": "Woodchuck Todd Does His Best to Rally the Crowd During a School Assemb",
+"v": "kH_FL5Gy7F8"
+},
+{
+"k": "Clip",
+"n": "Olive's Four Letter Word",
+"v": "YZRubc483WY"
+}
+]
+},
 "vids:37799": {
 "at": "2026-12-05",
 "v": [
@@ -70578,6 +74622,51 @@ null
 "k": "Clip",
 "n": "How Many Toothpicks?",
 "v": "10t45xhMzb0"
+}
+]
+},
+"vids:383498": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "The Trailer",
+"v": "D86RtevtfrA"
+},
+{
+"k": "Trailer",
+"n": "The Final Trailer",
+"v": "20bpjtCbCz0"
+},
+{
+"k": "Teaser",
+"n": "\u201cWet on Wet\u201d Teaser",
+"v": "2-5Wv9UGkN8"
+},
+{
+"k": "Teaser",
+"n": "Deadpool, Meet Cable",
+"v": "xZNBFcwd7zc"
+},
+{
+"k": "Teaser",
+"n": "Crew TV Spot",
+"v": "8FB5hN5r-Ek"
+},
+{
+"k": "Teaser",
+"n": "IMAX\u00ae Exclusive TV Spot",
+"v": "kAhjqDbKYdQ"
+},
+{
+"k": "Teaser",
+"n": "\"Super Duper Cut with 15 Minutes of Unrated Goodies\" TV Commercial",
+"v": "UdPzLVb1YP8"
+},
+{
+"k": "Teaser",
+"n": "Feels Like Your First Time\" TV Commercial",
+"v": "ONNVGc-xb7s"
 }
 ]
 },
@@ -71335,6 +75424,16 @@ null
 }
 ]
 },
+"vids:402298": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "Gfyw7Uz8_2A"
+}
+]
+},
 "vids:402431": {
 "at": "2026-12-05",
 "v": [
@@ -71561,6 +75660,51 @@ null
 "k": "Clip",
 "n": "Clip",
 "v": "wr2V6pP1wzw"
+}
+]
+},
+"vids:408": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Snow White and the Seven Dwarfs   -  Walt Disney Signature Collection ",
+"v": "c0eabSzK0ns"
+},
+{
+"k": "Trailer",
+"n": "Snow White and the Seven Dwarfs (1937) Trailer #1 | Movieclips Classic",
+"v": "5fzZFQBXSLM"
+},
+{
+"k": "Trailer",
+"n": "Snow White and the Seven Dwarfs (1937) Theatrical Trailer",
+"v": "izCoV95eM3c"
+},
+{
+"k": "Trailer",
+"n": "Snow White and the Seven Dwarfs (1937) 1944 Re-Release Trailer",
+"v": "Td5x-3qcKT0"
+},
+{
+"k": "Trailer",
+"n": "Snow White and the Seven Dwarfs (1937) 1958 Re-Release Trailer",
+"v": "XdfCQMHh5GE"
+},
+{
+"k": "Trailer",
+"n": "Snow White and the Seven Dwarfs (1937) 1967 Re-Release Trailer",
+"v": "SvuBB_zYpz4"
+},
+{
+"k": "Trailer",
+"n": "Snow White and the Seven Dwarfs (1937) 1987 Re-Release Trailer",
+"v": "4h04eMu24eU"
+},
+{
+"k": "Trailer",
+"n": "Snow White and the Seven Dwarfs (1937) 1993 Re-Release Trailer",
+"v": "kLfNrd3dUc8"
 }
 ]
 },
@@ -71844,6 +75988,96 @@ null
 }
 ]
 },
+"vids:417812": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "OoJpVQTY_t4"
+},
+{
+"k": "Teaser",
+"n": "Official Teaser",
+"v": "WemDKlmMAIs"
+},
+{
+"k": "Teaser",
+"n": ":60 Second Trailer",
+"v": "So8R1GfCtJo"
+},
+{
+"k": "Teaser",
+"n": "Carey Mulligan - TV Spot",
+"v": "-5eeBrmkWwU"
+},
+{
+"k": "Teaser",
+"n": "Jake Gyllenhaal - TV Spot",
+"v": "LczUzlu5u20"
+},
+{
+"k": "Featurette",
+"n": "U.S. Dramatic Competition: Wildlife",
+"v": "8yFxapmKLdM"
+},
+{
+"k": "Featurette",
+"n": "TIFF 2018 Cast and Crew Q&A",
+"v": "5jVDdFZxAEg"
+},
+{
+"k": "Featurette",
+"n": "Carey Mulligan x Paul Dano",
+"v": "sWCCcMGQJLU"
+}
+]
+},
+"vids:417859": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "Znuq-daWfLE"
+},
+{
+"k": "Teaser",
+"n": "Teaser Trailer",
+"v": "JcxL43SircA"
+},
+{
+"k": "Clip",
+"n": "The Ultimate Dance Battle - Extended Preview",
+"v": "90vA2sfstRU"
+},
+{
+"k": "Clip",
+"n": "The Dance Fight - Extended Preview",
+"v": "sttC3fAXsyE"
+}
+]
+},
+"vids:4192": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Death on the Nile 1974 trailer",
+"v": "_zEfPyO14J4"
+},
+{
+"k": "Clip",
+"n": "DEATH ON THE NILE - 'Set Sail' Film Clip - Agatha Christie Hercule Poi",
+"v": "eW6DslVaG_s"
+},
+{
+"k": "Clip",
+"n": "Agatha Christie's DEATH ON THE NILE - Tango Film Clip - Hercule Poirot",
+"v": "rDh1vt5kRTY"
+}
+]
+},
 "vids:419704": {
 "at": "2026-12-05",
 "v": [
@@ -71994,6 +76228,21 @@ null
 }
 ]
 },
+"vids:42160": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Transmission Trailer",
+"v": "YLpgCcoixlY"
+},
+{
+"k": "Trailer",
+"n": "The Stunt Man (1980) ORIGINAL TRAILER [HD 1080p]",
+"v": "Xov9tGwLgJM"
+}
+]
+},
 "vids:422803": {
 "at": "2026-12-05",
 "v": [
@@ -72011,6 +76260,16 @@ null
 "k": "Trailer",
 "n": "A SHAUN THE SHEEP: THE MOVIE: FARMAGEDDON - Official Trailer 2 - From ",
 "v": "aRVEm-yrm-k"
+}
+]
+},
+"vids:423": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "4K Restoration Trailer",
+"v": "og9hFxxdSOg"
 }
 ]
 },
@@ -72056,6 +76315,51 @@ null
 "k": "Clip",
 "n": "\u2018Sequels Suck\u2019",
 "v": "HqEJSCBvJr4"
+}
+]
+},
+"vids:423333": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "oU56Ns1nXsE"
+},
+{
+"k": "Trailer",
+"n": "Official Australian Trailer",
+"v": "WgvsfKhGdgI"
+},
+{
+"k": "Featurette",
+"n": "Featurette",
+"v": "d4zCKHQM1YU"
+},
+{
+"k": "Featurette",
+"n": "Fran Kranz (and Ann Dowd!) on his directorial debut MASS",
+"v": "DRZK0eiMNjY"
+},
+{
+"k": "Featurette",
+"n": "MASS Q&A with Ann Dowd",
+"v": "SxBuWGzEdcU"
+},
+{
+"k": "Featurette",
+"n": "Why Ann Dowd\u2019s new movie Mass almost felt like a play | Tea with BAFTA",
+"v": "5k5b9rseFZg"
+},
+{
+"k": "Featurette",
+"n": "Director to Director - Laurel Parmet x Fran Kranz | Bleecker Street",
+"v": "4qLlVJXci_8"
+},
+{
+"k": "Clip",
+"n": "Your Son",
+"v": "1voOGZUxNYw"
 }
 ]
 },
@@ -72709,6 +77013,16 @@ null
 }
 ]
 },
+"vids:436274": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Teaser",
+"n": "Official Teaser Trailer",
+"v": "ZCTATu1xYCA"
+}
+]
+},
 "vids:437342": {
 "at": "2026-12-05",
 "v": [
@@ -72891,6 +77205,16 @@ null
 "k": "Featurette",
 "n": "Wolfwalkers is the winner of the Feature Film category | BAFTA Childre",
 "v": "7b5o-6RAq0k"
+}
+]
+},
+"vids:441183": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "nWkAtNpSIrY"
 }
 ]
 },
@@ -73114,6 +77438,21 @@ null
 }
 ]
 },
+"vids:454294": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "The Kid Who Would Be King | Official HD Trailer #1 | 2019",
+"v": "TADKiHYj6RE"
+},
+{
+"k": "Trailer",
+"n": "THE KID WHO WOULD BE KING | OFFICIAL HD TRAILER #3 |2019",
+"v": "Gy7BezfoXss"
+}
+]
+},
 "vids:455": {
 "at": "2026-12-05",
 "v": [
@@ -73141,6 +77480,51 @@ null
 "k": "Featurette",
 "n": "BEND IT LIKE BECKHAM \u2014 Gurinder Chadha shoots and scores | MUBI Podcas",
 "v": "vEFaLBvZkNs"
+}
+]
+},
+"vids:455207": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer 1",
+"v": "ZQ-YX-5bAs0"
+},
+{
+"k": "Featurette",
+"n": "In conversation with... Awkwafina and the cast of Crazy Rich Asians | ",
+"v": "j6YEEkullzU"
+},
+{
+"k": "Behind the Scenes",
+"n": "Crazy Rich Fashion",
+"v": "vcD8LDetI4k"
+},
+{
+"k": "Clip",
+"n": "Full Movie Preview",
+"v": "u2z2YGd-_WM"
+},
+{
+"k": "Clip",
+"n": "Rachel Visits the Young Mansion",
+"v": "PZVJMIrylQI"
+},
+{
+"k": "Clip",
+"n": "Unforgettable Proposal Scene",
+"v": "jisozyC0n_g"
+},
+{
+"k": "Clip",
+"n": "Rachel Reveals She Is Dating Nick",
+"v": "Q1xjVTCPW8o"
+},
+{
+"k": "Clip",
+"n": "Rachel Gets Shut Down",
+"v": "e_HMIV84b-U"
 }
 ]
 },
@@ -73231,6 +77615,71 @@ null
 "k": "Clip",
 "n": "Mary & Elizabeth's Secret Meeting",
 "v": "rOBx-aQcW18"
+}
+]
+},
+"vids:457955": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official UK Trailer",
+"v": "1NDCUS6W2oo"
+},
+{
+"k": "Trailer",
+"n": "Official US Trailer",
+"v": "hpFtHtdPgQY"
+},
+{
+"k": "Teaser",
+"n": "Teaser",
+"v": "0w7pTmiHLKE"
+}
+]
+},
+"vids:458156": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "M7XM597XO94"
+},
+{
+"k": "Trailer",
+"n": "New Trailer",
+"v": "pU8-7BX9uxs"
+},
+{
+"k": "Teaser",
+"n": "Official Trailer Tease",
+"v": "BrWJ9LG_occ"
+},
+{
+"k": "Teaser",
+"n": "\u201cHappy National Puppy Day\u201d",
+"v": "j6JEW_PQI58"
+},
+{
+"k": "Teaser",
+"n": "Official TV Spot \u201cIncredible\u201d",
+"v": "cAp5CI3uO4c"
+},
+{
+"k": "Teaser",
+"n": "TV Spot \u201cGuns\u201d",
+"v": "vap-hmFF5s4"
+},
+{
+"k": "Teaser",
+"n": "TV Spot \u201cBounty\u201d",
+"v": "BUG5U0MMaPg"
+},
+{
+"k": "Teaser",
+"n": "TV Spot \u201cWatching\u201d",
+"v": "UKhuXdIpoVQ"
 }
 ]
 },
@@ -73394,6 +77843,21 @@ null
 }
 ]
 },
+"vids:460885": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "rI054ow6KJk"
+},
+{
+"k": "Clip",
+"n": "Nicolas Cage Screaming",
+"v": "j0OzUGqClhs"
+}
+]
+},
 "vids:461303": {
 "at": "2026-12-05",
 "v": [
@@ -73401,6 +77865,36 @@ null
 "k": "Trailer",
 "n": "Negative Space -  trailer",
 "v": "W9HrvEbH0ic"
+}
+]
+},
+"vids:462": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Erin Brockovich (2000) Official Trailer - Steven Soderbergh, Julia Rob",
+"v": "jjqUUxIy_yk"
+},
+{
+"k": "Featurette",
+"n": "Julia Roberts Wins Best Actress | 73rd Oscars (2001)",
+"v": "ZV0YbYECU7A"
+},
+{
+"k": "Featurette",
+"n": "Katie Holmes announces ERIN BROCKOVICH for AFI Movie Club",
+"v": "BzXd_5yPn6U"
+},
+{
+"k": "Featurette",
+"n": "Erin Brockovich talks about the the film based on her life",
+"v": "4x7Nwr-kYco"
+},
+{
+"k": "Clip",
+"n": "Life Changing Settlement",
+"v": "RpuxO0EBa0o"
 }
 ]
 },
@@ -73799,6 +78293,86 @@ null
 }
 ]
 },
+"vids:4771": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Gone Baby Gone Trailer [HD]",
+"v": "itPTyd3DkEw"
+},
+{
+"k": "Featurette",
+"n": "Gone Baby Gone Interviews",
+"v": "o2OPEBi0d68"
+},
+{
+"k": "Clip",
+"n": "Gone Baby Gone (1/10) Movie CLIP - Tension at the Fillmore (2007) HD",
+"v": "uAgvdtpmXBk"
+},
+{
+"k": "Clip",
+"n": "Gone Baby Gone (3/10) Movie CLIP - Questioning Helene (2007) HD",
+"v": "ar5YGIFyEUY"
+},
+{
+"k": "Clip",
+"n": "Gone Baby Gone (4/10) Movie CLIP - Promise Me (2007) HD",
+"v": "jJ4zpJxcw4o"
+},
+{
+"k": "Clip",
+"n": "Gone Baby Gone (5/10) Movie CLIP - Big Cheese (2007) HD",
+"v": "8V2XD5XS9Ys"
+},
+{
+"k": "Clip",
+"n": "Gone Baby Gone (6/10) Movie CLIP - To Lose a Child (2007) HD",
+"v": "X-3TvjRKYPI"
+},
+{
+"k": "Clip",
+"n": "Gone Baby Gone (8/10) Movie CLIP - A Gruesome Discovery (2007) HD",
+"v": "-TWsZukTS4Q"
+}
+]
+},
+"vids:4808": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "NOT AVAILABLE",
+"v": "OpuGXAlvDZs"
+},
+{
+"k": "Trailer",
+"n": "Charade (1963) Official Trailer - Cary Grant, Audrey Hepburn Movie HD",
+"v": "C6T2Q4XO7uA"
+},
+{
+"k": "Trailer",
+"n": "CHARADE - by Stanley Donen",
+"v": "L8dnaIRz0mE"
+},
+{
+"k": "Teaser",
+"n": "Charade (1963) Trailer",
+"v": "ruwaGhI49kQ"
+},
+{
+"k": "Featurette",
+"n": "Larry Cohen on CHARADE",
+"v": "df2zfLNhg40"
+},
+{
+"k": "Clip",
+"n": "The Opening Scene",
+"v": "1IaUdCwtKzg"
+}
+]
+},
 "vids:48395": {
 "at": "2026-12-05",
 "v": [
@@ -73924,6 +78498,51 @@ null
 }
 ]
 },
+"vids:489925": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "y8lFgF_IjPw"
+},
+{
+"k": "Featurette",
+"n": "Academy Conversations: Eighth Grade",
+"v": "VJmunVzdvLY"
+},
+{
+"k": "Featurette",
+"n": "Eighth Grade Q&A with Elsie Fisher & Cast!",
+"v": "J74iWUKd2yU"
+},
+{
+"k": "Featurette",
+"n": "This is Eighth Grade",
+"v": "ygd19C2R_F4"
+},
+{
+"k": "Featurette",
+"n": "Inside Picturehouse 'In Focus'",
+"v": "eBsZjgr4au8"
+},
+{
+"k": "Featurette",
+"n": "Bo Burnham & Elsie Fisher on EIGHTH GRADE",
+"v": "UzRtgaKGopA"
+},
+{
+"k": "Behind the Scenes",
+"n": "\"Director Bo Burnham\"  Official Featurette",
+"v": "iQ_j8GSmcok"
+},
+{
+"k": "Clip",
+"n": "\"Different Generations\" Official Clip",
+"v": "u6CIhM5elhs"
+}
+]
+},
 "vids:489985": {
 "at": "2026-12-05",
 "v": [
@@ -74001,6 +78620,51 @@ null
 "k": "Featurette",
 "n": "Green Book - In Theaters Thanksgiving (What Is The Green Book Featuret",
 "v": "D1iiyUSjmaE"
+}
+]
+},
+"vids:49026": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Teaser Trailer",
+"v": "z5Humz3ONgk"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer #2",
+"v": "7gFwvozMHR4"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer #3",
+"v": "g8evyE9TuYk"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer #4",
+"v": "J9DlV9qwtF0"
+},
+{
+"k": "Trailer",
+"n": "Digital Trailer",
+"v": "FOOoe-cRTv0"
+},
+{
+"k": "Trailer",
+"n": "Official 4K Trailer",
+"v": "GAjBzu8ggi0"
+},
+{
+"k": "Featurette",
+"n": "Best of Bane",
+"v": "rAxJ5EFu2Co"
+},
+{
+"k": "Behind the Scenes",
+"n": "Game Day Destruction",
+"v": "_PKpC_TM_kc"
 }
 ]
 },
@@ -74094,6 +78758,46 @@ null
 }
 ]
 },
+"vids:49049": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer #1",
+"v": "JqqgrUna28w"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer #2",
+"v": "qv-6dNqqnMA"
+},
+{
+"k": "Trailer",
+"n": "ViaVision 4K Trailer",
+"v": "3Sp-2FvUNv0"
+},
+{
+"k": "Teaser",
+"n": "'Legendary' TV Spot",
+"v": "OvVWZkvUfwo"
+},
+{
+"k": "Teaser",
+"n": "'Judgement' TV Spot",
+"v": "WZvfAYdn4DA"
+},
+{
+"k": "Featurette",
+"n": "'Dredd' Featurette",
+"v": "S9ZH2RuvG7k"
+},
+{
+"k": "Clip",
+"n": "Clip",
+"v": "g8lMmRe6Z44"
+}
+]
+},
 "vids:490785": {
 "at": "2026-12-05",
 "v": [
@@ -74171,6 +78875,16 @@ null
 "k": "Teaser",
 "n": "UK 'Her Story' TV Spot",
 "v": "_sh2JDGyjz0"
+}
+]
+},
+"vids:491418": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Instant Family (2018) - Official Trailer - Paramount Pictures",
+"v": "IUfZq3DUd3Y"
 }
 ]
 },
@@ -74429,6 +79143,76 @@ null
 }
 ]
 },
+"vids:49444": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "FQ63rqSRrEI"
+},
+{
+"k": "Teaser",
+"n": "Official Teaser Trailer",
+"v": "TIA6KNfpRqs"
+},
+{
+"k": "Clip",
+"n": "Po Learns The Truth About His Origins - Extended Preview",
+"v": "GbMd3Op5NqY"
+},
+{
+"k": "Clip",
+"n": "Po Senses Danger",
+"v": "knzuc-Iq7W4"
+}
+]
+},
+"vids:49538": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "UrbHykKUfTM"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer 2",
+"v": "kyQKi5-k0UU"
+},
+{
+"k": "Trailer",
+"n": "Official International Trailer",
+"v": "XKF6J6kgs0s"
+},
+{
+"k": "Trailer",
+"n": "Banshee - Character Trailer",
+"v": "xmpii9XykfQ"
+},
+{
+"k": "Trailer",
+"n": "Beast - Character Trailer",
+"v": "Avjrp50GUGc"
+},
+{
+"k": "Trailer",
+"n": "Mystique - Character Trailer",
+"v": "gEKeakeDZs0"
+},
+{
+"k": "Trailer",
+"n": "Havok - Character Trailer",
+"v": "2BAYQD_j6Xc"
+},
+{
+"k": "Teaser",
+"n": "International Teaser",
+"v": "LPeeWHFjdz0"
+}
+]
+},
 "vids:496243": {
 "at": "2026-12-05",
 "v": [
@@ -74471,6 +79255,36 @@ null
 "k": "Teaser",
 "n": "No Plan",
 "v": "hvdSg09_GFM"
+}
+]
+},
+"vids:4964": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "HD Knocked Up trailer",
+"v": "K6oqO-xMERc"
+}
+]
+},
+"vids:497582": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "1d0Zf9sXlHk"
+},
+{
+"k": "Behind the Scenes",
+"n": "The VFX Behind the Enola Holmes Train Sequence - Behind the FX",
+"v": "v-pi-bYAWxo"
+},
+{
+"k": "Bloopers",
+"n": "Official Blooper Reel",
+"v": "1LQsf-GZDMg"
 }
 ]
 },
@@ -74886,6 +79700,21 @@ null
 "k": "Teaser",
 "n": "Time",
 "v": "UH0KeoB72zs"
+}
+]
+},
+"vids:506072": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official UK Trailer",
+"v": "gz3IHOTwZZg"
+},
+{
+"k": "Trailer",
+"n": "Prospect (2018) | Official Trailer",
+"v": "3Dapv4PsI7M"
 }
 ]
 },
@@ -75334,6 +80163,26 @@ null
 }
 ]
 },
+"vids:509598": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "MR. JONES - Official North American Trailer",
+"v": "wtWSyFNT9qY"
+}
+]
+},
+"vids:509635": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "NoP2mJiCzWQ"
+}
+]
+},
 "vids:510258": {
 "at": "2026-12-05",
 "v": [
@@ -75341,6 +80190,16 @@ null
 "k": "Trailer",
 "n": "End Game | Official Trailer [HD] | Netflix",
 "v": "FgJD6ksdkWY"
+}
+]
+},
+"vids:510388": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "s9hE-ErlCrs"
 }
 ]
 },
@@ -75474,6 +80333,16 @@ null
 }
 ]
 },
+"vids:51608": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "The Man From Nowhere Trailer - Official US Trailer [HD] starring Won B",
+"v": "38rPoGSr19U"
+}
+]
+},
 "vids:516486": {
 "at": "2026-12-05",
 "v": [
@@ -75491,6 +80360,51 @@ null
 "k": "Behind the Scenes",
 "n": "Inside Look: Battle of the Atlantic",
 "v": "zN2iULAs8Os"
+}
+]
+},
+"vids:516729": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "lKgitu25ZAg"
+},
+{
+"k": "Trailer",
+"n": "New Trailer",
+"v": "iE78Os20g4g"
+},
+{
+"k": "Trailer",
+"n": "Official US Trailer",
+"v": "NTvudSGfHRI"
+},
+{
+"k": "Trailer",
+"n": "International Trailer",
+"v": "xAVaoYfOCrU"
+},
+{
+"k": "Teaser",
+"n": "The first trailer arrives tomorrow!",
+"v": "t2_e49DFZ3U"
+},
+{
+"k": "Teaser",
+"n": "Watch the new trailer now",
+"v": "KD5KKzulDyU"
+},
+{
+"k": "Teaser",
+"n": "Watch Trailer Now",
+"v": "D-CkMspCvsI"
+},
+{
+"k": "Teaser",
+"n": "Official US Teaser",
+"v": "wtIdvi6b0uE"
 }
 ]
 },
@@ -75571,6 +80485,51 @@ null
 "k": "Featurette",
 "n": "Happiest Season: Holiday Yule Log Scenic",
 "v": "Mlu71X08Tc4"
+}
+]
+},
+"vids:520763": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "XEMwSdne6UE"
+},
+{
+"k": "Trailer",
+"n": "Final Trailer",
+"v": "BpdDN9d9Jio"
+},
+{
+"k": "Teaser",
+"n": "Big Game Spot",
+"v": "mi5RoP1-8-I"
+},
+{
+"k": "Teaser",
+"n": "Exclusive Look",
+"v": "IYni0VNwaCE"
+},
+{
+"k": "Featurette",
+"n": "\"Questions Answered\"",
+"v": "cS6fFddVIYo"
+},
+{
+"k": "Featurette",
+"n": "Cillian Murphy Featurette",
+"v": "a9lGyL7Oask"
+},
+{
+"k": "Featurette",
+"n": "\"The Wait Is Over\"",
+"v": "nAQnwF_-Byw"
+},
+{
+"k": "Featurette",
+"n": "Aliens Movie vs. Reality",
+"v": "qpx5wgA-G7w"
 }
 ]
 },
@@ -75819,6 +80778,61 @@ null
 }
 ]
 },
+"vids:534490": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "AVENGEMENT Official Trailer",
+"v": "zeJF1lUD6ms"
+}
+]
+},
+"vids:536554": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "official trailer",
+"v": "BRb4U99OU80"
+},
+{
+"k": "Trailer",
+"n": "official trailer 2",
+"v": "OoDHM_A1axc"
+},
+{
+"k": "Teaser",
+"n": "Unrated Edition Promo",
+"v": "9zvgGSTZlOY"
+},
+{
+"k": "Featurette",
+"n": "first look",
+"v": "pv5zIIVla5g"
+},
+{
+"k": "Featurette",
+"n": "M3GAN is...",
+"v": "7XxJJXOqkdY"
+},
+{
+"k": "Featurette",
+"n": "masters of horror",
+"v": "Hj1vP05HGOg"
+},
+{
+"k": "Featurette",
+"n": "Will This Halloween Date Become A Trick Or A Treat? | Cinema Dates",
+"v": "3XAFNYtkUWE"
+},
+{
+"k": "Featurette",
+"n": "Full Feature",
+"v": "NL5jsrTaUMA"
+}
+]
+},
 "vids:537116": {
 "at": "2026-12-05",
 "v": [
@@ -75861,6 +80875,31 @@ null
 "k": "Featurette",
 "n": "\"Come to Your Senses\" by Alexandra Shipp and Vanessa Hudgens",
 "v": "f6l6JA6QcKY"
+}
+]
+},
+"vids:537788": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Teaser Trailer",
+"v": "bX80xLVy2Gc"
+},
+{
+"k": "Trailer",
+"n": "Official UK Trailer",
+"v": "R_k1gMHr93M"
+},
+{
+"k": "Trailer",
+"n": "Daniel Isn't Real - Official Trailer [HD] | A Shudder Exclusive",
+"v": "gklT9gpwgeQ"
+},
+{
+"k": "Trailer",
+"n": "Daniel Isn't Real (2019) | Official Trailer",
+"v": "1TxydScUQFM"
 }
 ]
 },
@@ -75944,6 +80983,71 @@ null
 }
 ]
 },
+"vids:539892": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "FREAKS (2019) Official Trailer | Sci-fi Horror | Emile Hirsch, Grace P",
+"v": "sBQF9t1qKkA"
+},
+{
+"k": "Teaser",
+"n": "FREAKS (2019) Official Teaser 1 | Sci-Fi Horror | Emile Hirsch, Grace ",
+"v": "BEEVk3jkyFc"
+},
+{
+"k": "Teaser",
+"n": "FREAKS Teaser | TIFF 2018",
+"v": "4gT35M6dG5E"
+}
+]
+},
+"vids:54138": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Announcement Trailer",
+"v": "4pFjsiN2SRY"
+},
+{
+"k": "Trailer",
+"n": "Official International Trailer",
+"v": "jJMYAJ3_0uw"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer 2",
+"v": "RJ1qOs7jkIQ"
+},
+{
+"k": "Teaser",
+"n": "Official Teaser",
+"v": "nAx5i0W-Ar8"
+},
+{
+"k": "Teaser",
+"n": "Big Game Spot",
+"v": "QwWmXlcov6M"
+},
+{
+"k": "Teaser",
+"n": "Official New Look",
+"v": "U_IWKaoN6hg"
+},
+{
+"k": "Teaser",
+"n": "Spectacular Spot",
+"v": "KCVj6zh9obA"
+},
+{
+"k": "Featurette",
+"n": "First Look Featurette",
+"v": "0k3v8N7qyvI"
+}
+]
+},
 "vids:544": {
 "at": "2026-12-05",
 "v": [
@@ -75966,6 +81070,21 @@ null
 "k": "Clip",
 "n": "Clip",
 "v": "vzRuKnb2uuY"
+}
+]
+},
+"vids:546121": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Run | Official Trailer | Horror Brains",
+"v": "z_v0icKzgw0"
+},
+{
+"k": "Teaser",
+"n": "Run (2020 Movie) Official Trailer \u2013 Sarah Paulson, Kiera Allen",
+"v": "0Dhh7q9Us5c"
 }
 ]
 },
@@ -76139,6 +81258,41 @@ null
 }
 ]
 },
+"vids:551804": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "EqPnIcDW9g0"
+},
+{
+"k": "Teaser",
+"n": "Freaky | Trailer | Own it Now on Digital, Blu-ray & DVD",
+"v": "exaWubuGRfE"
+},
+{
+"k": "Featurette",
+"n": "Freaky | Best Friends | Bonus Clip | Own it now on Digital, DVD & Blu-",
+"v": "YSVVCC6gaNM"
+},
+{
+"k": "Clip",
+"n": "One by One Extended Preview",
+"v": "zYiACxnjjEo"
+},
+{
+"k": "Clip",
+"n": "Millie Becomes the Blissfield Butcher in 4K HDR",
+"v": "RVi3FMW3zuo"
+},
+{
+"k": "Clip",
+"n": "The Butcher's Massacre - Extended Preview",
+"v": "psx7VvhxGAE"
+}
+]
+},
 "vids:554230": {
 "at": "2026-12-05",
 "v": [
@@ -76181,6 +81335,51 @@ null
 "k": "Featurette",
 "n": "Dakota Johnson Reads The Lost Daughter | Netflix",
 "v": "btwO8V4RscY"
+}
+]
+},
+"vids:5548": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Original Theatrical Trailer",
+"v": "3mYNl6GcCWQ"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "IqvRDhW-XVA"
+},
+{
+"k": "Trailer",
+"n": "RoboCop (1987) Original Trailer [FHD]",
+"v": "NC7Dzlh2EWk"
+},
+{
+"k": "Featurette",
+"n": "TCM Slumberground Presents: Robocop (1987) and Robocop 2 (1990)",
+"v": "J-NST84p8vc"
+},
+{
+"k": "Featurette",
+"n": "The Film Everyone Passed On | The ROBOCOP Commentary",
+"v": "6C7zB3UZCRE"
+},
+{
+"k": "Featurette",
+"n": "The cast of ROBOCOP reunites at the 17th annual TCM Classic Film Festi",
+"v": "-ojs04NOBSY"
+},
+{
+"k": "Featurette",
+"n": "Savage effects!",
+"v": "BYI9YAiMQTg"
+},
+{
+"k": "Clip",
+"n": "RoboCop is Born",
+"v": "Q-vnqHarr3Y"
 }
 ]
 },
@@ -76361,6 +81560,51 @@ null
 "k": "Behind the Scenes",
 "n": "Becoming The Spider Wrestler: Bone Saw McGraw Behind The Scenes",
 "v": "hXAxys7EKJA"
+}
+]
+},
+"vids:55721": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Trailer",
+"v": "FNppLrmdyug"
+},
+{
+"k": "Trailer",
+"n": "Trailer 2",
+"v": "LzsHQCb4Cqo"
+},
+{
+"k": "Trailer",
+"n": "Restricted Trailer",
+"v": "RyI5ihZNJXU"
+},
+{
+"k": "Trailer",
+"n": "15th Anniversary - Official Trailer",
+"v": "kg6HHhrxBIk"
+},
+{
+"k": "Teaser",
+"n": "On Demand & Digital",
+"v": "R1rk4YZqvzg"
+},
+{
+"k": "Teaser",
+"n": "Yellowtail TV Spot",
+"v": "_0B9QTMm63Q"
+},
+{
+"k": "Teaser",
+"n": "Video on Demand",
+"v": "r7tGWaSsPtE"
+},
+{
+"k": "Teaser",
+"n": "15th Anniversary Trailer",
+"v": "dVYz966g7Dg"
 }
 ]
 },
@@ -76969,6 +82213,21 @@ null
 }
 ]
 },
+"vids:57120": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Theatrical Trailer",
+"v": "iR5o8omffT8"
+},
+{
+"k": "Featurette",
+"n": "From the Archives: Kelly Reichardt on Meek's Cutoff at NYFF48",
+"v": "T3Y2qLR1iN8"
+}
+]
+},
 "vids:574074": {
 "at": "2026-12-05",
 "v": [
@@ -77249,6 +82508,51 @@ null
 }
 ]
 },
+"vids:581": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Dances With Wolves",
+"v": "hLg-IaVoaJY"
+},
+{
+"k": "Trailer",
+"n": "Dances with Wolves (1990) ORIGINAL TRAILER [HD 1080p]",
+"v": "N4gr-uXUg1M"
+},
+{
+"k": "Featurette",
+"n": "Dances With Wolves Wins Best Picture: 1991 Oscars",
+"v": "_Fl7vDRKUho"
+},
+{
+"k": "Featurette",
+"n": "John Barry Wins Original Score: 1991 Oscars",
+"v": "KmgnHkCtWSY"
+},
+{
+"k": "Featurette",
+"n": "Kevin Costner Wins Best Directing: 1991 Oscars",
+"v": "nnfk934kZCo"
+},
+{
+"k": "Featurette",
+"n": "Dances with Wolves Wins Sound: 1991 Oscars",
+"v": "QMkcpy340XU"
+},
+{
+"k": "Featurette",
+"n": "Dances With Wolves Wins Film Editing: 1991 Oscars",
+"v": "JcZLzvE8T0w"
+},
+{
+"k": "Featurette",
+"n": "Dances With Wolves Wins Adapted Screenplay: 1991 Oscars",
+"v": "H-3tLfRWyEk"
+}
+]
+},
 "vids:581032": {
 "at": "2026-12-05",
 "v": [
@@ -77449,6 +82753,51 @@ null
 }
 ]
 },
+"vids:585": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Monsters, Inc. 3D Trailer",
+"v": "6tCxnHCqqxg"
+},
+{
+"k": "Trailer",
+"n": "Monsters, Inc. (2001) Trailer #1 | Movieclips Classic Trailers",
+"v": "CGbgaHoapFM"
+},
+{
+"k": "Trailer",
+"n": "35mm Theatrical Trailer [5.1] [4K] [FTD-1290]",
+"v": "GnuQH_ASzu8"
+},
+{
+"k": "Featurette",
+"n": "\"If I Didn't Have You\" from Monsters, Inc. Wins Best Song: 74th Oscars",
+"v": "xx1n0ZkXcAI"
+},
+{
+"k": "Featurette",
+"n": "Theme Song with Office Supplies | ASM(Pixa)R",
+"v": "fcAiy9sB2Yo"
+},
+{
+"k": "Clip",
+"n": "Monsters Inc. Trailer",
+"v": "cvOQeozL4S0"
+},
+{
+"k": "Clip",
+"n": "Touching Goodbye Scene - Monsters Inc (Boo & Kitty)",
+"v": "BPaTaEN2wxY"
+},
+{
+"k": "Clip",
+"n": "Monsters Inc. - Celia Gets Mad At Mike Wazowski!",
+"v": "nhVD2nlIqQQ"
+}
+]
+},
 "vids:585378": {
 "at": "2026-12-05",
 "v": [
@@ -77541,6 +82890,26 @@ null
 "k": "Clip",
 "n": "Nyles Gives The Perfect Wedding Speech",
 "v": "Zd7Uz_-5SDY"
+}
+]
+},
+"vids:588367": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "dp3Whb77eXc"
+},
+{
+"k": "Trailer",
+"n": "Official International Trailer",
+"v": "4kGq-f01yHo"
+},
+{
+"k": "Clip",
+"n": "Official Clip",
+"v": "ACFAP6B6SCM"
 }
 ]
 },
@@ -77744,6 +83113,46 @@ null
 }
 ]
 },
+"vids:59436": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "FAfR8omt-CY"
+},
+{
+"k": "Featurette",
+"n": "WOODY ALLEN interview on Midnight in Paris",
+"v": "1V-CvwFkXSI"
+},
+{
+"k": "Behind the Scenes",
+"n": "Midnight in Paris - Scripts & Clips - Woody Allen Movie",
+"v": "J_Gu03H0sXE"
+},
+{
+"k": "Clip",
+"n": "Marion Cotillard and Owen Wilson - Midnight in Paris - Official Clip",
+"v": "jfSYQKEDZgg"
+},
+{
+"k": "Clip",
+"n": "Rachel McAdams and Owen Wilson - Midnight in Paris - Official Clip",
+"v": "9EPX_wNXvCg"
+},
+{
+"k": "Clip",
+"n": "Owen Wilson - Midnight in Paris - Official Clip",
+"v": "0oXkH5UI31g"
+},
+{
+"k": "Bloopers",
+"n": "\"Midnight in Paris\" Alternate Ending",
+"v": "Jx-viXDJUzs"
+}
+]
+},
 "vids:59440": {
 "at": "2026-12-05",
 "v": [
@@ -77751,6 +83160,51 @@ null
 "k": "Trailer",
 "n": "Warrior (2011) Movie Trailer HD",
 "v": "I5kzcwcQA1Q"
+}
+]
+},
+"vids:59468": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "The Way - Official UK Trailer (2011)",
+"v": "0hy54CpKeqk"
+},
+{
+"k": "Trailer",
+"n": "Official US Trailer",
+"v": "xaLyKTZoLT0"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "B2G1YYBrsgk"
+},
+{
+"k": "Featurette",
+"n": "Martin Sheen Interview",
+"v": "PH077E5FAfQ"
+},
+{
+"k": "Featurette",
+"n": "Emilio Estevez Interview",
+"v": "sqbuVNlsCjg"
+},
+{
+"k": "Clip",
+"n": "Family Business Clip",
+"v": "LNqKqdFsY3s"
+},
+{
+"k": "Clip",
+"n": "Fellow Pilgrim Clip",
+"v": "1Cl63sS1agY"
+},
+{
+"k": "Clip",
+"n": "Fly with Me Clip",
+"v": "27BlQ3FXUrk"
 }
 ]
 },
@@ -77841,6 +83295,51 @@ null
 "k": "Featurette",
 "n": "Scene at the Academy: Causeway",
 "v": "PsCw4JqYaj0"
+}
+]
+},
+"vids:596161": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Let Him Go | Official Trailer",
+"v": "bE8pwEF-3TI"
+},
+{
+"k": "Teaser",
+"n": "LET HIM GO - Justice 30 - In Theaters November",
+"v": "SJB7kZ_BAnk"
+},
+{
+"k": "Teaser",
+"n": "LET HIM GO - Event 60 - In Theaters November 6",
+"v": "0pTYNW0AQuo"
+},
+{
+"k": "Teaser",
+"n": "LET HIM GO - Marriage 30 - In Theaters November 6",
+"v": "JncBM3QazSw"
+},
+{
+"k": "Teaser",
+"n": "LET HIM GO - Oath 30 - In Theaters November 6",
+"v": "OlcmGwU0m28"
+},
+{
+"k": "Teaser",
+"n": "LET HIM GO - Blood 15 - In Theaters Friday",
+"v": "RbSY9xFmBnM"
+},
+{
+"k": "Featurette",
+"n": "Reel Destinations | Let Him Go | Episode 7",
+"v": "xVeeMyv0upE"
+},
+{
+"k": "Featurette",
+"n": "Stories from Set with Diane Lane and Kevin Costner | Let Him Go | Ep 6",
+"v": "QTDXjGloTRg"
 }
 ]
 },
@@ -78369,6 +83868,61 @@ null
 }
 ]
 },
+"vids:615173": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "International Trailer",
+"v": "k0FVwH2ExtM"
+},
+{
+"k": "Trailer",
+"n": "Official US Trailer",
+"v": "EgOiCWTR_JU"
+},
+{
+"k": "Clip",
+"n": "The Witch: Part Two | 2022 | @SignatureUK Movie Clip | The Fight |  \ub9c8\ub140",
+"v": "vG7nxZx7T3s"
+},
+{
+"k": "Clip",
+"n": "The Witch: Part Two | 2022 | @SignatureUK  Movie Clip | The Introducti",
+"v": "utb7yDyUrQs"
+}
+]
+},
+"vids:615453": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "kEou_FYdIpA"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer [Subtitled]",
+"v": "daoCb8oDf1k"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer 2 [Subtitled]",
+"v": "IYm3BuBHcBs"
+},
+{
+"k": "Trailer",
+"n": "Official IMAX Trailer",
+"v": "0S7_LgTiHnA"
+},
+{
+"k": "Trailer",
+"n": "English Dub Trailer",
+"v": "PYSiEFeMbZ0"
+}
+]
+},
 "vids:615457": {
 "at": "2026-12-05",
 "v": [
@@ -78749,6 +84303,51 @@ null
 }
 ]
 },
+"vids:62215": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "UK Trailer",
+"v": "7mjWS3xKWBc"
+},
+{
+"k": "Trailer",
+"n": "MELANCHOLIA Trailer",
+"v": "JCUdy1nUqrg"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "6IZGwvxhXvw"
+},
+{
+"k": "Teaser",
+"n": "Teaser",
+"v": "6UOMT5V7gd4"
+},
+{
+"k": "Teaser",
+"n": "Melancholia Motion Poster",
+"v": "M2m4HF-8x1g"
+},
+{
+"k": "Featurette",
+"n": "Melancholia featurette",
+"v": "3y4L1TGaSdQ"
+},
+{
+"k": "Featurette",
+"n": "Working with Lars von Trier",
+"v": "gswwnujqd2w"
+},
+{
+"k": "Featurette",
+"n": "Is this a traditional disaster film?",
+"v": "mC3GuXvDhzU"
+}
+]
+},
 "vids:624": {
 "at": "2026-12-05",
 "v": [
@@ -78771,6 +84370,51 @@ null
 "k": "Featurette",
 "n": "Peter Fonda and Dennis Hopper on EASY RIDER",
 "v": "MkRwAPoide0"
+}
+]
+},
+"vids:624788": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "BLACK BEAR - Official Trailer",
+"v": "D7XVArQc7z8"
+},
+{
+"k": "Trailer",
+"n": "Black Bear - Trailer",
+"v": "_4WXthL51Fk"
+},
+{
+"k": "Teaser",
+"n": "Black Bear | Trailer | Own it 12/4 on Digital",
+"v": "a-wkMLMHn_s"
+},
+{
+"k": "Teaser",
+"n": "Black Bear | Trailer | Own it now on Digital",
+"v": "kthFhtzrAu4"
+},
+{
+"k": "Featurette",
+"n": "PFF29 Q&A | BLACK BEAR",
+"v": "iaaRSseFh-I"
+},
+{
+"k": "Featurette",
+"n": "BLACK BEAR - Q&A | Aubrey Plaza, Christopher Abbott, Sarah Gadon | Fil",
+"v": "tlrgbimT_c4"
+},
+{
+"k": "Featurette",
+"n": "LIVING ROOM Q&As: Black Bear star Aubrey Plaza hosted by Hanna Flint",
+"v": "g2TaUywjbdU"
+},
+{
+"k": "Clip",
+"n": "Black Bear | Aubrey Plaza Visit The Lakehouse for Inspiration",
+"v": "5PTmg_0cpyM"
 }
 ]
 },
@@ -78994,6 +84638,96 @@ null
 }
 ]
 },
+"vids:632617": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "7mzushAOM88"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer 2",
+"v": "0GnOo5-j4Ok"
+},
+{
+"k": "Teaser",
+"n": "TV Spot",
+"v": "2UpozDx2f7E"
+},
+{
+"k": "Teaser",
+"n": "TV Spot",
+"v": "VxJEj913AxU"
+},
+{
+"k": "Featurette",
+"n": "Mike Mills, Joaquin Phoenix & Molly Webster on C'mon C'mon | NYFF59",
+"v": "GkhWd2nRvzo"
+},
+{
+"k": "Featurette",
+"n": "Woody Normans reveals which scene in C\u2019mon C\u2019mon he was the most nervo",
+"v": "6Y2IUWWXoDc"
+},
+{
+"k": "Clip",
+"n": "Clip",
+"v": "O9SsGvAb5Nc"
+},
+{
+"k": "Clip",
+"n": "Preview",
+"v": "GjPleaVBoQI"
+}
+]
+},
+"vids:634": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "EH9CWWqb-6E"
+},
+{
+"k": "Trailer",
+"n": "Bridget Jones's Diary - Trailer",
+"v": "PYPK3jPZkYI"
+},
+{
+"k": "Trailer",
+"n": "Official 2022 Trailer",
+"v": "xjlKnDWZYzc"
+},
+{
+"k": "Trailer",
+"n": "Bridget Jones's Diary (2001), 35mm film trailer, scope.",
+"v": "7j-dAwSiEmw"
+},
+{
+"k": "Featurette",
+"n": "Bridget Jones at 20 - director Sharon Maguire in conversation | BFI Wo",
+"v": "aI-O8tzTwy0"
+},
+{
+"k": "Clip",
+"n": "\"All By Myself\"",
+"v": "sYO6j_D8cg8"
+},
+{
+"k": "Clip",
+"n": "Bridget's New Year\u2019s Resolution",
+"v": "yYJorpPIfHc"
+},
+{
+"k": "Clip",
+"n": "Bridget Jones Gets A Confession From Mark Darcy",
+"v": "0ztkwguYhTI"
+}
+]
+},
 "vids:634649": {
 "at": "2026-12-05",
 "v": [
@@ -79046,6 +84780,56 @@ null
 "k": "Trailer",
 "n": "St. Louis Superman Trailer - documentary short",
 "v": "66QwXixHuk4"
+}
+]
+},
+"vids:635": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "4K Restoration | Official Trailer",
+"v": "oLNHY7x055E"
+},
+{
+"k": "Featurette",
+"n": "In conversation with ... director Alan Parker on Angel Heart | BFI",
+"v": "1RENurbqelg"
+},
+{
+"k": "Featurette",
+"n": "Alan Parker and Mickey Rourke interview for Angel Heart (1987)",
+"v": "3xh5tr8EKoY"
+},
+{
+"k": "Behind the Scenes",
+"n": "Angel Heart' Behind-the-scenes' 1.",
+"v": "hEKWQIMF98g"
+},
+{
+"k": "Behind the Scenes",
+"n": "'Angel Heart' Behind-the-scenes' 2.",
+"v": "RHKBgGG-eQc"
+},
+{
+"k": "Behind the Scenes",
+"n": "'Angel Heart' Behind-the-scenes'  3.",
+"v": "-IlqPxRN3G8"
+},
+{
+"k": "Clip",
+"n": "Angel Heart | Best Scenes | Starring Mickey Rourke & Robert De Niro",
+"v": "Y1Rp1JyYrpg"
+}
+]
+},
+"vids:637": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Life is Beautiful (1998) Official Trailer - Robert Benigni Movie HD",
+"v": "pAYEQP8gx3w"
 }
 ]
 },
@@ -79464,6 +85248,21 @@ null
 }
 ]
 },
+"vids:65218": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Trailer",
+"v": "Ecn8dvDK7LQ"
+},
+{
+"k": "Teaser",
+"n": "Disney Channel's Lemonade Mouth Premieres April 15",
+"v": "tTLTla_QJO0"
+}
+]
+},
 "vids:653": {
 "at": "2026-12-05",
 "v": [
@@ -79621,6 +85420,26 @@ null
 "k": "Featurette",
 "n": "In Conversation with Wim Wenders on the 40th Anniversary 4K Restoratio",
 "v": "o0o1ULRKDx8"
+}
+]
+},
+"vids:658": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Goldfinger Official Trailer #1 - Sean Connery Movie (1964) HD",
+"v": "MA65V-oLKa8"
+},
+{
+"k": "Trailer",
+"n": "007: Goldfinger (1964) Trailer",
+"v": "xI4vbUvezLU"
+},
+{
+"k": "Clip",
+"n": "GOLDFINGER | Q introduces Bond to his DB5",
+"v": "2QXCWW--DlY"
 }
 ]
 },
@@ -79849,6 +85668,31 @@ null
 }
 ]
 },
+"vids:6620": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Trailer",
+"v": "AOZuxReeNTk"
+},
+{
+"k": "Clip",
+"n": "ROMAN HOLIDAY | \"Haircut\" Clip | Paramount Movies",
+"v": "AiKm3DrWpdU"
+},
+{
+"k": "Clip",
+"n": "\"Seen You Before\" Clip",
+"v": "SMnXKeWHphk"
+},
+{
+"k": "Clip",
+"n": "La Vie en Rose - Audrey Hepburn.mp4",
+"v": "5IXdEXTeDko"
+}
+]
+},
 "vids:663343": {
 "at": "2026-12-05",
 "v": [
@@ -80021,6 +85865,96 @@ null
 "k": "Clip",
 "n": "Harry's First Quidditch Match Against Slytherin",
 "v": "OiRMhtbscww"
+}
+]
+},
+"vids:672": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Original 2002 Theatrical Trailer",
+"v": "s4Fh2WQ2Xbk"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "nE11U5iBnH0"
+},
+{
+"k": "Featurette",
+"n": "Kids React to Harry Potter and the Chamber of Secrets",
+"v": "jdXEp1yPTxg"
+},
+{
+"k": "Featurette",
+"n": "Into the Chamber | Harry Potter Magical Movie Moments",
+"v": "lEsgnThPqEA"
+},
+{
+"k": "Featurette",
+"n": "Harry Potter & The Chamber of Secrets in 5 Minutes",
+"v": "6v5EbKIZSsQ"
+},
+{
+"k": "Behind the Scenes",
+"n": "HBO First Look",
+"v": "KEEY5wxzUOU"
+},
+{
+"k": "Behind the Scenes",
+"n": "The Animation Behind the Magic",
+"v": "E06bQhrmUyE"
+},
+{
+"k": "Clip",
+"n": "Polyjuice Potion",
+"v": "JdTrxqeQuvw"
+}
+]
+},
+"vids:673": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Harry Potter and the Prisoner of Azkaban - Warner Bros. UK",
+"v": "VwErvYgoH70"
+},
+{
+"k": "Trailer",
+"n": "Trailer",
+"v": "R69laoH02xg"
+},
+{
+"k": "Trailer",
+"n": "Trailer 1",
+"v": "Sp1yQfhwvK4"
+},
+{
+"k": "Teaser",
+"n": "Teaser",
+"v": "_wKsGHrxwBo"
+},
+{
+"k": "Featurette",
+"n": "Iconic Moments Compilation",
+"v": "cT8V-m5bTZs"
+},
+{
+"k": "Clip",
+"n": "Hermione Punches Malfoy",
+"v": "RP77yPFi-RE"
+},
+{
+"k": "Clip",
+"n": "Sirius Black is an Animagus",
+"v": "A8HFUKRf9FA"
+},
+{
+"k": "Clip",
+"n": "Full Movie Preview",
+"v": "MjoMN9RMKAY"
 }
 ]
 },
@@ -80439,6 +86373,51 @@ null
 }
 ]
 },
+"vids:68722": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Australian Trailer",
+"v": "Bkrzgu27oJQ"
+},
+{
+"k": "Trailer",
+"n": "Trailer",
+"v": "bULXFm0QviA"
+},
+{
+"k": "Trailer",
+"n": "Trailer 2",
+"v": "uBn5dURHsUg"
+},
+{
+"k": "Trailer",
+"n": "Official MUBI Trailer",
+"v": "RApl06pYIuU"
+},
+{
+"k": "Featurette",
+"n": "TIFF 2012 Press Conference",
+"v": "QSjcDcpSOG4"
+},
+{
+"k": "Featurette",
+"n": "Academy Conversations: The Master",
+"v": "5dWdkUIZ59E"
+},
+{
+"k": "Featurette",
+"n": "Paul Thomas Anderson on new film, \"The Master\"",
+"v": "-lcpa3LeoVM"
+},
+{
+"k": "Featurette",
+"n": "These Are Films That Influenced The Master",
+"v": "EoxB7L1xbNU"
+}
+]
+},
 "vids:68730": {
 "at": "2026-12-05",
 "v": [
@@ -80481,6 +86460,66 @@ null
 "k": "Featurette",
 "n": "\"Andrew Garfield\" Featurette",
 "v": "KyiRTdRINwQ"
+}
+]
+},
+"vids:68734": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer 1",
+"v": "T29kIOXpj6o"
+},
+{
+"k": "Trailer",
+"n": "4K Trailer",
+"v": "3RrtxIci4T0"
+},
+{
+"k": "Teaser",
+"n": "TV Spot 1",
+"v": "uoZRrEYHIZ4"
+},
+{
+"k": "Teaser",
+"n": "TV Spot 2",
+"v": "1MQt4qr19Lk"
+},
+{
+"k": "Teaser",
+"n": "TV Spot 3",
+"v": "4qbHd79hKSk"
+},
+{
+"k": "Teaser",
+"n": "TV Spot 4",
+"v": "vZP1dMjHkUg"
+},
+{
+"k": "Teaser",
+"n": "TV Spot 5",
+"v": "fP2bBLs3wsw"
+},
+{
+"k": "Teaser",
+"n": "TV Spot 6",
+"v": "Kqkb1Bhd9Rs"
+}
+]
+},
+"vids:6878": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Homeward Bound: The Incredible Journey (1993) Trailer",
+"v": "U8LO9hRL3fQ"
+},
+{
+"k": "Trailer",
+"n": "Homeward Bound: The Incredible Journey (1993) - Theatrical Trailer",
+"v": "GyONxFhfuuQ"
 }
 ]
 },
@@ -80719,6 +86758,51 @@ null
 }
 ]
 },
+"vids:698687": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "5a09yJU-mCI"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer 2",
+"v": "u2NuUWuwPCM"
+},
+{
+"k": "Trailer",
+"n": "Trailer 1 Spark Cutdown Kids",
+"v": "U4cTDE16zGo"
+},
+{
+"k": "Trailer",
+"n": "Trailer 2 Rollout Kids",
+"v": "nIyu_fb0YvU"
+},
+{
+"k": "Trailer",
+"n": "Final Trailer",
+"v": "jaVcDaozGgc"
+},
+{
+"k": "Teaser",
+"n": "Trailer Launch In Space",
+"v": "6UKLjIpXlNM"
+},
+{
+"k": "Teaser",
+"n": "Let\u2019s run it back to the beginning",
+"v": "x6O7lVa7lqk"
+},
+{
+"k": "Teaser",
+"n": "Time to roll out",
+"v": "VE73_oJMZA4"
+}
+]
+},
 "vids:701387": {
 "at": "2026-12-05",
 "v": [
@@ -80851,6 +86935,46 @@ null
 "k": "Clip",
 "n": "Annie Hall: If Life Were Only Like This",
 "v": "vTSmbMm7MDg"
+}
+]
+},
+"vids:707103": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "xaL90sMAzbY"
+},
+{
+"k": "Trailer",
+"n": "Official US Trailer",
+"v": "lCa5rx_8WCc"
+},
+{
+"k": "Featurette",
+"n": "UK Premiere",
+"v": "UxgtMywdAls"
+},
+{
+"k": "Featurette",
+"n": "Dir. Frances O'Connor Interview",
+"v": "usl2Sr2FOdQ"
+},
+{
+"k": "Featurette",
+"n": "Frances O\u2019Connor on finding Emily Bront\u00eb in SEX EDUCATION\u2019s Emma Macke",
+"v": "8pEK_0pjFbo"
+},
+{
+"k": "Clip",
+"n": "Freedom In Thought Clip",
+"v": "wNOPqN0q8g8"
+},
+{
+"k": "Clip",
+"n": "The Bront\u00eb Sisters Meet William Clip",
+"v": "3W-c2rrpJhA"
 }
 ]
 },
@@ -81014,6 +87138,56 @@ null
 }
 ]
 },
+"vids:719643": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "69MO7yU0d70"
+},
+{
+"k": "Teaser",
+"n": "Streaming Exclusively July 31",
+"v": "L765oDjNaBA"
+}
+]
+},
+"vids:720755": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "KEyiKNXsVGo"
+},
+{
+"k": "Featurette",
+"n": "Interview with Adam Brody and Evan Morgan",
+"v": "i5fyyfBRY64"
+},
+{
+"k": "Clip",
+"n": "Clip - I Used To Be A Kid Detective",
+"v": "uUV2tAk7pLc"
+},
+{
+"k": "Clip",
+"n": "Extended Preview",
+"v": "cdGhmPMvV9g"
+},
+{
+"k": "Clip",
+"n": "Clip - In Quotes",
+"v": "FNqolIJSMn8"
+},
+{
+"k": "Clip",
+"n": "Clip - He's Lying",
+"v": "7eE4YSvkzx4"
+}
+]
+},
 "vids:722778": {
 "at": "2026-12-05",
 "v": [
@@ -81026,6 +87200,26 @@ null
 "k": "Teaser",
 "n": "Official Teaser",
 "v": "CFUVnhUsNws"
+}
+]
+},
+"vids:724665": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "pb2Pu5EjC1s"
+},
+{
+"k": "Clip",
+"n": "\"Can You Pull Some Strings\" Clip",
+"v": "MJZFUVZv_7w"
+},
+{
+"k": "Clip",
+"n": "\"Horan's Collection\" Clip",
+"v": "hzsm6ko35fA"
 }
 ]
 },
@@ -81201,6 +87395,56 @@ null
 "k": "Clip",
 "n": "First Five Minutes ft. Daniel Day-Lewis",
 "v": "d1VGlpshNqY"
+}
+]
+},
+"vids:73567": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official UK Trailer",
+"v": "fF8dz-JPjNk"
+},
+{
+"k": "Teaser",
+"n": "Teaser",
+"v": "dJlhEGrQM60"
+},
+{
+"k": "Teaser",
+"n": "TV Spot",
+"v": "8I2OX-6lF_0"
+}
+]
+},
+"vids:738652": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "wgdLO-U2mDQ"
+},
+{
+"k": "Trailer",
+"n": "Official UK Trailer",
+"v": "uFlyLJbzCt4"
+},
+{
+"k": "Teaser",
+"n": "\"Hitman\" TV Spot",
+"v": "-gi0QMzjcrM"
+},
+{
+"k": "Clip",
+"n": "Copshop - 'Drop The Gun' - On Digital Now",
+"v": "K61WNFJzejo"
+},
+{
+"k": "Clip",
+"n": "Copshop (Starring Gerard Butler) | Teddy Takes Advantage Of A False Al",
+"v": "lvPDvvjlDqM"
 }
 ]
 },
@@ -81533,6 +87777,51 @@ null
 }
 ]
 },
+"vids:758330": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official International Trailer",
+"v": "ndkjJYOprGo"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "TJcbZoJFLTU"
+},
+{
+"k": "Featurette",
+"n": "Good Luck to You, Leo Grande | Emma Thompson plus cast & crew at Sunda",
+"v": "0dJLzGYRHqk"
+},
+{
+"k": "Featurette",
+"n": "\"Power of Intimacy and Pleasure\" Featurette",
+"v": "u27oCIYIv1M"
+},
+{
+"k": "Featurette",
+"n": "\"Fulfilling Sexual Desires\" Featurette",
+"v": "9E4J1FtfFWc"
+},
+{
+"k": "Clip",
+"n": "Official Clip - 'Desires are Never Mundane'",
+"v": "eorqhvkji-U"
+},
+{
+"k": "Clip",
+"n": "\"I've Made A List\" Clip",
+"v": "pdn8UOh1-Yw"
+},
+{
+"k": "Clip",
+"n": "\"Isn't It Illegal\" Clip",
+"v": "EAab-nMjtK0"
+}
+]
+},
 "vids:76": {
 "at": "2026-12-05",
 "v": [
@@ -81723,6 +88012,51 @@ null
 }
 ]
 },
+"vids:762441": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "YPY7J-flzE8"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer 2",
+"v": "gjx-iHGXk9Q"
+},
+{
+"k": "Trailer",
+"n": "Final Trailer",
+"v": "E-WIb4ATfT8"
+},
+{
+"k": "Teaser",
+"n": "Big Game Spot",
+"v": "j2HKj8ZOvJg"
+},
+{
+"k": "Teaser",
+"n": "Stay Quiet. Stay Alive.",
+"v": "_ubNvbJq5_E"
+},
+{
+"k": "Teaser",
+"n": "Don't make a sound",
+"v": "xJKUyVo1nU4"
+},
+{
+"k": "Teaser",
+"n": "Don't let them hear you",
+"v": "tz3hKKZGimc"
+},
+{
+"k": "Teaser",
+"n": "We are counting back to DAY ONE",
+"v": "nZU9kKhKvFA"
+}
+]
+},
 "vids:762504": {
 "at": "2026-12-05",
 "v": [
@@ -81893,6 +88227,51 @@ null
 }
 ]
 },
+"vids:766507": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "wZ7LytagKlc"
+},
+{
+"k": "Teaser",
+"n": "Teaser",
+"v": "7HGqcifonvs"
+},
+{
+"k": "Teaser",
+"n": "First Hunt",
+"v": "30ks2k0f1AI"
+},
+{
+"k": "Teaser",
+"n": "Can't Miss",
+"v": "-yuV9w6Ajkk"
+},
+{
+"k": "Teaser",
+"n": "Hunt On Earth",
+"v": "JS6vdG03Rk0"
+},
+{
+"k": "Teaser",
+"n": "Tracking Predator",
+"v": "KUFuttMFXv4"
+},
+{
+"k": "Teaser",
+"n": "Now Streaming on Hulu",
+"v": "GiVHPfJMbpQ"
+},
+{
+"k": "Featurette",
+"n": "First Time On Earth Featurette",
+"v": "3sEC8JkDoRk"
+}
+]
+},
 "vids:769": {
 "at": "2026-12-05",
 "v": [
@@ -81970,6 +88349,51 @@ null
 "k": "Featurette",
 "n": "What if MEMENTO was a video game? Part 2",
 "v": "9_46bKkEZg4"
+}
+]
+},
+"vids:770": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "BFI Re-Release Trailer",
+"v": "0dTsfsr6-X8"
+},
+{
+"k": "Trailer",
+"n": "Blu-ray Trailer",
+"v": "fahpOvuw7sM"
+},
+{
+"k": "Trailer",
+"n": "75th Anniversary Trailer",
+"v": "h2oX0zQA67U"
+},
+{
+"k": "Trailer",
+"n": "Gone With the Wind - Theatrical Trailer IB Technicolor Print 4K Remast",
+"v": "fgdCVxmPMVE"
+},
+{
+"k": "Teaser",
+"n": "TCM Presents Spot",
+"v": "gm-esarADw0"
+},
+{
+"k": "Teaser",
+"n": "80th Anniversary Spot",
+"v": "3qbvtcQzZzg"
+},
+{
+"k": "Teaser",
+"n": "Fathom's Big Screen Classics: 85th Anniversary",
+"v": "KIZ3stUnFiE"
+},
+{
+"k": "Teaser",
+"n": "Fathom's Big Screen Classics Spot",
+"v": "z3IsLsZTeLE"
 }
 ]
 },
@@ -82105,6 +88529,51 @@ null
 "k": "Teaser",
 "n": "Ticket Sale | remastered 3D",
 "v": "ApWcs-N9fJI"
+}
+]
+},
+"vids:774531": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "7tNvrYzPUrk"
+},
+{
+"k": "Teaser",
+"n": "Certified Fresh",
+"v": "89qZurDS1_M"
+},
+{
+"k": "Teaser",
+"n": "\"Remarkable\"",
+"v": "SeDUhctIcNo"
+},
+{
+"k": "Teaser",
+"n": "Courage",
+"v": "hedDfyPHTDk"
+},
+{
+"k": "Teaser",
+"n": "\"Experience\"",
+"v": "J-8ppSWN8C0"
+},
+{
+"k": "Teaser",
+"n": "Best Reviewed",
+"v": "SMr5cnMg_s4"
+},
+{
+"k": "Teaser",
+"n": "The Greatest Athlete",
+"v": "PhknXAuTKC8"
+},
+{
+"k": "Featurette",
+"n": "The Unbelievable True Story",
+"v": "Yjr0y0QcVv4"
 }
 ]
 },
@@ -82338,6 +88807,111 @@ null
 }
 ]
 },
+"vids:7859": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "HALF NELSON trailer",
+"v": "BNdg2Ds3Fpw"
+},
+{
+"k": "Featurette",
+"n": "Ryan Fleck & Anna Boden on \"Half Nelson\"",
+"v": "-B3iKoG4wCQ"
+}
+]
+},
+"vids:786": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Trailer",
+"v": "6iyp0qcf7-w"
+},
+{
+"k": "Trailer",
+"n": "Theatrical Trailer",
+"v": "4U07rtBNa2g"
+},
+{
+"k": "Featurette",
+"n": "Cameron Crowe on winning an Oscar\u00ae",
+"v": "SLD_DmJmjkY"
+},
+{
+"k": "Featurette",
+"n": "Kate Hudson Begged Almost Famous Director For a Penny Lane Audition | ",
+"v": "rrSjONQjnRg"
+},
+{
+"k": "Featurette",
+"n": "Press Conference (2000) | TIFF REWIND",
+"v": "P7v9UgAkF3A"
+},
+{
+"k": "Featurette",
+"n": "Allan Arkush on ALMOST FAMOUS",
+"v": "vErOZGzTcYE"
+},
+{
+"k": "Clip",
+"n": "\"Honey, You're Too Sweet For Rock and Rock\"",
+"v": "YS4MHu4FChE"
+},
+{
+"k": "Clip",
+"n": "If you never take it seriously, you never get hurt.",
+"v": "klinRidgXko"
+}
+]
+},
+"vids:786892": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer #1",
+"v": "XJMuhwVlca4"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer #2",
+"v": "FVswuip0-co"
+},
+{
+"k": "Trailer",
+"n": "Tickets on Sale Trailer",
+"v": "XotnyLjS8fo"
+},
+{
+"k": "Trailer",
+"n": "Sneak Peek  \u201cChapters\u201d Trailer",
+"v": "LYV3001u574"
+},
+{
+"k": "Teaser",
+"n": "New trailer out now.",
+"v": "pCXL2LTuwHE"
+},
+{
+"k": "Featurette",
+"n": "UK Premiere Highlights",
+"v": "AevxKB6zB80"
+},
+{
+"k": "Featurette",
+"n": "Mural Reveal",
+"v": "trrFE7DJsJE"
+},
+{
+"k": "Featurette",
+"n": "Director on Director | In Conversation with George Miller & Bong Joon ",
+"v": "F79U2zWuIDc"
+}
+]
+},
 "vids:787428": {
 "at": "2026-12-05",
 "v": [
@@ -82393,6 +88967,96 @@ null
 }
 ]
 },
+"vids:787752": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "wKk5VAK1GZQ"
+},
+{
+"k": "Featurette",
+"n": "Meet the Artist: Mimi Cave on \"FRESH\"",
+"v": "HjTy4dxtg8o"
+},
+{
+"k": "Featurette",
+"n": "\"Let's Dance\" Featurette",
+"v": "UdaNg3B4qbw"
+},
+{
+"k": "Featurette",
+"n": "\"Date Night\" Featurette",
+"v": "yJkd_9ditPM"
+},
+{
+"k": "Featurette",
+"n": "\"Dinner and a Movie\" Featurette",
+"v": "bBn6YReWKXI"
+},
+{
+"k": "Featurette",
+"n": "\"Meat Cute\" Featurette",
+"v": "gw3l3bu9Ku0"
+},
+{
+"k": "Featurette",
+"n": "Steve's Craziest Moments",
+"v": "1byqec-xyjc"
+},
+{
+"k": "Clip",
+"n": "Cotton Candy Grapes Clip",
+"v": "7xfB4DtEoEg"
+}
+]
+},
+"vids:787781": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "4OzaexEqDa8"
+},
+{
+"k": "Teaser",
+"n": "Manifest",
+"v": "-_EWnzmLesk"
+},
+{
+"k": "Teaser",
+"n": "My Sister & Her Flags",
+"v": "U7NQvc2Ql-U"
+},
+{
+"k": "Teaser",
+"n": "Unhinged TravelTok",
+"v": "YcCk7o-4tLM"
+},
+{
+"k": "Teaser",
+"n": "PAWsitive Reactions",
+"v": "Q9n9u1RpnIg"
+},
+{
+"k": "Featurette",
+"n": "Trivial Pugsuit",
+"v": "JFWql8G9jRQ"
+},
+{
+"k": "Featurette",
+"n": "How Jessica Yu Won Big with Sandra Oh and Awkwafina in QUIZ LADY | TIF",
+"v": "fQIn-2oo_F8"
+},
+{
+"k": "Featurette",
+"n": "Improve",
+"v": "QNEAWdanxr8"
+}
+]
+},
 "vids:792": {
 "at": "2026-12-05",
 "v": [
@@ -82438,6 +89102,51 @@ null
 }
 ]
 },
+"vids:792293": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "bmr8YmwnZ3w"
+},
+{
+"k": "Trailer",
+"n": "Official UK Trailer",
+"v": "_VxRoOZNaR8"
+},
+{
+"k": "Teaser",
+"n": "\u201cThey\u2019re coming after you\u201d",
+"v": "1CLnqp5BnbE"
+},
+{
+"k": "Teaser",
+"n": "\u201cHow much did we make today?\u201d",
+"v": "_z0tM06uQTo"
+},
+{
+"k": "Teaser",
+"n": "Rigged",
+"v": "f7nxJ0zpg7I"
+},
+{
+"k": "Teaser",
+"n": "Game",
+"v": "dauGgMomu5o"
+},
+{
+"k": "Teaser",
+"n": "Gangster",
+"v": "r-P5HQjAG54"
+},
+{
+"k": "Teaser",
+"n": "In Cinemas Now",
+"v": "4YKNHsAqhR4"
+}
+]
+},
 "vids:792307": {
 "at": "2026-12-05",
 "v": [
@@ -82480,6 +89189,51 @@ null
 "k": "Teaser",
 "n": "Big News",
 "v": "fORsy_9Il_A"
+}
+]
+},
+"vids:793": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Rerelease Trailer",
+"v": "k_BybDB_phY"
+},
+{
+"k": "Trailer",
+"n": "Austin Film Society Trailer",
+"v": "k8v4-jxOm0s"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "rAA6imfqMYQ"
+},
+{
+"k": "Trailer",
+"n": "Original Trailer",
+"v": "R9ZB7OldM6Y"
+},
+{
+"k": "Featurette",
+"n": "Richard Linklater Presents: Blue Velvet",
+"v": "b6kcydk-07o"
+},
+{
+"k": "Featurette",
+"n": "Isabella Rossellini wears BLUE VELVET | MUBI Podcast",
+"v": "FGW2cS96W4k"
+},
+{
+"k": "Clip",
+"n": "The Detective's Daughter",
+"v": "Op81FXjCbhs"
+},
+{
+"k": "Clip",
+"n": "Pest Control Scene",
+"v": "0Ze80Of58l8"
 }
 ]
 },
@@ -82933,6 +89687,26 @@ null
 }
 ]
 },
+"vids:8052": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Hard Eight (1996) ORIGINAL TRAILER",
+"v": "AwLWHNuJ-2M"
+}
+]
+},
+"vids:8053": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "The Three Burials of Melquiades Estrada (2005) Trailer",
+"v": "H3P7wiVIhWk"
+}
+]
+},
 "vids:807": {
 "at": "2026-12-05",
 "v": [
@@ -82978,6 +89752,41 @@ null
 }
 ]
 },
+"vids:807196": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "World Exclusive Trailer",
+"v": "_JFrZZPtYrs"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "ItAqal69VZE"
+},
+{
+"k": "Trailer",
+"n": "Boiling Point | Trailer - BBC",
+"v": "NX8J7_7_rLw"
+},
+{
+"k": "Teaser",
+"n": "Digital Spot [Subtitled]",
+"v": "Z8X-Q43DsX0"
+},
+{
+"k": "Clip",
+"n": "Clip",
+"v": "nZ6xJuAI1MY"
+},
+{
+"k": "Clip",
+"n": "It's My Fault",
+"v": "sqwlGcBQ_iY"
+}
+]
+},
 "vids:808": {
 "at": "2026-12-05",
 "v": [
@@ -83005,6 +89814,31 @@ null
 "k": "Clip",
 "n": "Shrek Meets Donkey - Extended Preview",
 "v": "enHYcGQAB9w"
+}
+]
+},
+"vids:810693": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer 2",
+"v": "Yl_f0sYMaGk"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer 3",
+"v": "2docezZl574"
+},
+{
+"k": "Teaser",
+"n": "Official Teaser",
+"v": "WGiUXKgdIu4"
+},
+{
+"k": "Clip",
+"n": "Gojo vs. Miguel",
+"v": "9xnSDHDW5QQ"
 }
 ]
 },
@@ -83075,6 +89909,21 @@ null
 "k": "Featurette",
 "n": "Bill Hader on Airplane!",
 "v": "ZhN6DjpI3_s"
+}
+]
+},
+"vids:8130": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "ngAdpRVhHzY"
+},
+{
+"k": "Teaser",
+"n": "Desperately Seeking Susan (1985) Teaser (VHS Capture)",
+"v": "ZuZp0vU17eY"
 }
 ]
 },
@@ -83313,6 +90162,76 @@ null
 }
 ]
 },
+"vids:820609": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "IcA02w6rm44"
+},
+{
+"k": "Featurette",
+"n": "Brynn",
+"v": "CvzlxfEz4hQ"
+},
+{
+"k": "Clip",
+"n": "Official Clip",
+"v": "c77AG6akEtw"
+},
+{
+"k": "Clip",
+"n": "Official Clip - 'Telephone'",
+"v": "7xbU-fE1OoA"
+},
+{
+"k": "Clip",
+"n": "Official Clip - 'UFO Sighting'",
+"v": "tWvMXkmkpkE"
+},
+{
+"k": "Clip",
+"n": "Official Clip - 'Bus'",
+"v": "LXZpm6t491k"
+},
+{
+"k": "Clip",
+"n": "Official Clip - 'Red Light'",
+"v": "2C_Tk3QTEVI"
+},
+{
+"k": "Clip",
+"n": "Alien Abduction",
+"v": "3g1wRrqouKE"
+}
+]
+},
+"vids:8208": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Man Who Knew Too Much (1934) Original Trailer (Restored) D:Alfred Hitc",
+"v": "hxrGvtF-SjE"
+},
+{
+"k": "Featurette",
+"n": "Guillermo del Toro on The Man Who Knew Too Much",
+"v": "cZeBA1G8adE"
+},
+{
+"k": "Featurette",
+"n": "The Man Who Knew Too Much - Restoration Demonstration",
+"v": "vGOaQLVZIlY"
+},
+{
+"k": "Clip",
+"n": "The Man Who Knew Too Much (1934) CLIP: First scene with Peter Lorre",
+"v": "yNkAKehkRoM"
+}
+]
+},
 "vids:822124": {
 "at": "2026-12-05",
 "v": [
@@ -83488,6 +90407,41 @@ null
 }
 ]
 },
+"vids:8333": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "lFl_XI3H1Z0"
+},
+{
+"k": "Trailer",
+"n": "Original Trailer",
+"v": "_WnD63TiceA"
+},
+{
+"k": "Clip",
+"n": "Hijacking the Train",
+"v": "JfaLOv419ko"
+},
+{
+"k": "Clip",
+"n": "Command Center Calling",
+"v": "NPi5C1833-g"
+},
+{
+"k": "Clip",
+"n": "The Passengers Learn They're Captives",
+"v": "Ktfnf4INt3I"
+},
+{
+"k": "Clip",
+"n": "Out Of Time",
+"v": "UpxOYKD2Y54"
+}
+]
+},
 "vids:83533": {
 "at": "2026-12-05",
 "v": [
@@ -83583,6 +90537,36 @@ null
 }
 ]
 },
+"vids:838209": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer [Subtitled]",
+"v": "RUDG0LOwxII"
+},
+{
+"k": "Trailer",
+"n": "Teaser Trailer [Subtitled]",
+"v": "BLPprtcADkk"
+},
+{
+"k": "Trailer",
+"n": "Trailer [Subtitled]",
+"v": "j_6_wLF1pDg"
+},
+{
+"k": "Featurette",
+"n": "Cast Greeting [ENG SUB]",
+"v": "wa76q_kZVqI"
+},
+{
+"k": "Behind the Scenes",
+"n": "Featurette | Creation of Occult Mystery",
+"v": "LOP9H9-_Pac"
+}
+]
+},
 "vids:838240": {
 "at": "2026-12-05",
 "v": [
@@ -83640,6 +90624,51 @@ null
 "k": "Teaser",
 "n": "4K UHD & Blu-ray Trailer",
 "v": "krD08y4liao"
+}
+]
+},
+"vids:8392": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer [Subtitled]",
+"v": "srW-wajSxog"
+},
+{
+"k": "Trailer",
+"n": "Vintage Trailer",
+"v": "I0103wkhQ-c"
+},
+{
+"k": "Trailer",
+"n": "Studio Ghibli Fest 2019 Trailer",
+"v": "xCtRJOWZCmM"
+},
+{
+"k": "Trailer",
+"n": "Ghibli Fest 2023 - 35th Anniversary Trailer",
+"v": "_nv94fL_IA8"
+},
+{
+"k": "Teaser",
+"n": "Studio Ghibli Fest 2023: 35th Anniversary",
+"v": "2XUolyeNBHY"
+},
+{
+"k": "Featurette",
+"n": "Miyazaki on Creating Totoro [Subtitled]",
+"v": "E1JCKePCss8"
+},
+{
+"k": "Clip",
+"n": "Mei Meets Totoro",
+"v": "igVXQT4HrEo"
+},
+{
+"k": "Clip",
+"n": "Totoro Takes The Cat Bus",
+"v": "vPOgiR5aUWE"
 }
 ]
 },
@@ -83778,6 +90807,41 @@ null
 }
 ]
 },
+"vids:84188": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Trailer",
+"v": "cDat96UyT5A"
+},
+{
+"k": "Trailer",
+"n": "Trailer",
+"v": "9XGi3_uD0Ms"
+},
+{
+"k": "Teaser",
+"n": "TV Promo Spot",
+"v": "4J0dcIZd1kk"
+},
+{
+"k": "Featurette",
+"n": "NEXT '12: Craig Zobel",
+"v": "FZ3aaXSMPnA"
+},
+{
+"k": "Featurette",
+"n": "Indispensible Filmmaking",
+"v": "Xt6xA3W3kCA"
+},
+{
+"k": "Featurette",
+"n": "Post-Screening Reaction",
+"v": "HzNxNcxRp48"
+}
+]
+},
 "vids:842924": {
 "at": "2026-12-05",
 "v": [
@@ -83820,6 +90884,36 @@ null
 "k": "Featurette",
 "n": "Tom Hiddleston, Mike Flanagan & More Honor Stephen King\u2019s Ode To Exist",
 "v": "dpgfzh8606Q"
+}
+]
+},
+"vids:843": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Restoration Trailer",
+"v": "m8GuedsQnWQ"
+},
+{
+"k": "Trailer",
+"n": "Re-release Trailer",
+"v": "rc3QleuaQMw"
+},
+{
+"k": "Featurette",
+"n": "Three Reasons: In the Mood for Love",
+"v": "AfZbh4cteqI"
+},
+{
+"k": "Featurette",
+"n": "TIFF Press Conference (2000)",
+"v": "OK13JlW-3wg"
+},
+{
+"k": "Featurette",
+"n": "Lucy Liu on IN THE MOOD FOR LOVE (2000)",
+"v": "kg6B7HL5jAI"
 }
 ]
 },
@@ -84173,6 +91267,61 @@ null
 }
 ]
 },
+"vids:8587": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Blu-ray Trailer",
+"v": "_YZ9qZSIjo0"
+},
+{
+"k": "Trailer",
+"n": "Original Trailer",
+"v": "lFzVJEksoDY"
+},
+{
+"k": "Trailer",
+"n": "2002 IMAX Trailer",
+"v": "5lQCsWolER8"
+},
+{
+"k": "Trailer",
+"n": "Teaser Trailer #1",
+"v": "adqdIxiB74s"
+},
+{
+"k": "Trailer",
+"n": "The Lion King - 1994 Re-Release Theatrical Trailer (35mm 4K)",
+"v": "UgjEj5mXLlk"
+},
+{
+"k": "Teaser",
+"n": "Sneak Peek #1",
+"v": "JRdjk1Zs9dE"
+},
+{
+"k": "Teaser",
+"n": "Sneak Peek #2",
+"v": "hozRF31GK3g"
+},
+{
+"k": "Featurette",
+"n": "Elton John and Tim Rice Win Original Song: 1995 Oscars",
+"v": "F-EsrOB1yNg"
+}
+]
+},
+"vids:859235": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer [Subtitled]",
+"v": "Ohcoh0KRvxg"
+}
+]
+},
 "vids:860": {
 "at": "2026-12-05",
 "v": [
@@ -84303,6 +91452,51 @@ null
 }
 ]
 },
+"vids:863": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Toy Story 2 (1999) Trailer #1 | Movieclips Classic Trailers",
+"v": "xNWSGRD5CzU"
+},
+{
+"k": "Teaser",
+"n": "3D Trailer",
+"v": "Y7HW__Z24rQ"
+},
+{
+"k": "Featurette",
+"n": "Toy Storytime!| Pixar's Toy Story 2",
+"v": "B7zKnxrd7Wg"
+},
+{
+"k": "Featurette",
+"n": "ASMR: Woody's Restoration | Sound Design Clip from Toy Story 2",
+"v": "7e2n-F5Y5YM"
+},
+{
+"k": "Behind the Scenes",
+"n": "Opening Side by Side Part One",
+"v": "Q8-0iUbgiJ0"
+},
+{
+"k": "Behind the Scenes",
+"n": "Opening Side by Side Part Two",
+"v": "6VvsCB_hVlU"
+},
+{
+"k": "Behind the Scenes",
+"n": "The Making of Toy Story 2",
+"v": "AkiEyseaM1k"
+},
+{
+"k": "Clip",
+"n": "Jessie Tells Woody About Emily",
+"v": "W2mGY_rcKPk"
+}
+]
+},
 "vids:8649": {
 "at": "2026-12-05",
 "v": [
@@ -84415,6 +91609,51 @@ null
 "k": "Trailer",
 "n": "Official Trailer",
 "v": "moekzAxXe0o"
+}
+]
+},
+"vids:872": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Theatrical Trailer",
+"v": "p159J4j4GDU"
+},
+{
+"k": "Trailer",
+"n": "Official UK Re-Release Trailer",
+"v": "D-NJHUasYVA"
+},
+{
+"k": "Trailer",
+"n": "Official 4K Trailer",
+"v": "lSE8sl2-PZg"
+},
+{
+"k": "Teaser",
+"n": "TCM 70th Anniversary Spot",
+"v": "7gQTEyVwwwo"
+},
+{
+"k": "Featurette",
+"n": "Debbie Reynolds on Singin' in the Rain",
+"v": "JP0YZk3jSGA"
+},
+{
+"k": "Featurette",
+"n": "Dancin' to Singin' in the Rain at the BFI Southbank | BFI",
+"v": "bXPTH_LiLPU"
+},
+{
+"k": "Featurette",
+"n": "Debbie Reynolds Talks About Singin' in the Rain",
+"v": "EEizqKN7dpA"
+},
+{
+"k": "Featurette",
+"n": "'Singin' in the Rain' | Critics' Picks | The New York Times",
+"v": "fNgSBMDPYeg"
 }
 ]
 },
@@ -84570,6 +91809,26 @@ null
 "k": "Clip",
 "n": "The Burned Witch Takes Another Child",
 "v": "JFsPe7g9rp8"
+}
+]
+},
+"vids:887": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Warner Archive Trailer",
+"v": "X9lufYAOxes"
+},
+{
+"k": "Featurette",
+"n": "What Makes \u201cThe Best Years of Our Lives\u201d a Legendary Film? (Clip) | TC",
+"v": "BKcV32ai9bQ"
+},
+{
+"k": "Clip",
+"n": "Homer's Homecoming",
+"v": "cLDBiSPKgKI"
 }
 ]
 },
@@ -84840,6 +92099,36 @@ null
 "k": "Clip",
 "n": "Gut",
 "v": "BdiObqVgXCM"
+}
+]
+},
+"vids:90": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "1UV-lUZIyQk"
+},
+{
+"k": "Trailer",
+"n": "Original Theatrical Teaser Trailer",
+"v": "uzOe88iP_KI"
+},
+{
+"k": "Trailer",
+"n": "Original Trailer",
+"v": "utoOTlvZ0y8"
+},
+{
+"k": "Clip",
+"n": "Eddie Murphy Outsmarts the Police - Full Scene",
+"v": "5_eF_9RuY6o"
+},
+{
+"k": "Clip",
+"n": "Cops Shocked to Learn Axel Foley Is One of Them",
+"v": "rD6MLFJQ85k"
 }
 ]
 },
@@ -85170,6 +92459,51 @@ null
 "k": "Featurette",
 "n": "Anatomy of a Fall Q&A with Co-Writer and Director Justine Triet and Co",
 "v": "DgtzmjdLgIw"
+}
+]
+},
+"vids:916224": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer [Subtitled]",
+"v": "IfKNOUUtyCA"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer 2 [Subtitled]",
+"v": "9UuwS0mTBNM"
+},
+{
+"k": "Trailer",
+"n": "Dub Trailer",
+"v": "jG_XxJKjZ1o"
+},
+{
+"k": "Trailer",
+"n": "Official Netflix Trailer 1",
+"v": "g0JMPkn7Wuo"
+},
+{
+"k": "Trailer",
+"n": "Official Netflix Trailer 2 [Subtitled]",
+"v": "PiupW6ECoh8"
+},
+{
+"k": "Featurette",
+"n": "Suzume Mural Timelapse",
+"v": "owvdENNSAmc"
+},
+{
+"k": "Behind the Scenes",
+"n": "The Sound of Suzume: An Interview with Radwimps on Creating The Film's",
+"v": "mUpSO5pKDyk"
+},
+{
+"k": "Behind the Scenes",
+"n": "Makoto Shinkai on the Direction of Suzume [Subtitled]",
+"v": "RdYs29wQZq4"
 }
 ]
 },
@@ -85508,6 +92842,51 @@ null
 }
 ]
 },
+"vids:9343": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Trailer",
+"v": "H_OgtTZMSXI"
+},
+{
+"k": "Featurette",
+"n": "Mark Kermode reviews Fitzcarraldo (1981)",
+"v": "NWddfY4QTI0"
+},
+{
+"k": "Featurette",
+"n": "Oklahomans on Werner Herzog's Jungle Movies",
+"v": "tY66dwNvbEE"
+}
+]
+},
+"vids:9346": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "25th Anniversary | Digital Trailer",
+"v": "YSqlyrKilgo"
+},
+{
+"k": "Trailer",
+"n": "Original Theatrical Trailer",
+"v": "zPZafey1fyk"
+},
+{
+"k": "Behind the Scenes",
+"n": "Casting Tape Footage",
+"v": "kTppQpB2a8U"
+},
+{
+"k": "Clip",
+"n": "Getaway from Guido, the Killer Pimp",
+"v": "1ynV2lrj7Ok"
+}
+]
+},
 "vids:935": {
 "at": "2026-12-05",
 "v": [
@@ -85550,6 +92929,66 @@ null
 "k": "Featurette",
 "n": "Samuel L. Jackson on DR STRANGELOVE",
 "v": "XTVt0Ay23SM"
+}
+]
+},
+"vids:9366": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Donnie Brasco (1997) Original Trailer [FHD]",
+"v": "TDWkpydv51k"
+},
+{
+"k": "Featurette",
+"n": "Critics' Picks - Critics' Picks: 'Donnie Brasco'",
+"v": "zPffBnqtVzM"
+}
+]
+},
+"vids:937287": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "MDnVk5jIJr0"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer 2",
+"v": "VobTTbg-te0"
+},
+{
+"k": "Trailer",
+"n": "Final Trailer",
+"v": "-2N3hmRmwHQ"
+},
+{
+"k": "Teaser",
+"n": "Trailer Online Now",
+"v": "u3bmCpvsEOQ"
+},
+{
+"k": "Teaser",
+"n": "New Trailer Online Now",
+"v": "oAdnex9pczs"
+},
+{
+"k": "Teaser",
+"n": "Now Streaming - Prime Video",
+"v": "rpUlYM1i2mg"
+},
+{
+"k": "Featurette",
+"n": "UK Premiere",
+"v": "DSFQuk7A6f0"
+},
+{
+"k": "Featurette",
+"n": "See It In Theaters - Featurette",
+"v": "2uJIMzjOimc"
 }
 ]
 },
@@ -85788,6 +93227,36 @@ null
 }
 ]
 },
+"vids:9444": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Anastasia 1997- Official Trailer.",
+"v": "eNj53-mu7xw"
+},
+{
+"k": "Trailer",
+"n": "Anastasia (1997) Trailer (VHS Capture)",
+"v": "3U0KDQqtpSY"
+},
+{
+"k": "Trailer",
+"n": "Anastasia (1997) Trailer",
+"v": "lOHIvonvjDQ"
+},
+{
+"k": "Trailer",
+"n": "Anastasia - Trailer A (1997 Theatrical Teaser Trailer) (35mm 4K)",
+"v": "1vC1Ju__0R8"
+},
+{
+"k": "Teaser",
+"n": "Anastasia (1997) Teaser",
+"v": "X-LnKXNLhaw"
+}
+]
+},
 "vids:9454": {
 "at": "2026-12-05",
 "v": [
@@ -85810,6 +93279,41 @@ null
 "k": "Clip",
 "n": "Ever After (4/5) Movie CLIP - Pebble in Her Shoe (1998) HD",
 "v": "TrxJeKnKaAk"
+}
+]
+},
+"vids:945937": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "kEjexRdeuo0"
+},
+{
+"k": "Trailer",
+"n": "UK Trailer",
+"v": "geZ-0zEHx60"
+},
+{
+"k": "Clip",
+"n": "How Does That Sound",
+"v": "iax-Tsx8vOs"
+},
+{
+"k": "Clip",
+"n": "We Have A Problem",
+"v": "VwcDjw1kbbI"
+},
+{
+"k": "Clip",
+"n": "He's A Pig",
+"v": "fLmIS-_fCF0"
+},
+{
+"k": "Clip",
+"n": "You're His Guy",
+"v": "yWwUYdtCviI"
 }
 ]
 },
@@ -85940,6 +93444,51 @@ null
 "k": "Featurette",
 "n": "Axelle Carolyn on The Nightmare Before Christmas",
 "v": "PK0xIcWlz9Q"
+}
+]
+},
+"vids:948549": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "BF_J3-DmiS0"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer 2",
+"v": "AULR_GPteNQ"
+},
+{
+"k": "Featurette",
+"n": "Behind the Scenes - Official Featurette",
+"v": "S8Pr66hh8oo"
+},
+{
+"k": "Featurette",
+"n": "Rose Glass on Love Lies Bleeding, casting Kristen Stewart and Katy O'B",
+"v": "eikwFodlxAQ"
+},
+{
+"k": "Featurette",
+"n": "Katy O'Brian talks Love Lies Bleeding | Film4",
+"v": "mfpXnqyuoOw"
+},
+{
+"k": "Featurette",
+"n": "Conversations @ Curzon | Rose Glass on Love Lies Bleeding, working at ",
+"v": "tWWK8yRL-b8"
+},
+{
+"k": "Clip",
+"n": "Official Preview",
+"v": "ZE0TDSo1Tvk"
+},
+{
+"k": "Clip",
+"n": "More Powerful Than a Punch - Official Clip",
+"v": "p3fPX2tDN7M"
 }
 ]
 },
@@ -86118,6 +93667,36 @@ null
 }
 ]
 },
+"vids:9502": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Kung Fu Panda | Official Trailer",
+"v": "NRc-ze7Wrxw"
+},
+{
+"k": "Trailer",
+"n": "Kung Fu Panda - Official Trailer 2008 [HD]",
+"v": "TD0YUZw_oHY"
+},
+{
+"k": "Clip",
+"n": "Getting Cookies from the Top Shelf - Extended Preview",
+"v": "dQWlFuhi-Kg"
+},
+{
+"k": "Clip",
+"n": "Po's Biggest Challenge Yet - 4K Extended Preview",
+"v": "tzkNcGLzU-I"
+},
+{
+"k": "Clip",
+"n": "Po's Life Changed Forever - 4K Extended Preview",
+"v": "X4vcsdp7pfw"
+}
+]
+},
 "vids:950810": {
 "at": "2026-12-05",
 "v": [
@@ -86165,6 +93744,51 @@ null
 "k": "Featurette",
 "n": "Press Conference (1996) | TIFF REWIND",
 "v": "PS-rVTanNqs"
+}
+]
+},
+"vids:9603": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Clueless (1995) Original Trailer [FHD]",
+"v": "KeGqX4GVBZE"
+},
+{
+"k": "Teaser",
+"n": "25th Anniversary Spot",
+"v": "KDG2yyb3GMU"
+},
+{
+"k": "Teaser",
+"n": "30th Anniversary Spot",
+"v": "rnHC1E6VrnQ"
+},
+{
+"k": "Featurette",
+"n": "CLUELESS Director Amy Heckerling on how she cast Alicia Silverstone an",
+"v": "XuHEa7pWAQY"
+},
+{
+"k": "Featurette",
+"n": "\u201cClueless\u201d (1995) Starring Kacey Musgraves as Cher!? | The Recast",
+"v": "mr3NQl3lL9U"
+},
+{
+"k": "Featurette",
+"n": "Surviving High School 101",
+"v": "5ccuIKZvoLs"
+},
+{
+"k": "Featurette",
+"n": "Clueless Lookbook",
+"v": "ceFo8SYbjTA"
+},
+{
+"k": "Featurette",
+"n": "Breckin Meyer Based His Character in 'Clueless' on Keanu Reeves?!",
+"v": "ZP_FcxxnfYo"
 }
 ]
 },
@@ -86268,6 +93892,41 @@ null
 }
 ]
 },
+"vids:9663": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Starman (1984) Original Trailer [HD]",
+"v": "m9GbkmUG0PM"
+},
+{
+"k": "Teaser",
+"n": "Official Trailer",
+"v": "SOMyCjQzk4w"
+}
+]
+},
+"vids:9665": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "-OS-OE1EcHI"
+},
+{
+"k": "Featurette",
+"n": "Morgan Freeman on making GLORY",
+"v": "x0Ct9lTd6x8"
+},
+{
+"k": "Clip",
+"n": "Clip",
+"v": "Cs-tHfM_J-Y"
+}
+]
+},
 "vids:967941": {
 "at": "2026-12-05",
 "v": [
@@ -86313,6 +93972,51 @@ null
 }
 ]
 },
+"vids:974036": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "R1vn8kPgCYA"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer #2",
+"v": "sNv-HpcGe0I"
+},
+{
+"k": "Trailer",
+"n": "Official UK Trailer",
+"v": "Nh9vNnimfTo"
+},
+{
+"k": "Teaser",
+"n": "Now Playing",
+"v": "7KhozP9KfJI"
+},
+{
+"k": "Teaser",
+"n": "Now Playing",
+"v": "tXFviE9c-fA"
+},
+{
+"k": "Teaser",
+"n": "Now Playing",
+"v": "XxxGSX0krWI"
+},
+{
+"k": "Teaser",
+"n": "Dare to believe in the extraordinary [Subtitled]",
+"v": "se7TiSYZ6OA"
+},
+{
+"k": "Featurette",
+"n": "Special Feature:  \u2018The Story Behind Ordinary Angels\u2019",
+"v": "pV-ijGVJUM4"
+}
+]
+},
 "vids:974586": {
 "at": "2026-12-05",
 "v": [
@@ -86325,6 +94029,51 @@ null
 "k": "Featurette",
 "n": "Alice Rohrwacher on LE PUPILLE",
 "v": "awp8mqaMCYM"
+}
+]
+},
+"vids:974635": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Trailer",
+"v": "9a7C7Bxsm90"
+},
+{
+"k": "Teaser",
+"n": "NYFF61 Trailer",
+"v": "NYojqkQFceY"
+},
+{
+"k": "Teaser",
+"n": "in theatres now",
+"v": "PiAzJsQtYSA"
+},
+{
+"k": "Featurette",
+"n": "TIFF 2023 Q&A with Richard Linklater",
+"v": "ukGN5i2a5B4"
+},
+{
+"k": "Featurette",
+"n": "Richard Linklater on Hit Man",
+"v": "6cCc1Ek3ILM"
+},
+{
+"k": "Featurette",
+"n": "Richard Linklater on Working with Glen Powell, Dramatizing Reality, an",
+"v": "EnGXG7sPVEY"
+},
+{
+"k": "Featurette",
+"n": "'Hit Man' with Glen Powell, Adria Arjona, and Richard Linklater",
+"v": "mqmWGnMIWcU"
+},
+{
+"k": "Featurette",
+"n": "which #hitman would you date?",
+"v": "13fufvcUSp8"
 }
 ]
 },
@@ -86370,6 +94119,51 @@ null
 "k": "Featurette",
 "n": "Jacques Audiard, Zoe Salda\u00f1a, Selena Gomez, Karla Sof\u00eda Gasc\u00f3n, and Mo",
 "v": "yJm3mobdNqw"
+}
+]
+},
+"vids:975773": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Red Band Trailer",
+"v": "UODxDIxo-zM"
+},
+{
+"k": "Trailer",
+"n": "New Trailer",
+"v": "7DRwCQRQ-LI"
+},
+{
+"k": "Trailer",
+"n": "Official Green Band Trailer",
+"v": "fgqQvmbP-UU"
+},
+{
+"k": "Trailer",
+"n": "Official US Trailer",
+"v": "SeTeCWbF8KY"
+},
+{
+"k": "Trailer",
+"n": "Official US Red Band Trailer",
+"v": "e-hpxv89I3c"
+},
+{
+"k": "Teaser",
+"n": "60' Trailer",
+"v": "ONM_7OPuSUw"
+},
+{
+"k": "Teaser",
+"n": "Vertical Tease",
+"v": "eoLZxLR9XDU"
+},
+{
+"k": "Teaser",
+"n": "Reviews",
+"v": "QovHFr4tYk8"
 }
 ]
 },
@@ -86563,6 +94357,36 @@ null
 }
 ]
 },
+"vids:980026": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer [Subtitled]",
+"v": "fRO5x4Kp7gU"
+},
+{
+"k": "Trailer",
+"n": "Official Trailer [Subtitled]",
+"v": "c9U1E9cC5is"
+},
+{
+"k": "Featurette",
+"n": "Q&A - AFI FEST 2023",
+"v": "I6BcSZ5y-i0"
+},
+{
+"k": "Featurette",
+"n": "TIFF 2023 - Q&A with Nikolaj Arcel, Amanda Collin & Louise Vesth",
+"v": "7adAEuWGZk0"
+},
+{
+"k": "Clip",
+"n": "Harvest Clip [Subtitled]",
+"v": "O-PJgt84hqA"
+}
+]
+},
 "vids:980431": {
 "at": "2026-12-05",
 "v": [
@@ -86575,6 +94399,71 @@ null
 "k": "Clip",
 "n": "Extended Preview",
 "v": "34j4XKx7OMw"
+}
+]
+},
+"vids:9806": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "The Incredibles",
+"v": "sZwWCrFNfzQ"
+},
+{
+"k": "Trailer",
+"n": "Trailer #1",
+"v": "-UaGUdNJdRQ"
+},
+{
+"k": "Trailer",
+"n": "Trailer #2",
+"v": "sJCjKQQOqT0"
+},
+{
+"k": "Teaser",
+"n": "Teaser",
+"v": "6Uk7D3hILF4"
+},
+{
+"k": "Featurette",
+"n": "All the Facts",
+"v": "Ae-rRcJSkKI"
+},
+{
+"k": "Featurette",
+"n": "Who Remembers The Incredibles DVD Menu?",
+"v": "6vUNJDdnJjw"
+},
+{
+"k": "Behind the Scenes",
+"n": "Pixar Home Video",
+"v": "ElwbOY5MNeM"
+},
+{
+"k": "Clip",
+"n": "Honey!? Where's my Super Suit? - Official Clip",
+"v": "5kw9A39j57c"
+}
+]
+},
+"vids:982": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "THE MANCHURIAN CANDIDATE - Original Theatrical Trailer",
+"v": "tgCyowLRfvA"
+},
+{
+"k": "Featurette",
+"n": "Angela Lansbury on THE MANCHURIAN CANDIDATE",
+"v": "N9gxB-s8yms"
+},
+{
+"k": "Featurette",
+"n": "Angela Lansbury Looks Back at the Making of 'The Manchurian Candidate'",
+"v": "Sjqs66SoTXQ"
 }
 ]
 },
@@ -86660,6 +94549,51 @@ null
 "k": "Clip",
 "n": "Do You Feel Lucky, Punk",
 "v": "mOf0O9H_XMs"
+}
+]
+},
+"vids:9846": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "WaIyKhztb6k"
+},
+{
+"k": "Trailer",
+"n": "Original Trailers",
+"v": "BQGB-wufbQU"
+},
+{
+"k": "Teaser",
+"n": "Official Sizzle",
+"v": "0eKnviBiu08"
+},
+{
+"k": "Featurette",
+"n": "Why We Love It",
+"v": "AeeFn5RW89U"
+},
+{
+"k": "Featurette",
+"n": "Filming The Airport Scene",
+"v": "XmskzjXarYE"
+},
+{
+"k": "Featurette",
+"n": "Filming The Car Chase",
+"v": "vmeAQhn04ik"
+},
+{
+"k": "Featurette",
+"n": "Buddy Joe Hooker on Creating the Ultimate Car Chase with William Fried",
+"v": "BOsmeuudXek"
+},
+{
+"k": "Clip",
+"n": "Making Counterfeit Money",
+"v": "jDqpVsP9GS0"
 }
 ]
 },
@@ -86750,6 +94684,31 @@ null
 "k": "Teaser",
 "n": "Teaser Trailer",
 "v": "VlaAD_F_6ao"
+}
+]
+},
+"vids:986070": {
+"at": "2026-12-05",
+"v": [
+{
+"k": "Trailer",
+"n": "Official Trailer",
+"v": "Q-RnvQACrH0"
+},
+{
+"k": "Trailer",
+"n": "The Wrath of Becky - Official Red Band Trailer (2023) Kate Siegel, Lul",
+"v": "-Ntu7lB4Ri0"
+},
+{
+"k": "Teaser",
+"n": "Official Teaser",
+"v": "m1ACc2VTTOk"
+},
+{
+"k": "Clip",
+"n": "The Wrath of Becky (2023) Messing with the Wrong Guy [EXCLUSIVE CLIP]",
+"v": "EgOVWyNNreE"
 }
 ]
 },
