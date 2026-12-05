@@ -757,6 +757,24 @@ body.qrmode .hint { display: none; }
   body.ptr .hero-text { padding-top: calc(var(--s) * 20); }
   body.ptr.qrmode .bd, body.ptr.findmode .bd { display: none; }
 }
+
+/* Quick rate keys in a diamond, so each one sits where its arrow or swipe points (Ravi, 2026-12-05) */
+.qr-keys { left: auto; right: calc(var(--s) * 4); bottom: calc(var(--s) * 2.4); display: grid; grid-template-columns: repeat(3, auto); grid-template-areas: ". u ." "l o r" ". d ."; gap: calc(var(--s) * .55); justify-items: center; align-items: center; }
+.qk.u { grid-area: u; } .qk.l { grid-area: l; justify-self: end; } .qk.o { grid-area: o; } .qk.r { grid-area: r; justify-self: start; } .qk.d { grid-area: d; }
+.qk { padding: calc(var(--s) * .55) calc(var(--s) * 1.05); font-size: calc(var(--s) * 1.05); }
+.qk.o { padding: calc(var(--s) * .55) calc(var(--s) * .8); }
+.qk.b { position: absolute; z-index: 3; right: calc(var(--s) * 4); top: calc(var(--s) * 6.4); }
+.qr-top { padding-right: calc(var(--s) * 9); }
+.qr-stage { right: calc(var(--s) * 4); bottom: calc(var(--s) * 2.4); }
+.qr-info { max-width: calc(var(--s) * 52); }
+@media (max-aspect-ratio: 1/1), (max-width: 760px) {
+  .qr-keys { left: 0; right: 0; margin: 0 auto; width: max-content; bottom: calc(var(--s) * 1.6); padding: 0; flex-wrap: nowrap; }
+  .qk { font-size: calc(var(--s) * 1); padding: calc(var(--s) * .5) calc(var(--s) * .8); }
+  .qk b { min-width: calc(var(--s) * 1.6); height: calc(var(--s) * 1.6); }
+  .qk.b { position: fixed; right: auto; top: auto; left: calc(var(--s) * 1.6); bottom: calc(var(--s) * 1.6); }
+  .qr-top { padding-right: 0; }
+  .qr-stage { bottom: calc(var(--s) * 13.5); right: calc(var(--s) * 2); }
+}
 </style>
 </head>
 <body>
@@ -775,7 +793,8 @@ body.qrmode .hint { display: none; }
   <div class="loading" id="loading">Loading the films…</div>
   <div class="pop" id="pop"><div class="pop-box" id="popBox"></div></div>
   <section class="qr" id="qr"><div class="qr-bd" id="qrBd"></div><div class="qr-top" id="qrTop"></div><div class="qr-stage" id="qrStage"></div>
-    <div class="qr-keys"><button class="qk b off" data-qr="undo"><b>↶</b>Undo</button><button class="qk l" data-qr="no"><b>◀</b>Haven't seen</button><button class="qk u" data-qr="list"><b>▲</b>My list</button><button class="qk o" data-qr="open"><b>OK</b>Details</button><button class="qk d" data-qr="hide"><b>▼</b>Not for me</button><button class="qk r" data-qr="seen"><b>▶</b>Seen it</button></div></section>
+    <button class="qk b off" data-qr="undo"><b>↶</b>Undo</button>
+    <div class="qr-keys"><button class="qk u" data-qr="list"><b>▲</b>My list</button><button class="qk l" data-qr="no"><b>◀</b>Haven't seen</button><button class="qk o" data-qr="open"><b>OK</b>Details</button><button class="qk r" data-qr="seen"><b>▶</b>Seen it</button><button class="qk d" data-qr="hide"><b>▼</b>Not for me</button></div></section>
   <div class="toast" id="toast"></div>
   <div class="hint" id="hint" hidden>Arrow keys to move · Enter to open · Esc to go back</div>
 </div>
