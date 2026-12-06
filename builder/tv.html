@@ -421,7 +421,14 @@ body.ptr .row-h { padding-left: calc(var(--s) * 4); }
 body.ptr .track { transform: none !important; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: calc(var(--s) * 4);
   padding: calc(var(--s) * 1) calc(var(--s) * 4); scrollbar-width: none; scroll-behavior: smooth; }
 body.ptr .track::-webkit-scrollbar { display: none; }
-body.ptr .tile { scroll-snap-align: start; }
+body.ptr .tile { scroll-snap-align: start; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+/* a row only ever scrolls sideways: covers can't be nudged up and down inside it (Ravi, 2026-12-06, iPad) */
+body.ptr .track { overflow-y: hidden; overscroll-behavior-x: contain; touch-action: pan-x pan-y; padding-bottom: calc(var(--s) * 1 + 24px); }
+/* press and hold a cover, and it lifts and follows your finger a little; let go and it springs back */
+.tile.lift .fallback, .tile.lift::before { display: none; }
+.tile.lift { z-index: 70; transition: none !important; box-shadow: 0 18px 40px rgba(0,0,0,.65); pointer-events: none; transform-origin: 50% 50%; }
+body.ptr .tile.lv::before, body.ptr .tile.away::before { font-size: max(12px, calc(var(--s) * .78)); }
+@media (min-width: 600px) { body.ptr .tile.lv::before, body.ptr .tile.away::before { font-size: max(14px, calc(var(--s) * .9)); } }
 body.ptr .tile.gone { opacity: 1; }
 body.ptr .tile.focus { transform: none; box-shadow: none; }
 body.ptr .hero-acts { display: flex; gap: calc(var(--s) * 1); margin-top: calc(var(--s) * 1.4); }
@@ -952,6 +959,8 @@ body.nfx:not(.ptr) .row.cur .tile.focus .wart { transition: opacity .14s 0s; }
   .wel-tag { font-size: 14px; } .wel-ul li { font-size: 14px; } .wel-ul i { width: 20px; height: 20px; }
   .welbox .wel-btns .act { font-size: 15px; padding: 10px 14px; }
 }
+/* tablets held upright get their own size: bigger than a phone (Ravi, 2026-12-06, iPad) */
+@media (max-aspect-ratio: 1/1) and (min-width: 600px) { :root { --s: min(1.6vw, 15px); --tile-w: calc(var(--s) * 11.5); } }
 </style>
 </head>
 <body>
@@ -981,6 +990,8 @@ body.nfx:not(.ptr) .row.cur .tile.focus .wart { transition: opacity .14s 0s; }
 const STATUE = `<svg viewBox="0 0 12 18" aria-hidden="true"><path fill="currentColor" d="M6 0a1.6 1.6 0 1 1 0 3.2A1.6 1.6 0 0 1 6 0Zm-1.6 3.6h3.2l.5 3.2-.9.5.3 6.2H4.5l.3-6.2-.9-.5.5-3.2ZM3.6 14.2h4.8l.6 1.4H3l.6-1.4ZM2.2 16h7.6v2H2.2v-2Z"/></svg>`;
 const PLAY = `<svg viewBox="0 0 10 10" aria-hidden="true"><path fill="currentColor" d="M1.5 .6 9.2 5l-7.7 4.4z"/></svg>`;
 const APP = window.OscarsTV || null;           // set by the Android TV app
+// phones and tablets: no trailer playing behind the film page (Ravi, 2026-12-06: it didn't blend with the title on an iPad)
+const TOUCH = !APP && matchMedia("(pointer: coarse)").matches;
 const DEFAULT_ON = ["Netflix", "HBO Max", "Disney+", "Hulu", "Prime Video", "Apple TV", "Peacock", "Paramount+", "Kanopy", "Hoopla", "Tubi", "Roku Channel", "Plex", "Pluto TV", "YouTube"];   // all on to start
 const THUMB_O = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M2.9 10h2.2v10H2.9zM8 20.1h9.1c.4 0 .8-.3 1-.6l3-7c.1-.2.1-.3.1-.5v-2c0-.6-.4-1-1-1h-7.6l1.2-5.4c.1-.4-.1-.7-.3-1l-.6-.6-5 5c-.3.3-.4.6-.4 1v9.6c0 .3.2.5.5.5Z"/></svg>`;
 const THUMB = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 21h4V9H2v12Zm20-11a2 2 0 0 0-2-2h-6.3l1-4.6v-.3c0-.4-.2-.8-.4-1.1L13.2 1 6.6 7.6c-.4.4-.6.9-.6 1.4v10a2 2 0 0 0 2 2h9c.8 0 1.5-.5 1.8-1.2l3-7.1c.1-.2.2-.5.2-.7v-2Z"/></svg>`;
@@ -1806,7 +1817,7 @@ function openDetail(f, from) {
   if (sim.length && !document.body.classList.contains("ptr")) d.insertAdjacentHTML("beforeend", `<div class="more-hint">▼ More like this</div>`);
   $("more").querySelectorAll(".tile").forEach((t, j) => paint(t, sim[j].poster));
   S.zone = "detail"; focusAct(); if (full) flyFull(from, f); else fly(from, dp, false);
-  clipStop(); if (full && f.yt && CLIPS.on) CLIPS.t = setTimeout(() => clipStart(f), 4000);
+  clipStop(); if (full && f.yt && CLIPS.on && !TOUCH) CLIPS.t = setTimeout(() => clipStart(f), 4000);
 }
 // opening a film with full artwork (Ravi, 2026-12-03): a wide card grows into the full-screen picture; a poster lifts
 // toward you and fades while the picture settles in from where the poster was; then the title and the rest come up in turn
@@ -2286,7 +2297,35 @@ document.addEventListener("keydown", e => {
 // mouse and touch (the browser preview)
 let wokeAt = 0;
 document.addEventListener("pointerdown", e => { if (wake()) { wokeAt = performance.now(); e.preventDefault(); } }, true);
+// press and hold a cover to pick it up: it follows your finger (with some pull), then springs back (Ravi, 2026-12-06).
+// A copy of the cover is lifted above the page, so the row's edges never cut it off.
+const LIFT = { t: 0, el: null, cp: null, x: 0, y: 0, on: false, done: 0 };
+document.addEventListener("touchstart", e => {
+  const t = e.target.closest && e.target.closest(".track .tile, .grid .tile"); if (!t || e.touches.length > 1) return;
+  const p = e.touches[0]; Object.assign(LIFT, { el: t, x: p.clientX, y: p.clientY, on: false });
+  clearTimeout(LIFT.t); LIFT.t = setTimeout(() => { if (LIFT.el !== t) return;
+    const r = t.getBoundingClientRect(), cp = t.cloneNode(true), cs = getComputedStyle(t);
+    cp.className = "tile lift"; cp.removeAttribute("data-r"); cp.removeAttribute("data-c");
+    cp.style.cssText = `position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;margin:0;background-image:${cs.backgroundImage};background-size:cover;background-position:center;border-radius:${cs.borderRadius}`;
+    document.body.appendChild(cp); t.style.visibility = "hidden"; LIFT.cp = cp; LIFT.on = true;
+    cp.animate([{ transform: "scale(1)" }, { transform: "scale(1.08)" }], { duration: 180, easing: "cubic-bezier(.2,.9,.3,1.3)", fill: "forwards" });
+    if (navigator.vibrate) navigator.vibrate(8); }, 380);
+}, { passive: true });
+document.addEventListener("touchmove", e => {
+  if (!LIFT.el) return; const p = e.touches[0], dx = p.clientX - LIFT.x, dy = p.clientY - LIFT.y;
+  if (!LIFT.on) { if (Math.hypot(dx, dy) > 10) { clearTimeout(LIFT.t); LIFT.el = null; } return; }   // it's a scroll, not a hold
+  e.preventDefault();
+  const pull = v => Math.sign(v) * 110 * (1 - Math.exp(-Math.abs(v) / 160));   // follows, but harder the further it goes
+  LIFT.cp.getAnimations().forEach(a => a.cancel());
+  LIFT.cp.style.transform = `translate3d(${pull(dx)}px,${pull(dy)}px,0) scale(1.08) rotate(${pull(dx) / 30}deg)`;
+}, { passive: false });
+const dropLift = () => { clearTimeout(LIFT.t); const t = LIFT.el, cp = LIFT.cp; LIFT.el = LIFT.cp = null; if (!t || !LIFT.on) return; LIFT.on = false; LIFT.done = Date.now();
+  const from = cp.style.transform || "scale(1.08)"; cp.style.transform = "";
+  cp.animate([{ transform: from }, { transform: "none" }], { duration: 520, easing: "cubic-bezier(.3,1.5,.4,1)" }).onfinish = () => { t.style.visibility = ""; cp.remove(); }; };
+document.addEventListener("touchend", dropLift); document.addEventListener("touchcancel", dropLift);
+document.addEventListener("contextmenu", e => { if (e.target.closest && e.target.closest(".tile")) e.preventDefault(); });
 document.addEventListener("click", e => {
+  if (Date.now() - LIFT.done < 400) { e.preventDefault(); e.stopPropagation(); return; }   // letting go of a cover isn't a tap
   if (performance.now() - wokeAt < 600) return;
   const wb = e.target.closest("[data-wel]"); if (wb) { welGo(wb.dataset.wel === "svc"); return; }
   const t = e.target.closest("[data-pclose],[data-sim],[data-rarr],[data-back],[data-more],.tile,[data-nav],[data-burger],[data-side],[data-sclose],[data-vid],[data-full],[data-lnk],[data-unhide],[data-qr],.pop,[data-svc-i],[data-done],[data-refresh],[data-clips],[data-others],[data-seen],[data-oldlist],[data-old],[data-g],.act"); if (!t) return;
