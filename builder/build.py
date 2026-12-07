@@ -1621,7 +1621,7 @@ def film_info(title, ids):
             if c.get("posterUrl"):
                 info["poster"] = "https://images.justwatch.com" + c["posterUrl"].replace("{profile}", "s332").replace("{format}", "jpg")
             pick = POSTER_PICKS.get(str(info["tmdb"] or ""))
-            if pick:   # a cleaner poster picked by hand (poster_picks.json)
+            if pick and pick.get("poster"):   # a cleaner poster picked by hand (poster_picks.json)
                 info["poster"] = "https://image.tmdb.org/t/p/w342" + pick["poster"]
             cr = c.get("credits") or []
             sc = c.get("scoring") or {}
