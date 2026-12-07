@@ -572,10 +572,21 @@ def poster_picks(films):
         picks = json.load(open(os.path.join(HERE, "poster_picks.json")))
     except Exception:
         return
+    key = os.environ.get("TMDB_API_KEY", "").strip()
     for f in films:
         p = picks.get(str(f.get("tmdb") or ""))
-        if p:
+        if p and p.get("poster"):
             f["poster"] = "https://image.tmdb.org/t/p/w780" + p["poster"]
+        elif p and p.get("lang") and key:   # the poster in the film's own language, so it matches the title the app uses
+            t, auth = str(f["tmdb"]), ({"Authorization": f"Bearer {key}"} if len(key) > 40 else {})
+            u = f"https://api.themoviedb.org/3/movie/{t}/images?include_image_language={p['lang']}" + ("" if auth else f"&api_key={key}")
+            try:
+                d = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"Accept": "application/json", **auth}), timeout=20))
+                ps = sorted([x for x in d.get("posters") or [] if x.get("iso_639_1") == p["lang"]], key=lambda x: -(x.get("vote_average") or 0))
+                if ps:
+                    f["poster"] = "https://image.tmdb.org/t/p/w780" + ps[0]["file_path"]
+            except Exception as e:
+                print(f"tv: poster pick for {t} failed: {e}", file=sys.stderr)
 
 
 # Wikidata's film genres, folded into the TV app's genre names. Stricter than JustWatch's tags, which call Marshall
@@ -1172,6 +1183,10 @@ def main():
     film_videos(both, cache, today)
     json.dump(cache, open(CACHE, "w"), indent=0, sort_keys=True)
     poster_picks(both)
+    for f in both:   # a title in all capitals (LA BOLA NEGRA, from Gold Derby) gets normal capitals
+        t = f.get("title") or ""
+        if len(t) > 4 and t.isupper():
+            f["title"] = " ".join(w if len(w) <= 3 and w in ("II", "III", "IV", "USA", "UK") else w.capitalize() for w in t.split(" "))
     logos = title_logos(both, cache, today, budget=300)
     bds = framed_backdrops(both, cache, today, budget=300)
     json.dump(cache, open(CACHE, "w"), indent=0, sort_keys=True)
