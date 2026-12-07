@@ -708,7 +708,9 @@ body.allmode .row:has(.chip) .row-h::before { display: none; }
 .tile.colt .cap small { display: block; color: #d9d4dd; font-size: calc(var(--s) * .95); margin-top: calc(var(--s) * .2); text-shadow: 0 1px 6px rgba(0,0,0,.7); }
 .tile.colt .cap { flex-direction: column; justify-content: flex-end; align-items: flex-start; background: linear-gradient(to top, rgba(0,0,0,.75), rgba(0,0,0,0) 60%); }
 /* film page: director and collection links */
-.links { display: flex; flex-wrap: wrap; gap: calc(var(--s) * .7); margin-top: calc(var(--s) * 1); }
+.links { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: calc(var(--s) * .7); margin: calc(var(--s) * .9) calc(var(--s) * -.4) 0; padding: calc(var(--s) * .4); }
+.links::-webkit-scrollbar { display: none; }
+.links .lnk { flex: none; white-space: nowrap; }
 .lnk { font-weight: 700; font-size: calc(var(--s) * 1.05); padding: calc(var(--s) * .55) calc(var(--s) * 1.1); border-radius: 99px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); color: #e9e4ee; transition: transform .25s var(--spring); }
 .lnk.focus { background: var(--fg); color: var(--bg); transform: scale(1.05); }
 body.ptr .lnk:hover { background: rgba(255,255,255,.16); }
@@ -1005,6 +1007,40 @@ body:not(.ptr) .ninfo .meta { color: #f4f0f7; }
 .cfk.hit { background: var(--gold); color: #141217; transform: scale(1.08); }
 .cfk.hit b { color: #141217; }
 body.qrmode .qr-stage, body.qrmode .qr-keys, body.qrmode .qk { display: none !important; }
+/* TV and wide screens: covers on the left two thirds, a panel on the right with the film and the two actions,
+   Up at its top and Down at its bottom, so it's clear what each arrow does (Ravi, 2026-12-06) */
+@media (min-aspect-ratio: 1/1) and (min-width: 761px) {
+  .cf { right: 34%; top: calc(var(--s) * 11); height: calc(var(--s) * 30); }
+  .cf-info { left: auto; right: calc(var(--s) * 3); top: calc(var(--s) * 7); bottom: calc(var(--s) * 4); width: 30%; padding: 0; text-align: left; display: flex; flex-direction: column;
+    background: rgba(16,14,20,.72); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,.1); border-radius: calc(var(--s) * 1.4); overflow: hidden; }
+  .cf-info .cfi { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; padding: calc(var(--s) * 1.2) calc(var(--s) * 2); overflow: hidden; }
+  .cf-info .eyebrow, .cf-info .meta { justify-content: flex-start; }
+  .cf-info .h-title { font-size: calc(var(--s) * 2.4); line-height: 1.08; }
+  .cf-info .meta { font-size: calc(var(--s) * 1.15); flex-wrap: wrap; }
+  .cf-info .desc { margin: calc(var(--s) * .8) 0 0; max-width: none; font-size: calc(var(--s) * 1.2); line-height: 1.4; -webkit-line-clamp: 6; }
+  .cf-info .qr-on { font-size: calc(var(--s) * 1.05); color: var(--muted); }
+  .cfo { margin-top: calc(var(--s) * .9); font-size: calc(var(--s) * 1); color: var(--muted); }
+  .cfa { flex: none; display: flex; align-items: center; gap: calc(var(--s) * 1.1); width: 100%; border: 0; text-align: left; color: var(--fg); padding: calc(var(--s) * 1.1) calc(var(--s) * 2); transition: background .2s, color .2s; }
+  .cfa.up { background: linear-gradient(180deg, rgba(122,214,140,.28), rgba(122,214,140,.08)); }
+  .cfa.dn { background: linear-gradient(0deg, rgba(240,193,90,.3), rgba(240,193,90,.08)); }
+  .cfa i { flex: none; display: grid; place-items: center; width: calc(var(--s) * 3); height: calc(var(--s) * 3); border-radius: 50%; font-style: normal; font-size: calc(var(--s) * 1.3); color: #141217; }
+  .cfa.up i { background: #7ad68c; animation: cfbu 2.4s ease-in-out infinite; }
+  .cfa.dn i { background: var(--gold); animation: cfbd 2.4s ease-in-out 1.2s infinite; }
+  .cfa b { display: block; font-size: calc(var(--s) * 1.45); font-weight: 800; }
+  .cfa small { display: block; font-size: calc(var(--s) * .95); color: var(--muted); }
+  .cfa.hit.up { background: #7ad68c; } .cfa.hit.dn { background: var(--gold); }
+  .cfa.hit, .cfa.hit small { color: #141217; } .cfa.hit i { background: #141217; color: var(--fg); }
+  .cf-keys { right: 34%; }
+  .qr-top { right: 36%; }
+  .cf-keys .cfk[data-qr="seen"], .cf-keys .cfk[data-qr="list"], .cf-keys .cfk.nav:nth-child(4) { display: none; }
+  .cfc { -webkit-box-reflect: unset; }
+  .cfc.mid { -webkit-box-reflect: below calc(var(--s) * .4) linear-gradient(transparent 72%, rgba(255,255,255,.18)); }
+}
+@keyframes cfbu { 0%, 70%, 100% { transform: none; } 78% { transform: translateY(-28%); } 86% { transform: none; } 92% { transform: translateY(-12%); } }
+@keyframes cfbd { 0%, 70%, 100% { transform: none; } 78% { transform: translateY(28%); } 86% { transform: none; } 92% { transform: translateY(12%); } }
+.cf.fast .cfc { transition: transform .16s linear, opacity .16s; }
+.cf-info.fast .cfi > :not(.h-title) { opacity: 0; } .cf-info .cfi > * { transition: opacity .2s; }
+@media (max-aspect-ratio: 1/1), (max-width: 760px) { .cfa, .cfo { display: none; } }
 @media (max-aspect-ratio: 1/1), (max-width: 760px) {
   .cf { top: 120px; height: min(44vh, 62vw); perspective: 900px; }
   .cf-info { top: calc(120px + min(44vh, 62vw) + 40px); padding: 0 20px; }
@@ -1047,9 +1083,8 @@ body.nfx #app, body.nfx { background: radial-gradient(120% 80% at 8% -10%, rgba(
 .brand .wgm2 { width: 1.25em; height: 1.25em; flex: none; filter: drop-shadow(0 0 .35em rgba(255,95,109,.45)); }
 .brand .wm { display: inline-flex; gap: .26em; font-family: var(--display); font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
 .brand .wm i { font-style: normal; }
-.brand .wm .w1 { color: #fff; }
-.brand .wm .w2 { background: linear-gradient(180deg, #ffe08a, #f5b316); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.brand .wm .w3 { background: linear-gradient(90deg, #ff7a59, #ff3d8b 55%, #b24bf3); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.brand .wm { background: linear-gradient(90deg, #ffd66b 0%, #ffa94d 24%, #ff6a5c 48%, #ff3d8b 70%, #b24bf3 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .08em; }
+.brand .wm i { color: transparent; }
 </style>
 </head>
 <body>
@@ -1276,7 +1311,7 @@ function qrQueue() {
 }
 // Quick rate as a cover flow (Ravi, 2026-12-06): left and right browse the covers, Up = Seen it, Down = My list,
 // OK opens the film. A marked cover flies up or down and the flow closes the gap.
-function qrShow() {
+function qrShow(light) {
   const cf = $("cf"), q = QR.q, i = QR.i = Math.max(0, Math.min(QR.i, q.length - 1)), f = q[i], ptr = document.body.classList.contains("ptr");
   $("qrTop").innerHTML = `<b>Quick rate</b><span>${Object.keys(MINE.rate).length} seen · ${MINE.list.length} on My list · ${q.length} to go</span>`;
   const ub = document.querySelector('.cfk.undo'); if (ub) ub.classList.toggle("off", !QR.hist.length);
@@ -1293,9 +1328,11 @@ function qrShow() {
     el.classList.toggle("mid", k === 0);
   }
   keep.forEach(el => el.remove());
-  $("cfInfo").innerHTML = `${f.race || (f.noms || []).length ? `<div class="eyebrow">${STATUE}${esc(oscarLine(f))}</div>` : ""}<div class="h-title">${esc(f.title)}</div>
+  $("cfInfo").classList.toggle("fast", !!light);
+  if (light) { const t = $("cfInfo").querySelector(".h-title"); if (t) t.textContent = f.title; return; }
+  $("cfInfo").innerHTML = `<button class="cfa up" data-qr="seen"><i>▲</i><span><b>Seen it</b><small>Press Up</small></span></button><div class="cfi">${f.race || (f.noms || []).length ? `<div class="eyebrow">${STATUE}${esc(oscarLine(f))}</div>` : ""}<div class="h-title">${esc(f.title)}</div>
     <div class="meta">${[f.year, runtime(f.runtime), rtHtml(f), (f.gs || f.genres || []).slice(0, 2).join(" · ")].filter(Boolean).map(m => `<span>${m}</span>`).join("")}</div>
-    ${f.desc ? `<div class="desc">${esc(f.desc)}</div>` : ""}<div class="qr-on">On ${esc(svcsOf(f).join(", "))}</div>`;
+    ${f.desc ? `<div class="desc">${esc(f.desc)}</div>` : ""}<div class="qr-on">On ${esc(svcsOf(f).join(", "))}</div><div class="cfo">OK to open the film</div></div><button class="cfa dn" data-qr="list"><i>▼</i><span><b>Add to My list</b><small>Press Down</small></span></button>`;
   const bd = $("qrBd"); bd.style.backgroundImage = ""; if (f.backdrop) paint(bd, wideSrc(f));
   [q[i + 1], q[i + 2], q[i - 1]].forEach(x => x && preload(x.poster));
 }
@@ -1317,7 +1354,7 @@ function qrAct(a) {
   QR.hist.push(h); QR.at = Date.now(); logMark(f.id, a); mineChanged = true;
   const el = $("cf").querySelector(`.cfc[data-id="${CSS.escape(f.id)}"]`);
   if (el) { el.classList.add("gone", a === "seen" ? "fly-u" : "fly-d"); el.insertAdjacentHTML("beforeend", `<span class="cfstamp">${a === "seen" ? "✓ Seen it" : "+ My list"}</span>`); setTimeout(() => el.remove(), 600); }
-  document.querySelectorAll(".cfk").forEach(b => b.classList.toggle("hit", b.dataset.qr === a)); setTimeout(() => document.querySelectorAll(".cfk.hit").forEach(b => b.classList.remove("hit")), 300);
+  document.querySelectorAll(".cfk,.cfa").forEach(b => b.classList.toggle("hit", b.dataset.qr === a)); setTimeout(() => document.querySelectorAll(".cfk.hit,.cfa.hit").forEach(b => b.classList.remove("hit")), 300);
   QR.q.splice(QR.i, 1); setTimeout(qrShow, 140);
   toast(a === "seen" ? `${f.title}: Seen it · Back to undo` : `${f.title} added to My list · Back to undo`);
 }
@@ -1329,7 +1366,11 @@ function qrUndo() {
   if (!h.list) { MINE.list = MINE.list.filter(x => x !== h.id); store.set("list", MINE.list); }
   QR.q.splice(h.i, 0, h.f); QR.i = h.i; QR.at = QR.hist.length ? Date.now() : 0; mineChanged = true; qrShow(); return true;
 }
-function cfMove(dx) { const n = Math.max(0, Math.min(QR.q.length - 1, QR.i + dx)); if (n !== QR.i) { QR.i = n; qrShow(); } }
+// holding Left or Right breezes through the covers: they slide quickly and the title panel and picture catch up when you let go (Ravi, 2026-12-06)
+let cfT = 0;
+function cfMove(dx) { const n = Math.max(0, Math.min(QR.q.length - 1, QR.i + dx)); if (n === QR.i) return; QR.i = n;
+  if (KREP) { $("cf").classList.add("fast"); qrShow(true); clearTimeout(cfT); cfT = setTimeout(cfSettle, 260); } else qrShow(); }
+function cfSettle() { clearTimeout(cfT); $("cf").classList.remove("fast"); qrShow(); }
 // Recently rated: one row per mark, newest first; pick a film to change its mark (Ravi, 2026-12-05)
 const MARKS = [["love", "Loved it"], ["like", "Liked it"], ["seen", "Seen it"], ["list", "On My list"], ["no", "Haven't seen"], ["hide", "Not for me"]];
 function markOf(id) { return MINE.hide.includes(id) ? "hide" : MINE.rate[id] === 2 ? "love" : MINE.rate[id] === 1 ? "like" : MINE.rate[id] ? "seen" : MINE.list.includes(id) ? "list" : MINE.no.includes(id) ? "no" : null; }
@@ -1525,7 +1566,7 @@ function chipPick(c) {
 }
 const chipOn = c => (S.find[c.chip] || "") === c.val;
 // a collection or a director opens as a grid, like a genre; Back returns to where you were
-function openPick(kind, id) { S.genreBack = { row: S.row, col: { ...S.col } }; S.genre = kind === "g" ? id : kind + ":" + id; S.row = 0; S.col = {}; heroId = null; S.zone = "rows"; solo(false); $("rowsIn").classList.add("leave"); setTimeout(buildRows, 170); }
+function openPick(kind, id) { S.linkBack = null; S.genreBack = { row: S.row, col: { ...S.col } }; S.genre = kind === "g" ? id : kind + ":" + id; S.row = 0; S.col = {}; heroId = null; S.zone = "rows"; solo(false); $("rowsIn").classList.add("leave"); setTimeout(buildRows, 170); }
 function pickTitle() { const [k, ...r] = S.genre.split(":"), id = r.join(":"); if (k === "c") { const c = D.collections.find(x => x.id === id); return c ? c.name : ""; } if (k === "d" || k === "a" || k === "p") return id; return S.genre; }
 function pickRows(films) {
   const [k, ...r] = S.genre.split(":"), id = r.join(":");
@@ -1600,10 +1641,10 @@ function buildRows(keep) {
   if (S.genre && !S.svcView) rows = pickRows(films);
   else if (S.group === "all" && !S.svcView) rows = [chipRow("sort", "Sort by", SORTS.map(x => [x[0], x[1]])), ...allRows(sortBy(films), "All films", `${films.length} good films`, true)];
   else if (S.group === "list" && !S.svcView) {   // rows: leaving soon first, documentaries, then everything (Ravi, 2026-12-06)
-    const l = MINE.list.map(id => BY_ID[id]).filter(f => f && shows(f)), lv = l.filter(f => leavingOf(f)).sort((a, b) => leavingOf(a).t - leavingOf(b).t), docs = l.filter(f => has(f, "Documentary"));
+    // Leaving soon first, then everything as a grid of rows (Ravi, 2026-12-06 late: no Documentaries row)
+    const l = MINE.list.map(id => BY_ID[id]).filter(f => f && shows(f)), lv = l.filter(f => leavingOf(f)).sort((a, b) => leavingOf(a).t - leavingOf(b).t);
     if (lv.length) rows.push({ title: "Leaving soon", sub: "Watch these first", films: lv, fixed: true, cls: "lvrow", tag: lvTag });
-    if (docs.length >= 2 && docs.length < l.length) rows.push({ title: "Documentaries", sub: "", films: docs, fixed: true });
-    if (l.length) rows.push({ title: "Everything on My list", sub: `${l.length} to watch · newest added first`, films: l, fixed: true }); }
+    if (l.length) rows.push(...allRows(l, "Everything on My list", `${l.length} to watch · newest added first`, true)); }
   else if (S.group === "directors" && !S.svcView) rows = allRows(D.directors.map(dirItem).filter(x => x.n), "Directors", `${D.directors.length} directors with three or more films here`, true, "dir");
   else if (S.group === "collections" && !S.svcView) rows = allRows(D.collections.map(colItem).filter(x => x.n >= 2), "Collections", "Series and franchises, in order", true, "wide");
   else if (S.group === "find" && !S.svcView) rows = findRows(films);
@@ -1679,7 +1720,7 @@ function gridScroll() {
 function openSvc(i) { S.svcView = gridOrder()[i]; S.gi = i; S.row = 0; S.col = {}; heroId = null; S.zone = "rows"; buildRows(); }
 let enterT = 0;
 // switching grouping: the rows slip away, then the new ones come in
-function regroup(k) { const was = S.group; S.group = k; document.body.classList.toggle("qrmode", k === "rate"); if (k === "rate") { S.svcView = null; S.genre = null; store.set("group2", k); qrOpen(); return; }
+function regroup(k) { const was = S.group; S.group = k; S.linkBack = null; document.body.classList.toggle("qrmode", k === "rate"); if (k === "rate") { S.svcView = null; S.genre = null; store.set("group2", k); qrOpen(); return; }
   if (was === "rate" && mineChanged) mineChanged = false; S.svcView = null; S.genre = null; store.set("group2", k); S.row = 0; S.col = {}; heroId = null; $("rowsIn").classList.add("leave"); setTimeout(buildRows, 170); }
 // sizes are read once (reading layout on every button press makes a TV stutter)
 let M = null, applied = {}, focusEl = null;
@@ -1818,23 +1859,24 @@ function seriesHtml(f) {
   const x = f.series; if (!x) return "";
   const sub = [x.first ? `Starts with ${esc(x.first)}${x.firstYear ? ` (${x.firstYear})` : ""}` : "", x.line && x.uline ? esc(x.uline) : ""].filter(Boolean).join(" · ");
   const c = COL_OF[f.id], line = esc(x.line || x.uline);   // the series line opens the collection (Ravi, 2026-12-06)
-  return `<div class="series">${x.n > 1 ? `<span class="seq">Sequel</span>` : ""}${c ? `<button class="lnk il" data-lnk="c:${esc(c.id)}">${line}</button>` : `<span>${line}</span>`}${sub ? `<i>${sub}</i>` : ""}</div>`;
+  return `<div class="series">${x.n > 1 ? `<span class="seq">Sequel</span>` : ""}<span>${line}</span>${sub ? `<i>${sub}</i>` : ""}</div>`;
 }
 const firstOf = f => f.series && f.series.firstId && BY_ID[f.series.firstId];
 
 // ---------- nav ----------
 // Watch Good Movies (Ravi, 2026-12-05): one pool of good films, with the Oscars as two of its pages
-const NAV = [["home", "Home"], ["new", "New on streaming"], ["popular", "Popular on streaming"], ["leaving", "Leaving streaming soon"],
+const NAV = [["home", "Home"], ["list", "My list"], ["new", "New on streaming"], ["popular", "Popular on streaming"], ["leaving", "Leaving streaming soon"],
   ["race", "This year's Oscars"], ["oscars", "Oscar films"], ["collections", "Collections"], ["directors", "Directors"], ["picks", "Ravi's picks"],
   ["find", "Pick by mood"], ["service", "By service"], ["all", "All films"],
-  ["list", "My list"], ["rate", "Quick rate"], ["rated", "Rated & watched"], ["services", "Settings"]];
+  ["rate", "Quick rate"], ["rated", "Rated & watched"], ["services", "Settings"]];
 // each page gets its own colour tile in the menu (Ravi, 2026-12-05: "nice and interesting and engaging")
 const NAV_COLOR = { home: "#e8b84a", new: "#4fd1c5", popular: "#ff7a45", leaving: "#ff5d6c", race: "#e8b84a", oscars: "#d4a72c", collections: "#8b7cf6",
   directors: "#5aa9ff", find: "#4ade80", rate: "#f472b6", rated: "#fb923c", picks: "#f5c542", service: "#38bdf8", all: "#a3a3ff", list: "#facc15", watched: "#34d399", services: "#9ca3af" };
-const NAV_SEP = { race: 1, find: 1, list: 1 };   // four groups: streaming now, Oscars and curated, ways to browse, yours (Ravi, 2026-12-06: fewer lines)
+const NAV_SEP = { new: 1, race: 1, find: 1, rate: 1 };   // My list sits right under Home (Ravi, 2026-12-06 late)   // four groups: streaming now, Oscars and curated, ways to browse, yours (Ravi, 2026-12-06: fewer lines)
 // the app's mark: a play button in a frame (Watch Good Movies, Ravi 2026-12-05); the Oscar pages keep the statuette
 // the wordmark (Ravi, 2026-12-06: more stylized, a colour for each word): a glowing play tile, then Watch / Good / Movies
-const WORDMARK = `<svg class="wgm2" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="wgmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset=".55" stop-color="#ff5f6d"/><stop offset="1" stop-color="#b24bf3"/></linearGradient></defs><circle cx="12" cy="12" r="10.5" fill="url(#wgmg)"/><path fill="#fff" d="M9.8 7.6v8.8l7-4.4z"/></svg><span class="wm"><i class="w1">Watch</i><i class="w2">Good</i><i class="w3">Movies</i></span>`;
+// the old play-button mark (Ravi didn't like the gradient circle, 2026-12-06 late); the words are one colorful gradient, Watch included
+const WORDMARK = `<svg class="wgm" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="var(--gold)" d="M10 8.6v6.8l5.6-3.4z"/></svg><span class="wm"><i class="w1">Watch</i><i class="w2">Good</i><i class="w3">Movies</i></span>`;
 const MARK = `<svg class="wgm" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="var(--gold)" d="M10 8.6v6.8l5.6-3.4z"/></svg>`;
 const BURGER = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M3 6h18M3 12h18M3 18h18"/></svg>`;
 const ic = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="${d}"/></svg>`;
@@ -1909,7 +1951,7 @@ function openDetail(f, from) {
   d.classList.toggle("cast", !!strip); $("cstrip").innerHTML = strip;
   $("dwrap").innerHTML = `<div class="dside"><div class="dposter" id="dposter"></div>${side}</div><div class="dmain">${filmHead(f, false)}
     ${f.desc ? `<div class="desc logline" data-full="1">${esc(f.desc)}</div><div class="readmore">${document.body.classList.contains("ptr") ? "Tap to read it all" : "▲ Up, then OK, to read it all"}</div>` : ""}${castBlock(f)}
-    <div class="acts" id="acts">${acts}</div>
+    <div class="acts" id="acts">${acts}</div>${linksHtml(f)}
     ${on.length ? "" : `<div class="note">Not on any of your services. Turn one on under Settings.</div>`}
     ${off.length ? `<div class="also">${on.length ? "Also on" : "On"} ${esc(off.join(", "))} · not in your services</div>` : ""}
     <div class="aw">${aw}</div></div>`;
@@ -1984,12 +2026,12 @@ function flyFull(tile, f) {
     const an = xw.animate(ko, opt), ai = inner.animate(ki, opt);
     an.onfinish = () => { d.classList.remove("xopen"); requestAnimationFrame(() => { xw.classList.remove("on"); an.cancel(); ai.cancel(); }); };
     if (sLogo) flyLogo(d, sLogo, dur);
-    if (wide) {   // the white rounded frame the card had grows out with the picture and fades as it reaches the edges
+    if (wide) {   // the white rounded frame the card had starts to grow with the picture and fades out in the first 40% of the zoom (Ravi, 2026-12-06 late)
       const ring = document.createElement("div"); ring.className = "xring"; document.body.appendChild(ring);
       const fr = [], sb = bd.getBoundingClientRect();
       for (let i = 0; i <= N; i++) { const e = ease(i / N);
         fr.push({ left: `${a.left + (sb.left - a.left) * e}px`, top: `${a.top + (sb.top - a.top) * e}px`, width: `${a.width + (sb.width - a.width) * e}px`, height: `${a.height + (sb.height - a.height) * e}px`,
-          opacity: i / N < .6 ? 1 : 1 - (i / N - .6) / .4, borderRadius: `${(1 - e) * 14}px` }); }
+          opacity: Math.max(0, 1 - i / N * 2.4), borderRadius: `${(1 - e) * 14}px` }); }
       ring.animate(fr, { duration: dur, easing: "linear", fill: "forwards" }).onfinish = () => ring.remove();
     }
   };
@@ -2043,14 +2085,13 @@ function castBlock(f, plain) {
   // names you can open in place: the director (2+ films here) and stars (3+), and a collection the film belongs to
   // (Ravi, 2026-12-06: no extra row of buttons under the page)
   const here = ids => (ids || []).filter(i => BY_ID[i] && shows(BY_ID[i])).length;
-  const nm = (n, k) => plain || !k ? esc(n) : `<button class="lnk il" data-lnk="${k}:${esc(n)}">${esc(n)}</button>`;
+  // names are plain text again: a row of "More from / More with" buttons under the page's buttons is easier to find (Ravi, 2026-12-06 late)
+  const nm = n => esc(n);
   const dk = n => DIR[n] && DIR[n].films.length >= 3 ? "d" : here(PD[n]) >= 2 ? "p" : "";
   const cast = (f.cast || []).map(c => c && (c.n || c)).filter(n => typeof n === "string").slice(0, 5);
   const dir = f.director ? `<b>Directed by</b> ${f.director.map(n => nm(n, dk(n))).join(", ")}` : "";
   const starring = cast.length ? `<b>Starring</b> ${cast.map((n, i) => nm(n, i < 4 && here(PA[n]) >= 3 ? "a" : "")).join(", ")}` : "";
-  const c = !plain && !f.series && COL_OF[f.id];
-  const col = c ? `<b>Collection</b> <button class="lnk il" data-lnk="c:${esc(c.id)}">${esc(c.name)} · ${c.films.length} films</button>` : "";
-  const parts = [dir, starring, col].filter(Boolean);
+  const parts = [dir, starring].filter(Boolean);
   return parts.length ? `<div class="credits">${parts.join("<br>")}</div>` : "";
 }
 function castStrip(f) {
@@ -2195,12 +2236,24 @@ function linksHtml(f) {
   for (const n of f.director || []) if (DIR[n] && DIR[n].films.length >= 3) l.push(`<button class="lnk" data-lnk="d:${esc(n)}">More from ${esc(n)}</button>`);
     else if (here(PD[n]) >= 2) l.push(`<button class="lnk" data-lnk="p:${esc(n)}">More from ${esc(n)}</button>`);
   // the stars too, when there's more of them to watch (Ravi, 2026-12-05)
-  const stars = (f.cast || []).slice(0, 6).map(c => c && (c.n || c)).filter(n => typeof n === "string" && here(PA[n]) >= 3).slice(0, 3);
+  const stars = (f.cast || []).slice(0, 6).map(c => c && (c.n || c)).filter(n => typeof n === "string" && here(PA[n]) >= 2).slice(0, 3);
   for (const n of stars) l.push(`<button class="lnk" data-lnk="a:${esc(n)}">More with ${esc(n)}</button>`);
   if (c) l.push(`<button class="lnk" data-lnk="c:${esc(c.id)}">${esc(c.name)} · ${c.films.length} films</button>`);
   return l.length ? `<div class="links" id="links">${l.join("")}</div>` : "";
 }
-function goLink(v) { const i = v.indexOf(":"); closeDetail(); setTimeout(() => openPick(v.slice(0, i), v.slice(i + 1)), 120); }
+// a More from / More with page remembers the film you came from: Back returns to that film, on the same button,
+// and from there to where you were before, Quick rate included (Ravi, 2026-12-06 late)
+function goLink(v) { const i = v.indexOf(":"), f = S.detail, qr = S.group === "rate" && !S.genre;
+  const back = { f, qr, genre: S.genre, gb: S.genreBack, row: S.row, col: { ...S.col }, svcView: S.svcView, zone: S.zone === "detail" ? "rows" : S.zone, lf: S.dsub === "links" ? S.lfocus : -1, lb: S.linkBack };
+  if (qr) { clipStop(); $("detail").classList.remove("open"); S.detail = null; document.body.classList.remove("qrmode"); S.zone = "rows"; }
+  else closeDetail();
+  setTimeout(() => { openPick(v.slice(0, i), v.slice(i + 1)); S.linkBack = back; }, 120); }
+function linkReturn() {
+  const b = S.linkBack; S.linkBack = b.lb || null;
+  const reopen = () => { if (!b.f) return; openDetail(b.f, null); if (b.lf >= 0) { S.dsub = "links"; S.lfocus = b.lf; focusAct(); focusLinks(); } };
+  if (b.qr) { S.genre = null; S.genreBack = b.gb; document.body.classList.add("qrmode"); S.zone = "qr"; qrShow(); renderNav(); setTimeout(reopen, 60); return; }
+  S.genre = b.genre; S.genreBack = b.gb; S.svcView = b.svcView; S.row = b.row; S.col = b.col; heroId = null; S.zone = "rows"; buildRows(); setTimeout(reopen, 60);
+}
 function focusLinks() { document.querySelectorAll("#dwrap .lnk").forEach((a, i) => a.classList.toggle("focus", S.dsub === "links" && i === S.lfocus)); }
 function focusAct() { document.querySelectorAll("#dwrap .act").forEach((a, i) => a.classList.toggle("focus", S.dsub === "acts" && i === S.dfocus));
   const l = document.querySelector("#dwrap .logline"); if (l) l.classList.toggle("focus", S.dsub === "desc"); }
@@ -2319,7 +2372,7 @@ function move(dx, dy) {
   if (S.zone === "detail") {
     const d = $("detail");
     if (S.dsub === "more") {
-      if (dy < 0) { S.dsub = "acts"; d.classList.remove("down"); moreFocus(); focusAct(); return; }
+      if (dy < 0) { d.classList.remove("down"); if (document.querySelector("#dwrap .lnk")) { S.dsub = "links"; moreFocus(); focusLinks(); } else { S.dsub = "acts"; moreFocus(); focusAct(); } return; }
       if (dx) { S.mfocus = Math.max(0, Math.min(S.sim.length - 1, S.mfocus + dx)); moreFocus(); }
       return;
     }
@@ -2328,15 +2381,17 @@ function move(dx, dy) {
       if (dy) { S.dfocus = Math.max(i0, Math.min(i0 + items.length - 1, S.dfocus + dy)); focusAct(); } else if (dx) closeRate();
       return;
     }
-    if (S.dsub === "desc") { if (dy > 0) { const L = [...document.querySelectorAll("#dwrap .lnk")]; if (L.length) { S.dsub = "links"; S.lfocus = 0; focusAct(); focusLinks(); } else { S.dsub = "acts"; focusAct(); } } return; }
-    const L = [...document.querySelectorAll("#dwrap .lnk")], cr = L.filter(x => x.closest(".credits")), se = L.filter(x => x.closest(".series"));
+    // the page's buttons, then (Down) the row of More from / More with buttons, then (Down) similar films; Up from the buttons reads the description
+    const L = [...document.querySelectorAll("#dwrap .lnk")];
     const toDesc = () => { const l = d.querySelector(".logline.clamped"); if (l) { S.dsub = "desc"; focusLinks(); focusAct(); l.scrollIntoView({ block: "nearest", behavior: "smooth" }); return true; } return false; };
-    if (S.dsub === "links") { const cur = L[S.lfocus], inSe = cur && cur.closest(".series");
-      if (dx) { S.lfocus = Math.max(0, Math.min(L.length - 1, S.lfocus + dx)); focusLinks(); return; }
-      if (dy < 0) { if (!inSe && se.length) { S.lfocus = L.indexOf(se[0]); focusLinks(); } else toDesc(); return; }
-      if (dy > 0) { if (inSe && cr.length) { S.lfocus = L.indexOf(cr[0]); focusLinks(); } else { S.dsub = "acts"; focusLinks(); focusAct(); } return; }
+    if (S.dsub === "desc") { if (dy > 0) { S.dsub = "acts"; focusAct(); } return; }
+    if (S.dsub === "links") {
+      if (dx) { S.lfocus = Math.max(0, Math.min(L.length - 1, S.lfocus + dx)); focusLinks(); const a = L[S.lfocus]; if (a) a.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" }); return; }
+      if (dy < 0) { S.dsub = "acts"; focusLinks(); focusAct(); return; }
+      if (dy > 0 && S.sim && S.sim.length) { S.dsub = "more"; focusLinks(); d.classList.add("down"); moreFocus(); }
       return; }
-    if (dy < 0) { if (L.length) { S.dsub = "links"; S.lfocus = L.indexOf(cr.length ? cr[0] : se[0]); focusAct(); focusLinks(); return; } toDesc(); return; }
+    if (dy < 0) { toDesc(); return; }
+    if (dy > 0 && L.length) { S.dsub = "links"; S.lfocus = 0; focusAct(); focusLinks(); return; }
     if (dy > 0 && S.sim && S.sim.length) { S.dsub = "more"; d.classList.add("down"); focusAct(); moreFocus(); return; }
     const n = document.querySelectorAll("#dwrap .act").length; if (dx) S.dfocus = Math.max(0, Math.min(n - 1, S.dfocus + dx)); focusAct(); return; }
   if (S.zone === "nav") {
@@ -2359,7 +2414,7 @@ function openItem(f, tile) { if (!f) return; if (f.stub) { toast(`${f.title} isn
 // a genre opens as a grid like All films; Back returns to the same spot on Home
 function openGenre(g) { openPick("g", g); }
 function openGenreOld(g) { S.genreBack = { row: S.row, col: { ...S.col } }; S.genre = g; S.row = 0; S.col = {}; heroId = null; S.zone = "rows"; solo(false); $("rowsIn").classList.add("leave"); setTimeout(buildRows, 170); }
-function closeGenre() { const b = S.genreBack || { row: 0, col: {} }; S.genre = null; S.row = b.row; S.col = b.col; heroId = null; S.zone = "rows"; buildRows(); }
+function closeGenre() { if (S.linkBack) return linkReturn(); const b = S.genreBack || { row: 0, col: {} }; S.genre = null; S.row = b.row; S.col = b.col; heroId = null; S.zone = "rows"; buildRows(); }
 function select() {
   if (S.zone === "rows") openItem(current());
   else if (S.zone === "nav") openSide();
@@ -2433,12 +2488,14 @@ window.tvKey = function (k) {
   if (map[k]) move(...map[k]); else if (k === "Select") select();
 };
 let lastKey = 0;
+let KREP = false;
+document.addEventListener("keyup", e => { if (KREP && S.zone === "qr") { KREP = false; cfSettle(); } });
 document.addEventListener("keydown", e => {
   const k = e.key, now = performance.now();
   const map = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
   if (map[k] || k === "Enter") setPtr(false);
   if ((map[k] || k === "Enter" || k === " ") && wake()) { e.preventDefault(); return; }
-  if (map[k]) { e.preventDefault(); if (e.repeat && now - lastKey < 70) return; lastKey = now; move(...map[k]); }
+  if (map[k]) { e.preventDefault(); KREP = e.repeat; if (S.zone === "qr") { if (e.repeat && map[k][1]) return; if (e.repeat && now - lastKey < 55) return; } else if (e.repeat && now - lastKey < 70) return; lastKey = now; move(...map[k]); }
   else if (k === "Enter" || k === " ") { e.preventDefault(); select(); }
   else if (k === "Escape" || k === "Backspace" || k === "GoBack" || k === "BrowserBack") { e.preventDefault(); tvBack(); }
 });
