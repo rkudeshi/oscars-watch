@@ -416,17 +416,29 @@ def favorite(f):
     return (rt >= 90 and atl >= 1) or len(n) >= 4 or atl >= 2 or (rt >= 95 and len(n) >= 2)
 
 
-def channels(films, year):
+def channels(films, more, year, today=None):
+    """The app's rows on the Android TV home screen (Ravi, 2026-12-07: just three): Popular on streaming,
+    Leaving streaming soon (within a month, soonest first) and This year's Oscars (the race, likeliest first).
+    The app keeps each film to its first row and to the services you have."""
+    today = today or datetime.date.today()
     def top_nom(f):
         r = f.get("race") or []
         return r[0].get("nom", 0) if r else 0
+    good = [f for f in films + more if not f.get("po") and not f.get("mx")]   # 80%+ only, as on the app's pages
+    pop = sorted((f for f in good if f.get("pop")), key=lambda f: f["pop"])
+    def ends(f):
+        d = []
+        for o in (f.get("offers") or {}).values():
+            try:
+                e = datetime.date.fromisoformat(str(o.get("end"))[:10])
+            except Exception:
+                continue
+            if 0 <= (e - today).days <= 31:
+                d.append(e)
+        return min(d) if d else None
+    lv = sorted((f for f in good if ends(f)), key=ends)
     race = sorted((f for f in films if f.get("race")), key=lambda f: -top_nom(f))
-    won = sorted((f for f in films if "Best Picture" in (f.get("wins") or [])), key=lambda f: -f["oscar"])
-    nom = sorted((f for f in films if "Best Picture" in (f.get("noms") or []) and "Best Picture" not in (f.get("wins") or [])),
-                 key=lambda f: -acclaim(f))
-    fav = sorted((f for f in films if favorite(f)), key=lambda f: -acclaim(f))
-    rows = [("race", f"{year} Oscar contenders", race), ("bp", "Best Picture winners", won),
-            ("bpnom", "Best Picture nominees", nom), ("fav", "Oscar favorites", fav)]
+    rows = [("popular", "Popular on streaming", pop), ("leaving", "Leaving streaming soon", lv), ("race", "This year's Oscars", race)]
     return [{"key": k, "name": n, "films": [f["id"] for f in fs]} for k, n, fs in rows]
 
 
@@ -1200,7 +1212,7 @@ def main():
     json.dump(cache, open(CACHE, "w"), indent=0, sort_keys=True)
     doc["directors"], doc["collections"] = film_links(both, cache, today)
     json.dump(cache, open(CACHE, "w"), indent=0, sort_keys=True)
-    doc["channels"] = channels(doc["films"], doc["year"])
+    doc["channels"] = channels(doc["films"], doc["more"], doc["year"], today)
     json.dump(doc, open(os.path.join(a.site, "tv", "tv.json"), "w"), separators=(",", ":"))
     tpl = os.path.join(HERE, "tv.html")
     if os.path.exists(tpl):
