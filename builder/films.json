@@ -3029,19 +3029,19 @@
  "goat": {
   "after": {
    "lb": {
-    "at": "2026-11-30",
+    "at": "2026-12-08",
     "avg": 3.4,
     "reviews": [
      {
-      "likes": 8898,
+      "likes": 8946,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605",
       "text": "dear basketball",
       "url": "https://letterboxd.com/eadiefilms/film/goat-2026/",
-      "who": "eadie!"
+      "who": "eadie!\ud83c\udf84"
      },
      {
-      "likes": 6918,
+      "likes": 6945,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u00bd",
       "text": "goaty supreme",
@@ -3049,7 +3049,7 @@
       "who": "j\u00falia"
      },
      {
-      "likes": 6222,
+      "likes": 6253,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u00bd",
       "text": "They got an ostrich with feathers for hands playing in the big leagues, but a goat is where society draws the line?",
@@ -3057,7 +3057,7 @@
       "who": "loodwich"
      },
      {
-      "likes": 5272,
+      "likes": 5291,
       "spoilers": false,
       "stars": "",
       "text": "I knew he could do it! Aunt Lucy always said goats were very determined creatures.\nFour marmalade sandwiches out of five.",
@@ -3065,7 +3065,7 @@
       "who": "Paddington"
      },
      {
-      "likes": 4469,
+      "likes": 4494,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605",
       "text": "zootopia meets space jam",
@@ -3073,7 +3073,7 @@
       "who": "cob"
      },
      {
-      "likes": 3737,
+      "likes": 3753,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u00bd",
       "text": "fuck it we baa -ll",
@@ -3111,7 +3111,7 @@
   "tmdb": "1297842",
   "wiki": "Goat (2026 film)",
   "wiki_plot": {
-   "at": "2026-11-29",
+   "at": "2026-12-07",
    "section": "Plot",
    "text": "In a world of anthropomorphic animals, on his birthday, young goat Will Harris aspires to be like his idol, black panther Jett Fillmore, a roarball player for his homeland Vineland's Thorns.\n\nTen years later, the Thorns have not yet won all season, with Jett asking team owner, warthog Florence \"Flo\" Everson, to do whatever she can to complete and make the team by finding a sixth player. Meanwhile, a young adult Will, now working at a diner and practicing roarball, is struggling to pay his apartment rent to his landlord gerbil Frank. After earning money from selling his prized sneakers, Will faces off against an Andalusian horse named Mane Attraction, the lead player for the Lava Coast Magma, by betting the money. Though he has an early lead, Will loses, ends up evicted, and moves in with his friends capybara Daryl and aardwolf Hannah.\n\nThe next morning, a video of Will \"breaking\" Mane's ankles goes viral. At work, Will is signed onto the Thorns by Flo. When Jett finds out, she is enraged and mocks Will during a press conference. Will is introduced by proboscis monkey coach Dennis Cooper to the team: Indian rhinoceros Archie Everhardt, giraffe Lenny Williamson, Komodo dragon Modo Olachenko, and ostrich Olivia Burke. Will is placed on the bench for a few games, but when Jett has a technical foul, she is forced to sit out. Will is subbed in and scores a winning point, gaining the Thorns their first win and the respect of his other teammates. While filming a promotional video, Jett is angered and leaves the shoot, but Will comforts her, and takes her to the diner he used to work at. There, Jett sees that the city supports her, and Will reminds Jett of his mother Louise's ambitions for him to play roarball prior to her death. Carol, the owner of the diner, makes Jett promise to bring home the Claw, the roarball championship trophy, for Vineland. That night, Jett goes on a livestream with Mane and defends her team, allowing Dennis to coach them. After this, the Thorns go on a winning streak and make it to the playoffs.\n\nAt a party just before the semi-final, Flo tells Jett that she has sold the Thorns to Sunken City to make herself a profit, and that everyone will be cut off and Jett will never win the Claw. Will overhears this, but Jett forces him to keep quiet. The team starts off poorly, however, and in the final quarter, despite Jett's objections, Will tells them what he overheard. The team is upset and shocked, and Jett starts hogging the ball as they resume play. Although the Thorns win, they quit due to Jett's selfishness. Before the finals, Jett apologizes to Will for her actions and tearfully admits her fear of losing her legacy. With his help, the pair gets the team back together and they face off against the Magma at Lava Coast.\n\nDuring the game, Mane causes Jett to get a possibly career-ending injury on her leg, and she is forced to walk on crutches. When she gets back out on the court, she is applauded and sits on the bench while watching the rest of the team play. During the final quarter, Archie gets an ejection after defending Will from Mane. Jett decides to step back in, and Dennis gives them a new play. Jett distracts the Magma and passes the ball to Will, who makes the winning shot. As they celebrate, Mane's hair gets burned away, while Flo is chased off the field by Archie's twin daughters, Adi and Ari.\n\nBack in Vineland, the Thorns celebrate with the well earned Claw, where Modo reveals that he won ownership of the team in a game of Uno, much to everyone's surprise and allows the Thorns to stay in Vineland.",
    "title": "Goat (2026 film)"
@@ -4285,7 +4285,6 @@
   },
   "jw": "tm1481689",
   "title": "Linda Perry: Let It Die Here",
-  "tmdb": "1276220",
   "yt": {
    "id": "b1pj2ZiX_mQ",
    "title": "Linda Perry: Let It Die Here - Official Trailer"
@@ -7967,7 +7966,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-02",
+    "at": "2026-12-08",
     "none": true
    }
   },
