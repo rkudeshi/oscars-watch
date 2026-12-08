@@ -2169,7 +2169,7 @@ function armTheater() { clearTimeout(TH); TH = setTimeout(() => { if (S.zone ===
 function wake() { const d = $("detail"); if (d && d.classList.contains("theater")) { theater(false); armTheater(); return true; } if (S.zone === "detail" && CLIPS.film) armTheater(); return false; }
 function clipStop() { theater(false); clearTimeout(CLIPS.t); clearTimeout(CLIPS.t2); clearTimeout(CLIPS.t3); CLIPS.t2 = 0; CLIPS.film = null; const box = $("dclip"); if (!box) return;
   box.classList.remove("on"); if (box.firstChild) setTimeout(() => { if (!CLIPS.film) box.innerHTML = ""; }, 900); }
-function openOld(j) { const o = OLD[j]; if (o) location.href = o[1]; }
+function openOld(j) { const o = OLD[j]; if (o) location.href = "../" + o[1]; }
 function cycleSeen() { S.seen = { show: "dim", dim: "hide", hide: "show" }[S.seen] || "show"; store.set("seen", S.seen); renderServices(); }
 function toggleOldList() { S.oldOpen = !S.oldOpen; if (S.oldOpen) S.svcFocus = D.services.length + 6; renderServices(); }
 function toggleOthers() { S.others = !S.others; store.set("others2", S.others); PAGE_OTHERS = othersHere(); document.body.classList.toggle("others", PAGE_OTHERS); renderServices(); }
@@ -2591,7 +2591,7 @@ let rsT = 0;
 addEventListener("resize", () => { clearTimeout(rsT); rsT = setTimeout(() => { M = null; applied = {}; document.querySelectorAll(".tile").forEach(t => { delete t.dataset.p; t.style.backgroundImage = ""; const a = t.querySelector(".gart"); if (a) a.style.backgroundImage = ""; }); place(true); navFocus(); }, 150); });
 
 // ---------- start ----------
-fetch("tv.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
+fetch("../tv.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
   D = d; D.more = D.more || []; D.films.forEach(f => BY_ID[f.id] = f); D.more.forEach(f => BY_ID[f.id] = f); D.po = D.more.filter(f => f.po); D.more = D.more.filter(f => !f.po); D.mixed = D.more.filter(f => f.mx); D.more = D.more.filter(f => !f.mx); D.all = D.films.concat(D.more);
   D.directors = D.directors || []; D.collections = D.collections || [];
   D.collections.forEach(c => c.films.forEach(id => { if (!COL_OF[id]) COL_OF[id] = c; })); D.directors.forEach(x => DIR[x.name] = x);

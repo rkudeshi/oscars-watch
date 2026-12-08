@@ -53,7 +53,7 @@ jobs:
       - name: Add the TV app download (oscars.raviudeshi.com/tv.apk)
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release download tv-app -p oscars-watch-tv.apk -O site/tv.apk || echo "no TV app release yet"
+        run: gh release download app -R rkudeshi/watch-good-movies -p watch-good-movies.apk -O site/tv.apk || echo "no TV app release yet"   # the app now lives in rkudeshi/watch-good-movies
 
       - name: Save today's odds and caches
         run: |
