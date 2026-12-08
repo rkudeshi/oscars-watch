@@ -797,7 +797,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-02",
+    "at": "2026-12-08",
     "none": true
    }
   },
@@ -1427,7 +1427,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-02",
+    "at": "2026-12-08",
     "none": true
    }
   },
@@ -1848,7 +1848,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-02",
+    "at": "2026-12-08",
     "none": true
    }
   },
@@ -1940,7 +1940,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-02",
+    "at": "2026-12-08",
     "none": true
    }
   },
@@ -2070,7 +2070,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-02",
+    "at": "2026-12-08",
     "none": true
    }
   },
@@ -2172,7 +2172,7 @@
   "tmdb": "1445363",
   "wiki": "EPiC: Elvis Presley in Concert",
   "wiki_plot": {
-   "at": "2026-11-30",
+   "at": "2026-12-07",
    "none": true,
    "title": "EPiC: Elvis Presley in Concert"
   },
@@ -2643,7 +2643,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-02",
+    "at": "2026-12-08",
     "none": true
    }
   },
@@ -2768,11 +2768,11 @@
  "fox under a pink moon": {
   "after": {
    "lb": {
-    "at": "2026-12-02",
+    "at": "2026-12-08",
     "avg": 4.1,
     "reviews": [
      {
-      "likes": 48,
+      "likes": 54,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u2605\u00bd",
       "text": "A FOX UNDER A PINK MOON is a beautiful, yet tragic, documentary about a 16-year-old girl who has been trying for 5 years to escape Iran and join her mother in Austria. It pieces together images, silences, and quiet interactions that gradually build a sense of place and emotional undercurrent. It doesn\u2019t explain what\u2019s going on, it\u2019s just present during moments. The film shows a lot of restraint, allowing the audience\u2026",
@@ -2780,7 +2780,15 @@
       "who": "Leesah Sea"
      },
      {
-      "likes": 40,
+      "likes": 12,
+      "spoilers": false,
+      "stars": "\u2605\u2605\u2605\u2605\u00bd",
+      "text": "In A Fox Under a Pink Moon, the decision to hand over the visual record to the protagonist herself completely redefines the ethics of observational documentary. I hope many people give themselves the chance to see it.",
+      "url": "https://letterboxd.com/cesarposadas/film/a-fox-under-a-pink-moon/",
+      "who": "CesarPosadas"
+     },
+     {
+      "likes": 45,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u2605\u2605",
       "text": "The bravest woman you\u2019ll ever encounter.",
@@ -2788,7 +2796,7 @@
       "who": "ingrid"
      },
      {
-      "likes": 24,
+      "likes": 28,
       "spoilers": false,
       "stars": "",
       "text": "\"Ordinary people have no place in this world. No plane is waiting for them.\"",
@@ -2796,7 +2804,7 @@
       "who": "Lexi Amoriello"
      },
      {
-      "likes": 35,
+      "likes": 36,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u2605\u2605",
       "text": "Such a tragic but beautifully made documentary. Soraya used her art to draw her situation and feelings during her immigration journey while experiencing terrible things at such a young age. What a strong woman she is. I hope that she achieves great things with her unique talent\ud83d\ude4f",
@@ -2804,20 +2812,12 @@
       "who": "danafleur1603"
      },
      {
-      "likes": 31,
+      "likes": 14,
       "spoilers": false,
-      "stars": "\u2605\u2605\u2605\u2605\u2605",
-      "text": "Soraya did everything on her own for so many years and it's her uncle who gets credits for director and producer??????",
-      "url": "https://letterboxd.com/anouski/film/a-fox-under-a-pink-moon/",
-      "who": "anouski"
-     },
-     {
-      "likes": 27,
-      "spoilers": false,
-      "stars": "\u2605\u2605\u2605\u2605\u2605",
-      "text": "Definition of an artist is this woman",
-      "url": "https://letterboxd.com/andaelee/film/a-fox-under-a-pink-moon/",
-      "who": "andaelee"
+      "stars": "",
+      "text": "\u0628\u0627\u06cc\u062f\u0645 \u0648\u0642\u062a\u06cc \u06a9\u0633\u06cc \u0646\u06cc\u0633\u062a \u062a\u0648 \u0632\u0646\u062f\u06af\u06cc\u062a\u060c \u0631\u0648 \u0628\u06cc\u0627\u0631\u06cc \u0628\u0647 \u062e\u06cc\u0627\u0644 \u0648 \u0631\u0648\u0628\u0627\u0647 \u0648 \u0645\u0627\u0647 \u0648 \u0647\u0631 \u0686\u06cc\u0632 \u0648 \u0647\u0631 \u06a9\u0633\u06cc \u06a9\u0647 \u0628\u0648\u06cc \u0622\u062f\u0645\u06cc\u0632\u0627\u062f \u0646\u062f\u0647.",
+      "url": "https://letterboxd.com/iamsaman/film/a-fox-under-a-pink-moon/",
+      "who": "iamsaman"
      }
     ],
     "slug": "a-fox-under-a-pink-moon",
@@ -3001,7 +3001,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-02",
+    "at": "2026-12-08",
     "none": true
    }
   },
@@ -3180,7 +3180,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-02",
+    "at": "2026-12-08",
     "none": true
    }
   },
@@ -4020,7 +4020,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-02",
+    "at": "2026-12-08",
     "none": true
    }
   },
@@ -4285,6 +4285,7 @@
   },
   "jw": "tm1481689",
   "title": "Linda Perry: Let It Die Here",
+  "tmdb": "1276220",
   "yt": {
    "id": "b1pj2ZiX_mQ",
    "title": "Linda Perry: Let It Die Here - Official Trailer"
@@ -6018,7 +6019,7 @@
   "tmdb": "1596295",
   "wiki": "One in a Million (2026 film)",
   "wiki_plot": {
-   "at": "2026-11-30",
+   "at": "2026-12-07",
    "section": "Premise",
    "text": "One in a Million follows Israa, a 11-year-old girl from Aleppo at the start of the documentary, and her family over the following ten years of her life. The film begins with the flight of the family from Syria via Turkey and the Balkan route to Germany. It shows their experience of war, displacement and the personal development of the protagonist and her family. It ends with Israa's journey to destroyed Aleppo after the end of the Syrian civil war.",
    "title": "One in a Million (2026 film)"
@@ -6175,7 +6176,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-02",
+    "at": "2026-12-08",
     "none": true
    }
   },
@@ -6267,7 +6268,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-02",
+    "at": "2026-12-08",
     "none": true
    }
   },
@@ -6841,7 +6842,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-02",
+    "at": "2026-12-08",
     "none": true
    }
   },
@@ -7392,9 +7393,9 @@
   "tmdb": "1595124",
   "wiki": "Steps (film)",
   "wiki_plot": {
-   "at": "2026-11-30",
+   "at": "2026-12-07",
    "section": "Plot",
-   "text": "In the kingdom of Alouette, a young Lilith LeGrand moves into her stepfather Edmund's home with her mother Li Mei and sister Margot. Initially befriending her stepsister Cinderella, Lilith grows resentful when Cinderella chooses not to rescue her and Margot after her rival Priscilla traps them in a storm drain during a party. Following Edmund's death, Lilith becomes an outsider, being labeled as an evil stepsister, while Cinderella gains sympathy from others.\n\nTen years later, Lilith has grown increasingly irritated by Cinderella\u2019s constant cleaning, singing and overall cheerfulness. After being rejected from a royal ball in favor of Cinderella, Lilith tries on and accidentally tears Cinderella's late mother's dress, quietly upsetting her. Following her outside to apologize, Lilith witnesses a Fairy Godmother magically transform Cinderella for the occasion. Deducing that the Fairy Godmother's magic has been positively influencing Cinderella's life, Lilith secretly steals her wand and uses it to attend the ball alongside Margot.\n\nAt the ball, Cinderella captivates the Prince, overshadowing Priscilla, who retaliates by stealing the wand, transforming Margot into a frog and reducing Cinderella's gown to rags. As the sisters flee from Priscilla's ruthless butler Roderick, Cinderella loses a glass slipper, which the Prince discovers and vows to return it to its owner. Exploiting his inability to recognize faces, Priscilla magically alters her feet to fit the slipper and secures his marriage proposal.\n\nSeeking help in the woods, the sisters find the Fairy Godmother, who reveals that Cinderella's predetermined fairy tale has been disrupted, threatening the kingdom. To restore their destiny, they must have the Prince place Cinderella's other slipper on her foot to reverse time before midnight, while Margot risks becoming a frog permanently and losing her human sapience.\n\nDuring their journey, Lilith and Cinderella gradually begin to bond and meet Gef, a handsome, isolated troll rejected by his kind who romantically connects with Lilith. However, tensions escalate when Gef seemingly steals the slipper and Margot fully transforms into a frog, prompting an argument in which Cinderella admits that her compulsive cleaning and cheerfulness conceals grief over her parents' death and strained relationship with Lilith. Meanwhile, the Prince deduces Priscilla's deception and confronts her for it, prompting her to transform his parents into painted portraits and him and the kingdom's inhabitants into living porcelain dolls under her control.\n\nAfter recovering the slipper and escaping from Roderick and his soldiers, Lilith and Cinderella return to Alouette and make amends with Gef\u2014who had followed them and admits to having stolen the slipper in an attempt to see Lilith again\u2014before infiltrating the kingdom, where they are separated from Gef and Margot, chased by doll people, and trapped by Priscilla in the same storm drain that strained their childhood friendship. There, Lilith admits to envying Cinderella's universal affection, while Cinderella apologizes for not being there for her in the past. Reconciled, they escape with Gef's assistance.\n\nThe group interrupt Priscilla's wedding, fighting her, her doll servants, and Roderick. Lilith and Cinderella manage to restore the Prince who places the slipper on Cinderella's foot right before midnight, activating its magic and allowing Cinderella to travel back in time. Before she departs, Lilith finally expresses her love for her stepsister. Rather than returning to the ball, Cinderella travels ten years into the past and rescues Lilith and Margot from the storm drain, preventing their estrangement.\n\nIn the altered timeline, the sisters grow up happily and befriend Priscilla, Li Mei establishes a successful dressmaking business, Cinderella and the Prince fall in love again, Lilith reunites with Gef at the ball with the other trolls in attendance and they all celebrate with newfound appreciation as the sisters remove their slippers.",
+   "text": "In the kingdom of Alouette, a young Lilith LeGrand moves into her stepfather Edmund's home with her mother Li Mei and sister Margot. Initially befriending her stepsister Cinderella, Lilith grows resentful when Cinderella reluctantly chooses not to rescue her and Margot after her rival Priscilla traps them in a storm drain during a party. Following Edmund's death, Lilith becomes an outsider, being labeled as an evil stepsister, while Cinderella gains sympathy from others.\n\nTen years later, Lilith has grown increasingly irritated by Cinderella\u2019s constant cleaning, singing and overall cheerfulness. After being rejected from a royal ball in favor of Cinderella, Lilith tries on and accidentally tears Cinderella's late mother's dress, quietly upsetting her. Following her outside to apologize, Lilith witnesses a Fairy Godmother magically transform Cinderella for the occasion. Deducing that the Fairy Godmother's magic has been positively influencing Cinderella's life, Lilith secretly steals her wand and uses it to attend the ball alongside Margot.\n\nAt the ball, Cinderella captivates the Prince, overshadowing Priscilla, who retaliates by stealing the wand, transforming Margot into a frog and reducing Cinderella's gown to rags. As the sisters flee from Priscilla's ruthless butler Roderick, Cinderella loses a glass slipper, which the Prince discovers and vows to return it to its owner. Exploiting his inability to recognize faces, Priscilla magically alters her feet to fit the slipper and secures his marriage proposal.\n\nSeeking help in the woods, the sisters find the Fairy Godmother, who reveals that Cinderella's predetermined fairy tale has been disrupted, threatening the kingdom. To restore things, they must have the Prince place Cinderella's other slipper on her foot to reverse time before midnight, while Margot risks becoming a frog permanently and losing her human sapience.\n\nDuring their journey, Lilith and Cinderella gradually begin to bond and meet Gef, a handsome, isolated troll rejected by his kind who romantically connects with Lilith. However, tensions escalate when Gef seemingly steals the slipper and Margot fully transforms into a frog, prompting an argument in which Cinderella admits that her compulsive cleaning and cheerfulness conceals grief over her parents' death and strained relationship with Lilith. Meanwhile, the Prince deduces Priscilla's deception and confronts her for it, prompting her to transform his parents into painted portraits and him and the kingdom's inhabitants into living porcelain dolls under her control.\n\nAfter recovering the slipper and escaping from Roderick and his soldiers, Lilith and Cinderella return to Alouette and make amends with Gef\u2014who had followed them and admits to having stolen the slipper in an attempt to see Lilith again\u2014before infiltrating the kingdom, where they are separated from Gef and Margot, chased by doll people, and trapped by Priscilla in the same storm drain that strained their childhood friendship. There, Lilith admits to envying Cinderella's universal affection, while Cinderella apologizes for not being there for her in the past. Reconciled, they escape with Gef's assistance.\n\nThe group interrupt Priscilla's wedding, fighting her, her doll servants, and Roderick. Lilith and Cinderella manage to restore the Prince who places the slipper on Cinderella's foot right before midnight, triggering its magic and allowing Cinderella to send her consciousness back in time. Before doing so, Lilith finally expresses her love for her stepsister. Rather than the ball, Cinderella sends her consciousness ten years into the past and rescues Lilith and Margot from the storm drain, preventing their estrangement.\n\nIn the altered timeline, the sisters (with memories of the original timeline) grow up happily and befriend Priscilla, Li Mei establishes a successful dressmaking business, Cinderella and the Prince fall in love again, Gef attends the ball with the other trolls and Lilith reunites with him, and they all celebrate with newfound appreciation as the sisters remove their slippers.",
    "title": "Steps (film)"
   },
   "yt": {
@@ -7545,7 +7546,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-02",
+    "at": "2026-12-08",
     "none": true
    }
   },
@@ -8058,7 +8059,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-02",
+    "at": "2026-12-08",
     "none": true
    }
   },
