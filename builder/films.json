@@ -58,7 +58,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-03",
+    "at": "2026-12-10",
     "none": true
    }
   },
@@ -322,7 +322,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-03",
+    "at": "2026-12-10",
     "none": true
    }
   },
@@ -515,7 +515,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-03",
+    "at": "2026-12-10",
     "none": true
    }
   },
@@ -651,11 +651,27 @@
  "behemoth": {
   "after": {
    "lb": {
-    "at": "2026-12-04",
+    "at": "2026-12-10",
     "avg": 3.5,
     "reviews": [
      {
-      "likes": 728,
+      "likes": 2189,
+      "spoilers": false,
+      "stars": "\u2605\u2605\u2605\u2605",
+      "text": "The kinda movie that just gets better and better but it really comes alive after Will Arnett says \u201cmon fr\u00e8re\u201d",
+      "url": "https://letterboxd.com/kurstboy/film/behemoth-2026/",
+      "who": "Karsten"
+     },
+     {
+      "likes": 2226,
+      "spoilers": false,
+      "stars": "\u2605\u2605\u2605\u2605\u00bd",
+      "text": "builds to a finale so beautiful and moving i can forgive the fact that i was lowkey eva victor-baited",
+      "url": "https://letterboxd.com/zoerosebryant/film/behemoth-2026/",
+      "who": "zo\u00eb rose bryant"
+     },
+     {
+      "likes": 2397,
       "spoilers": false,
       "stars": "\u2605\u2605\u00bd",
       "text": "Kept searching for a way into this the whole time but I got shut out at every turn. The last scene works well enough but really could have soared in a less fragmented and more dramatically potent film. Really comes alive whenever Olivia Wilde is on screen at least",
@@ -663,51 +679,35 @@
       "who": "James (Schaffrillas)"
      },
      {
-      "likes": 419,
+      "likes": 3325,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605",
-      "text": "Pedro pascal conducting a symphony of his own memories sounds brilliant on paper unfortunately the execution missed a few notes",
-      "url": "https://letterboxd.com/viyaanxo/film/behemoth-2026/",
-      "who": "Viyaana"
+      "text": "First onscreen two factor authentication scene in a major motion picture?",
+      "url": "https://letterboxd.com/benedicttown/film/behemoth-2026/",
+      "who": "Benedict Townsend"
      },
      {
-      "likes": 1417,
-      "spoilers": false,
-      "stars": "",
-      "text": "At the risk of burdening this highly unusual and eccentric movie with over-praise, it played like a masterpiece on second viewing.",
-      "url": "https://letterboxd.com/seanfennessey/film/behemoth-2026/1/",
-      "who": "Sean Fennessey"
-     },
-     {
-      "likes": 256,
-      "spoilers": false,
-      "stars": "",
-      "text": "a little extra pedro pascal to tide me over until doomsday, don\u2019t mind if i do",
-      "url": "https://letterboxd.com/drmuncy/film/behemoth-2026/",
-      "who": "\ud80c\udda9\u2661\ud80c\uddaa a l i \ud80c\udda9\u2661\ud80c\uddaa"
-     },
-     {
-      "likes": 226,
+      "likes": 1594,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u2605",
-      "text": "Not since he got his face crushed by an actual... dare I say... behemoth... have I wanted to jump out of my chair for a Pedro Pascal performance.\nI'm on my feet right now. \nOne of the best of 2026.",
-      "url": "https://letterboxd.com/gkketch/film/behemoth-2026/",
-      "who": "Geoff Ketchum"
+      "text": "74 To borrow the film's own language - audiences may walk away disappointed that Behemoth! is more of a river rather than a train, but that's precisely what makes it so vulnerable and broken.",
+      "url": "https://letterboxd.com/silentdawn/film/behemoth-2026/",
+      "who": "SilentDawn"
      },
      {
-      "likes": 442,
+      "likes": 1352,
       "spoilers": false,
-      "stars": "\u2605\u2605\u2605\u00bd",
-      "text": "An incredibly ambitious movie that works when it has the right tools to make that ambition feel believable: from Pedro Pascal's excellent performance to the sheer grandeur of the music, all the way to its emotionally powerful finale. It doesn't work quite as well when those tools are missing, like in its attempt to bring together a grand musical metaphor and a more traditional human drama, which ends up making the wh\u2026",
-      "url": "https://letterboxd.com/jackfolla/film/behemoth-2026/",
-      "who": "JackFolla"
+      "stars": "\u2605\u2605\u2605",
+      "text": "pedro pascal\u2019s forehead curls. that\u2019s it. that\u2019s the review",
+      "url": "https://letterboxd.com/ttotoro/film/behemoth-2026/",
+      "who": "-\u02cf\u02cb mak \u02ca\u02ce-"
      }
     ],
     "slug": "behemoth-2026",
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-04",
+    "at": "2026-12-10",
     "none": true
    }
   },
@@ -2324,7 +2324,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-03",
+    "at": "2026-12-10",
     "none": true
    }
   },
@@ -2824,7 +2824,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-03",
+    "at": "2026-12-10",
     "none": true
    }
   },
@@ -3364,7 +3364,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-03",
+    "at": "2026-12-10",
     "none": true
    }
   },
@@ -3756,11 +3756,11 @@
  "in waves": {
   "after": {
    "lb": {
-    "at": "2026-12-04",
+    "at": "2026-12-10",
     "avg": 3.8,
     "reviews": [
      {
-      "likes": 965,
+      "likes": 970,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u2605",
       "text": "ON VOUS MENT \"in waves\" c'est pas en r\u00e9f\u00e9rence au surf mais aux torrents de larmes qui inondent nos mirettes pendant toute la dur\u00e9e du film PRENEZ SOIN DE VOUS",
@@ -3768,7 +3768,7 @@
       "who": "Lauriane"
      },
      {
-      "likes": 662,
+      "likes": 664,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u2605",
       "text": "\u00c0 la fin ma voisine m\u2019a dit \u00ab vous avez beaucoup pleur\u00e9 madame je vous ai vu \u00bb",
@@ -3776,7 +3776,7 @@
       "who": "lussille"
      },
      {
-      "likes": 456,
+      "likes": 459,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605",
       "text": "\" Nos planches contraires \"",
@@ -3784,7 +3784,7 @@
       "who": "NoName"
      },
      {
-      "likes": 406,
+      "likes": 408,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u2605",
       "text": "J'ai une planche de surf dans l'oeil",
@@ -3792,7 +3792,7 @@
       "who": "Maxime"
      },
      {
-      "likes": 398,
+      "likes": 401,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u00bd",
       "text": "Le mec trouve du taff direct apr\u00e8s son \u00e9cole d'art ? et puis quoi encore",
@@ -3800,7 +3800,7 @@
       "who": "MarwanMch"
      },
      {
-      "likes": 285,
+      "likes": 290,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u2605",
       "text": "\"\u00c7a aura \u00e9t\u00e9 vraiment bien\"\nFor some reason cette r\u00e9plique m'a an\u00e9antie",
@@ -3812,7 +3812,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-04",
+    "at": "2026-12-10",
     "none": true
    }
   },
@@ -4518,7 +4518,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-03",
+    "at": "2026-12-10",
     "none": true
    }
   },
@@ -5260,7 +5260,7 @@
   "tmdb": "1241052",
   "wiki": "Mouse (2026 film)",
   "wiki_plot": {
-   "at": "2026-12-02",
+   "at": "2026-12-09",
    "section": "Plot",
    "text": "In 2002, Minnie and Callie are high school juniors and best friends living in North Little Rock, Arkansas. Minnie is shy and from a blue-collar background, while Callie is outgoing and dreams of becoming a Broadway star. Callie, who comes from a wealthy family, often drives Minnie to school in her car. One morning, after a sleepover at Callie's house, Minnie walks to work; when she returns, she finds that Callie has died in a car accident. At the funeral, Minnie chooses not to speak. \n\nThree months later, Minnie's senior year is soon to begin. At the video store, she realizes that she left a VHS of Titanic at Callie's house, and goes to retrieve it. She encounters Callie's mother Helen, a pianist who often played backup for Callie, and they talk. As school begins, another friend of Callie's, Cara, suggests dedicating their senior cabaret to Callie's memory, and while Minnie finds the idea distasteful at first, she resolves to sing a Broadway song. Helen agrees to coach and train her in singing. \n\nMinnie and Helen discuss their grief over Callie's death; their relationship is turbulent but affectionate. At one point, Helen invites Minnie to dinner along with Cara and Callie's ex-boyfriend, and plays them a recording of a session she had with a medium in which Helen tried to contact Callie. Helen lets Minnie use Callie's car, stating that she should not walk alone after dark. Minnie begins dating a girl she meets at the video store, Kat, and has her first kiss. Minnie's mother, Barbara, a hard-working veterinary assistant, overhears one of Minnie and Kat's phone calls, but says nothing to Minnie. Helen helps Minnie prepare for the senior homecoming dance and gives her one of Callie's dresses to wear. After the dance, Minnie goes to a party at Cara's house with Callie's ex-boyfriend and gets drunk. Driving home, she swerves all over the road before braking suddenly in front of the light pole where Callie died, exiting the car and crying. Helen retrieves her and she spends the night at Callie's house in Callie's old room, but the incident leads to tension between Minnie and Helen, as well as between Minnie and Barbara. \n\nBefore the show, Minnie finds herself unable to sing at the dress rehearsal, but has a discussion on her anger and grief with the acting teacher, Mr. Murdaugh. At the cabaret, she sings enthusiastically but with little skill. Helen, in attendance, is overwhelmed and goes to leave, but is intercepted by Barbara. The two women argue before hugging and reconciling. After the show, Minnie introduces Kat to her mother before going to Callie's house to talk with Helen. They discuss what made Callie special and what Minnie sees as special about herself. Minnie leaves Callie's car keys behind and walks home, where, through the front window, she sees her mother talking to Kat warmly. She goes inside and hugs her mother.",
    "title": "Mouse (2026 film)"
@@ -5329,7 +5329,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-03",
+    "at": "2026-12-10",
     "none": true
    }
   },
@@ -5572,7 +5572,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-03",
+    "at": "2026-12-10",
     "none": true
    }
   },
@@ -6003,7 +6003,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-03",
+    "at": "2026-12-10",
     "none": true
    }
   },
@@ -6656,19 +6656,11 @@
  "ray gunn": {
   "after": {
    "lb": {
-    "at": "2026-12-04",
+    "at": "2026-12-10",
     "avg": 3.7,
     "reviews": [
      {
-      "likes": 1688,
-      "spoilers": false,
-      "stars": "\u2605\u2605\u2605",
-      "text": "Unmistakably from the director of Incredibles 2. I was hoping the Incredibles 1 guy was still around",
-      "url": "https://letterboxd.com/schaffrillas/film/ray-gunn/",
-      "who": "James (Schaffrillas)"
-     },
-     {
-      "likes": 1629,
+      "likes": 2200,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605",
       "text": "laughed out loud when the first thing you see at the end of this (sometimes inspired, often aggravating) movie about the dehumanizing evils of corporate domination are the words \"produced by David Ellison.\"",
@@ -6676,7 +6668,23 @@
       "who": "davidehrlich"
      },
      {
-      "likes": 780,
+      "likes": 2040,
+      "spoilers": false,
+      "stars": "\u2605\u2605\u2605",
+      "text": "Unmistakably from the director of Incredibles 2. I was hoping the Incredibles 1 guy was still around",
+      "url": "https://letterboxd.com/schaffrillas/film/ray-gunn/",
+      "who": "James (Schaffrillas)"
+     },
+     {
+      "likes": 546,
+      "spoilers": false,
+      "stars": "",
+      "text": "A real \u201cwhat I would give to go back in time, befriend Brad Bird, and give a few notes on the script\u201d because with a handful of adjustments (cut the segregation metaphor stuff, as well intentioned as it is) this is an all-timer. No one does animated action better. Johansson might be the best movie star voice actor we\u2019ve got. The sunsets! Had such a blast, just wish it could be a masterpiece",
+      "url": "https://letterboxd.com/patrickhwillems/film/ray-gunn/",
+      "who": "Patrick Willems"
+     },
+     {
+      "likes": 996,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u2605",
       "text": "a silly neo-noir/sci-fi mashup that Brad Bird has obviously been working towards his entire career. brimming with so many reflections on the grimness of our world today - ai, the sharp decline in personal autonomy, the unchecked power of corporate elites. heart on sleeve type stuff, and although occasionally muddled with its parables, it\u2019s a great time. Thoroughly enjoyed.",
@@ -6684,35 +6692,27 @@
       "who": "Sethsreviews"
      },
      {
-      "likes": 141,
+      "likes": 281,
       "spoilers": false,
-      "stars": "",
-      "text": "I would fold instantly for Venus Nova",
-      "url": "https://letterboxd.com/latenitereviews/film/ray-gunn/",
-      "who": "LateNiteReviews"
+      "stars": "\u2605\u2605\u2605",
+      "text": "fairly indifferent here. cute film, certainly charmed me. nothing special or memorable, though, that i think i\u2019ll be taking away from this one on first watch. regardless, adorable stuff here and there, cool world, fun voice acting.",
+      "url": "https://letterboxd.com/georgecarmi/film/ray-gunn/",
+      "who": "George Carmi"
      },
      {
-      "likes": 473,
+      "likes": 662,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u00bd",
       "text": "Fun! A little sexy! A little predictable! Between this, Wildwood, and Wild Horse Nine, I have been spending a lot of time with Tom Waits the last two weeks and I\u2019m not mad about it #TheYearofTomWaits",
       "url": "https://letterboxd.com/stk5/film/ray-gunn/",
       "who": "Sydney\ud83d\ude80"
-     },
-     {
-      "likes": 355,
-      "spoilers": false,
-      "stars": "",
-      "text": "30 years in the making and brad bird didn\u2019t miss",
-      "url": "https://letterboxd.com/drmuncy/film/ray-gunn/",
-      "who": "\ud80c\udda9\u2661\ud80c\uddaa a l i \ud80c\udda9\u2661\ud80c\uddaa"
      }
     ],
     "slug": "ray-gunn",
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-04",
+    "at": "2026-12-10",
     "none": true
    }
   },
@@ -8356,7 +8356,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-03",
+    "at": "2026-12-10",
     "none": true
    }
   },
