@@ -58,7 +58,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-10",
+    "at": "2026-12-16",
     "none": true
    }
   },
@@ -322,7 +322,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-10",
+    "at": "2026-12-16",
     "none": true
    }
   },
@@ -719,7 +719,7 @@
   },
   "jw": "tm2893631",
   "spoiler_text": {
-   "at": "2026-12-08",
+   "at": "2026-12-15",
    "coming": true,
    "text": "Spoiler coming soon:\nFollows a musician from a family of musicians who returns to Los Angeles. A love letter to the music of the movies and the people who make it.",
    "url": "https://themoviespoiler.com/movies/behemoth/"
@@ -2101,6 +2101,12 @@
  },
  "dune part three": {
   "jw": "tm1482645",
+  "spoiler_text": {
+   "at": "2026-12-15",
+   "coming": true,
+   "text": "Emperor Paul Atreides faces the fallout from his ascent to power as political plots and a galaxy-wide holy war endanger the future only he can see.",
+   "url": "https://themoviespoiler.com/movies/dune-part-three/"
+  },
   "tech": {
    "ar": [],
    "lang": [
@@ -2949,7 +2955,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-10",
+    "at": "2026-12-16",
     "none": true
    }
   },
@@ -3229,6 +3235,7 @@
     "2.39:1"
    ],
    "lang": [
+    "Italian",
     "English"
    ]
   },
@@ -3951,6 +3958,13 @@
   },
   "title": "In Waves",
   "tmdb": "947502",
+  "wiki": "In Waves (film)",
+  "wiki_plot": {
+   "at": "2026-12-15",
+   "section": "Premise",
+   "text": "In Southern California, Kristen is a surfer while AJ is an avid skateboarder and artist. The two meet in high chool and fall in love. Their lives are changed when Kristen is diagnosed with bone cancer.",
+   "title": "In Waves (film)"
+  },
   "yt": {
    "id": "pzg0OkKku2M",
    "title": "In Waves | Official Trailer | Netflix"
@@ -4652,7 +4666,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-10",
+    "at": "2026-12-16",
     "none": true
    }
   },
@@ -5463,7 +5477,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-10",
+    "at": "2026-12-16",
     "none": true
    }
   },
@@ -5621,7 +5635,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-09",
+    "at": "2026-12-16",
     "none": true
    }
   },
@@ -6053,7 +6067,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-09",
+    "at": "2026-12-16",
     "none": true
    }
   },
@@ -6137,7 +6151,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-10",
+    "at": "2026-12-16",
     "none": true
    }
   },
@@ -6893,6 +6907,28 @@
    "title": "REHEARSALS FOR A REVOLUTION | Directed by Pegah Ahangarani | Official US Trailer (2027)"
   }
  },
+ "remake": {
+  "after": {
+   "stinger": {
+    "at": "2026-12-16",
+    "none": true
+   }
+  },
+  "jw": "tm1671762",
+  "title": "Remake",
+  "tmdb": "1329909",
+  "wiki": "Remake (2025 film)",
+  "wiki_plot": {
+   "at": "2026-12-15",
+   "section": "Premise",
+   "text": "The film follows Ross McElwee reevaluating his approach to filmmaking following the death of his son and the effort to adapt his project Sherman's March (1986).",
+   "title": "Remake (2025 film)"
+  },
+  "yt": {
+   "id": "m013fvFSPRI",
+   "title": "REMAKE | Official Trailer | In Select Theaters July 10"
+  }
+ },
  "rose": {
   "after": {
    "lb": {
@@ -7038,7 +7074,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-08",
+    "at": "2026-12-16",
     "none": true
    }
   },
@@ -8615,7 +8651,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-10",
+    "at": "2026-12-16",
     "none": true
    }
   },
