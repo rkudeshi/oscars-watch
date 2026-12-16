@@ -32358,6 +32358,13 @@ null
 "rt:tm1264797": {
 "at": "2026-12-15"
 },
+"rt:tm1265001": {
+"at": "2026-12-16",
+"c": 90,
+"cf": true,
+"id": "m/spider_man_brand_new_day",
+"t": 80
+},
 "rt:tm1265635": {
 "at": "2026-12-15",
 "c": 80,
@@ -151833,6 +151840,10 @@ null
 "yt:2027-sense and sensibility": {
 "at": "2026-12-02",
 "v": "mcrwcvad84U"
+},
+"yt:2027-spider man brand new day": {
+"at": "2026-12-16",
+"v": "8TZMtslA3UY"
 },
 "yt:2027-tangles": {
 "at": "2026-12-02",
