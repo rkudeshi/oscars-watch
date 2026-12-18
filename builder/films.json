@@ -1182,11 +1182,11 @@
  "clarissa": {
   "after": {
    "lb": {
-    "at": "2026-12-12",
+    "at": "2026-12-18",
     "avg": 3.6,
     "reviews": [
      {
-      "likes": 428,
+      "likes": 447,
       "spoilers": false,
       "stars": "",
       "text": "i think sophie okonedo has been underrated for far too long and between this and Mouse it's finally her year!!! okonedo hive rise up!! nikki amuka-bird hive rise up!!! ayo edebiri hive rise up!!! all just stellar here, such magnetic screen presence even when not saying a word. this movie looks good as hell too. haven't been to lagos since i was a teenager and even though the esiri brothers are highlighting the social\u2026",
@@ -1194,7 +1194,7 @@
       "who": "demi adejuyigbe"
      },
      {
-      "likes": 237,
+      "likes": 240,
       "spoilers": false,
       "stars": "",
       "text": "everyone get on the sophie okonedo hype train cause that oscar is coming",
@@ -1202,7 +1202,7 @@
       "who": "\ud80c\udda9\u2661\ud80c\uddaa a l i \ud80c\udda9\u2661\ud80c\uddaa"
      },
      {
-      "likes": 218,
+      "likes": 221,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u2605",
       "text": "CLARISSA is as exquisite as they come. A lyrical reimagining of Virginia Woolf\u2019s 1925 novel \u201cMrs Dalloway,\u201d repositioned to Lagos, Nigeria to talk about themes of colonialism and class, this is how you do an adaptation: honoring the spirit of the source material while infusing it with such a distinct and personal perspective that it feels entirely new. The younger and older ensembles are cast so perfectly it\u2019s nearly\u2026",
@@ -1210,7 +1210,15 @@
       "who": "Matt Neglia"
      },
      {
-      "likes": 152,
+      "likes": 53,
+      "spoilers": false,
+      "stars": "\u2605\u2605\u2605",
+      "text": "\u201c Clarissa is much like the lead character whose name it bears: beautiful, reserved, and, as another person in the film puts it, \u201chard to reach.\u201d For their second movie, directors Chuko and Arie Esiri transposed Virginia Woolf\u2019s Mrs Dalloway from its post\u2013World War I London setting to modern Lagos. I\u2019m not well-versed enough in the original text to parse whether this adaptation maintains the spirit of the book. [\u2026]\n \u2026",
+      "url": "https://letterboxd.com/angelicajade/film/clarissa-2026/",
+      "who": "Angelica Jade Basti\u00e9n\ud83e\udebc\ud83c\udf37"
+     },
+     {
+      "likes": 157,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u2605\u00bd",
       "text": "Clarissa, Arie and Chuko Esiri\u2019s second feature, is a boldly executed and eloquent reimagining of Virginia Woolf\u2019s landmark novel that pushes her critiques of colonialism, class and isolation with renewed fervor. An adaptation of Mrs. Dalloway, the film stars Sophie Okonedo as the society hostess who plans a dinner party for her husband\u2019s colleagues and her close friends \u2014 a task that inspires many memories to surfac\u2026",
@@ -1218,24 +1226,20 @@
       "who": "Robert Daniels"
      },
      {
-      "likes": 88,
+      "likes": 95,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u2605",
       "text": "Not only an ingenious way of reframing Virginia Woolf's text, but just such a stunning and chic movie to look at starring some of the most beautiful women I've ever seen wtf? Also one of the best cast films I've seen in a long, long time; I'm so impressed with how every character's younger and older selves felt like the same person who had aged into that form.",
       "url": "https://letterboxd.com/kristenyoonsoo/film/clarissa-2026/",
       "who": "KYK"
-     },
-     {
-      "likes": 87,
-      "spoilers": false,
-      "stars": "\u2605\u2605\u2605\u2605\u2605",
-      "text": "beautiful!!!!!!!!!!!!!!! And the dreamiest soundtrack!!!!!!!!!!!!!!!!!!!!!!!!",
-      "url": "https://letterboxd.com/ziwe/film/clarissa-2026/",
-      "who": "ziwe"
      }
     ],
     "slug": "clarissa-2026",
     "sp": 1
+   },
+   "stinger": {
+    "at": "2026-12-18",
+    "none": true
    }
   },
   "jw": "tm2874280",
@@ -1641,6 +1645,21 @@
   "yt": {
    "id": "_LyoCt75NnM",
    "title": "COYOTE VS ACME | Official Teaser Trailer (2026) 4K"
+  }
+ },
+ "daughters of the late colonel": {
+  "after": {
+   "stinger": {
+    "at": "2026-12-18",
+    "none": true
+   }
+  },
+  "jw": "tm2868810",
+  "title": "Daughters of the Late Colonel",
+  "tmdb": "1660299",
+  "yt": {
+   "id": "l3Ku8WnHpjk",
+   "title": "Daughters of the Late Colonel - Trailer"
   }
  },
  "debut": {
@@ -2100,6 +2119,15 @@
   }
  },
  "dune part three": {
+  "after": {
+   "stinger": {
+    "after": "There is no stinger after the credits of Dune: Part Three.",
+    "at": "2026-12-18",
+    "credits_len": "N/A",
+    "during": "There are extra animated visuals during the credits of Dune: Part Three.",
+    "url": "https://mediastinger.com/dune-part-three-2026-after-the-credits/"
+   }
+  },
   "jw": "tm1482645",
   "spoiler_text": {
    "at": "2026-12-15",
@@ -2260,6 +2288,34 @@
   "yt": {
    "id": "SzopCeFAWF0",
    "title": "ELSINORE - Official Trailer [HD] - Only In Theaters November"
+  }
+ },
+ "end": {
+  "after": {
+   "stinger": {
+    "at": "2026-12-18",
+    "none": true
+   }
+  },
+  "jw": "tm1515114",
+  "tech": {
+   "ar": [],
+   "lang": [
+    "English"
+   ]
+  },
+  "title": "The End",
+  "tmdb": "881366",
+  "wiki": "The End (2024 film)",
+  "wiki_plot": {
+   "at": "2026-12-18",
+   "section": "Plot",
+   "text": "Set two decades after an environmental catastrophe renders Earth's surface uninhabitable, the story centers on a wealthy family\u2014Mother, Father, and their 20-year-old Son\u2014who have isolated themselves in a luxurious bunker deep within a converted salt mine, along with a few other individuals: Friend, one of Mother's oldest friends; Butler, an aging queer man who serves the others; and Doctor, who provides them with medication and keeps track of safety precautions and procedures. The Son, having spent his entire life underground, yearns to experience the outside world he has never seen and build scale models of historical events and places. \n\nThe family follows a regular schedule, including safety emergency drills, fitness at an indoor pool, regular duties to keep the bunker and their small outpost running, and managing a collection of fine art Mother had brought with them. The family also decorates the bunker to evoke the changing seasons. The Mother wants everything to appear perfect, and obsesses over the details of the bunker's decor and layout. The Son is helping the Father write his memoir, while taking creative liberties around the Father's former work as an oil tycoon and describing his work as \"energy sector\" and describing in detail his philanthropy. The Friend describes to the Son how her son was sick with cancer and would not have survived in the bunker. The Son struggles with loneliness and longing to experience the world. \n\nThe group eventually finds a Girl unconscious in the mines and bring her in to question her about how she found them. The Girl describes the uninhabitable surface and says that her family died when they tried to cross a river, and she is alone, later reflecting on her trauma. They decide to cast her back out onto the surface, but the Girl escapes and runs through the bunker, evading them until the Son pleads for them to let her stay. \n\nThe Girl struggles to adapt to life in the bunker. Mother is suspicious of the Girl, and voices her concerns to the Father while also trying to teach the Girl about their life and trying to investigate her motives. The Mother tries to be intimate with the Father, who is surprised by her actions. The Girl and the Son slowly bond. The Son confesses to his parents that he is developing feelings for the Girl, and they argue about the nature of love and the Son's na\u00efvet\u00e9. The Son gifts the Girl with a watch, but she appears hesitant. The Girl argues with the Son about his scale models of the outside world when he tries to justify the brutality of the first transcontinental railroad. The Mother and Friend both struggle with sleeplessness and nightmares, which the Doctor downplays and prescribes them sleeping pills. During a writing session, the Son tries to learn more about their lives before and learn more about how his Father met Mother. The Butler and the Father describe love and longing, and the Son writes a flowery and embellished version of events where the Father met the Mother, which he later mimics back to the Mother. \n\nTime moves on and they enter the winter. The family celebrates New Year's Eve with a program of skits and elaborate homemade costumes of animals, where the Butler and Father perform a soft shoe tap dance. During the New Year's Eve dinner, the Girl appeals to the Mother about leaving the rest of humanity behind, arguing with her about what guilt they must feel before the Father stops the conversation. Mother struggles with survivor's guilt, and after arguing with the Father who tells her that she chose this life as well, the Mother justifies their actions of leaving her family behind. \n\nThe Father continues to justify his actions while writing the book with the Son, and later tries to convince the Girl of his innocence, saying that all of the other corporations were worse than he was and he at least \"cared\". The Father reflects on his actions, his own mortality and age, and continues to justify how they contributed to the end. Eventually, the Son argues with the Father about why they left everyone else behind, and the Friend confesses that her son did not die from cancer but struggled with addiction, and she chose to leave him to come to the bunker. She later gets more sleeping pills from the Doctor and overdoses. The Son is distraught when they discover her body and argues with the Girl, telling her that it is her fault her family is dead. \n\nSome time in the future, the Son and the Girl have a baby together, and the family gathers to celebrate the Girl's birthday, taking a family photo. The Girl and the Mother both ponder the future.",
+   "title": "The End (2024 film)"
+  },
+  "yt": {
+   "id": "p0GzwfAOGg8",
+   "title": "THE END | Official Teaser | Now Streaming on MUBI"
   }
  },
  "epic elvis presley in concert": {
@@ -3287,6 +3343,34 @@
   "yt": {
    "id": "5r-7eWDBc40",
    "title": "GOAT - Official Teaser Trailer (HD)"
+  }
+ },
+ "god is shy": {
+  "after": {
+   "stinger": {
+    "at": "2026-12-18",
+    "none": true
+   }
+  },
+  "jw": "tm1628159",
+  "tech": {
+   "ar": [],
+   "lang": [
+    "French"
+   ]
+  },
+  "title": "God Is Shy",
+  "tmdb": "1470480",
+  "wiki": "God Is Shy",
+  "wiki_plot": {
+   "at": "2026-12-18",
+   "section": "Plot",
+   "text": "God is Shy follows two passengers as they pass the time on a train by sketching their most intimate fears. The arrival of a third passenger disrupts their game, which takes a darker turn.",
+   "title": "God Is Shy"
+  },
+  "yt": {
+   "id": "hZsUnZRvmME",
+   "title": "'God is Shy' trailer (Jocelyn Charles, France)"
   }
  },
  "godzilla minus zero": {
@@ -4473,6 +4557,30 @@
   "yt": {
    "id": "b1pj2ZiX_mQ",
    "title": "Linda Perry: Let It Die Here - Official Trailer"
+  }
+ },
+ "living with a visionary": {
+  "after": {
+   "stinger": {
+    "at": "2026-12-18",
+    "none": true
+   }
+  },
+  "jw": "tm1940884",
+  "tech": {
+   "ar": [],
+   "lang": [
+    "English"
+   ]
+  },
+  "title": "Living with a Visionary",
+  "tmdb": "1610538",
+  "wiki": "Living with a Visionary",
+  "wiki_plot": {
+   "at": "2026-12-18",
+   "section": "Plot",
+   "text": "Living with a Visionary follows retired Notre Dame English professor John Matthias as he becomes the primary caregiver for his wife, Diana, an art curator with Parkinson's whose medication causes hallucinations. When the COVID-19 pandemic forces their physical separation, John is force to adapt to the challenge of long-term care for both Diana and himself, as well as the heartache of living apart.",
+   "title": "Living with a Visionary"
   }
  },
  "long day s journey into night": {
@@ -6272,7 +6380,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-13",
+    "at": "2026-12-18",
     "none": true
    }
   },
@@ -6391,6 +6499,36 @@
   "yt": {
    "id": "ldCb77jXIsM",
    "title": "Paper Tiger - Official Teaser Trailer - In Theaters November"
+  }
+ },
+ "paper trail": {
+  "after": {
+   "stinger": {
+    "at": "2026-12-18",
+    "none": true
+   }
+  },
+  "jw": "tm1931327",
+  "title": "Paper Trail",
+  "tmdb": "1598822",
+  "wiki": "Paper Trail (film)",
+  "wiki_plot": {
+   "at": "2026-12-18",
+   "none": true,
+   "title": "Paper Trail (film)"
+  },
+  "yt": {
+   "id": "jWhsd3wIBY0",
+   "title": "The Paper Trail | Official Teaser | World Missionary Press"
+  }
+ },
+ "please": {
+  "jw": "tm2898400",
+  "title": "Please",
+  "tmdb": "1616347",
+  "yt": {
+   "id": "TzQe4sqjZT8",
+   "title": "Please Stand By - Official Trailer"
   }
  },
  "possible love": {
@@ -6812,7 +6950,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-13",
+    "at": "2026-12-18",
     "none": true
    }
   },
@@ -8871,7 +9009,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-13",
+    "at": "2026-12-18",
     "none": true
    }
   },
