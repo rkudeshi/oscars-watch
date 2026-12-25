@@ -352,7 +352,7 @@
  "artificial": {
   "after": {
    "stinger": {
-    "at": "2026-12-15",
+    "at": "2026-12-25",
     "none": true
    }
   },
@@ -377,6 +377,27 @@
   "yt": {
    "id": "rDZplZFnbOk",
    "title": "Artificial - Official Teaser Trailer - In Theaters Christmas Day"
+  }
+ },
+ "ask e jean": {
+  "after": {
+   "stinger": {
+    "at": "2026-12-25",
+    "none": true
+   }
+  },
+  "jw": "tm1678436",
+  "title": "Ask E. Jean",
+  "tmdb": "1535470",
+  "wiki": "Ask E. Jean (film)",
+  "wiki_plot": {
+   "at": "2026-12-25",
+   "none": true,
+   "title": "Ask E. Jean (film)"
+  },
+  "yt": {
+   "id": "SgyI8GStcao",
+   "title": "ASK E. JEAN | OFFICIAL TRAILER"
   }
  },
  "avatar aang the last airbender": {
@@ -674,11 +695,11 @@
  "behemoth": {
   "after": {
    "lb": {
-    "at": "2026-12-20",
+    "at": "2026-12-25",
     "avg": 3.5,
     "reviews": [
      {
-      "likes": 5826,
+      "likes": 6134,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605",
       "text": "First onscreen two factor authentication scene in a major motion picture?",
@@ -686,7 +707,7 @@
       "who": "Benedict Townsend"
      },
      {
-      "likes": 3488,
+      "likes": 3610,
       "spoilers": false,
       "stars": "\u2605\u2605\u00bd",
       "text": "Kept searching for a way into this the whole time but I got shut out at every turn. The last scene works well enough but really could have soared in a less fragmented and more dramatically potent film. Really comes alive whenever Olivia Wilde is on screen at least",
@@ -694,7 +715,7 @@
       "who": "James (Schaffrillas)"
      },
      {
-      "likes": 3427,
+      "likes": 3571,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u2605\u00bd",
       "text": "builds to a finale so beautiful and moving i can forgive the fact that i was lowkey eva victor-baited",
@@ -702,7 +723,7 @@
       "who": "zo\u00eb rose bryant"
      },
      {
-      "likes": 2991,
+      "likes": 3092,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u2605",
       "text": "The kinda movie that just gets better and better but it really comes alive after Will Arnett says \u201cmon fr\u00e8re\u201d",
@@ -710,7 +731,7 @@
       "who": "Karsten"
      },
      {
-      "likes": 2392,
+      "likes": 2486,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u2605",
       "text": "74 To borrow the film's own language - audiences may walk away disappointed that Behemoth! is more of a river rather than a train, but that's precisely what makes it so vulnerable and broken.",
@@ -718,7 +739,7 @@
       "who": "SilentDawn"
      },
      {
-      "likes": 2275,
+      "likes": 2393,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605",
       "text": "pedro pascal\u2019s forehead curls. that\u2019s it. that\u2019s the review",
@@ -730,7 +751,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-20",
+    "at": "2026-12-25",
     "none": true
    }
   },
@@ -848,7 +869,7 @@
  "ben imana": {
   "after": {
    "lb": {
-    "at": "2026-12-20",
+    "at": "2026-12-25",
     "avg": 3.8,
     "reviews": [
      {
@@ -876,20 +897,20 @@
       "who": "Robert Daniels"
      },
      {
+      "likes": 28,
+      "spoilers": false,
+      "stars": "\u2605\u2605\u2605\u00bd",
+      "text": "\"Forgiveness is a personal thing. It cannot be forced or bought.\" \nBen'Imana is an undeniably gripping story circling truths and lies and what to tell when. It's at its best when it refuses reducing things to black and white, and where its take on the Rwandan genocide becomes nerve-wrackingly unclear on the line of good and evil, while objective evilness exists and the movie recognizes it.\nOn the open courtroom, wher\u2026",
+      "url": "https://letterboxd.com/tvarugha/film/benimana/",
+      "who": "Anastasia \u2704"
+     },
+     {
       "likes": 55,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u2605\u00bd",
       "text": "\u201eUrabesha!\u201c \u201eYou\u2018re lying!\u201c \nIn order to lie, you need to know the truth, but as we all know, truth is an elusive concept. It can be weaponized, contested, twisted, or buried, all to either influence, hurt, or even protect people. But how can a justice system \u2014 the Gacaca public courts in the decades following the Rwandan genocide, in this case \u2014, meant to operate within the rationale of \u201ea truth\u201c to uncover, then me\u2026",
       "url": "https://letterboxd.com/mumon/film/benimana/",
       "who": "mumon"
-     },
-     {
-      "likes": 21,
-      "spoilers": false,
-      "stars": "\u2605\u2605\u2605\u00bd",
-      "text": "\"Forgiveness is a personal thing. It cannot be forced or bought.\" \nBen'Imana is an undeniably gripping story circling truths and lies and what to tell when. It's at its best when it refuses reducing things to black and white, and where its take on the Rwandan genocide becomes nerve-wrackingly unclear on the line of good and evil, while objective evilness exists and the movie recognizes it.\nOn the open courtroom, wher\u2026",
-      "url": "https://letterboxd.com/tvarugha/film/benimana/",
-      "who": "Anastasia \u2704"
      },
      {
       "likes": 47,
@@ -904,7 +925,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-20",
+    "at": "2026-12-25",
     "none": true
    }
   },
@@ -1561,6 +1582,12 @@
   }
  },
  "coward": {
+  "after": {
+   "stinger": {
+    "at": "2026-12-25",
+    "none": true
+   }
+  },
   "jw": "tm2869338",
   "tech": {
    "ar": [],
@@ -2353,7 +2380,7 @@
   "tmdb": "881366",
   "wiki": "The End (2024 film)",
   "wiki_plot": {
-   "at": "2026-12-18",
+   "at": "2026-12-25",
    "section": "Plot",
    "text": "Set two decades after an environmental catastrophe renders Earth's surface uninhabitable, the story centers on a wealthy family\u2014Mother, Father, and their 20-year-old Son\u2014who have isolated themselves in a luxurious bunker deep within a converted salt mine, along with a few other individuals: Friend, one of Mother's oldest friends; Butler, an aging queer man who serves the others; and Doctor, who provides them with medication and keeps track of safety precautions and procedures. The Son, having spent his entire life underground, yearns to experience the outside world he has never seen and build scale models of historical events and places. \n\nThe family follows a regular schedule, including safety emergency drills, fitness at an indoor pool, regular duties to keep the bunker and their small outpost running, and managing a collection of fine art Mother had brought with them. The family also decorates the bunker to evoke the changing seasons. The Mother wants everything to appear perfect, and obsesses over the details of the bunker's decor and layout. The Son is helping the Father write his memoir, while taking creative liberties around the Father's former work as an oil tycoon and describing his work as \"energy sector\" and describing in detail his philanthropy. The Friend describes to the Son how her son was sick with cancer and would not have survived in the bunker. The Son struggles with loneliness and longing to experience the world. \n\nThe group eventually finds a Girl unconscious in the mines and bring her in to question her about how she found them. The Girl describes the uninhabitable surface and says that her family died when they tried to cross a river, and she is alone, later reflecting on her trauma. They decide to cast her back out onto the surface, but the Girl escapes and runs through the bunker, evading them until the Son pleads for them to let her stay. \n\nThe Girl struggles to adapt to life in the bunker. Mother is suspicious of the Girl, and voices her concerns to the Father while also trying to teach the Girl about their life and trying to investigate her motives. The Mother tries to be intimate with the Father, who is surprised by her actions. The Girl and the Son slowly bond. The Son confesses to his parents that he is developing feelings for the Girl, and they argue about the nature of love and the Son's na\u00efvet\u00e9. The Son gifts the Girl with a watch, but she appears hesitant. The Girl argues with the Son about his scale models of the outside world when he tries to justify the brutality of the first transcontinental railroad. The Mother and Friend both struggle with sleeplessness and nightmares, which the Doctor downplays and prescribes them sleeping pills. During a writing session, the Son tries to learn more about their lives before and learn more about how his Father met Mother. The Butler and the Father describe love and longing, and the Son writes a flowery and embellished version of events where the Father met the Mother, which he later mimics back to the Mother. \n\nTime moves on and they enter the winter. The family celebrates New Year's Eve with a program of skits and elaborate homemade costumes of animals, where the Butler and Father perform a soft shoe tap dance. During the New Year's Eve dinner, the Girl appeals to the Mother about leaving the rest of humanity behind, arguing with her about what guilt they must feel before the Father stops the conversation. Mother struggles with survivor's guilt, and after arguing with the Father who tells her that she chose this life as well, the Mother justifies their actions of leaving her family behind. \n\nThe Father continues to justify his actions while writing the book with the Son, and later tries to convince the Girl of his innocence, saying that all of the other corporations were worse than he was and he at least \"cared\". The Father reflects on his actions, his own mortality and age, and continues to justify how they contributed to the end. Eventually, the Son argues with the Father about why they left everyone else behind, and the Friend confesses that her son did not die from cancer but struggled with addiction, and she chose to leave him to come to the bunker. She later gets more sleeping pills from the Doctor and overdoses. The Son is distraught when they discover her body and argues with the Girl, telling her that it is her fault her family is dead. \n\nSome time in the future, the Son and the Girl have a baby together, and the family gathers to celebrate the Girl's birthday, taking a family photo. The Girl and the Mother both ponder the future.",
    "title": "The End (2024 film)"
@@ -2833,7 +2860,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-20",
+    "at": "2026-12-25",
     "none": true
    }
   },
@@ -2999,7 +3026,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-20",
+    "at": "2026-12-25",
     "none": true
    }
   },
@@ -3408,7 +3435,7 @@
   "tmdb": "1470480",
   "wiki": "God Is Shy",
   "wiki_plot": {
-   "at": "2026-12-18",
+   "at": "2026-12-25",
    "section": "Plot",
    "text": "God is Shy follows two passengers as they pass the time on a train by sketching their most intimate fears. The arrival of a third passenger disrupts their game, which takes a darker turn.",
    "title": "God Is Shy"
@@ -4505,7 +4532,10 @@
     "1.85:1"
    ],
    "lang": [
-    "Spanish"
+    "Italian",
+    "Spanish",
+    "English",
+    "Greek"
    ]
   },
   "title": "La Bola Negra",
@@ -4695,7 +4725,7 @@
   "tmdb": "1610538",
   "wiki": "Living with a Visionary",
   "wiki_plot": {
-   "at": "2026-12-18",
+   "at": "2026-12-25",
    "section": "Plot",
    "text": "Living with a Visionary follows retired Notre Dame English professor John Matthias as he becomes the primary caregiver for his wife, Diana, an art curator with Parkinson's whose medication causes hallucinations. When the COVID-19 pandemic forces their physical separation, John is force to adapt to the challenge of long-term care for both Diana and himself, as well as the heartache of living apart.",
    "title": "Living with a Visionary"
@@ -4704,11 +4734,11 @@
  "long day s journey into night": {
   "after": {
    "lb": {
-    "at": "2026-12-20",
+    "at": "2026-12-25",
     "avg": 3.3,
     "reviews": [
      {
-      "likes": 277,
+      "likes": 278,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u00bd",
       "text": "Jessica Lange \ud83d\udc4f",
@@ -4716,7 +4746,7 @@
       "who": "marty"
      },
      {
-      "likes": 89,
+      "likes": 90,
       "spoilers": false,
       "stars": "",
       "text": "Used a urinal right next to Ed Harris after the world premiere of this \ud83d\ude0e Complimented him as we both pissed!\nHe joins the hallowed halls of being the 3rd celebrity that I have spoken to while we both pissed at the same time!",
@@ -4724,7 +4754,7 @@
       "who": "Conor Harte"
      },
      {
-      "likes": 51,
+      "likes": 52,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u2605",
       "text": "Jessica Lange is Ellen Burstyn in Requiem For A Dream level good in this. An exceptional and awards worthy performance by Ms Lange. I\u2019ve been waiting for this to get released all year, and now I've finally seen it I am finished my complete Jessica Lange filmography watch for 2026. If this truly is her final film, what a magnificent way to end a stellar career.",
@@ -4732,7 +4762,15 @@
       "who": "B E R T"
      },
      {
-      "likes": 57,
+      "likes": 26,
+      "spoilers": false,
+      "stars": "\u2605\u2605\u2605\u2605",
+      "text": "Sometimes I feel so lonely\u2026 Jessica Lange gives a towering performance as Mary Tyrone. Her work here is so brilliant, capturing a whole array of emotions going from laughs and warmth to rage and vulnerability, that I was still left shocked by her incredible talent. This is a riveting chamber piece portraying drug addiction like what it truly is: a complex sickness that destroys everyone around you and brings only pai\u2026",
+      "url": "https://letterboxd.com/mikae98/film/long-days-journey-into-night-2025/1/",
+      "who": "Mike"
+     },
+     {
+      "likes": 58,
       "spoilers": false,
       "stars": "\u2605\u2605",
       "text": "there\u2019s not going to be a sanitarium you stupid slut!!",
@@ -4746,21 +4784,13 @@
       "text": "Jessica Lange gives a towering, Oscar-worthy performance in the new film adaptation of Long Day\u2019s Journey into Night.\nWatch my video review at The Awards Contender!\n youtu.be/JxFTk3qBZaw?is=AlQrqjgpDzLa5XFl",
       "url": "https://letterboxd.com/brianrowe/film/long-days-journey-into-night-2025/",
       "who": "Brian Rowe"
-     },
-     {
-      "likes": 32,
-      "spoilers": false,
-      "stars": "\u2605\u2605\u00bd",
-      "text": "Jessica Lange\u2019s performance basically carries this film. She was captivating to watch. The rest of the film didn\u2019t quite work for me though. It\u2019s your basic stage to screen adaptation that doesn\u2019t quite translate well onscreen. It\u2019s too stagey/theatrical with the way the movie is presented and it\u2019s stilted dialogue. The whole film had no personality, and I didn\u2019t find myself invested in the story. The movie also lagg\u2026",
-      "url": "https://letterboxd.com/jakealdacoffey/film/long-days-journey-into-night-2025/",
-      "who": "Jake Alda Coffey"
      }
     ],
     "slug": "long-days-journey-into-night-2025",
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-20",
+    "at": "2026-12-25",
     "none": true
    }
   },
@@ -5130,7 +5160,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-20",
+    "at": "2026-12-25",
     "none": true
    }
   },
@@ -5216,7 +5246,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-20",
+    "at": "2026-12-25",
     "none": true
    }
   },
@@ -5599,11 +5629,11 @@
  "mouse": {
   "after": {
    "lb": {
-    "at": "2026-12-20",
+    "at": "2026-12-25",
     "avg": 4.0,
     "reviews": [
      {
-      "likes": 1009,
+      "likes": 1094,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u2605\u00bd",
       "text": "Everyone wants your dead best friend to be their dead best friend too. It's hard to blame them, but it's just an unchangeable fact of life that they won't really get it the same way. And this movie gets that.\nQuietly tremendous stuff. Focuses on a perspective on grief and a relationship that forms from it I've never really seen before. I mean I guess it was kindaaa seen in Dear Evan Hansen but this version's good I s\u2026",
@@ -5611,15 +5641,7 @@
       "who": "James (Schaffrillas)"
      },
      {
-      "likes": 433,
-      "spoilers": false,
-      "stars": "",
-      "text": "\"You want kids? Just know your whole life will be yelling after them as they walk away.\"",
-      "url": "https://letterboxd.com/seanfennessey/film/mouse-2026/",
-      "who": "Sean Fennessey"
-     },
-     {
-      "likes": 500,
+      "likes": 597,
       "spoilers": true,
       "stars": "\u2605\u2605\u2605\u2605",
       "text": "\"am I not a mother anymore?\" \ud83d\ude2d",
@@ -5627,7 +5649,15 @@
       "who": "davidehrlich"
      },
      {
-      "likes": 368,
+      "likes": 501,
+      "spoilers": false,
+      "stars": "",
+      "text": "\"You want kids? Just know your whole life will be yelling after them as they walk away.\"",
+      "url": "https://letterboxd.com/seanfennessey/film/mouse-2026/",
+      "who": "Sean Fennessey"
+     },
+     {
+      "likes": 406,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u2605\u00bd",
       "text": "big bad wholesome heartbreaker right there. a tender reflection on grief and which kind of void and loneliness is left by the passing of a close one, seen from two relatable perspectives. sounds kitschy & cliche-fueled but O'Sullivan & Thompson translate a good idea on screen that can easily go south in the wrong hands, but becomes a glory experience when handled right. \nso many good decisions made here - pointing ou\u2026",
@@ -5635,7 +5665,7 @@
       "who": "shookone"
      },
      {
-      "likes": 332,
+      "likes": 407,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u2605",
       "text": "who the fuck comes up with such a cruel game as \u201cpersonal feedback\u201d",
@@ -5643,7 +5673,7 @@
       "who": "G"
      },
      {
-      "likes": 308,
+      "likes": 376,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u2605\u2605",
       "text": "\u201cthe repair shop said the damage wasn\u2019t so bad.\u201d\npunches you right in the gut, then wraps you in the warmest hug the next second. a masterclass on grief and haunting the narrative.",
@@ -5655,7 +5685,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-20",
+    "at": "2026-12-25",
     "none": true
    }
   },
@@ -6631,7 +6661,7 @@
   "tmdb": "1598822",
   "wiki": "Paper Trail (film)",
   "wiki_plot": {
-   "at": "2026-12-18",
+   "at": "2026-12-25",
    "none": true,
    "title": "Paper Trail (film)"
   },
@@ -7096,11 +7126,11 @@
  "ray gunn": {
   "after": {
    "lb": {
-    "at": "2026-12-20",
+    "at": "2026-12-25",
     "avg": 3.8,
     "reviews": [
      {
-      "likes": 1577,
+      "likes": 7182,
       "spoilers": false,
       "stars": "",
       "text": "so much sauce that i forgot i was on netflix",
@@ -7108,7 +7138,7 @@
       "who": "eddyburback"
      },
      {
-      "likes": 4403,
+      "likes": 7431,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605",
       "text": "laughed out loud when the first thing you see at the end of this (sometimes inspired, often aggravating) movie about the dehumanizing evils of corporate domination are the words \"produced by David Ellison.\"",
@@ -7116,7 +7146,7 @@
       "who": "davidehrlich"
      },
      {
-      "likes": 3532,
+      "likes": 5841,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605",
       "text": "Unmistakably from the director of Incredibles 2. I was hoping the Incredibles 1 guy was still around",
@@ -7124,7 +7154,7 @@
       "who": "James (Schaffrillas)"
      },
      {
-      "likes": 1669,
+      "likes": 2832,
       "spoilers": false,
       "stars": "",
       "text": "A real \u201cwhat I would give to go back in time, befriend Brad Bird, and give a few notes on the script\u201d because with a handful of adjustments (cut the segregation metaphor stuff, as well intentioned as it is) this is an all-timer. No one does animated action better. Johansson might be the best movie star voice actor we\u2019ve got. The sunsets! Had such a blast, just wish it could be a masterpiece",
@@ -7132,27 +7162,27 @@
       "who": "Patrick Willems"
      },
      {
-      "likes": 2041,
+      "likes": 1687,
+      "spoilers": true,
+      "stars": "\u2605\u2605\u2605\u2605",
+      "text": "The end credit scene revealing Ray's son was crazy, especially when they revealed his name\u2026\n\"James\"\nAbsolute cinema",
+      "url": "https://letterboxd.com/jordanlucas1000/film/ray-gunn/",
+      "who": "Jordan Lucas"
+     },
+     {
+      "likes": 3611,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u2605",
       "text": "a silly neo-noir/sci-fi mashup that Brad Bird has obviously been working towards his entire career. brimming with so many reflections on the grimness of our world today - ai, the sharp decline in personal autonomy, the unchecked power of corporate elites. heart on sleeve type stuff, and although occasionally muddled with its parables, it\u2019s a great time. Thoroughly enjoyed.",
       "url": "https://letterboxd.com/sethsreviews/film/ray-gunn/",
       "who": "Sethsreviews"
-     },
-     {
-      "likes": 903,
-      "spoilers": false,
-      "stars": "\u2605\u2605\u2605\u2605",
-      "text": "80 \n Drove over an hour to a small town theatre that was randomly showing this. Well worth the trip. It's impossible for me not to be susceptible to Brad Bird's adventurous sense of world-building, Michael Giacchino's jazzy gumshoe OST to keep up the bubbly pace, and Ben Burtt's ray gun/jet pack soundscape to seal the deal. Story is more than a bit well worn (and thematically spread way too thin) but the character dy\u2026",
-      "url": "https://letterboxd.com/silentdawn/film/ray-gunn/",
-      "who": "SilentDawn"
      }
     ],
     "slug": "ray-gunn",
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-20",
+    "at": "2026-12-25",
     "none": true
    }
   },
@@ -7938,11 +7968,11 @@
  "tangles": {
   "after": {
    "lb": {
-    "at": "2026-12-20",
+    "at": "2026-12-25",
     "avg": 4.2,
     "reviews": [
      {
-      "likes": 842,
+      "likes": 854,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u2605\u00bd",
       "text": "Really something special. Made me cry quite a few times, made me laugh maybe 3x more. The Poly joke slayed with my audience",
@@ -7950,7 +7980,7 @@
       "who": "James (Schaffrillas)"
      },
      {
-      "likes": 341,
+      "likes": 350,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u2605",
       "text": "I am not a big crier in the movies but from about 35 minutes in through until the end, this thing sent me to outer space. Tender, personal, warm, careful. So, so, so full of love. I can think of so many different entry points to this and all the deeply precious conversations to have afterwards. More funny people should care about voice acting like this.",
@@ -7958,7 +7988,15 @@
       "who": "Ella Kemp"
      },
      {
-      "likes": 186,
+      "likes": 79,
+      "spoilers": false,
+      "stars": "\u2605\u2605\u2605\u2605\u2605",
+      "text": "The last thing I\u2019d need during a time like this is Seth Rogen singing. Animated films are either scary or utterly devastating, and this was both. The good ones teach us how to be brave. If you\u2019re a tree, I\u2019m a tree.",
+      "url": "https://letterboxd.com/kyloz/film/tangles/",
+      "who": "Kylo"
+     },
+     {
+      "likes": 195,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u2605\u00bd",
       "text": "Fell totally in love with this. The art style takes a different route than Sarah Leavitt\u2019s original work, but still feels so authentic to the story that is being shared, maybe especially during the surreal moments. Has the sort of 90s-grunge, San Francisco dyke aesthetics that I just adore seeing on screen. Felt very seen by how Tangles tackles its depictions of queerness, the weight of being the oldest, and having t\u2026",
@@ -7966,7 +8004,7 @@
       "who": "claira curtis"
      },
      {
-      "likes": 178,
+      "likes": 181,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u2605",
       "text": "A devastating call-your-mom cryer. People are going to connect with this very personally and deeply. Even though it puts you through the wringer, it balances that with a sweet queer love story and grounded sense of humor. There are some abstract animated sequences here that are stunning. Will go down as one of 2026\u2019s best animated films",
@@ -7974,27 +8012,19 @@
       "who": "Brother Bro"
      },
      {
-      "likes": 159,
+      "likes": 161,
       "spoilers": false,
       "stars": "",
       "text": "ok but imagine if it was all a cia experiment tho like i'd be SOOOOO pissed \ud83d\ude2d",
       "url": "https://letterboxd.com/ahbr/film/tangles/",
       "who": "\ud83c\udf84festive allain\u2661\ud83c\udf84 is on \ud83d\udcbc work mode \ud83d\udcbc"
-     },
-     {
-      "likes": 154,
-      "spoilers": false,
-      "stars": "\u2605\u2605\u2605\u2605\u00bd",
-      "text": "85 \n Chicago International Film Festival #8 \nAccurate and true to life - not just in the broader details of Alzheimer's but also in the specificities that arise out of such a devastating diagnosis. All the family in-fighting, the late night baths, knives tossed in the kitchen pot, the loss of recognition and remembrance and the dull pain of a slow, ceaseless decline: these details are rendered with such care, and the\u2026",
-      "url": "https://letterboxd.com/silentdawn/film/tangles/",
-      "who": "SilentDawn"
      }
     ],
     "slug": "tangles",
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-20",
+    "at": "2026-12-25",
     "none": true
    }
   },
@@ -8248,7 +8278,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-20",
+    "at": "2026-12-25",
     "none": true
    }
   },
@@ -8481,6 +8511,7 @@
   }
  },
  "werwulf": {
+  "after": {},
   "jw": "tm1588155",
   "spoiler_text": {
    "at": "2026-12-24",
