@@ -757,7 +757,7 @@
   },
   "jw": "tm2893631",
   "spoiler_text": {
-   "at": "2026-12-22",
+   "at": "2026-12-29",
    "coming": true,
    "text": "Spoiler coming soon:\nFollows a musician from a family of musicians who returns to Los Angeles. A love letter to the music of the movies and the people who make it.",
    "url": "https://themoviespoiler.com/movies/behemoth/"
@@ -841,7 +841,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-24",
+    "at": "2026-12-29",
     "none": true
    }
   },
@@ -940,7 +940,7 @@
   "tmdb": "1405200",
   "wiki": "Ben'Imana",
   "wiki_plot": {
-   "at": "2026-12-22",
+   "at": "2026-12-29",
    "section": "Premise",
    "text": "Set in Rwanda in 2012, the film follows V\u00e9n\u00e9randa, a survivor of the 1994 genocide against the Tutsi, who is involved in community-led justice and reconciliation. As she faces mounting pressures in her work, a personal crisis within her family forces her to confront the limits of her beliefs.",
    "title": "Ben'Imana"
@@ -1548,7 +1548,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-24",
+    "at": "2026-12-29",
     "none": true
    }
   },
@@ -2058,7 +2058,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-24",
+    "at": "2026-12-29",
     "none": true
    }
   },
@@ -2150,7 +2150,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-24",
+    "at": "2026-12-29",
     "none": true
    }
   },
@@ -2331,7 +2331,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-24",
+    "at": "2026-12-29",
     "none": true
    }
   },
@@ -2365,7 +2365,7 @@
  "end": {
   "after": {
    "stinger": {
-    "at": "2026-12-23",
+    "at": "2026-12-29",
     "none": true
    }
   },
@@ -2938,7 +2938,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-24",
+    "at": "2026-12-29",
     "none": true
    }
   },
@@ -3063,7 +3063,7 @@
  "fox under a pink moon": {
   "after": {
    "lb": {
-    "at": "2026-12-24",
+    "at": "2026-12-29",
     "avg": 4.1,
     "reviews": [
      {
@@ -3073,6 +3073,22 @@
       "text": "A FOX UNDER A PINK MOON is a beautiful, yet tragic, documentary about a 16-year-old girl who has been trying for 5 years to escape Iran and join her mother in Austria. It pieces together images, silences, and quiet interactions that gradually build a sense of place and emotional undercurrent. It doesn\u2019t explain what\u2019s going on, it\u2019s just present during moments. The film shows a lot of restraint, allowing the audience\u2026",
       "url": "https://letterboxd.com/leesahsea/film/a-fox-under-a-pink-moon/",
       "who": "Leesah Sea"
+     },
+     {
+      "likes": 13,
+      "spoilers": false,
+      "stars": "\u2605\u2605\u2605\u2605\u00bd",
+      "text": "Creo que hasta cierto punto es in\u00fatil darle valoraci\u00f3n a este tipo de pel\u00edculas, pero bueno, qu\u00e9 se le hace. Este fue un documental bastante \u00fanico, no solo por c\u00f3mo incorpora bellas y melanc\u00f3licas secuencias animadas hechas por la misma protagonista de la historia, Soraya, sino porque tiene una narrativa po\u00e9tica y triste, sobre el anhelo de libertad, sobre el sentir que merecemos algo mejor, sobre el deseo de reclama\u2026",
+      "url": "https://letterboxd.com/cesarandrz/film/a-fox-under-a-pink-moon/",
+      "who": "Cesar \ud83c\udf84"
+     },
+     {
+      "likes": 11,
+      "spoilers": false,
+      "stars": "\u2605\u2605\u2605\u00bd",
+      "text": "Considering the incredibly difficult circumstances of its production, this is an impressive piece of filmmaking. The integration of its disparate elements \u2014 the animation, the phone footage \u2014 is so elegant that it manages to distinguish this tactile, variegated document.",
+      "url": "https://letterboxd.com/teamgal/film/a-fox-under-a-pink-moon/",
+      "who": "teamgal"
      },
      {
       "likes": 45,
@@ -3097,22 +3113,6 @@
       "text": "Soraya did everything on her own for so many years and it's her uncle who gets credits for director and producer??????",
       "url": "https://letterboxd.com/anouski/film/a-fox-under-a-pink-moon/",
       "who": "anouski"
-     },
-     {
-      "likes": 30,
-      "spoilers": false,
-      "stars": "",
-      "text": "\"Ordinary people have no place in this world. No plane is waiting for them.\"",
-      "url": "https://letterboxd.com/lexiamoriello/film/a-fox-under-a-pink-moon/",
-      "who": "Lexi Amoriello"
-     },
-     {
-      "likes": 29,
-      "spoilers": false,
-      "stars": "\u2605\u2605\u2605\u2605\u2605",
-      "text": "Definition of an artist is this woman",
-      "url": "https://letterboxd.com/andaelee/film/a-fox-under-a-pink-moon/",
-      "who": "andaelee"
      }
     ],
     "slug": "a-fox-under-a-pink-moon",
@@ -3504,7 +3504,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-24",
+    "at": "2026-12-29",
     "none": true
    }
   },
@@ -3558,7 +3558,7 @@
  "heart of the beast": {
   "after": {
    "stinger": {
-    "at": "2026-12-24",
+    "at": "2026-12-29",
     "none": true
    }
   },
@@ -4394,11 +4394,11 @@
  "josephine": {
   "after": {
    "lb": {
-    "at": "2026-12-23",
+    "at": "2026-12-29",
     "avg": 4.1,
     "reviews": [
      {
-      "likes": 3383,
+      "likes": 3444,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u2605\u00bd",
       "text": "\u201cJosephine, do you like puzzles?\u201d \ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9\ud83e\udde9",
@@ -4406,7 +4406,7 @@
       "who": "Will Tempfer"
      },
      {
-      "likes": 1867,
+      "likes": 1893,
       "spoilers": false,
       "stars": "",
       "text": "horror movie. Sorcerer for parents. kinda wish i'd known more explicitly what the crime was before going into this. i've always wanted a kid and the fear of knowing you can't really protect them from the world has always been a harrowing footnote to that thought so seeing that displayed so plainly was... rough. like to believe i'd be a better dad than this fuckin' guy though",
@@ -4414,7 +4414,7 @@
       "who": "demi adejuyigbe"
      },
      {
-      "likes": 1703,
+      "likes": 1741,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u2605\u00bd",
       "text": "It\u2019s one of those great movies you see once and never want to see again this is also a career high for channing tatum",
@@ -4422,7 +4422,7 @@
       "who": "Sunny"
      },
      {
-      "likes": 1581,
+      "likes": 1619,
       "spoilers": false,
       "stars": "",
       "text": "\"Why didn't you?\"\u00a0 \nooooohhhhhh \ud83d\uddff\ud83d\uddff\ud83d\uddff\ud83d\uddff\ud83d\uddff\ud83d\uddff",
@@ -4430,7 +4430,7 @@
       "who": "\ud83c\udf84festive allain\u2661\ud83c\udf84 is on \ud83d\udcbc work mode \ud83d\udcbc"
      },
      {
-      "likes": 1477,
+      "likes": 1504,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u2605\u00bd",
       "text": "phenomenal, never watching it again",
@@ -4438,7 +4438,7 @@
       "who": "j\u00falia"
      },
      {
-      "likes": 1343,
+      "likes": 1354,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u2605",
       "text": "god, parenting is going to get so much harder for me isn't it.",
@@ -4450,7 +4450,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-23",
+    "at": "2026-12-29",
     "none": true
    }
   },
@@ -6477,7 +6477,7 @@
   "tmdb": "1596295",
   "wiki": "One in a Million (2026 film)",
   "wiki_plot": {
-   "at": "2026-12-22",
+   "at": "2026-12-29",
    "section": "Premise",
    "text": "One in a Million follows Israa, a 11-year-old girl from Aleppo at the start of the documentary, and her family over the following ten years of her life. The film begins with the flight of the family from Syria via Turkey and the Balkan route to Germany. It shows their experience of war, displacement and the personal development of the protagonist and her family. It ends with Israa's journey to destroyed Aleppo after the end of the Syrian civil war.",
    "title": "One in a Million (2026 film)"
@@ -6634,7 +6634,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-24",
+    "at": "2026-12-29",
     "none": true
    }
   },
@@ -6756,7 +6756,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-24",
+    "at": "2026-12-29",
     "none": true
    }
   },
@@ -7131,7 +7131,7 @@
   "tmdb": "1021848",
   "wiki": "Queen at Sea",
   "wiki_plot": {
-   "at": "2026-12-22",
+   "at": "2026-12-29",
    "section": "Plot",
    "text": "Amanda walks in on her step-father Martin having sex with her mother Leslie, which shocks her. Leslie has advanced dementia, and Martin has previously been told by Leslie's doctor that, due to her mental incapacity, she can no longer consent to sex. Amanda, intending to teach her step-father a lesson, calls the police on him. The police end up arresting Martin for sexual assault.\n\nAmanda, who lives in Newcastle and is a tenured professor at a university there, moves in to her parents' house to look after her mother while Martin is investigated. Meanwhile, her teenage daughter Sara, strikes up a relationship with a local boy, James.\n\nMartin insists on staying in his own house, despite his bail conditions. When she realises her mother is restless when Martin is not in bed with her, Amanda reluctantly lets Martin stay in Leslie's room - under the condition he not engage in sex with her. Martin protests, noting it is often Leslie who initiates sexual contact, but relents after an argument with Amanda.\n\nA court-appointed assessor visits to investigate Leslie's living conditions, and is taken aback when she sees Martin present in the house. Amanda saves him by saying she invited him for the visit.\n\nUltimately, Leslie is moved into a care home, devastating Martin, but the care home staff send Amanda updates showing Leslie having a nice time. A few days later, Amanda is called by the care home saying she went into another resident's room for some time, and was found leaving the room half naked. When Martin and Amanda come to the home to see Leslie, she is found holding the hands of the man whose room she went into. A distraught Martin agrees that Leslie does not understand consent and won't have sex with her any further. They take Leslie back to Martin's place. Meanwhile, Sara's relationship with James is getting serious, and Amanda buys her condoms.\n\nAmanda and Martin hire a home nurse to care for Leslie, giving Martin a break. Martin and Amanda repair their relationship, but Martin is clearly tired and sad at how far Leslie has deteriorated.\n\nAmanda and Martin agree to have dinner one evening, and he opts to take a walk prior while the home nurse looks after Leslie. Martin returns to find the home nurse attempting to wash Leslie, who has soiled herself. Leslie is shouting and is scared of the nurse. Martin tells the nurse she can go home and he would help Leslie for the rest of the afternoon. Martin manages to calm Leslie down enough to get in the shower-bath, but when he attempts to wash her backside she startles, and hits him away, causing him to slip over the edge of the bath and onto the tile. Leslie realises something is wrong when Martin is motionless on the ground, blood pooling from his head.\n\nAmanda returns to Martin's apartment for dinner and finds her mother naked at the top of the stairs, with the shower still running. The camera cuts away before Amanda finds Martin. Meanwhile, Sara leaves James' house after having sex for the first time.",
    "title": "Queen at Sea"
@@ -7245,7 +7245,7 @@
   "tmdb": "1666864",
   "wiki": "Rehearsals for a Revolution",
   "wiki_plot": {
-   "at": "2026-12-22",
+   "at": "2026-12-29",
    "section": "Premise",
    "text": "Through five portraits of family members and mentors, and five different forms of resistance, actress and filmmaker Pegah Ahangarani traces the intimate story of her life and, at the same time, of her country. Drawing on personal archives, home movies, recordings of street protests, newspaper reports, and oral testimonies, she reconstructs more than four decades of Iran's history.\n\nFrom the early days of the Revolution to the war that began in 2026, Ahangarani reassembles a memory that is both personal and collective to shape the portrait of a country marked by political repression and the persistent hope.",
    "title": "Rehearsals for a Revolution"
@@ -7267,7 +7267,7 @@
   "tmdb": "1329909",
   "wiki": "Remake (2025 film)",
   "wiki_plot": {
-   "at": "2026-12-22",
+   "at": "2026-12-29",
    "section": "Premise",
    "text": "The film follows Ross McElwee reevaluating his approach to filmmaking following the death of his son and the effort to adapt his project Sherman's March (1986).",
    "title": "Remake (2025 film)"
@@ -8154,7 +8154,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-24",
+    "at": "2026-12-29",
     "none": true
    }
   },
@@ -8742,7 +8742,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-24",
+    "at": "2026-12-29",
     "none": true
    }
   },
