@@ -33543,6 +33543,13 @@ null
 "id": "m/avatar_the_way_of_water",
 "t": 72
 },
+"rt:tm1908323": {
+"at": "2026-12-31",
+"c": 91,
+"cf": true,
+"id": "m/i_love_boosters",
+"t": 86
+},
 "rt:tm1918108": {
 "at": "2026-12-31",
 "c": 78,
@@ -151756,6 +151763,10 @@ null
 "yt:2027-hoppers": {
 "at": "2026-12-02",
 "v": "hJnAHzo4-KI"
+},
+"yt:2027-i love boosters": {
+"at": "2026-12-31",
+"v": "GPMNLTu_iTI"
 },
 "yt:2027-i play rocky": {
 "at": "2026-12-02",
