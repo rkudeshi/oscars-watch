@@ -352,7 +352,7 @@
  "artificial": {
   "after": {
    "stinger": {
-    "at": "2026-12-25",
+    "at": "2026-12-30",
     "none": true
    }
   },
@@ -382,7 +382,7 @@
  "ask e jean": {
   "after": {
    "stinger": {
-    "at": "2026-12-25",
+    "at": "2026-12-30",
     "none": true
    }
   },
@@ -695,11 +695,11 @@
  "behemoth": {
   "after": {
    "lb": {
-    "at": "2026-12-25",
+    "at": "2026-12-30",
     "avg": 3.5,
     "reviews": [
      {
-      "likes": 6134,
+      "likes": 6294,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605",
       "text": "First onscreen two factor authentication scene in a major motion picture?",
@@ -707,7 +707,7 @@
       "who": "Benedict Townsend"
      },
      {
-      "likes": 3610,
+      "likes": 3663,
       "spoilers": false,
       "stars": "\u2605\u2605\u00bd",
       "text": "Kept searching for a way into this the whole time but I got shut out at every turn. The last scene works well enough but really could have soared in a less fragmented and more dramatically potent film. Really comes alive whenever Olivia Wilde is on screen at least",
@@ -715,7 +715,7 @@
       "who": "James (Schaffrillas)"
      },
      {
-      "likes": 3571,
+      "likes": 3646,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u2605\u00bd",
       "text": "builds to a finale so beautiful and moving i can forgive the fact that i was lowkey eva victor-baited",
@@ -723,7 +723,7 @@
       "who": "zo\u00eb rose bryant"
      },
      {
-      "likes": 3092,
+      "likes": 3139,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u2605",
       "text": "The kinda movie that just gets better and better but it really comes alive after Will Arnett says \u201cmon fr\u00e8re\u201d",
@@ -731,7 +731,7 @@
       "who": "Karsten"
      },
      {
-      "likes": 2486,
+      "likes": 2522,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u2605",
       "text": "74 To borrow the film's own language - audiences may walk away disappointed that Behemoth! is more of a river rather than a train, but that's precisely what makes it so vulnerable and broken.",
@@ -739,7 +739,7 @@
       "who": "SilentDawn"
      },
      {
-      "likes": 2393,
+      "likes": 2445,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605",
       "text": "pedro pascal\u2019s forehead curls. that\u2019s it. that\u2019s the review",
@@ -751,7 +751,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-25",
+    "at": "2026-12-30",
     "none": true
    }
   },
@@ -869,7 +869,7 @@
  "ben imana": {
   "after": {
    "lb": {
-    "at": "2026-12-25",
+    "at": "2026-12-30",
     "avg": 3.8,
     "reviews": [
      {
@@ -897,14 +897,6 @@
       "who": "Robert Daniels"
      },
      {
-      "likes": 28,
-      "spoilers": false,
-      "stars": "\u2605\u2605\u2605\u00bd",
-      "text": "\"Forgiveness is a personal thing. It cannot be forced or bought.\" \nBen'Imana is an undeniably gripping story circling truths and lies and what to tell when. It's at its best when it refuses reducing things to black and white, and where its take on the Rwandan genocide becomes nerve-wrackingly unclear on the line of good and evil, while objective evilness exists and the movie recognizes it.\nOn the open courtroom, wher\u2026",
-      "url": "https://letterboxd.com/tvarugha/film/benimana/",
-      "who": "Anastasia \u2704"
-     },
-     {
       "likes": 55,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u2605\u00bd",
@@ -919,13 +911,21 @@
       "text": "A masterpiece.\u00a0\nIt\u2019s a massive undertaking to make a film about the collective trauma of a genocide but Marie-Clementine Dusabejambo does so with poise and grace. She explores the full complexity of that trauma, how it divided the Rwandan community and compounded through generations and over time. Ends on one of the most powerful hopeful notes.\nThe cinematography in this film is extraordinary, giving so much humanity\u2026",
       "url": "https://letterboxd.com/doormatt2808/film/benimana/",
       "who": "Matt"
+     },
+     {
+      "likes": 28,
+      "spoilers": false,
+      "stars": "\u2605\u2605\u2605\u00bd",
+      "text": "\"Forgiveness is a personal thing. It cannot be forced or bought.\" \nBen'Imana is an undeniably gripping story circling truths and lies and what to tell when. It's at its best when it refuses reducing things to black and white, and where its take on the Rwandan genocide becomes nerve-wrackingly unclear on the line of good and evil, while objective evilness exists and the movie recognizes it.\nOn the open courtroom, wher\u2026",
+      "url": "https://letterboxd.com/tvarugha/film/benimana/",
+      "who": "Anastasia \u2704"
      }
     ],
     "slug": "benimana",
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-25",
+    "at": "2026-12-30",
     "none": true
    }
   },
@@ -1584,7 +1584,7 @@
  "coward": {
   "after": {
    "stinger": {
-    "at": "2026-12-25",
+    "at": "2026-12-30",
     "none": true
    }
   },
@@ -2246,7 +2246,7 @@
   "tmdb": "1567605",
   "wiki": "Ebenezer (2026 film)",
   "wiki_plot": {
-   "at": "2026-12-23",
+   "at": "2026-12-30",
    "section": "Plot",
    "text": "On Christmas Eve 1836, in Victorian-era London, moneylender Ebenezer Scrooge works with his business partner Jacob Marley and their clerk Bob Cratchit. Marley suddenly collapses and dies in the office. Ebenezer is the sole attendee of Marley's funeral, where he steals Marley's pocket watch.\n\nSeven years later, a disillusioned and withdrawn Ebenezer continues to work with Bob. He rejects an invitation to Christmas dinner from his nephew Fred and dismisses charity-collectors Mr Leech and Drood, hinting that their charity is a scam and decrying Christmas as a farce. At the end of the workday, Bob asks Ebenezer if he can take Christmas off with pay. Scrooge begrudgingly allows it, but only if Bob arrives early the following day.\n\nWhen Ebenezer walks home, he sees his door knocker has taken the form of Marley's face. As he prepares for bed, he hears the sound of chains dragging. Marley's tortured ghost appears, doomed to wander the earth without rest. Marley warns him that he will be visited by three spirits who will try to reform him.\n\nSoon after, Ebenezer is visited by the Ghost of Christmas Past. She brings him to his old school, where he was isolated and bullied by his fellow students until his sister (and Fred's deceased mother) Fan rescued him. Fan later saved Ebenezer from freezing to death while hiding in a river from their abusive alcoholic father. Ebenezer and the spirit attend a party hosted by his beloved former boss Fezziwig. Ebenezer reveals that Fezziwig was killed in a mugging, hardening Ebenezer's stance against beggars. Later on, Ebenezer and the Spirit review his romance with Belle, with whom he ended his engagement to build his fortune. Ebenezer begs the spirit to send him back home.\n\nEbenezer returns to his home, but is chased down the streets by hordes of ghosts. He enters a pub and finds the Ghost of Christmas Present, who brings him to the Cratchit house, which Bob shares with his wife Emily and their children, Martha, Peter and Tim. The youngest Cratchit, Tiny Tim is struggling to walk with a crutch. After seeing Bob trying to fix the crutch, Ebenezer asks if the boy will heal, to which the spirit remarks that Tim will die without further help. Ebenezer is then brought to Christmas dinner at Fred's home, where Fred reveals that the only reason for his patience with his miserly uncle is that he is Fred's only living link to his late mother. Ebenezer and the spirit encounter an older Belle and her husband working at a debtors' prison to feed the poor. A decaying spirit reveals inside his ribcage two demonic children, Ignorance and Want. When the spirit dies, the children break free and chase Ebenezer away.\n\nFinally, Ebenezer encounters the Ghost of Christmas Yet to Come, who shows him 1 year in the future where he is dead, his charwoman Mrs. Dilber and others sell Ebenezer's personal effects to a fence named Old Joe, his solicitor Topper uses a fake will to steal his business and assets, and Fred and his wife Clara are the sole mourners in his funeral procession. When Ebenezer asks about the Cratchit family, he is brought back to the debtors' prison, where the Cratchits live following Ebenezer's and Tiny Tim's deaths. Ebenezer is taken to a cemetery and sees his crumbling and neglected tombstone. When he demands that the Ghost show his face, he is horrified to see his own rotting corpse and begs for pity, swearing to change his ways.\n\nSuddenly waking up in his bed, Ebenezer realizes that it is Christmas Day. He sees Belle's first novel in a shop window and sends her a copy with a note of congratulations. He goes to Fred's house, apologizing to him and Clara and joining them for lunch. The next day, Ebenezer tells Bob that he knows about Tiny Tim's condition and that he has arranged for the boy to be seen by a doctor. Bob refuses the doctor's visit as charity, but Ebenezer then announces that he is promoting Bob and renaming the business to \"Scrooge and Cratchit.\" A delighted Bob accepts Scrooge's offer. After he leaves, Ebenezer sees a beggar in the street. He gives the man Marley's pocket watch and invites him inside for some tea.",
    "title": "Ebenezer (2026 film)"
@@ -2860,7 +2860,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-25",
+    "at": "2026-12-30",
     "none": true
    }
   },
@@ -3026,7 +3026,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-25",
+    "at": "2026-12-30",
     "none": true
    }
   },
@@ -3982,7 +3982,7 @@
   "tmdb": "1227877",
   "wiki": "I Love Boosters",
   "wiki_plot": {
-   "at": "2026-12-23",
+   "at": "2026-12-30",
    "section": "Plot",
    "text": "In the San Francisco Bay Area, Corvette, Mariah, and Sade\u2014known collectively as the \"Velvet Gang\"\u2014routinely shoplift from the Metro Designers fashion chain run by designer Christie Smith, selling the clothes they steal at a discount to make ends meet. Christie regularly appears in the media discussing her vision of fashion as transformative art. In one appearance, she lambasts the Velvet Gang as \"low-class urban bitches\".\n\nCorvette, an aspiring fashion designer and admirer of Christie's work, sneaks into Christie's office inside a coffee cart, overhearing Christie mention $100,000 suits. While trying to sneak out, she is spotted by Christie and provides a false name but shares her authentic admiration of Christie, and tells her that she designs clothes herself. Corvette repeatedly encounters a mysterious man with a pinky ring. Sade relates a story of a friend who hooked up with the man, who turned into a demon and sucked out her soul while performing cunnilingus on her.\n\nThe Velvet Gang get jobs at a Metro Designers store, planning to steal its inventory. Corvette realizes one of Christie's new items is identical to one of her designs. Before the gang can enact the heist, their store is cleared out by someone else; surveillance footage shows a woman sucking all the merchandise into her bag. The gang track down and capture the woman, Jianhu, who reveals she is a worker at a Metro Designers factory in China. Due to the factory's poor working conditions, Jianhu's aunt died, and her mother has developed cancer. With her cousin Li Pan, she discovered that the facility acquired teleporters to save on shipping costs, which they stole; Jianhu is teleporting Metro Designers merchandise back to China to gain leverage in demanding better pay and working conditions for the factory workers. The Velvet Gang and Jianhu team up.\n\nThe gang's former co-worker Violeta tries to convince them to help her fight the poor working conditions at Metro Designers, but they decline. With Violeta's help, they discover that the teleporter devices have two other settings based on dialectical materialism: the \"situational accelerator\", which heightens the conflicts inherent in whatever it is pointed at, and a \"deconstruction\" setting, which reverts things back into the elements that made it. After deconstructing some Metro Designers clothes, Jianhu sees that a cut on her hand has healed, as the cost of her labor has been returned back to her body.\n\nThe Velvet Gang and Jianhu infiltrate a Metro Designers fashion show with the help of the pinky ring man and use the devices to deconstruct the clothes. They find a room where the $100,000 suits are being worn by prominent media figures, who the gang order to remove the suits; they remove their skin, revealing the suits to be skin suits designed by Christie for them to wear for propaganda purposes. The Velvet Gang flees the scene, escaping from both the police and the skinless people.\n\nCorvette and Sade argue, as Corvette wants to destroy the suits, while Sade wants to sell them to guarantee her children's future. Corvette agrees to sell them, sending Sade away with the suits as she uses the device to move between China and the US, running from authorities in both settings, as the factory employees band together to protect Corvette and Li Pan. The Velvet Gang reunite back at the fashion show where Violeta has staged a small protest. They use the devices on the \"situational accelerator\" setting to amplify the protests at both the show and the factory into strikes.\n\nSome time later, a news report details that the strikes spread across the world and that workers have made significant gains. Jianhu finds that by deconstructing the clothes with the device, her mother's cancer has reversed as well. The man with the pinky ring admits to being a soul-sucking demon but asks Corvette to be with him anyway, claiming true love will turn him into a human; she declines, not wanting to be in a relationship where she cannot receive oral sex. The Velvet Gang later open a community center selling affordable clothes.\n\nIn a post-credits scene, Violeta once again explains the theory of dialectical materialism to the Velvet Gang, reiterating the inverted Hegelian dialectic at the foundation of Marxist historical materialism to the audience: \"Thesis, antithesis - synthesis.\"",
    "title": "I Love Boosters"
@@ -4465,9 +4465,9 @@
   "tmdb": "1299329",
   "wiki": "Josephine (2026 film)",
   "wiki_plot": {
-   "at": "2026-12-23",
+   "at": "2026-12-30",
    "section": "Plot",
-   "text": "Eight-year-old Josephine lives in San Francisco with her mother Claire and father Damien, the latter of whom encourages Josephine to be physically confident and fearless. One morning, while running with Damien through Golden Gate Park, Josephine races ahead and becomes separated from him. Near a public toilet, she witnesses a man, Greg Roth, attacking and raping a jogger, Sandra. When Damien arrives, Greg flees. Damien pursues him with the police. Josephine waits in a police car alongside the traumatized Sandra. The police subsequently apprehend Greg. Josephine watches as he is taken away.\n\nDespite the incident, Damien takes Josephine to soccer practice as planned. Having little understanding of what she has witnessed, Josephine overhears her parents discussing the assault and secretly uses her mother's phone to look up the meaning of rape.\n\nClaire and Damien disagree over how best to help their daughter. In gym class, Josephine beats her male students in a race and loudly gloats that none of them will be able to rape her. Concerned by her claims, her teacher contacts Claire, who subsequently attempts to take Josephine to a child psychologist, but Josephine flees before the session. Though he scolds her for running off, Damien promises Josephine that she doesn't have to see a therapist if she agrees to take self-defense classes. Josephine is asked by a detective to identify Greg and later has a statement formally taken.\n\nJosephine begins experiencing visions of Greg, imagining him in her bedroom and at the family's dining table. She develops a distrust of men and boys, and exhibits increasingly aggressive behavior. When she beats a boy in her class in an arm wrestle, he vengefully pushes her, and she retaliates by strangling him with a plastic bag, proclaiming that he is not allowed to touch her. Josephine also questions Claire about whether she has ever been raped. Upon witnessing her parents having sex, she mistakenly believes Damien is assaulting Claire and attacks him. \n\nMeanwhile, Greg has plead not guilty and Sandra has returned to her home in Virginia, leaving Josephine as the prosecution's principal eyewitness. Damien believes that Josephine should give evidence to help secure a conviction, while Claire fears that appearing in court will cause her further psychological harm. Their conflicting approaches place increasing strain on their marriage. During a meeting with the prosecutor, Josephine reveals that she continues to see Greg wherever she goes.\n\nOne day, Claire and Josephine see a suspicious individual leave a magazine about firearms in their mailbox and discover that Greg has posted bail. Fearing for their safety, the family temporarily moves. During the move, Josephine fixates on a kitchen knife and hoards a pair of scissors. Later, a pregnant Claire and Damien begin setting up their new baby's nursery. Josephine expresses excitement at having a sister, but when Damien reveals that they are expecting a son, Josephine punches Claire's stomach. \n\nJosephine eventually agrees to give evidence in court. During cross-examination, the defense challenges the reliability of her account, questioning her distance from the incident and suggesting that she may have mistaken consensual sexual role-playing for an assault. The defense eventually asks Josephine why she didn't try to help if she believed Sandra was in danger, to which Josephine replies, \"Why aren't you?\"\n\nGreg appears to Josephine one final time and jumps out of her bedroom window. On the day of the verdict, Sandra appears at the courthouse and thanks Josephine for agreeing to testify. The verdict is not revealed.\n\nWhile together on the beach, Damien acknowledges his own fears, while Josephine tells him that she is no longer afraid.",
+   "text": "Eight-year-old Josephine Tillens lives in San Francisco with her mother Claire and father Damien, the latter of whom encourages Josephine to be physically confident and fearless. One morning, while running with Damien through Golden Gate Park, Josephine races ahead and becomes separated from him. Near a public washroom, she witnesses a man, Greg Roth, attacking and raping a jogger, Sandra. When Damien arrives, Greg flees. Damien pursues him with the police. Josephine waits in a police car alongside the traumatized Sandra. The police subsequently apprehend Greg. Josephine watches as he is taken away. Despite the incident, Damien takes Josephine to soccer practice as planned. Having little understanding of what she has witnessed, Josephine overhears her parents discussing the assault and secretly uses her mother's phone to look up the definition of rape.\n\nClaire and Damien disagree over how best to help their daughter. In gym class, Josephine beats her male students in a race and loudly gloats that none of them will be able to rape her. Concerned by her claims, her teacher contacts Claire, who subsequently attempts to take Josephine to a child psychologist, but Josephine flees before the session. Though he scolds her for running off, Damien promises Josephine that she doesn't have to see a therapist if she agrees to take self-defense classes instead. Josephine is asked by a detective to identify Greg and later has a statement formally taken.\n\nJosephine begins experiencing visions of Greg, imagining him in her bedroom and at the family's dining table. She develops a distrust of men and boys, and exhibits increasingly aggressive behavior. When she beats a boy in her class in an arm wrestle, he vengefully pushes her, and she retaliates by strangling him with a plastic bag, proclaiming that he is not allowed to touch her. Josephine also questions Claire about whether she has ever been raped. Upon witnessing her parents having sex, she mistakenly believes Damien is assaulting Claire and attacks him. \n\nMeanwhile, Greg has plead not guilty and Sandra has moved back to her home in Virginia, leaving Josephine as the prosecution's principal eyewitness. Damien believes that Josephine should give evidence to help secure a conviction, while Claire fears that appearing in court will cause her further psychological harm. Their conflicting approaches place increasing strain on their marriage. During a meeting with the prosecutor, Josephine reveals that she continues to see Greg wherever she goes. One day, Claire and Josephine see a suspicious individual leave a magazine about firearms in their mailbox and discover that Greg has posted bail. Fearing for their safety, the family temporarily moves. During the move, Josephine fixates on a kitchen knife and hoards a pair of scissors. Later, a pregnant Claire and Damien begin setting up their new baby's nursery. Josephine expresses excitement at having a sister, but when Damien reveals that they are expecting a son, Josephine punches Claire's stomach. \n\nJosephine eventually agrees to give evidence in court. During cross-examination, the defense challenges the reliability of her account, questioning her distance from the incident and suggesting that she may have mistaken consensual sexual role-playing for an assault. The defense eventually asks Josephine why she didn't try to help if she believed Sandra was in danger, to which Josephine replies, \"Why aren't you?\" Greg appears to Josephine one final time and jumps out of her bedroom window. On the day of the verdict, Sandra appears at the courthouse and thanks Josephine for agreeing to testify. The verdict is not revealed. While together on the beach, Damien acknowledges his own fears, while Josephine tells him that she is no longer afraid.",
    "title": "Josephine (2026 film)"
   },
   "yt": {
@@ -4752,11 +4752,11 @@
  "long day s journey into night": {
   "after": {
    "lb": {
-    "at": "2026-12-25",
+    "at": "2026-12-30",
     "avg": 3.3,
     "reviews": [
      {
-      "likes": 278,
+      "likes": 279,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u00bd",
       "text": "Jessica Lange \ud83d\udc4f",
@@ -4772,12 +4772,20 @@
       "who": "Conor Harte"
      },
      {
-      "likes": 52,
+      "likes": 54,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u2605",
       "text": "Jessica Lange is Ellen Burstyn in Requiem For A Dream level good in this. An exceptional and awards worthy performance by Ms Lange. I\u2019ve been waiting for this to get released all year, and now I've finally seen it I am finished my complete Jessica Lange filmography watch for 2026. If this truly is her final film, what a magnificent way to end a stellar career.",
       "url": "https://letterboxd.com/bertz/film/long-days-journey-into-night-2025/",
       "who": "B E R T"
+     },
+     {
+      "likes": 59,
+      "spoilers": false,
+      "stars": "\u2605\u2605",
+      "text": "there\u2019s not going to be a sanitarium you stupid slut!!",
+      "url": "https://letterboxd.com/coolock1/film/long-days-journey-into-night-2025/",
+      "who": "coolock1"
      },
      {
       "likes": 26,
@@ -4788,15 +4796,7 @@
       "who": "Mike"
      },
      {
-      "likes": 58,
-      "spoilers": false,
-      "stars": "\u2605\u2605",
-      "text": "there\u2019s not going to be a sanitarium you stupid slut!!",
-      "url": "https://letterboxd.com/coolock1/film/long-days-journey-into-night-2025/",
-      "who": "coolock1"
-     },
-     {
-      "likes": 47,
+      "likes": 48,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u00bd",
       "text": "Jessica Lange gives a towering, Oscar-worthy performance in the new film adaptation of Long Day\u2019s Journey into Night.\nWatch my video review at The Awards Contender!\n youtu.be/JxFTk3qBZaw?is=AlQrqjgpDzLa5XFl",
@@ -4808,7 +4808,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-25",
+    "at": "2026-12-30",
     "none": true
    }
   },
@@ -5178,7 +5178,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-25",
+    "at": "2026-12-30",
     "none": true
    }
   },
@@ -5264,7 +5264,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-25",
+    "at": "2026-12-30",
     "none": true
    }
   },
@@ -5647,11 +5647,11 @@
  "mouse": {
   "after": {
    "lb": {
-    "at": "2026-12-25",
+    "at": "2026-12-30",
     "avg": 4.0,
     "reviews": [
      {
-      "likes": 1094,
+      "likes": 1198,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u2605\u00bd",
       "text": "Everyone wants your dead best friend to be their dead best friend too. It's hard to blame them, but it's just an unchangeable fact of life that they won't really get it the same way. And this movie gets that.\nQuietly tremendous stuff. Focuses on a perspective on grief and a relationship that forms from it I've never really seen before. I mean I guess it was kindaaa seen in Dear Evan Hansen but this version's good I s\u2026",
@@ -5659,7 +5659,7 @@
       "who": "James (Schaffrillas)"
      },
      {
-      "likes": 597,
+      "likes": 700,
       "spoilers": true,
       "stars": "\u2605\u2605\u2605\u2605",
       "text": "\"am I not a mother anymore?\" \ud83d\ude2d",
@@ -5667,7 +5667,7 @@
       "who": "davidehrlich"
      },
      {
-      "likes": 501,
+      "likes": 580,
       "spoilers": false,
       "stars": "",
       "text": "\"You want kids? Just know your whole life will be yelling after them as they walk away.\"",
@@ -5675,15 +5675,15 @@
       "who": "Sean Fennessey"
      },
      {
-      "likes": 406,
+      "likes": 144,
       "spoilers": false,
-      "stars": "\u2605\u2605\u2605\u2605\u00bd",
-      "text": "big bad wholesome heartbreaker right there. a tender reflection on grief and which kind of void and loneliness is left by the passing of a close one, seen from two relatable perspectives. sounds kitschy & cliche-fueled but O'Sullivan & Thompson translate a good idea on screen that can easily go south in the wrong hands, but becomes a glory experience when handled right. \nso many good decisions made here - pointing ou\u2026",
-      "url": "https://letterboxd.com/shookone/film/mouse-2026/",
-      "who": "shookone"
+      "stars": "",
+      "text": "Be right back: taking my Prozac and walking for hours about this",
+      "url": "https://letterboxd.com/quieromorir/film/mouse-2026/",
+      "who": "Andre\u2019u"
      },
      {
-      "likes": 407,
+      "likes": 486,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u2605",
       "text": "who the fuck comes up with such a cruel game as \u201cpersonal feedback\u201d",
@@ -5691,19 +5691,19 @@
       "who": "G"
      },
      {
-      "likes": 376,
+      "likes": 449,
       "spoilers": false,
-      "stars": "\u2605\u2605\u2605\u2605\u2605",
-      "text": "\u201cthe repair shop said the damage wasn\u2019t so bad.\u201d\npunches you right in the gut, then wraps you in the warmest hug the next second. a masterclass on grief and haunting the narrative.",
-      "url": "https://letterboxd.com/celinejulie/film/mouse-2026/",
-      "who": "c\u00e9line"
+      "stars": "\u2605\u2605\u2605\u2605\u00bd",
+      "text": "big bad wholesome heartbreaker right there. a tender reflection on grief and which kind of void and loneliness is left by the passing of a close one, seen from two relatable perspectives. sounds kitschy & cliche-fueled but O'Sullivan & Thompson translate a good idea on screen that can easily go south in the wrong hands, but becomes a glory experience when handled right. \nso many good decisions made here - pointing ou\u2026",
+      "url": "https://letterboxd.com/shookone/film/mouse-2026/",
+      "who": "shookone"
      }
     ],
     "slug": "mouse-2026",
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-25",
+    "at": "2026-12-30",
     "none": true
    }
   },
@@ -5718,7 +5718,7 @@
   "tmdb": "1241052",
   "wiki": "Mouse (2026 film)",
   "wiki_plot": {
-   "at": "2026-12-23",
+   "at": "2026-12-30",
    "section": "Plot",
    "text": "In 2002, Minnie and Callie are high school juniors and best friends living in North Little Rock, Arkansas. Minnie is shy and from a blue-collar background, while Callie is outgoing and dreams of becoming a Broadway star. Callie, who comes from a wealthy family, often drives Minnie to school in her car. One morning, after a sleepover at Callie's house, Minnie walks to work; when she returns, she finds that Callie has died in a car accident. At the funeral, Minnie chooses not to speak. \n\nThree months later, Minnie's senior year is soon to begin. At the video store, she realizes that she left a VHS of Titanic at Callie's house, and goes to retrieve it. She encounters Callie's mother Helen, a pianist who often played backup for Callie, and they talk. As school begins, another friend of Callie's, Cara, suggests dedicating their senior cabaret to Callie's memory, and while Minnie finds the idea distasteful at first, she resolves to sing a Broadway song. Helen agrees to coach and train her in singing. \n\nMinnie and Helen discuss their grief over Callie's death; their relationship is turbulent but affectionate. At one point, Helen invites Minnie to dinner along with Cara and Callie's ex-boyfriend, and plays them a recording of a session she had with a medium in which Helen tried to contact Callie. Helen lets Minnie use Callie's car, stating that she should not walk alone after dark. Minnie begins dating a girl she meets at the video store, Kat, and has her first kiss. Minnie's mother, Barbara, a hard-working veterinary assistant, overhears one of Minnie and Kat's phone calls, but says nothing to Minnie. Helen helps Minnie prepare for the senior homecoming dance and gives her one of Callie's dresses to wear. After the dance, Minnie goes to a party at Cara's house with Callie's ex-boyfriend and gets drunk. Driving home, she swerves all over the road before braking suddenly in front of the light pole where Callie died, exiting the car and crying. Helen retrieves her and she spends the night at Callie's house in Callie's old room, but the incident leads to tension between Minnie and Helen, as well as between Minnie and Barbara. \n\nBefore the show, Minnie finds herself unable to sing at the dress rehearsal, but has a discussion on her anger and grief with the acting teacher, Mr. Murdaugh. At the cabaret, she sings enthusiastically but with little skill. Helen, in attendance, is overwhelmed and goes to leave, but is intercepted by Barbara. The two women argue before hugging and reconciling. After the show, Minnie introduces Kat to her mother before going to Callie's house to talk with Helen. They discuss what made Callie special and what Minnie sees as special about herself. Minnie leaves Callie's car keys behind and walks home, where, through the front window, she sees her mother talking to Kat warmly. She goes inside and hugs her mother.",
    "title": "Mouse (2026 film)"
@@ -7144,11 +7144,11 @@
  "ray gunn": {
   "after": {
    "lb": {
-    "at": "2026-12-25",
+    "at": "2026-12-30",
     "avg": 3.8,
     "reviews": [
      {
-      "likes": 7182,
+      "likes": 12058,
       "spoilers": false,
       "stars": "",
       "text": "so much sauce that i forgot i was on netflix",
@@ -7156,7 +7156,7 @@
       "who": "eddyburback"
      },
      {
-      "likes": 7431,
+      "likes": 10006,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605",
       "text": "laughed out loud when the first thing you see at the end of this (sometimes inspired, often aggravating) movie about the dehumanizing evils of corporate domination are the words \"produced by David Ellison.\"",
@@ -7164,7 +7164,7 @@
       "who": "davidehrlich"
      },
      {
-      "likes": 5841,
+      "likes": 7796,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605",
       "text": "Unmistakably from the director of Incredibles 2. I was hoping the Incredibles 1 guy was still around",
@@ -7172,35 +7172,35 @@
       "who": "James (Schaffrillas)"
      },
      {
-      "likes": 2832,
+      "likes": 4943,
+      "spoilers": false,
+      "stars": "\u2605\u2605\u2605",
+      "text": "What if Mike Wazowski was long?",
+      "url": "https://letterboxd.com/lennylobster/film/ray-gunn/",
+      "who": "Lenny"
+     },
+     {
+      "likes": 3974,
+      "spoilers": false,
+      "stars": "",
+      "text": "I would fold instantly for Venus Nova",
+      "url": "https://letterboxd.com/latenitereviews/film/ray-gunn/",
+      "who": "LateNiteReviews"
+     },
+     {
+      "likes": 3790,
       "spoilers": false,
       "stars": "",
       "text": "A real \u201cwhat I would give to go back in time, befriend Brad Bird, and give a few notes on the script\u201d because with a handful of adjustments (cut the segregation metaphor stuff, as well intentioned as it is) this is an all-timer. No one does animated action better. Johansson might be the best movie star voice actor we\u2019ve got. The sunsets! Had such a blast, just wish it could be a masterpiece",
       "url": "https://letterboxd.com/patrickhwillems/film/ray-gunn/",
       "who": "Patrick Willems"
-     },
-     {
-      "likes": 1687,
-      "spoilers": true,
-      "stars": "\u2605\u2605\u2605\u2605",
-      "text": "The end credit scene revealing Ray's son was crazy, especially when they revealed his name\u2026\n\"James\"\nAbsolute cinema",
-      "url": "https://letterboxd.com/jordanlucas1000/film/ray-gunn/",
-      "who": "Jordan Lucas"
-     },
-     {
-      "likes": 3611,
-      "spoilers": false,
-      "stars": "\u2605\u2605\u2605\u2605",
-      "text": "a silly neo-noir/sci-fi mashup that Brad Bird has obviously been working towards his entire career. brimming with so many reflections on the grimness of our world today - ai, the sharp decline in personal autonomy, the unchecked power of corporate elites. heart on sleeve type stuff, and although occasionally muddled with its parables, it\u2019s a great time. Thoroughly enjoyed.",
-      "url": "https://letterboxd.com/sethsreviews/film/ray-gunn/",
-      "who": "Sethsreviews"
      }
     ],
     "slug": "ray-gunn",
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-25",
+    "at": "2026-12-30",
     "none": true
    }
   },
@@ -8014,11 +8014,11 @@
  "tangles": {
   "after": {
    "lb": {
-    "at": "2026-12-25",
+    "at": "2026-12-30",
     "avg": 4.2,
     "reviews": [
      {
-      "likes": 854,
+      "likes": 863,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u2605\u00bd",
       "text": "Really something special. Made me cry quite a few times, made me laugh maybe 3x more. The Poly joke slayed with my audience",
@@ -8026,7 +8026,7 @@
       "who": "James (Schaffrillas)"
      },
      {
-      "likes": 350,
+      "likes": 358,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u2605",
       "text": "I am not a big crier in the movies but from about 35 minutes in through until the end, this thing sent me to outer space. Tender, personal, warm, careful. So, so, so full of love. I can think of so many different entry points to this and all the deeply precious conversations to have afterwards. More funny people should care about voice acting like this.",
@@ -8034,15 +8034,15 @@
       "who": "Ella Kemp"
      },
      {
-      "likes": 79,
+      "likes": 109,
       "spoilers": false,
-      "stars": "\u2605\u2605\u2605\u2605\u2605",
-      "text": "The last thing I\u2019d need during a time like this is Seth Rogen singing. Animated films are either scary or utterly devastating, and this was both. The good ones teach us how to be brave. If you\u2019re a tree, I\u2019m a tree.",
-      "url": "https://letterboxd.com/kyloz/film/tangles/",
-      "who": "Kylo"
+      "stars": "\u2605\u2605\u2605\u2605",
+      "text": "Alzheimer'\u0131 bu kadar ger\u00e7ek, bu kadar y\u0131k\u0131c\u0131 \u015fekilde anlatan bir filmi ilk defa izledim. Otobiyografi oldu\u011funu \u00f6\u011frenince daha da a\u011f\u0131r geldi. Animasyonu da \u00e7izgi roman panellerinden \u00e7\u0131km\u0131\u015f gibiydi, baya ho\u015fuma gitti.",
+      "url": "https://letterboxd.com/kaanflame/film/tangles/",
+      "who": "kaan"
      },
      {
-      "likes": 195,
+      "likes": 197,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u2605\u00bd",
       "text": "Fell totally in love with this. The art style takes a different route than Sarah Leavitt\u2019s original work, but still feels so authentic to the story that is being shared, maybe especially during the surreal moments. Has the sort of 90s-grunge, San Francisco dyke aesthetics that I just adore seeing on screen. Felt very seen by how Tangles tackles its depictions of queerness, the weight of being the oldest, and having t\u2026",
@@ -8050,7 +8050,7 @@
       "who": "claira curtis"
      },
      {
-      "likes": 181,
+      "likes": 182,
       "spoilers": false,
       "stars": "\u2605\u2605\u2605\u2605",
       "text": "A devastating call-your-mom cryer. People are going to connect with this very personally and deeply. Even though it puts you through the wringer, it balances that with a sweet queer love story and grounded sense of humor. There are some abstract animated sequences here that are stunning. Will go down as one of 2026\u2019s best animated films",
@@ -8058,7 +8058,7 @@
       "who": "Brother Bro"
      },
      {
-      "likes": 161,
+      "likes": 164,
       "spoilers": false,
       "stars": "",
       "text": "ok but imagine if it was all a cia experiment tho like i'd be SOOOOO pissed \ud83d\ude2d",
@@ -8070,7 +8070,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-25",
+    "at": "2026-12-30",
     "none": true
    }
   },
@@ -8324,7 +8324,7 @@
     "sp": 1
    },
    "stinger": {
-    "at": "2026-12-25",
+    "at": "2026-12-30",
     "none": true
    }
   },
